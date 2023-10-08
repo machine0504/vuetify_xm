@@ -223,7 +223,7 @@ export default {
             {
               text: '申请',
               fn: async () => {
-                await this.applyFn();
+                await this.validateFwsflz();
               }
             }
           ]
@@ -430,6 +430,52 @@ export default {
       })
       return returnData;
     },
+	//校验房屋是否可申请
+	async validateFwsflz(){
+	  if(this.ywxh=='15951' && this.versionType.indexOf('北海') >= 0){//北海现房买卖新建校验不动产落宗情况20230927
+		  let postZhArr = this.dealSelectHFn();
+		  if (postZhArr.length < 1) {
+			await this.$loading.hide();
+			await this.$message.warning('请先选择不动产!');
+		  } else {
+			let validateArr = [];
+			postZhArr.forEach(val => {
+			  validateArr = [...validateArr, ...val.hlist];
+			})
+			let sendData = {};
+			sendData.ywxh = this.ywxh;
+			sendData.fwxx = [];
+			for(let i = 0; validateArr.length > i; i++){
+				let bbb = {};
+				bbb.fbm = validateArr[i].fbm;
+				bbb.fh = validateArr[i].fh;
+				sendData.fwxx.push(bbb);
+			}	
+			this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(async res => {//校验房屋状态
+				if(res && res.indexOf('请确认是否继续提交业务') != -1){
+					 this.$confirm(res, [
+						  {
+							text: '取消'
+						  },
+						  {
+							text: '确认',
+							onPress: async () => {
+								await  this.applyFn();
+							}
+						  }
+					  ])
+				}else{
+					await  this.applyFn();
+				}
+			}).catch(async err => {
+			  console.log("err",err);
+			  await this.$loading.hide();
+			});
+		  }
+	  }else{
+		await this.applyFn();
+	  }
+	},
     //申请业务
     async applyFn() {
       await this.$loading.show();
@@ -465,7 +511,7 @@ export default {
               zjrlb: '代理人'
             }
           }
-          //校验是否可申请
+		  //校验是否可申请
           await this.$http.post("/v2/business/validateCanDone", { ywxh: this.ywxh, fwxx: validateArr }, { bitload: false }).then(async response => {
             await this.$loading.hide();
             await this.inputDialogFn(async inputRes => {
@@ -544,8 +590,8 @@ export default {
                     } else {
                       await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
                     }
-
                   })
+				  
                 });
               })
             })

@@ -12,6 +12,9 @@ export default {
     };
   },
   async created() {
+    if (window.location.href.indexOf('bitttype') != -1) {
+      await this.setType()
+    }
     if (window.location.href.indexOf('code') == -1) {
       await this.getCode()
     }
@@ -29,17 +32,21 @@ export default {
     getCode() {
       let a = document.createElement("a");
       if (window.baseConfig.lb.indexOf('测试') != -1) {
-        a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://106.44.154.123:30003/ii/#/third-login-yanan-mobile`;
+        a.href = `http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=4W4OQSLDD0H1HA&redirect_uri=http://106.44.154.123:30003/ii/#/third-login-yanan-mobile`;
       } else {
         a.href = `http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=0Y3IGGSKREHT2D&redirect_uri=http://106.44.154.123/ii/#/third-login-yanan-mobile`;
       }
       a.click();
+    },
+    setType() {
+      this.$bit.storage.setItem("bitttype", this.$route.query.bitttype);
     },
     thirdLogin() {
       this.$loading.show()
       this.$http.get(`/sys/login/yan/an/login/code?code=${this.code}`).then(async res => {
         let deviceNo = localStorage.getItem('deviceNo');
         let deviceType = localStorage.getItem('deviceType');
+        let bitttype = localStorage.getItem('bitttype');
         await this.$bit.storage.clear();
         await this.$bit.session.clear();
         await this.$bit.storage.setItem('deviceNo', deviceNo);
@@ -53,18 +60,18 @@ export default {
         this.$loading.show()
         await this.$api.getGrInfo().then(async res => {
           //存到vuex
-		      let _topath = 'index';
+          let _topath = 'index';
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
           await this.$store.commit('userInfo/set', res);
-          if(this.$route.query.bittype){
-            if(this.$route.query.bittype=='clf_zy'){
-                _topath = 'list_clf?ywxh=15991';
-            }else if(this.$route.query.bittype=='xf_zy_jfjfz'){
-                _topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
+          if (bitttype) {
+            if (bitttype == 'clf_zy') {
+              _topath = 'list_clf?ywxh=15991';
+            } else if (bitttype == 'xf_zy_jfjfz') {
+              _topath = 'list_xf?ywxh=15951&jfjfz=1&type=agent';
             }
           }
           await this.$loading.hide();
-          await this.$bit.router.replace('/'+_topath);
+          await this.$bit.router.replace('/' + _topath);
         });
       }).catch(() => {
         this.$loading.hide()

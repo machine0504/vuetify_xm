@@ -739,28 +739,73 @@ export default {
       })
     },
     //预售许可提交
-    submitYsxk(item) {
-      if (this.$refs.form.validate()) {
-        let ysz = this.ysxkzh;
-        let re = new RegExp("^[ ]+$");
-        if (re.test(ysz)) {
-          this.$message.error('请填写预售/现售许可证号！')
-        } else {
-          this.$loading.show()
-          this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
-            this.$loading.show()
-            this.dialog = false
-            //这里等待0.5秒  让后台流程代码走完再刷新列表
-            setTimeout(() => {
-              this.searchFn()
-            }, 500);
-            this.$message.success('审核成功')
-          })
-        }
-      } else {
-        this.$message.error('意见内容和预售/现售许可证号不能为空')
-      }
-    },
+	async submitYsxk(item) {
+	  if (this.$refs.form.validate()) {
+		let ysz = this.ysxkzh;
+		let re = new RegExp("^[ ]+$");
+		if (re.test(ysz)) {
+		  this.$message.error('请填写预售/现售许可证号！')
+		} else {
+			if (item.llywmc == '现售许可新建' && this.versionType.indexOf('北海') != -1) {
+				let sendData = {};
+				sendData.ywxh = this.ywxh;
+				sendData.ywbh = item.ywbh;
+				sendData.fwxx = [];
+				this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
+					if(res && res.indexOf('请确认是否继续提交业务') != -1){
+						  this.$confirm(res, [
+							  {
+								text: '取消'
+							  },
+							  {
+								text: '确认',
+								onPress: async () => {
+									this.$loading.show()
+									this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+									  this.$loading.show()
+									  this.dialog = false
+									  //这里等待0.5秒  让后台流程代码走完再刷新列表
+									  setTimeout(() => {
+										this.searchFn()
+									  }, 500);
+									  this.$message.success('审核成功')
+									})
+								}
+							  }
+						  ])
+					}else{
+						this.$loading.show()
+						this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+						  this.$loading.show()
+						  this.dialog = false
+						  //这里等待0.5秒  让后台流程代码走完再刷新列表
+						  setTimeout(() => {
+							this.searchFn()
+						  }, 500);
+						  this.$message.success('审核成功')
+						})
+					}
+				}).catch(async err => {
+				  console.log("err",err);
+				  await this.$loading.hide();
+				});
+			}else{
+				this.$loading.show()
+				this.$api.submitData({ hdxh: this.ywxh, bz: this.ysxkzbz, jyywzmzshm: this.ysxkzh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+				  this.$loading.show()
+				  this.dialog = false
+				  //这里等待0.5秒  让后台流程代码走完再刷新列表
+				  setTimeout(() => {
+					this.searchFn()
+				  }, 500);
+				  this.$message.success('审核成功')
+				})
+			}
+		}
+	  } else {
+		this.$message.error('意见内容和预售/现售许可证号不能为空')
+	  }
+	},
     //提交  
     async tijiao(item) {
       //添加特殊提交步骤
@@ -855,6 +900,53 @@ export default {
 		    this.$message.error('意见内容不能为空')
 		  }
 		  
+	  } else if (item.llywmc == '现售许可新建' && this.versionType.indexOf('北海') != -1) {//现售许可新建增加房屋校验
+		  if (this.yjnr != '' && this.yjnr != null) {
+				let sendData = {};
+				sendData.ywxh = this.ywxh;
+				sendData.ywbh = item.ywbh;
+				sendData.fwxx = [];
+				this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
+					if(res && res.indexOf('请确认是否继续提交业务') != -1){
+						  this.$confirm(res, [
+							  {
+								text: '取消'
+							  },
+							  {
+								text: '确认',
+								onPress: async () => {
+									this.$loading.show()
+									this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+									  this.$loading.show()
+									  this.dialog = false
+									  //这里等待0.5秒  让后台流程代码走完再刷新列表
+									  setTimeout(() => {
+									    this.searchFn();
+									  }, 500);
+									  this.$message.success('审核成功')
+									})
+								}
+							  }
+						  ])
+					}else{
+						this.$loading.show()
+						this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+						  this.$loading.show()
+						  this.dialog = false
+						  //这里等待0.5秒  让后台流程代码走完再刷新列表
+						  setTimeout(() => {
+						    this.searchFn();
+						  }, 500);
+						  this.$message.success('审核成功')
+						})
+					}
+				}).catch(async err => {
+				  console.log("err",err);
+				  await this.$loading.hide();
+				});
+		  } else {
+		    this.$message.error('意见内容不能为空')
+		  }
 	  }//普通的提交页面
       else {
         if (this.yjnr != '' && this.yjnr != null) {

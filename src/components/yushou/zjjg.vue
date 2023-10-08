@@ -290,6 +290,7 @@ export default {
 		zjjgAddFn(){
 			this.data.businessinfo.zjjgxxData.push({
 				jgxybh: "",
+				yhkhwd:"",
 				jgyhdwqch: "",
 				jgyhzjhm: "",
 				jgyhzjlb: "",
@@ -314,6 +315,7 @@ export default {
 		//jgxybhChangeFn
 		jgxybhChangeFn(arg,jg){
 			jg.jgxybh = arg[0];
+			jg.yhkhwd = arg[1].yhkhwd;
 			jg.jgyhdwqch = arg[1].jgyhdwqch;
 			jg.jgyhzjhm = arg[1].jgyhzjhm;
 			jg.jgyhzjlb = arg[1].jgyhzjlb;
