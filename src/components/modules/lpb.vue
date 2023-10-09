@@ -333,7 +333,7 @@
               </template>
 
               <!-- 登记信息 -->
-              <template v-if="versionType.indexOf('盐城')==-1||!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_djxx`">
                   <span>登记信息</span>
                 </v-tab>
