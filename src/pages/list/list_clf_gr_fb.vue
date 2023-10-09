@@ -3,7 +3,7 @@
 		<!-- 查询 -->
 		<template>
 			<div class="search-div" ref="searchDiv" >
-				<div class="r" v-if="this.versionType.indexOf('重庆')<0">
+				<div class="r" v-if="this.versionType.indexOf('重庆')<0&&this.versionType.indexOf('宝鸡')<0">
 					<bit-input v-if='false' class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
 					<bit-input v-if='false' class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 					<bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="不动产权证号" placeholder="请输入28位不动产单元号"></bit-input>
@@ -137,6 +137,9 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		let size = Math.ceil(window.innerHeight/50)+2;
 		this.pageData.pageSize = size>5?size:5;
+		if (this.versionType.indexOf('宝鸡') != -1) {
+		this.xzqhdmArr = this.$bit.returnQXArrFn('610300');
+		}
 		await this.init();
 	},
 	async beforeRouteEnter(to, from, next) {
@@ -181,9 +184,19 @@ export default {
 							}
 						
 					this.headerFn();
-					if(this.versionType.indexOf('重庆')>=0){
+					if(this.versionType.indexOf('重庆')>=0||this.versionType.indexOf('宝鸡')>=0){
 						this.isLoad = false;
 				        await this.$loading.hide();
+						if(this.versionType.indexOf('宝鸡')>=0){
+							this.$inputDialog([{ text: '区划', value: 'xzqhdm', type: 'select', items: this.xzqhdmArr, itemText: 'dickey', itemValue: 'dicvalue' }], async res => {
+								this.searchData.xzqhdm = res.xzqhdm;
+								await this.$loading.show();
+								this.getListDataFn()
+							}, async colse => {
+								await this.$bit.router.back();
+							})
+						}
+						
                         await this.initHeight()
 					}else{
                         await this.getListDataFn(async()=>{
