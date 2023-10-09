@@ -384,7 +384,7 @@ export default {
 										this.bcysts++;
 										this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										//拟售单价以及总价等显示处理
-										if(this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )){
+										if(this.ywdy.hddy.llywmc.indexOf("现售") == -1 && (this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 ))){
 											console.log('未办结状态00000')
 											this.saveInfo.jd_ql.syq.forEach((syq) => {
 												if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
@@ -393,6 +393,35 @@ export default {
 													this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);
 												}
 											});
+										}else if(this.ywdy.hddy.llywmc.indexOf("现售") != -1 && (this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )) ){
+											if(this.saveInfo.jd_f.zhlist[c].hlist[e].nsdj == null){
+												console.log('现售未办结拟售单价为空')
+												this.saveInfo.jd_ql.syq.forEach((syq) => {
+													if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+														this.spfzhlist[i].hList[l].nsdj=syq.cjjg;
+														this.spfzhlist[i].hList[l].zxsp=syq.sm;
+														this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);
+													}
+												});
+											}else{
+												this.saveInfo.jd_ql.syq.forEach((syq) => {
+													if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+														//现售备案如果当前业务价格为空取原价格，如果不为空取当前业务价格显示
+														if(syq.cjjg==null){
+															console.log('现售未办结，如果当前业务价格为空取原价格')
+															this.spfzhlist[i].hList[l].nsdj = this.saveInfo.jd_f.zhlist[c].hlist[e].nsdj;
+															this.spfzhlist[i].hList[l].nszj = this.saveInfo.jd_f.zhlist[c].hlist[e].nszj;
+															this.spfzhlist[i].hList[l].zxsp = this.saveInfo.jd_f.zhlist[c].hlist[e].zxsp;
+														}else{
+															console.log('现售未办结，如果不为空取当前业务价格显示')
+															this.spfzhlist[i].hList[l].nsdj=syq.cjjg;
+															this.spfzhlist[i].hList[l].zxsp=syq.sm;
+															this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);	
+														}
+														
+													}
+												});
+											}
 										}else{
 											console.log('已办结状态0000')
 											this.spfzhlist[i].hList[l].nsdj = this.saveInfo.jd_f.zhlist[c].hlist[e].nsdj;
