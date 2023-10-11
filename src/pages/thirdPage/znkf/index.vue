@@ -18,7 +18,15 @@ export default {
                     window.open('http://yancheng.bit-service.com:8081/www/index.html#/setremainderchat')
                     this.$router.replace('/index')
                 }
-            }else{
+            }else if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+                if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                    window.open('http://yth.bjsbdc.com.cn:30003/www/index.html#/setremainderchat')
+                    this.$router.replace('/index')
+                }else{
+                    window.open('https://yth.bjsbdc.com.cn/www/index.html#/setremainderchat')
+                }
+            }
+            else{
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1){
                     if(window.baseConfig.lb.indexOf('测试')!=-1){   
                         window.open('http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/setremainderchat')
@@ -34,7 +42,7 @@ export default {
             }
         }else{
             if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-                                let ua = navigator.userAgent
+                let ua = navigator.userAgent
                 //苏服办
                 if (ua.indexOf('hanweb') != -1) {
                     window.bitPlugins.newWindowHide('http://yancheng.bit-service.com:8081/www/index.html#/setremainderchat').then(res=>{
@@ -51,7 +59,18 @@ export default {
                         this.$bit.router.push('/iframe_page', { iframeUrl: url })
                     }
                 }
-            }else{
+            }else if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){  
+                        if (window.cordova) {
+                            window.cordova.InAppBrowser.open('http://yth.bjsbdc.com.cn:30003/www/index.html#/setremainderchat', '_blank');
+                        } 
+                    }else{
+                        if (window.cordova) {
+                            window.cordova.InAppBrowser.open('https://yth.bjsbdc.com.cn/www/index.html#/setremainderchat', '_blank');
+                        } 
+                    }
+            }
+            else{
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1){
                     if(window.baseConfig.lb.indexOf('测试')!=-1){   
                         let url = encodeURIComponent(`http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/setremainderchat`)
