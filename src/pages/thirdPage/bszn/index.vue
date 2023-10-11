@@ -1,11 +1,21 @@
 <template>
-    <div></div>
+<div>
+    <template v-if="!thirdPage">
+        <div>
+        </div>
+    </template>
+    <template v-else>
+        <div class="wrap">
+            <a href="http://yancheng.bit-service.com:8082/www/index.html#/bszn" target="_blank" class="content">点击立即前往</a>
+        </div>
+    </template>
+</div>
 </template>
 <script>
 export default {
     data(){
         return{
-
+            thirdPage:''
         }
     },
     created(){
@@ -34,8 +44,9 @@ export default {
                             console.log('newwindow_err',err)
                         })
                     }else{
-                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/bszn`)
-                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/bszn`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        this.thirdPage='http://yancheng.bit-service.com:8082/www/index.html#/bszn'
                     }
                 }else{
                     let ua = navigator.userAgent
@@ -47,8 +58,9 @@ export default {
                             console.log('newwindow_err',err)
                         })
                     }else{
-                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/bszn`)
-                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/bszn`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        this.thirdPage='http://yancheng.bit-service.com:8081/www/index.html#/bszn'
                     }
                 }
             }else{
@@ -59,3 +71,15 @@ export default {
     }
 }
 </script>
+<style scoped>
+.wrap{
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.content{
+display: block;
+}
+</style>
