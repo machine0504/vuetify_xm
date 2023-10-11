@@ -316,6 +316,11 @@ export default {
 					})
 				}
 			}else if(string=='付款核定'){
+				try{
+                   await this.$http.post('/v2/business/validateCanDone',{ywxh: 18635,ywbh:item.ywbh})
+				}catch(e){
+					return false
+				}
 				//在列表页面生成业务编号之后再跳转到付款页面
 				if(item.oldsys=='1'){
 					let obj = {
