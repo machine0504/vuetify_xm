@@ -291,6 +291,7 @@ export default {
           } else {
             this.cxyt = res.hd.sjly;
           }
+          this.tab = 'tab_zjlb_0'
           this.getZjlbFn()
           this.btnTypeFn()
         });
@@ -423,9 +424,11 @@ export default {
     shenhe() {
       if (!this.formValidateFn()) {
         this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
         return
       }
       if (!this.$refs.uploads.validate()) {
+        this.tab = 'tab_zjlb_0'
         return
       }
       this.$confirm("提交后不可修改，是否继续?", [{
@@ -534,9 +537,11 @@ export default {
     async submit() {
       if (!this.formValidateFn()) {
         this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
         return
       }
       if (!this.$refs.uploads.validate()) {
+        this.tab = 'tab_zjlb_0'
         return
       }
       this.$loading.show()
