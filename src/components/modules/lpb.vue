@@ -1153,7 +1153,7 @@ export default {
       } else {
         if (this.versionType.indexOf('邢台') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
-        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('审批') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
+        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
         }
         if (this.bitemit) {
@@ -1237,7 +1237,7 @@ export default {
           if (item.djsj.indexOf('T')) {
             item.djsj = this.$bit.bitDateFormat(item.djsj)
           }
-          item.qszt = item.qszt==1? '现势':'历史'
+          item.qszt = item.qszt == 1 ? '现势' : '历史'
           return item
         }) : [];
         this.dialogInfoHistory.info.xzxzxx = res[1].xzxzxx ? res[1].xzxzxx : [];
