@@ -330,6 +330,11 @@ let spfzjjgxyItems = [
 	{name: '保证子账户开户行名称', id: 'spfzjjgxy#jgyh2'},
 	{name: '资金监管账户开户行名称', id: 'spfzjjgxy#jgyh3'},
 	{name: '资金监管账号', id: 'spfzjjgxy#jgzjzh'},
+	{name: '监管银行法人姓名', id: 'spfzjjgxy#jgyhfrmc'},
+	{name: '监管银行法人联系电话', id: 'spfzjjgxy#jgyhfrlxdh'},
+	{name: '监管银行代理人名称', id: 'spfzjjgxy#jgyhdlr'},
+	{name: '监管银行代理人联系电话', id: 'spfzjjgxy#jgyhdlrlxdh'},
+	{name: '监管银行地址', id: 'spfzjjgxy#jgyhdz'},
 ]
 
 let jjjgItems = [

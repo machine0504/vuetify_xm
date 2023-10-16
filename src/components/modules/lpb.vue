@@ -1153,7 +1153,7 @@ export default {
       } else {
         if (this.versionType.indexOf('邢台') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
-        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('审批') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
+        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
         }
         if (this.bitemit) {
@@ -1227,8 +1227,19 @@ export default {
         this.dialogInfoHistory.info.fwxx = (res[1].fwxx && res[1].fwxx.length > 0) ? res[1].fwxx : [{}];
         this.dialogInfoHistory.info.jgbaxx = (res[1].jgbaxx && res[1].jgbaxx.length > 0) ? res[1].jgbaxx : [{}];
         this.dialogInfoHistory.info.fwjyxx = res[1].fwjyxx ? res[1].fwjyxx : [];
-        this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx : [];
-        this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx : [];
+        this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx.map(item => {
+          if (item.rzsj.indexOf('T')) {
+            item.rzsj = this.$bit.bitDateFormat(item.rzsj)
+          }
+          return item
+        }) : [];
+        this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx.map(item => {
+          if (item.djsj.indexOf('T')) {
+            item.djsj = this.$bit.bitDateFormat(item.djsj)
+          }
+          item.qszt = item.qszt == 1 ? '现势' : '历史'
+          return item
+        }) : [];
         this.dialogInfoHistory.info.xzxzxx = res[1].xzxzxx ? res[1].xzxzxx : [];
         this.dialogInfoHistory.info.wxzjxx = res[1].wxzjxx ? res[1].wxzjxx : [];
         this.dialogInfoHistory.info.fwyw = res[0] ? res[0] : []
