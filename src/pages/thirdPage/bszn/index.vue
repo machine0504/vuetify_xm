@@ -6,7 +6,7 @@
     </template>
     <template v-else>
         <div class="wrap">
-            <a href="http://yancheng.bit-service.com:8082/www/index.html#/bszn" target="_blank" class="content">点击立即前往</a>
+            <a :href="thirdPage" target="_blank" class="content">点击立即前往</a>
         </div>
     </template>
 </div>
@@ -64,8 +64,7 @@ export default {
                     }
                 }
             }else{
-                let url = encodeURIComponent(`http://jiyuan.bit-service.com:8002/www/index.html#/bszn`)
-                this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                this.thirdPage='http://jiyuan.bit-service.com:8002/www/index.html#/bszn'
             }
         }
     }
