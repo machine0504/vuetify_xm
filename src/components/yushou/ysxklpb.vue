@@ -1,6 +1,6 @@
 <template>
     <v-form ref="yxsklpb_form" lazy-validation>
-		<div class="bit-title"><bit-title :title="'商品房楼盘'+'(预售总套数:'+bcysts+'；预售总面积(㎡):'+bcysmj+')'"></bit-title></div>
+		<div class="bit-title"><bit-title :title="'商品房楼盘'+'(总套数:'+bcysts+'；总面积(㎡):'+bcysmj+')'"></bit-title></div>
         <div class="modules-div" v-for="(item,i) in spfzhlist" :key="i">
         	<v-card flat>
         		<v-card outlined>
