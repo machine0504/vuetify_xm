@@ -219,9 +219,9 @@ export default {
     }
     else if(this.versionType.indexOf('盐城')!=-1){
       if(this.$bit.deviceType == 'Mobile'){
-        this.topBannerImg=require('../../assets/cq/yc_home_mobile_old.svg')
+        this.topBannerImg=require('../../assets/cq/yc_home_mobile.svg')
       }else{
-        this.topBannerImg=require('../../assets/cq/yc_home_pc_old.svg')
+        this.topBannerImg=require('../../assets/cq/yc_home_pc.svg')
       }
     }else if(this.versionType.indexOf('宝鸡')!=-1){
       if(this.$bit.deviceType == 'Mobile'){
