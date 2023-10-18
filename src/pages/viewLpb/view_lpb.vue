@@ -57,6 +57,10 @@
               <bit-checkbox v-model="listSelectArr" :items="[{text:'',value:item}]"></bit-checkbox>
             </template>
           </template>
+          <!-- 建筑物状态 -->
+          <template v-slot:item.jzhwzht="{ item }">
+            <div><span v-if="item.jzhwzht == '2'">期房</span><span v-if="item.jzhwzht == '3'">现房</span></div>
+          </template>
           <!-- 操作 -->
           <template v-slot:item.btns="{ item }">
             <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="detailFn(item)">
@@ -700,6 +704,7 @@ export default {
       this.headers = [
         { text: '幢', align: 'center', value: 'lh' },
         { text: '坐落', align: 'center', value: 'zl' },
+        { text: '建筑物状态', align: 'center', value: 'jzhwzht' },
         { text: '操作', align: 'center nowrap', value: 'btns' },
       ];
     },
