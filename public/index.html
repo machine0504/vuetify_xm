@@ -70,6 +70,18 @@
                 document.write("<script type='text/javascript' src='./jsSDK/jpasc-0.4.0.js'><\/script>");
 			}
 		</script>
+		<script >
+			if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
+				document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
+				if(window.baseConfig.lb.indexOf('测试')==-1){
+                    document.write("<script type='text/javascript' src='https://api.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
+				}else{
+					document.write("<script type='text/javascript' src='https://debug.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
+					
+				}
+                
+			}
+		</script>
 		<!-- 苏服办 -->
 		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
 		<script>

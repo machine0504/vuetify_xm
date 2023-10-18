@@ -2,7 +2,7 @@
   <div>
     <v-row class="pa-0 ma-0">
       <div class="top">核验结果</div>
-      <div class="item" style="padding:12px 0 12px 12px;border-bottom: 1px dashed #777778;">
+      <div class="item" style="padding:12px 0 12px 12px;">
         <bit-title title="查档人信息"></bit-title>
       </div>
 	  <div v-for="(cdr, index) in cdrInfoData" :key="'indexcdr_' + index">
@@ -14,7 +14,7 @@
 	  			</v-row>
 	  		</v-card-text>
 	  </div>
-      <div class="item" style="padding:12px 0 12px 12px; border-bottom: 1px dashed #777778;">
+      <div class="item" style="padding:12px 0 12px 12px;">
 		  <bit-title title="房屋信息"></bit-title>
       </div>
 	  <div v-for="(fw, index) in fwInfoData" :key="'indexfw_' + index">
