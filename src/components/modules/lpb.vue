@@ -643,7 +643,7 @@ export default {
     },
     //初始化
     async initFn() {
-      console.log(this.data)
+      console.log('楼盘表基础数据===',this.data)
       await this.$loading.show();
       this.zdShowFn(this.showZDArr);
       await this.ztJudgeFn();
@@ -1131,9 +1131,9 @@ export default {
       this.data.dy.forEach(dy => {
         dy.c.forEach(c => {
           c.h.forEach(h => {
-            if (h && h.canSelect === true) {
-              h.sfyx = this.isAllSelected === '1' ? '1' : '0';
-            }
+			  if (h && h.canSelect === true) {
+			    h.sfyx = this.isAllSelected === '1' ? '1' : '0';
+			  }
           })
         })
       })
