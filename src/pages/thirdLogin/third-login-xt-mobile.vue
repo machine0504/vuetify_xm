@@ -60,11 +60,6 @@ export default {
                 await this.$bit.router.replace('/index');
               })
             }
-          }).catch(async (err) => {
-            await this.$loading.hide()
-            await this.$confirm('获取个人信息失败,请退出重试。015HZJ', [
-              { text: '知道了' },
-            ])
           })
       } else {
         await this.$confirm('code不存在!', [
