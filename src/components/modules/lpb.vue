@@ -662,10 +662,6 @@ export default {
         this.tableShow = true;
         await this.$loading.hide();
       }, 0)
-	  if (this.versionType.indexOf('北海') != -1  && this.hddy && this.hddy.llywmc && this.hddy.llywmc.indexOf('现售许可新建') != -1) {
-		   this.isCheckMore = true;
-		   this.selectAllFn();
-	  }
     },
     async searchDetail(item) {
       if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
@@ -1135,22 +1131,8 @@ export default {
       this.data.dy.forEach(dy => {
         dy.c.forEach(c => {
           c.h.forEach(h => {
-			  if (this.versionType.indexOf('北海') != -1  && this.hddy && this.hddy.llywmc && this.hddy.llywmc.indexOf('现售许可新建') != -1) {
-			  	  console.log('h Click北海楼盘表选择',h.sfkfqyw)
-				  if(h){
-					 h.canSelect = false
-					 if(h.sfkfqyw == '是'){
-					 	h.canSelect = true
-					 }
-					 if (h.canSelect === true) {
-					   h.sfyx = this.isAllSelected === '1' ? '1' : '0';
-					   h.sfyx = h.sfyx == '1' ? '0' : '1';
-					 }   
-				  }
-			  }else{
-				  if (h && h.canSelect === true) {
-				    h.sfyx = this.isAllSelected === '1' ? '1' : '0';
-				  }
+			  if (h && h.canSelect === true) {
+			    h.sfyx = this.isAllSelected === '1' ? '1' : '0';
 			  }
           })
         })
