@@ -918,6 +918,7 @@ export default {
         },
 
         insertHtPictureIntoParagraph() {
+			console.log('=========================insertHtPictureIntoParagraph',this.isEditable)
             if (!this.isEditable) {
                 return
             }
@@ -953,10 +954,10 @@ export default {
          * @param {*} btnel //未选中图片时显示的按钮区域ID
          */
         onFileChangeEventHandler(event){
-            console.log('onFileChangeEventHandler')
-            if (!this.isEditable) {
+			console.log('=========================onFileChangeEventHandler',this.isEditable)
+            /* if (!this.isEditable) {
                 return
-            }
+            } */
             let inputId = event
             if (event instanceof Event) {
                 inputId = event.target['id']
@@ -998,10 +999,10 @@ export default {
             }
         },
         fileDeleteEventHandler(event){
-            console.log('onFileChangeEventHandler')
-            if (!this.isEditable) {
+			console.log('=========================fileDeleteEventHandler',this.isEditable)
+            /* if (!this.isEditable) {
                 return
-            }
+            } */
             let imgDeleteIdPrefix = event
             if (event instanceof Event) {
                 imgDeleteIdPrefix = event.target['id']
@@ -1035,6 +1036,7 @@ export default {
          * @param event
          */
         pictureClickEventHandler(event) {
+			console.log('=========================pictureClickEventHandler',this.caninput)
             if(!this.caninput){
                 if (!this.isEditable) {
                     return
