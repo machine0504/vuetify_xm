@@ -575,7 +575,7 @@ export default {
 		    this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
 		      this.$loading.hide()
 		      this.$message.success('保存成功')
-		      await this.$router.push('/list_history')
+		      //await this.$router.push('/list_history')
 		    })
 		  }else{
 			  this.$loading.hide()
