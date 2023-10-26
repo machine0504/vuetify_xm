@@ -73,6 +73,35 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
                         </v-col>
+
+                        <!-- 北海添加字段 -->
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.qzh.jzwjbyt"></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="总套数" v-model='ywData.zh.qzh.zts' auto-grow disabled></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input disabled auto-grow label="建筑结构" v-model="ywData.zh.qzh.jzjg1"></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-select label="建筑物状态" v-model="ywData.zh.qzh.jzhwzht" :items="$selectList.jzwzt" item-text="dickey"
+                            item-value="dicvalue" disabled></bit-select>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-select label="是否有电梯" v-model="ywData.zh.qzh.sfydt" :items="$selectList.boolean" item-text="dickey"
+                            item-value="dicvalue" disabled></bit-select>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input disabled auto-grow label="测绘单位全称" v-model="ywData.zh.qzh.chdwmc"></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-date label="竣工日期" disabled v-model='ywData.zh.qzh.jgrq' :today="false"></bit-date>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-select label="建筑物状态" v-model="ywData.zh.qzh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
+                            item-value="dickey" disabled></bit-select>
+                        </v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -125,6 +154,34 @@
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                             <bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
+                          </v-col>
+
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.xzh.jzwjbyt"></bit-input>
+                          </v-col>
+                          <v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-input label="总套数" v-model='ywData.zh.xzh.zts' auto-grow disabled></bit-input>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-input disabled auto-grow label="建筑结构" v-model="ywData.zh.xzh.jzjg1"></bit-input>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-select label="建筑物状态" v-model="ywData.zh.xzh.jzhwzht" :items="$selectList.jzwzt" item-text="dickey"
+                              item-value="dicvalue" disabled></bit-select>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-select label="是否有电梯" v-model="ywData.zh.xzh.sfydt" :items="$selectList.boolean" item-text="dickey"
+                              item-value="dicvalue" disabled></bit-select>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-input disabled auto-grow label="测绘单位全称" v-model="ywData.zh.xzh.chdwmc"></bit-input>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-date label="竣工日期" disabled v-model='ywData.zh.xzh.jgrq' :today="false"></bit-date>
+                          </v-col>
+                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-select label="建筑物状态" v-model="ywData.zh.xzh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
+                              item-value="dickey" disabled></bit-select>
                           </v-col>
                         </v-row>
                       </v-card-text>
@@ -494,6 +551,7 @@ export default {
       expanded1: [],
       selected: [],
       singleExpand: true,
+      isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       qfDialog: {
         show: false,
         item: {},
@@ -661,23 +719,40 @@ export default {
               str: `提交管理部门审核`,
               color: '#FF9652',
               fn: async () => {
-                if (this.formValidateFn()) {
-                  //保存
-                  await this.$loading.show();
-                  await this.saveFn(this.ywData, async res => {
-                    //提交流程
-                    await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
-                      await this.$loading.hide();
-                      await this.$confirm('提交成功!', [
-                        {
-                          text: '知道了',
-                          onPress: async () => {
-                            await this.$bit.router.replace('/list_history');
-                          }
+                if(this.versionType.indexOf('北海')>=0){
+                  let submit = true
+                  let houseinfo = []
+
+                  try {
+                    this.ywData.zh.f.forEach(item=>{
+                      if(item.isMatched==='否'){
+                        submit = false
+                       
+                        houseinfo.push(item.xf.fh)
+                      }
+                    })
+                  } catch (err) {}
+
+                  if(!submit){
+                    this.$confirm(`以下房号未匹配:${houseinfo.toString()}`, [
+                      {
+                        text: '取消',
+                        onPress: async () => {
                         }
-                      ]);
-                    });
-                  });
+                      },
+                      {
+                        text: '继续提交',
+                        onPress: async () => {
+                          this.submitfn()
+                        }
+                      }
+                    ]);
+                    return false
+                  }else{
+                    this.submitfn()
+                  }
+                }else{
+                  this.submitfn()
                 }
               }
             }
@@ -695,6 +770,26 @@ export default {
       }, 0);
       this.hiddenLoadFn(false);
       await this.$loading.hide();
+    },
+    async submitfn(){
+      if (this.formValidateFn()) {
+                  //保存
+        await this.$loading.show();
+        await this.saveFn(this.ywData, async res => {
+          //提交流程
+          await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
+            await this.$loading.hide();
+            await this.$confirm('提交成功!', [
+              {
+                text: '知道了',
+                onPress: async () => {
+                  await this.$bit.router.replace('/list_history');
+                }
+              }
+            ]);
+          });
+        });
+      }
     },
     //保存saveData
     async saveFn(ywData, callback) {
