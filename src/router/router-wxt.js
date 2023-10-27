@@ -326,7 +326,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () => import('@/pages/list/list_xf_lpb'),
+		component: () => import('@/pages/list/list_xf'),
 		meta: {
 			auth: true
 		}
