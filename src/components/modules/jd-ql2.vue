@@ -210,6 +210,11 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1&&versionType.indexOf( '铜陵' ) == -1">
                     <bit-input disabled auto-grow date label="坐落" v-model="ql.zl"></bit-input>
                   </v-col>
+                  <template v-if="ywdy.hddy.sjywmc == '期房买卖抵(抵押)'&&versionType.indexOf('延安')!=-1">
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="!canEdit()"  label="附记" v-model="data.yd_ql.dyq[0].sm" ></bit-input>
+                          </v-col>
+                        </template>
                 </v-row>
               </v-card-text>
             </v-card>

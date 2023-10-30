@@ -22,7 +22,7 @@
                       <bit-select label="查询用途" :items="items" :disabled="disabled" item-text="text" item-value="value" v-model="cxyt"></bit-select>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('宝鸡')>=0">
-                      <bit-select label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dickey" v-model="cxfw"></bit-select>
+                      <bit-select required label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dickey" v-model="cxfw"></bit-select>
                     </v-col>
                   </v-row>
                 </v-card-text>
@@ -137,7 +137,7 @@
         <div style="background:#017DFA" class='button-content'>下一步</div>
       </div>
 
-      <div @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
+      <div v-if="this.versionType.indexOf('宝鸡') == -1" @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
         <div class='first-title'>非本人查询</div>
         <div class='secnod-title'>需录入产权人姓名、身份证号、关系进行查询</div>
         <div class='button-content'>下一步</div>
@@ -571,12 +571,21 @@ export default {
         zjjg: {},
         zjr: []
       }).then(async res => {
+		  if (this.versionType.indexOf('宝鸡') >= 0) {
+		    this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
+		      this.$loading.hide()
+		      this.$message.success('保存成功')
+		      //await this.$router.push('/list_history')
+		    })
+		  }else{
+			  this.$loading.hide()
+			  this.$message.success('保存成功')
+			  await this.$router.push('/list_history')
+		  }
         // if (this.versionType.indexOf('铜陵') != -1) {
         //   await this.isSpouse()
         // } else {
-        this.$loading.hide()
-        this.$message.success('保存成功')
-        await this.$router.push('/list_history')
+        
         // }
       })
     },
