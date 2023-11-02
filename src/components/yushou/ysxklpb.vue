@@ -17,7 +17,7 @@
 								<v-expansion-panel-header style="margin-left: -24px;" >
 									<template v-slot:default="{ open }">
 									    <v-row no-gutters>
-											<div class="bit-title"><bit-title :title="'楼盘表(一房一价):'+item.zl"></bit-title></div>
+											<div class="bit-title"><bit-title :title="'楼盘表:'+item.zl"></bit-title></div>
 											<v-col v-if="open" dense float class="float-right">
 											</v-col>
 									    </v-row>
