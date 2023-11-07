@@ -533,11 +533,11 @@
                     </v-card>
                   </div>
                 </div>
-                <div class="pa-2" v-if="(versionType.indexOf('邢台') !== -1 || versionType.indexOf('盐城') !== -1) && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
+                <div class="pa-2" v-if="versionType.indexOf('邢台') !== -1  && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
-                <div class="pa-2" v-if="versionType.indexOf('北海') !== -1 ">
+                <div class="pa-2" v-if="(versionType.indexOf('北海') !== -1 ||  versionType.indexOf('盐城') !== -1)">
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
