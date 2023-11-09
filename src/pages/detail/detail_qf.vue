@@ -478,6 +478,10 @@ export default {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
 				this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+				
+				if(this.versionType.indexOf('盐城')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
+                    this.modulesData.zjjg.needXnzzh = 0
+				}
 				this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
 			})
 			if (callback) {
