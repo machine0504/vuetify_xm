@@ -1008,11 +1008,11 @@ export default {
     },
     callAndroidnative(payUrl) {
       //调用我的盐城APP  sdk
-      // window.android.callAndroidnative(payUrl);
-      var a=document.createElement('a')
-      a.setAttribute('href',payUrl)
-      document.body.appendChild(a)
-      a.click()
+      window.android.callAndroidnative(payUrl);
+      // var a=document.createElement('a')
+      // a.setAttribute('href',payUrl)
+      // document.body.appendChild(a)
+      // a.click()
     },
     async submit() {
       let data = {};
