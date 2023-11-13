@@ -999,7 +999,7 @@ export default {
       });
     },
     calliosnative(payUrl) {
-      //调用我的盐城APP  sdk
+      //调用我的盐城APP-苹果  sdk
       // window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
       var a=document.createElement('a')
       a.setAttribute('href',payUrl)
@@ -1007,8 +1007,9 @@ export default {
       a.click()
     },
     callAndroidnative(payUrl) {
-      //调用我的盐城APP  sdk
-      window.android.callAndroidnative(payUrl);
+      //调用我的盐城APP-安卓  sdk
+      // window.android.callAndroidnative(payUrl);
+      sc.nativeRoute('/main/service/ccbpay')
       // var a=document.createElement('a')
       // a.setAttribute('href',payUrl)
       // document.body.appendChild(a)
