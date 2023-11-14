@@ -296,6 +296,10 @@ export default {
     };
   },
   async created() {
+    if((this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')&&this.versionType.indexOf('北海')!=-1){
+      if(this.data.businessinfo.gjjtqje == null ||this.data.businessinfo.gjjtqje == undefined || this.data.businessinfo.gjjtqje == ''){}
+        this.data.businessinfo.gjjtqje == 0
+      }
     if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
       this.fkfsData = [{ dickey: '分期付款' }];
     } else {
