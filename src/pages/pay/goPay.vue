@@ -63,7 +63,6 @@
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')" style="width:100%" outlined color="#3198df">支付{{ zhiFuJinErCSF }}元</v-btn>
             <v-chip v-else color="primary" label outlined>已支付</v-chip>
-            <v-btn @click="zfTest" style="width:100%" outlined color="#3198df">支付测试</v-btn>
           </v-col>
         </template>
       </v-alert>
@@ -1019,9 +1018,6 @@ export default {
       // a.setAttribute('href',payUrl)
       // document.body.appendChild(a)
       // a.click()
-    },
-    zfTest(){
-      window.android.callAndroidnative('https://jsycbdc.govpay.ccb.com/online/mobile/paymentchoose.html?cashierToken=dcrJ7sndzk3AusFhW2mbYM2h9V151i1542278082548');
     },
     async submit() {
       let data = {};
