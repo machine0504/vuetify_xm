@@ -31,6 +31,7 @@
 							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入购房人全称"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 							<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							<bit-input v-if=" versionType.indexOf('铜陵') != -1" class="search-input" v-model="searchData.jyywzmzshm"  auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
 						</template>
 					</template>
 					<template v-else>
