@@ -63,6 +63,7 @@
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')" style="width:100%" outlined color="#3198df">支付{{ zhiFuJinErCSF }}元</v-btn>
             <v-chip v-else color="primary" label outlined>已支付</v-chip>
+            <v-btn @click="zfTest" style="width:100%" outlined color="#3198df">支付测试</v-btn>
           </v-col>
         </template>
       </v-alert>
@@ -941,21 +942,25 @@ export default {
             this.getPayList();
             return;
           }
-          if (sc.isYCSMT()) {
+          if (!sc.isYCSMT()) {
             //我的盐城平台  走APP支付 拉取sdk
             //移动端------
             let u = navigator.userAgent;
             let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
             let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-            if (isAndroid) {
-              //这个是安卓操作系统
-              //调用我的盐城APP  sdk
-              this.callAndroidnative(res.payUrl);
-            }
+            // if (isAndroid) {
+            //   //这个是安卓操作系统
+            //   //调用我的盐城APP  sdk
+            //   this.callAndroidnative(res.payUrl);
+            // }
             if (isIOS) {
               //这个是ios操作系统
               //调用我的盐城APP  sdk
               this.calliosnative(res.payUrl);
+            }else{
+              //这个是安卓操作系统
+              //调用我的盐城APP  sdk
+              this.callAndroidnative(res.payUrl);
             }
           } else {
             //其他平台 走H5支付
@@ -1008,12 +1013,15 @@ export default {
     },
     callAndroidnative(payUrl) {
       //调用我的盐城APP-安卓  sdk
-      // window.android.callAndroidnative(payUrl);
-      sc.nativeRoute('/main/service/ccbpay')
+      window.android.callAndroidnative(payUrl);
+      // sc.nativeRoute('/main/service/ccbpay')
       // var a=document.createElement('a')
       // a.setAttribute('href',payUrl)
       // document.body.appendChild(a)
       // a.click()
+    },
+    zfTest(){
+      window.android.callAndroidnative('https://jsycbdc.govpay.ccb.com/online/mobile/paymentchoose.html?cashierToken=dcrJ7sndzk3AusFhW2mbYM2h9V151i1542278082548');
     },
     async submit() {
       let data = {};
