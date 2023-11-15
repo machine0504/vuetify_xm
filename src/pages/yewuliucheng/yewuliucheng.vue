@@ -193,10 +193,10 @@
             <!-- <v-card-text v-if='ywxh==80050'>
               您选中的业务编号为<span style="margin-left:10px" v-for='item in selected' :key='item.ywbh'>{{item.ywbh}}</span>
             </v-card-text> -->
-            <v-card-text v-if='ywxh==15782 || ywxh==15932'>
+            <v-card-text v-if="ywxh==15782 || (ywxh==15932 && versionType.indexOf('北海') == -1)">
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入预售/现售许可证号:" v-model="ysxkzh" />
             </v-card-text>
-            <v-card-text v-if='ywxh==15782 || ywxh==15932'>
+            <v-card-text v-if="ywxh==15782 || (ywxh==15932 && versionType.indexOf('北海') == -1)">
               <text-area-auto-complete label="请输入预售/现售证备注项" v-model="ysxkzbz" />
             </v-card-text>
             <v-card-text>
