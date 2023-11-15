@@ -238,14 +238,14 @@ export default [
 		meta: {
 			auth: true
 		}
-	},{
+	}, {
 		path: '/detail_wxzj',
 		name: 'detail_wxzj',
 		component: () => import('@/pages/cq_clf/detail_wxzj.vue'),
 		meta: {
 			auth: true
 		}
-	},  {
+	}, {
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),
@@ -326,7 +326,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () => import('@/pages/list/list_xf_lpb'),
+		component: () =>  window.baseConfig.versionType.indexOf( '盐城' ) != -1?import('@/pages/list/list_xf'):import('@/pages/list/list_xf_lpb'),
 		meta: {
 			auth: true
 		}
@@ -1181,5 +1181,11 @@ export default [
 		path: '/payMode',
 		name: 'payMode',
 		component: () => import('@/pages/payMode/index')
+	},
+	//2023-10-13 宝鸡房屋权属证明查询验证界面
+	{
+		path: '/ownershipSearchVerify',
+		name: 'ownershipSearchVerify',
+		component: () => import('@/pages/ownershipSearch/verify')
 	},
 ]

@@ -32,11 +32,15 @@
           </v-btn>
         </div>
         <div style="padding:8px 0">
-          <v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon>
+          <v-btn color="primary" @click="zsztCx">不动产证书状态查询<v-icon right dark>mdi-home-search-outline</v-icon>
           </v-btn>
         </div>
         <div style="padding:8px 0">
-          <v-btn color="primary" @click="zsztCx">不动产证书状态查询<v-icon right dark>mdi-home-search-outline</v-icon>
+          <v-btn color="primary" @click="wcnCx">未成年人不动产查询<v-icon right dark>mdi-home-search-outline</v-icon>
+          </v-btn>
+        </div>
+        <div style="padding:8px 0">
+          <v-btn color="primary" @click="yfwfCx">有房无房查询<v-icon right dark>mdi-home-search-outline</v-icon>
           </v-btn>
         </div>
         <div v-if="$bit.deviceType == 'PC'&&lb.indexOf('测试')==-1" style="padding:8px 0">
@@ -213,6 +217,10 @@ export default {
     //4.地籍图查询
     djtCx() {
       this.$bit.router.push('/goThreePage', { payUrl: 'http://106.14.236.174:8077/proof-server/mapplat' });
+    },
+    //5.未成年人不动产查询
+    wcnCx(){
+      this.$router.push('/user/wcnselect')
     },
     //上拉加载
     async pullLoadingFn() {

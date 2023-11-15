@@ -18,9 +18,12 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input disabled auto-grow label="业务大类名称" value="房屋权属证明查询"></bit-input>
                     </v-col>
-					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('铜陵')>=0">
-						<bit-select label="查询用途"  :items="items" :disabled="disabled" item-text="text" item-value="value" v-model="cxyt"></bit-select>
-					</v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('铜陵')>=0">
+                      <bit-select label="查询用途" :items="items" :disabled="disabled" item-text="text" item-value="value" v-model="cxyt"></bit-select>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('宝鸡')>=0">
+                      <bit-select required label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dickey" v-model="cxfw"></bit-select>
+                    </v-col>
                   </v-row>
                 </v-card-text>
               </v-card>
@@ -134,7 +137,7 @@
         <div style="background:#017DFA" class='button-content'>下一步</div>
       </div>
 
-      <div @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
+      <div v-if="this.versionType.indexOf('宝鸡') == -1" @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
         <div class='first-title'>非本人查询</div>
         <div class='secnod-title'>需录入产权人姓名、身份证号、关系进行查询</div>
         <div class='button-content'>下一步</div>
@@ -169,8 +172,8 @@ export default {
       ywbh: '',
       hdxh: '',
       disabled: false,
-	  isappear:false,
-	  isApFresh:false,
+      isappear: false,
+      isApFresh: false,
       canShenhe: false,
       versionType: window.baseConfig.versionType,
       isShow: false,
@@ -189,22 +192,24 @@ export default {
       cordovash: true,
       valueUrl: "",
       carmerShow: false,
-	  cxyt:"",
+      cxyt: "",
       //是否调用图片合成方法
       mergeImg: true,
-	  items: [
-	    { text: "契税缴纳", value: "契税缴纳" },
-	    { text: "学生入学", value: "学生入学" },
-	    { text: "社会保障", value: "社会保障" },
-	    { text: "住房保障", value: "住房保障" },
-	    { text: "贷款", value: "贷款" },
-	    { text: "户口迁移", value: "户口迁移" },
-	    { text: "公积金", value: "公积金" },
-	    { text: "其他", value: "其他" },
-	  ],
+      items: [
+        { text: "契税缴纳", value: "契税缴纳" },
+        { text: "学生入学", value: "学生入学" },
+        { text: "社会保障", value: "社会保障" },
+        { text: "住房保障", value: "住房保障" },
+        { text: "贷款", value: "贷款" },
+        { text: "户口迁移", value: "户口迁移" },
+        { text: "公积金", value: "公积金" },
+        { text: "其他", value: "其他" },
+      ],
 
       relationshipArr: ['配偶', '子女', '本人'],
-      zjlbData: []
+      zjlbData: [],
+      rangeArr: [],
+      cxfw: ''
     }
   },
   created() {
@@ -216,6 +221,9 @@ export default {
     }
   },
   mounted() {
+    if (this.versionType.indexOf('宝鸡') != -1) {
+      this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
+    }
     if (this.$route.query.ywbh) {
       this.init()
     } else if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
@@ -243,24 +251,24 @@ export default {
           } else if (res.hd.hdmc == '审核') {
             this.canShenhe = false
             this.disabled = true
-			if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
-				this.isappear = true
-				this.isApFresh = true
-			}
+            if (this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1) {
+              this.isappear = true
+              this.isApFresh = true
+            }
           } else if (res.hd.hdmc == '办结') {
             this.disabled = true
-			if(res.hd.zt == 1){
-				this.isappear = true
-				this.isApFresh = false
-			}else if(res.hd.zt == 0){
-				if(this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1){
-					this.isappear = true
-					this.isApFresh = true
-				}else{
-					this.isappear = false
-					this.isApFresh = false
-				}
-			}
+            if (res.hd.zt == 1) {
+              this.isappear = true
+              this.isApFresh = false
+            } else if (res.hd.zt == 0) {
+              if (this.grInfo.dwinfo.dwlb.indexOf('资规局') != -1) {
+                this.isappear = true
+                this.isApFresh = true
+              } else {
+                this.isappear = false
+                this.isApFresh = false
+              }
+            }
           }
           res.jd_gr.forEach(item => {
             this.jd_gr.push({
@@ -273,12 +281,17 @@ export default {
             })
           })
           this.showSearch = 1
-          if(this.jd_gr.length==1&&this.jd_gr[0].zjhm==this.grInfo.zjhm){
+          if (this.jd_gr.length == 1 && this.jd_gr[0].zjhm == this.grInfo.zjhm) {
             this.isSelf = true
-          }else{
+          } else {
             this.isSelf = false
           }
-		  this.cxyt=res.hd.sjly;
+          if (this.versionType.indexOf('宝鸡') != -1) {
+            this.cxfw = res.hd.sjly
+          } else {
+            this.cxyt = res.hd.sjly;
+          }
+          this.tab = 'tab_zjlb_0'
           this.getZjlbFn()
           this.btnTypeFn()
         });
@@ -411,9 +424,11 @@ export default {
     shenhe() {
       if (!this.formValidateFn()) {
         this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
         return
       }
       if (!this.$refs.uploads.validate()) {
+        this.tab = 'tab_zjlb_0'
         return
       }
       this.$confirm("提交后不可修改，是否继续?", [{
@@ -425,14 +440,24 @@ export default {
         text: "确认",
         onPress: () => {
           this.$loading.show();
-          this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
-			if(this.versionType.indexOf('铜陵')>=0){
-				this.ywPdfPushTrigger(); 
-			}
-            this.$message.success('提交成功')
-            this.$loading.hide()
-            this.$router.push('/list_history')
-          })
+          if (this.versionType.indexOf('宝鸡') >= 0) {
+            this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
+              this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+                this.$message.success('提交成功')
+                this.$loading.hide()
+                this.$router.push('/list_history')
+              })
+            })
+          } else {
+            this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+              if (this.versionType.indexOf('铜陵') >= 0) {
+                this.ywPdfPushTrigger();
+              }
+              this.$message.success('提交成功')
+              this.$loading.hide()
+              this.$router.push('/list_history')
+            })
+          }
         }
       }
       ]);
@@ -452,7 +477,7 @@ export default {
           }
         }
       });
-	  this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc:"房屋权属查询证明", ywbh: this.ywbh,isApFresh:this.isApFresh });
+      this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: "房屋权属查询证明", ywbh: this.ywbh, isApFresh: this.isApFresh });
     },
     //生成房屋权属证明
     ywPdfPushTrigger() {
@@ -512,9 +537,11 @@ export default {
     async submit() {
       if (!this.formValidateFn()) {
         this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
         return
       }
       if (!this.$refs.uploads.validate()) {
+        this.tab = 'tab_zjlb_0'
         return
       }
       this.$loading.show()
@@ -523,8 +550,8 @@ export default {
         businessinfo: {},
         glywbh: null,
         hd: {
-		 sjly:this.cxyt,	
-		},
+          sjly: this.versionType.indexOf('宝鸡') != -1 ? this.cxfw : this.cxyt,
+        },
         jd_f: null,
         jd_jbr: null,
         jd_ql: {},
@@ -544,12 +571,21 @@ export default {
         zjjg: {},
         zjr: []
       }).then(async res => {
+		  if (this.versionType.indexOf('宝鸡') >= 0) {
+		    this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
+		      this.$loading.hide()
+		      this.$message.success('保存成功')
+		      //await this.$router.push('/list_history')
+		    })
+		  }else{
+			  this.$loading.hide()
+			  this.$message.success('保存成功')
+			  await this.$router.push('/list_history')
+		  }
         // if (this.versionType.indexOf('铜陵') != -1) {
         //   await this.isSpouse()
         // } else {
-        this.$loading.hide()
-        this.$message.success('保存成功')
-        await this.$router.push('/list_history')
+        
         // }
       })
     },
@@ -648,16 +684,16 @@ export default {
     takePhoto(id) {
       this.imgzf = id;
       //小程序环境
-			if(window.__wxjs_environment == 'miniprogram'){
-				window.bitPlugins.wxChooseImage().then(data=>{
-				console.log('wxChooseImage',data)
-					this.$bit.dealImage( data,1400,
-					(dataurl) => {
-						this.uploadImg(dataurl);
-					}
-					);
-				})
-			}else{
+      if (window.__wxjs_environment == 'miniprogram') {
+        window.bitPlugins.wxChooseImage().then(data => {
+          console.log('wxChooseImage', data)
+          this.$bit.dealImage(data, 1400,
+            (dataurl) => {
+              this.uploadImg(dataurl);
+            }
+          );
+        })
+      } else {
         //判断是否是盐城app
         if (
           window.baseConfig.versionType.indexOf("盐城") != -1 &&

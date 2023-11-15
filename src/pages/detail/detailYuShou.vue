@@ -526,18 +526,18 @@
                             <bit-input label="建筑工程施工许可证" disabled v-model="zmx.sgxkzh" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input label="建筑规模" disabled v-model="zmx.xmztz" clearable auto-grow></bit-input>
+                            <bit-input label="建筑规模" disabled v-model="jsxmData.xmztz" clearable auto-grow></bit-input>
                           </v-col>
                         </v-row>
                       </v-card-text>
                     </v-card>
                   </div>
                 </div>
-                <div class="pa-2" v-if="versionType.indexOf('邢台') !== -1 && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
+                <div class="pa-2" v-if="versionType.indexOf('邢台') !== -1  && ywdy.hddy.hdmc.indexOf('申请') ==-1 && ywdy.hddy.hdwzh.indexOf('首活动') ==-1 && grInfo.dwinfo.dwlb == '住建/房管'">
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
-                <div class="pa-2" v-if="versionType.indexOf('北海') !== -1 ">
+                <div class="pa-2" v-if="(versionType.indexOf('北海') !== -1 ||  versionType.indexOf('盐城') !== -1)">
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
@@ -743,7 +743,7 @@
                         <bit-input label="批准的自行车车库（储藏室）均价" :disabled="!canEdit" suffix="元/㎡" v-model="item.zxckccsjj" clearable></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input label="批准的汽车车位均价" :disabled="!canEdit" v-model="item.pzcwjj" suffix="元/㎡" clearable></bit-input>
+                        <bit-input label="批准的汽车车位均价" :disabled="!canEdit" v-model="item.pzcwjj" suffix="元/个" clearable></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input label="批准的其他均价" :disabled="!canEdit" v-model="item.pzqtjj" suffix="元/㎡" clearable></bit-input>
@@ -1806,6 +1806,9 @@ export default {
 				  }
 				  if(this.ywData.jd_f.jzmj==null){
 				  	  this.jsxmData.jzmj = item.jzmj;
+				  }
+				  if(this.ywData.jd_f.xmztz==null){ 
+				  	  this.jsxmData.xmztz = item.xmztz;
 				  }
 				  //this.ywData.jd_f.jzmj = item.jzmj;
 				  this.jsxmData.rjl = item.rjl;

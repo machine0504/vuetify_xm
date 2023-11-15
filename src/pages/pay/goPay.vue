@@ -1,5 +1,8 @@
 <template>
+<div>
+  <div v-show="isShowOnce" class="oncepay" id="oncepay"></div>
   <v-container class="gopay" v-if="isShow">
+   
     <div class="timeWrap" v-if="autoTj">
       <div>
         <h5 style="color:rgb(240, 173, 78);dispaly:block">请在规定时间内支付,逾期将自动退件</h5>
@@ -56,6 +59,7 @@
           </v-row>
 
           <v-col class="pa-8" cols="12" align="center" justify="center">
+            <!-- <v-btn v-if="isBaoJi&&!(ifNeedConfirm && !ifAmazon)" @click="oncePay('buy')" style="width:100%;margin-bottom:5px" outlined color="#3198df">一键支付</v-btn> -->
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn v-else-if="keZhiFuCS" @click="submit1('chengShouFang')" style="width:100%" outlined color="#3198df">支付{{ zhiFuJinErCSF }}元</v-btn>
             <v-chip v-else color="primary" label outlined>已支付</v-chip>
@@ -79,6 +83,7 @@
           </v-row>
 
           <v-col style="width:100%" cols="12" align="center" justify="center">
+            <!-- <v-btn v-if="isBaoJi&&!(ifNeedConfirm && !ifAmazon)" @click="oncePay('sell')" style="width:100%;margin-bottom:5px" outlined color="#3198df">一键支付</v-btn> -->
             <v-btn v-if="ifNeedConfirm && !ifAmazon" @click="goTaxDeclaration" style="width:100%" outlined color="#3198df">税款申报</v-btn>
             <v-btn style="width:100%" v-else-if="keZhiFuZR" @click="submit1('zhuanRangFang')" outlined color="#3198df">支付{{ zhiFuJinErZRF }}元</v-btn>
             <v-chip v-else color="success" label outlined>已支付</v-chip>
@@ -86,7 +91,8 @@
         </template>
       </v-alert>
       <v-row v-if="isBaoJi" cols="12" align="center" justify="center">
-        <v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn>
+        <!-- <v-btn style="width:70%" @click="BJBanShui()" outlined color="#F0AD4E">在线办税</v-btn> -->
+        <!-- <v-btn style="width:70%" @click="oncePay()" outlined color="#F0AD4E">一键支付</v-btn> -->
       </v-row>
       <v-row cols="12">
         <v-col style="color:#c0c0c0;" cols="6">总金额</v-col>
@@ -309,6 +315,7 @@
       </v-dialog>
     </template>
   </v-container>
+</div>
 </template>
 <script>
 import { formRules } from '@/common/validate-rules.js';
@@ -390,6 +397,8 @@ export default {
       sse:null,
       //维修资金 联动过户 税务任意一个有数据则显示 支付额度查询 和 支付结果查询
       shouQueryInfo:false,
+
+      isShowOnce:false,
     };
   },
   filters: {
@@ -536,6 +545,32 @@ export default {
     });
   },
   methods: {
+    oncePay(str){
+      let money = 0
+      let zrfcsfbz = ''
+      if(str == 'chengShouFang') {
+        money =  this.zhiFuJinErCSF
+        zrfcsfbz ='0'
+      }
+      if(str == 'zhuanRangFang'){
+        money = this.zhuanRangZongJi
+        zrfcsfbz ='1'
+      }
+      this.$loading.show()
+      this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz}).then(res=>{
+        this.isShowOnce = true
+        thirdpay_widget.init({
+          container : 'oncepay',
+          merchant_no:res.widget_content.merchant_no,
+          merchant_order_no:res.widget_content.merchant_no,
+          amount :res.widget_content.amount,
+          widget_param:res.widget_content.widget_param,
+          device_type: 'phone',
+          effective_time : '1h ',
+          charge_url:res.widget_content.charge_url
+        })
+      })
+    },
     BJBanShui() {
       //宝鸡办税
       let token = this.$bit.storage.getItem('isToken');
@@ -803,6 +838,8 @@ export default {
         //铜陵环境
         this.selectModel = 'jianhang'; //默认选中一个银行
         this.sheet_tl = !this.sheet_tl;
+      }else if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+          this.oncePay(peopleType)
       } else {
         this.pay1(peopleType);
       }
@@ -904,21 +941,25 @@ export default {
             this.getPayList();
             return;
           }
-          if (sc.isYCSMT()) {
+          if (!sc.isYCSMT()) {
             //我的盐城平台  走APP支付 拉取sdk
             //移动端------
             let u = navigator.userAgent;
             let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
             let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-            if (isAndroid) {
-              //这个是安卓操作系统
-              //调用我的盐城APP  sdk
-              this.callAndroidnative(res.payUrl);
-            }
+            // if (isAndroid) {
+            //   //这个是安卓操作系统
+            //   //调用我的盐城APP  sdk
+            //   this.callAndroidnative(res.payUrl);
+            // }
             if (isIOS) {
               //这个是ios操作系统
               //调用我的盐城APP  sdk
               this.calliosnative(res.payUrl);
+            }else{
+              //这个是安卓操作系统
+              //调用我的盐城APP  sdk
+              this.callAndroidnative(res.payUrl);
             }
           } else {
             //其他平台 走H5支付
@@ -962,12 +1003,21 @@ export default {
       });
     },
     calliosnative(payUrl) {
-      //调用我的盐城APP  sdk
-      window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
+      //调用我的盐城APP-苹果  sdk
+      // window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
+      var a=document.createElement('a')
+      a.setAttribute('href',payUrl)
+      document.body.appendChild(a)
+      a.click()
     },
     callAndroidnative(payUrl) {
-      //调用我的盐城APP  sdk
+      //调用我的盐城APP-安卓  sdk
       window.android.callAndroidnative(payUrl);
+      // sc.nativeRoute('/main/service/ccbpay')
+      // var a=document.createElement('a')
+      // a.setAttribute('href',payUrl)
+      // document.body.appendChild(a)
+      // a.click()
     },
     async submit() {
       let data = {};
@@ -1130,6 +1180,13 @@ export default {
 };
 </script>
 <style lang="scss">
+.oncepay{
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  z-index: 9999;
+  background-color: #ffffff;
+}
 .reload {
   margin-top: 15px;
   text-align: right;

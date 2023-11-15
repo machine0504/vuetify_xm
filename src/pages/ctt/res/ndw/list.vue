@@ -168,7 +168,7 @@
 							}else{
 								//进入过了，这里再次重置
 								Vue.prototype.if_entered_detail = false;
-								if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+								if(this.ywxh == 7648){
 									this.searchDataFn();
 								}else{
 									this.yewuFresh();
@@ -193,7 +193,7 @@
 				}else{
 					//进入过了，这里再次重置
 					Vue.prototype.if_entered_detail = false;
-					if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+					if(this.ywxh == 7648){
 						this.searchDataFn();
 					}else{
 						this.yewuFresh();
@@ -298,7 +298,7 @@
 			},
 			doFresh(flag){
 				if(flag){
-					if(this.versionType.indexOf('重庆') != -1 && this.ywxh == 7648){
+					if(this.ywxh == 7648){
 						this.searchDataFn();
 					}else{
 						this.yewuFresh();

@@ -229,6 +229,16 @@ export default {
           ]
         }
       }
+      if(this.versionType.indexOf('铜陵') != -1){
+        if(this.ywxh == '15951' || this.ywxh == '17709'){
+          this.pageSetData.searchArea.keywordArr.push({
+            label: '备案号',
+            value: 'jyywzmzshm',
+            type: 'input'
+          })
+        }
+        
+      }
       if (this.$bit.isStaffFn({}, this.ywdy.hddy) === '是') {
         if (this.versionType.indexOf('延安') != -1) {
           this.pageSetData.searchArea = {
@@ -385,9 +395,17 @@ export default {
     },
     //获取列表数据
     async getListDataFn(btnFn) {
+      if(this.versionType.indexOf('铜陵') != -1){
+        if(this.ywxh == '15951' || this.ywxh == '17709'){
+          if(this.searchData.jyywzmzshm == ''||this.searchData.jyywzmzshm == null||this.searchData.jyywzmzshm == null){
+            this.searchData.jyywzmzshm = 0
+          }
+        }
+      }
       let url = '';
       let getListData = {};
       getListData = { ...this.searchData, ...this.tablePageData, ywxh: this.ywxh, dqdwlb: this.grInfo.dwinfo.dwlb, llywmc: this.ywdy.hddy.llywmc }
+     
       url = '/businesslpb/getLpbZh1';
 
       await this.$http.post(url, getListData, { bitload: false }).then(async res => {

@@ -319,6 +319,7 @@ let spfzjjgxyItems = [
     {name: '监管银行', id: 'spfzjjgxy#jgyh1'},
     {name: '行政区', id: 'spfzjjgxy#qx'},
     {name: '项目坐落', id: 'spfzjjgxy#xmzl'},
+	{name: '监管账户名称', id: 'spfzjjgxy#jgzhmc'},
     {name: '项目名称', id: 'spfzjjgxy#xmmc'},
     {name: '楼栋号', id: 'spfzjjgxy#lh'},
     {name: '资金监管总金额', id: 'spfzjjgxy#jgzjzje2'},
@@ -327,9 +328,15 @@ let spfzjjgxyItems = [
     {name: '重点监管资金总额大写', id: 'spfzjjgxy#jgzjzjedx'},
     {name: '施工单位', id: 'spfzjjgxy#sgqy'},
     {name: '监理单位', id: 'spfzjjgxy#jlqy'},
+	{name: '开户行网点', id: 'spfzjjgxy#khwd'},
 	{name: '保证子账户开户行名称', id: 'spfzjjgxy#jgyh2'},
 	{name: '资金监管账户开户行名称', id: 'spfzjjgxy#jgyh3'},
 	{name: '资金监管账号', id: 'spfzjjgxy#jgzjzh'},
+	{name: '监管银行法人姓名', id: 'spfzjjgxy#jgyhfrmc'},
+	{name: '监管银行法人联系电话', id: 'spfzjjgxy#jgyhfrlxdh'},
+	{name: '监管银行代理人名称', id: 'spfzjjgxy#jgyhdlr'},
+	{name: '监管银行代理人联系电话', id: 'spfzjjgxy#jgyhdlrlxdh'},
+	{name: '监管银行地址', id: 'spfzjjgxy#jgyhdz'},
 ]
 
 let jjjgItems = [

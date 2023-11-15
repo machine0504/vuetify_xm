@@ -1,23 +1,37 @@
 <template>
-  <div></div>
+  <div>
+        <template v-if="!thirdPage">
+        <div>
+        </div>
+    </template>
+    <template v-else>
+        <div class="wrap">
+            <a :href="thirdPage" target="_blank" class="content">点击立即前往</a>
+        </div>
+    </template>
+  </div>
 </template>
 <script>
 export default {
   data() {
-    return {}
+    return {
+      thirdPage:''
+    }
   },
   created() {
     if (this.$bit.deviceType == 'Mobile') {
       if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
-        let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)
-        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+        // let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)
+        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+        this.thirdPage='http://60.173.22.133:8080/cadastralmap/'
       } else if (window.baseConfig.versionType.indexOf('盐城') != -1) {
-        let url = encodeURIComponent(
-          `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
-            'isToken'
-          )}`
-        )
-        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+        // let url = encodeURIComponent(
+        //   `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        //     'isToken'
+        //   )}`
+        // )
+        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+        this.thirdPage=`http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem('isToken')}`
       }
     } else {
       if (window.baseConfig.versionType.indexOf('铜陵') != -1) {

@@ -71,7 +71,7 @@
             </div>
           </div>
         </div>
-        <v-data-table v-if="tableShow" :style="{width:wid +'px'}" class="bit-lpb2-data-table" ref="bitLpb2DataTableContentRef" :items="data.dy[dyIndex].c" v-bitmaxheight="hei- colorToolH" :mobile-breakpoint="0" item-key="uuid" hide-default-footer disable-pagination disable-filtering disable-sort>
+        <v-data-table v-if="tableShow" :style="wid==0? '': 'width:' + wid +'px'" class="bit-lpb2-data-table" ref="bitLpb2DataTableContentRef" :items="data.dy[dyIndex].c" v-bitmaxheight="hei- colorToolH" :mobile-breakpoint="0" item-key="uuid" hide-default-footer disable-pagination disable-filtering disable-sort>
           <template v-slot:header>
             <tr class="bit-lpb2-data-table-hide-tr">
               <th :style="{minWidth: $bit.deviceType==='Mobile'?'70px':'100px'}"></th>
@@ -239,7 +239,7 @@
               </template>
 
               <!-- 房屋业务 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_fwyw`">
                   <span>房屋业务</span>
                 </v-tab>
@@ -315,7 +315,7 @@
               </template>
 
               <!-- 资金监管信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
                 <v-tab :href="`#tab_zjjgxx`">
                   <span>资金监管信息</span>
                 </v-tab>
@@ -333,7 +333,7 @@
               </template>
 
               <!-- 登记信息 -->
-              <template v-if="versionType.indexOf('盐城')==-1">
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_djxx`">
                   <span>登记信息</span>
                 </v-tab>
@@ -351,7 +351,7 @@
               </template>
 
               <!-- 行政限制信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
                 <v-tab :href="`#tab_xzxzxx`">
                   <span>限制信息</span>
                 </v-tab>
@@ -372,7 +372,7 @@
               </template>
 
               <!-- 维修资金信息 -->
-              <template>
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
                 <v-tab :href="`#tab_wxzjxx`">
                   <span>维修资金信息</span>
                 </v-tab>
@@ -390,7 +390,7 @@
               </template>
 
               <!-- 户型图信息 -->
-              <template v-if="versionType.indexOf('北海')!=-1">
+              <template v-if="versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1">
                 <v-tab :href="`#tab_hxtxx`">
                   <span>户型图信息</span>
                 </v-tab>
@@ -643,7 +643,7 @@ export default {
     },
     //初始化
     async initFn() {
-      console.log(this.data)
+      console.log('楼盘表基础数据===',this.data)
       await this.$loading.show();
       this.zdShowFn(this.showZDArr);
       await this.ztJudgeFn();
@@ -664,6 +664,9 @@ export default {
       }, 0)
     },
     async searchDetail(item) {
+      if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
+        return false
+      }
       console.log(item)
       await this.$http.post('/bms/search/pageSearch', {
         currPageNo: 1,
@@ -875,6 +878,9 @@ export default {
     },
     //详情
     async goDetailFn(item) {
+      if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
+        return false
+      }
       console.log(item)
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {
@@ -1125,9 +1131,9 @@ export default {
       this.data.dy.forEach(dy => {
         dy.c.forEach(c => {
           c.h.forEach(h => {
-            if (h && h.canSelect === true) {
-              h.sfyx = this.isAllSelected === '1' ? '1' : '0';
-            }
+			  if (h && h.canSelect === true) {
+			    h.sfyx = this.isAllSelected === '1' ? '1' : '0';
+			  }
           })
         })
       })
@@ -1147,7 +1153,7 @@ export default {
       } else {
         if (this.versionType.indexOf('邢台') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
-        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('审批') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
+        } else if (this.versionType.indexOf('北海') != -1 && (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1)) {
           return false;
         }
         if (this.bitemit) {
@@ -1221,8 +1227,19 @@ export default {
         this.dialogInfoHistory.info.fwxx = (res[1].fwxx && res[1].fwxx.length > 0) ? res[1].fwxx : [{}];
         this.dialogInfoHistory.info.jgbaxx = (res[1].jgbaxx && res[1].jgbaxx.length > 0) ? res[1].jgbaxx : [{}];
         this.dialogInfoHistory.info.fwjyxx = res[1].fwjyxx ? res[1].fwjyxx : [];
-        this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx : [];
-        this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx : [];
+        this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx.map(item => {
+          if (item.rzsj.indexOf('T')) {
+            item.rzsj = this.$bit.bitDateFormat(item.rzsj)
+          }
+          return item
+        }) : [];
+        this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx.map(item => {
+          if (item.djsj.indexOf('T')) {
+            item.djsj = this.$bit.bitDateFormat(item.djsj)
+          }
+          item.qszt = item.qszt == 1 ? '现势' : '历史'
+          return item
+        }) : [];
         this.dialogInfoHistory.info.xzxzxx = res[1].xzxzxx ? res[1].xzxzxx : [];
         this.dialogInfoHistory.info.wxzjxx = res[1].wxzjxx ? res[1].wxzjxx : [];
         this.dialogInfoHistory.info.fwyw = res[0] ? res[0] : []

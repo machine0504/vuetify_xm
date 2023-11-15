@@ -55,14 +55,14 @@ const xzqhVersion = '20230122-001';
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next) => {
 	console.log(to)
-	document.title=setPageTitle()
+	document.title = setPageTitle()
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
-	if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1&&window.location.href.indexOf('/ii/?') != -1&&window.baseConfig.versionType.indexOf('延安')!=-1) {
+	if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('/ii/?') != -1 && window.baseConfig.versionType.indexOf('延安') != -1) {
 		let code = window.location.href.split('code=')[1].split('&')[0];
 		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code);
 	}
 	//2022-11-09 宝鸡单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-bj-pc
-	if (window.location.href.indexOf('client_id=UA1LWC5LUDNPEV') != -1&&window.location.href.indexOf('/ii/?') != -1&&window.baseConfig.versionType.indexOf('宝鸡')!=-1) {
+	if (window.location.href.indexOf('client_id=UA1LWC5LUDNPEV') != -1 && window.location.href.indexOf('/ii/?') != -1 && window.baseConfig.versionType.indexOf('宝鸡') != -1) {
 		let code = window.location.href.split('code=')[1].split('&')[0];
 		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-bj-pc' + '?code=' + code);
 	}
@@ -83,25 +83,25 @@ router.beforeEach(async (to, from, next) => {
 	console.log('字典获取：', storageZdVersion != zdVersion);
 	if (storageZdVersion != zdVersion) {
 		let tempSelectList = {};
-		if(window.baseConfig.versionType.indexOf('重庆')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
-			http_noLoadingAndErrorMsg.get('/dictionary/all', { errorHandle: false }).then(res=>{
-                for (let dicObj of res) {
-						if (tempSelectList[dicObj.dictype]) {
-							tempSelectList[dicObj.dictype].push(dicObj);
-						} else {
-							tempSelectList[dicObj.dictype] = [];
-							tempSelectList[dicObj.dictype].push(dicObj);
-						}
+		if (window.baseConfig.versionType.indexOf('重庆') != -1 || window.baseConfig.versionType.indexOf('铜陵') != -1) {
+			http_noLoadingAndErrorMsg.get('/dictionary/all', { errorHandle: false }).then(res => {
+				for (let dicObj of res) {
+					if (tempSelectList[dicObj.dictype]) {
+						tempSelectList[dicObj.dictype].push(dicObj);
+					} else {
+						tempSelectList[dicObj.dictype] = [];
+						tempSelectList[dicObj.dictype].push(dicObj);
 					}
-					Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
-					Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
-					storageZdVersion = zdVersion;
-					//将数据字典挂载到vue上
-					Vue.prototype.$selectList = tempSelectList;
-					console.log('字典获取')
-				})
-		}else{
-           await Vue.prototype.$http.get('/dictionary/all', { errorHandle: false }).then(res=>{
+				}
+				Vue.prototype.$bit.storage.setItem('tempSelectList', JSON.stringify(tempSelectList));
+				Vue.prototype.$bit.storage.setItem('zdVersion', zdVersion);
+				storageZdVersion = zdVersion;
+				//将数据字典挂载到vue上
+				Vue.prototype.$selectList = tempSelectList;
+				console.log('字典获取')
+			})
+		} else {
+			await Vue.prototype.$http.get('/dictionary/all', { errorHandle: false }).then(res => {
 				for (let dicObj of res) {
 					if (tempSelectList[dicObj.dictype]) {
 						tempSelectList[dicObj.dictype].push(dicObj);
@@ -118,9 +118,9 @@ router.beforeEach(async (to, from, next) => {
 				console.log('字典获取')
 			})
 		}
-	
-		
-		
+
+
+
 	}
 	//标准字段值
 	// await Vue.prototype.$http.get('/dictionary/bzzdzAll', { bitload: false ,errorHandle:false}).then(async res => {
@@ -141,9 +141,9 @@ router.beforeEach(async (to, from, next) => {
 	//行政区划
 	console.log('行政区划：', storageXzqhVersion != xzqhVersion);
 	if (storageXzqhVersion != xzqhVersion) {
-		if(window.baseConfig.versionType.indexOf('重庆')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
-			http_noLoadingAndErrorMsg.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz=>{
-            //重庆特殊处理
+		if (window.baseConfig.versionType.indexOf('重庆') != -1 || window.baseConfig.versionType.indexOf('铜陵') != -1) {
+			http_noLoadingAndErrorMsg.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz => {
+				//重庆特殊处理
 				let sheng = []
 				let shi = []
 				let qxList = []
@@ -192,9 +192,9 @@ router.beforeEach(async (to, from, next) => {
 				Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
 				Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
 			})
-		}else{
-           await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz=>{
-			//重庆特殊处理
+		} else {
+			await Vue.prototype.$http.post('/queryBusinesszy/getAllXzqh', {}, { bitload: false }).then(resxz => {
+				//重庆特殊处理
 				let sheng = []
 				let shi = []
 				let qxList = []
@@ -242,11 +242,11 @@ router.beforeEach(async (to, from, next) => {
 
 				Vue.prototype.$bit.storage.setItem('allXZQH', JSON.stringify(sheng));
 				Vue.prototype.$bit.storage.setItem('xzqhVersion', xzqhVersion);
-		   })
+			})
 		}
-		
-			
-		
+
+
+
 	}
 
 	//删除自定义事件
@@ -262,16 +262,16 @@ router.beforeEach(async (to, from, next) => {
 	if (document.querySelector('.bit-inputDialog') && document.querySelector('.bit-inputDialog').remove) {
 		document.querySelector('.bit-inputDialog').remove();
 	}
-    //重庆添加新的办件查询
-	if (to.path.indexOf('/list_history') == 0){
-        let grInfo = JSON.parse(storage.getItem('_userinfo'))
+	//重庆添加新的办件查询
+	if (to.path.indexOf('/list_history') == 0) {
+		let grInfo = JSON.parse(storage.getItem('_userinfo'))
 		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
-			if(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='经纪企业'){
-                next('/new_list_history')
-			}else{
+			if (grInfo.dwinfo.dwlb == '有房家庭' || grInfo.dwinfo.dwlb == '经纪企业') {
+				next('/new_list_history')
+			} else {
 				next()
 			}
-		}else{
+		} else {
 			next()
 		}
 	}
@@ -288,7 +288,7 @@ router.beforeEach(async (to, from, next) => {
 			next('/hzindex');
 		}
 
-		
+
 	} else {
 		await store.commit('appBar/set', {
 			logoType: 2,
@@ -304,7 +304,7 @@ router.beforeEach(async (to, from, next) => {
 
 
 	//这些路由 不显示 appBar  其他显示
-	if (to.query.tlxx_previewImg ||to.path.indexOf('/reportforms') != -1|| to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/checking' ||to.path == '/facelogin' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList') {
+	if (to.query.tlxx_previewImg || to.path.indexOf('/reportforms') != -1 || to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/ownershipSearchVerify') {
 		await store.commit('barShow', false);
 
 	} else {
@@ -329,14 +329,14 @@ router.beforeEach(async (to, from, next) => {
 	if (quanxian && quanxian.data == false) {
 		Vue.prototype.$message.error('您无相关权限')
 		Vue.prototype.$loading.hide()
-	} else if(to.path.indexOf('/list_staff_f') != -1){
+	} else if (to.path.indexOf('/list_staff_f') != -1) {
 		next(to.fullPath.replace('list_staff_f', 'list_f'));
-	} else if (to.path.indexOf('/list_qf') != -1&&to.path.indexOf('/list_qfzjjg_tk') <0 && (window.baseConfig.versionType.indexOf('邢台') != -1  || window.baseConfig.versionType.indexOf('北海') != -1)) {
+	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && (window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
 		next(to.fullPath.replace('list_qf', 'list_f'));
 	} else if (to.query.tlxx_previewImg) {
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	}else if (to.path == '/dfqgovlogin') {
+	} else if (to.path == '/dfqgovlogin') {
 		next();
 	} else if (to.path == '/govlogin' || to.path == '/queryCqHouse' || to.path == '/third_login_cq_pc') {
 		next();
@@ -355,7 +355,7 @@ router.beforeEach(async (to, from, next) => {
 			next();
 		} else {
 			await store.commit('barShow', false);
-			if (to.path.indexOf('/third-login') != -1 ||to.path=='/tl_yzm_login'||to.path=='/tl_login'||to.path=='/aitt_login'||to.path=='/ad_login' || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement'  || to.path == '/checking'||to.path == '/facelogin' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR'||to.path=='/websocket/pdfview' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face'|| to.path == '/wx/result' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb') {
+			if (to.path.indexOf('/third-login') != -1 || to.path == '/tl_yzm_login' || to.path == '/tl_login' || to.path == '/aitt_login' || to.path == '/ad_login' || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/websocket/pdfview' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face' || to.path == '/wx/result' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb'  || to.path == '/ownershipSearchVerify') {
 				next();
 			} else {
 				if (storage.getItem('_fromLogin')) {
@@ -366,7 +366,6 @@ router.beforeEach(async (to, from, next) => {
 			}
 		}
 	}
-
 })
 
 export default router;
