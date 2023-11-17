@@ -528,7 +528,7 @@
                             <bit-input label="建筑工程施工许可证" disabled v-model="zmx.sgxkzh" clearable auto-grow></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input label="建筑规模" disabled v-model="zmx.xmztz" clearable auto-grow></bit-input>
+                            <bit-input label="建筑规模" disabled v-model="jsxmData.xmztz" clearable auto-grow></bit-input>
                           </v-col>
                         </v-row>
                       </v-card-text>
@@ -1713,6 +1713,9 @@ export default {
 				  }
 				  if(this.ywData.jd_f.jzmj==null){
 				  	  this.jsxmData.jzmj = item.jzmj;
+				  }
+				  if(this.ywData.jd_f.xmztz==null){
+				  	  this.jsxmData.xmztz = item.xmztz;
 				  }
 				  //this.ywData.jd_f.jzmj = item.jzmj;
 				  this.jsxmData.rjl = item.rjl;
