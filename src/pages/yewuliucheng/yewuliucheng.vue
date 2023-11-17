@@ -309,6 +309,7 @@
     <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
     <fuhe :dialog='showsubmitfuhe' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitfuhe=false'></fuhe>
     <tk_submit :dialog='showsubmittk' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmittk=false'></tk_submit>
+    <xsxksp :dialog='showsubmitxsxksp' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitxsxksp=false'></xsxksp>
     <!-- 特殊的按钮弹窗 -->
     <jinchuzhang :dialog='liushuidio' :jyzjls='jyzjlsarr' @cancel="liushuidio=false"></jinchuzhang>
   </div>
@@ -325,6 +326,7 @@ import submitjghsgd from './submitjghsgd.vue'
 import qianziqianzhang from './qianzhang.js'
 import jinchuzhang from './jinchuzhang.vue'
 import fuhe from './fuhe.vue'
+import xsxksp from './xsxksp.vue'
 import tk_submit from './tk_submit.vue'
 import { http_no_response } from '@/common/http'
 
@@ -338,7 +340,8 @@ export default {
     submitjghsgd,
     jinchuzhang,
     fuhe,
-    tk_submit
+    tk_submit,
+    xsxksp
   },
   computed: {
     listcomputed: function () {
@@ -437,6 +440,7 @@ export default {
     showsubmitjghsgd: false,
     showsubmitfuhe: false,
     showsubmittk: false,
+    showsubmitxsxksp:false,
 
     submitywbh: "",
     checkbox: false,
@@ -1112,6 +1116,11 @@ export default {
       //期房退款需要打开的对话框
       if (this.ywxh == '82050') {
         this.showsubmittk = true
+        return false
+      }
+
+      if (this.ywxh == '15935') {
+        this.showsubmitxsxksp = true
         return false
       }
 
