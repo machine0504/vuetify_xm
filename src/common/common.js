@@ -5504,7 +5504,7 @@ const fileCheck = (ywbh,data)=>{
 						}
 					})
 				}
-				if(!(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0)){
+				if(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0){
 					file.total.forEach(item=>{
 						if(item.wjmc=='公积金支付购房首付款确认表'){
                             item.sfbc = 0
