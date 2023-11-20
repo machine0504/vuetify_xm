@@ -480,8 +480,13 @@ export default {
 						lsObj.hlist.push(...this.dealHDataFn(lpbData.lpb));
 						zhlist.push(lsObj)
 					})
-					
-				}	
+				}
+			})
+			let postZhlist = [];
+			zhlist.forEach(zh=>{
+				if(zh&&zh.hlist&&zh.hlist.length>0){
+					postZhlist.push(zh);
+				}
 			})
 			if(this.ywdy.hddy.sjywmc == '期房限制备案注销'&&this.versionType.indexOf('北海')>=0){
                 zhlist = zhlist.filter(zh=>{return zh.hlist.length>0})
@@ -503,10 +508,10 @@ export default {
 						ssywbh:this.selectYWBH
 					}
 					if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
-						postData.yd_f = {...res.yd_f,zhlist:zhlist};
+						postData.yd_f = {...res.yd_f,zhlist:postZhlist};
 					}
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
-						postData.jd_f = {...res.jd_f,zhlist:zhlist};
+						postData.jd_f = {...res.jd_f,zhlist:postZhlist};
 					}
 					//删除代理人
 					if(res.jd_gr&&res.jd_gr.length>0){
