@@ -1,11 +1,21 @@
 <template>
-    <div></div>
+<div>
+    <template v-if="!thirdPage">
+        <div>
+        </div>
+    </template>
+    <template v-else>
+        <div class="wrap">
+            <a :href="thirdPage" target="_blank" class="content">点击立即前往</a>
+        </div>
+    </template>
+</div>
 </template>
 <script>
 export default {
     data(){
         return{
-
+            thirdPage:''
         }
     },
     created(){
@@ -17,6 +27,14 @@ export default {
                     this.$router.replace('/index')
                 }else{
                     window.open(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
+                    this.$router.replace('/index')
+                }
+            }else if(window.baseConfig.versionType.indexOf('邢台') != -1){
+                if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                    window.open(`http://60.6.198.33:30008/www/index.html#/xyfblist/${token}`)
+                    this.$router.replace('/index')
+                }else{
+                    window.open(`http://60.6.198.33:30008/www/index.html#/xyfblist/${token}`)
                     this.$router.replace('/index')
                 }
             }
@@ -32,13 +50,25 @@ export default {
                     })
                 }else{
                     if(window.baseConfig.lb.indexOf('测试')!=-1){   
-                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
-                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        this.thirdPage=`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
                     }else{
-                        let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
-                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                        this.thirdPage=`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
                     }
                 }
+            }else if(window.baseConfig.versionType.indexOf('邢台') != -1){
+                    if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                        this.thirdPage=`http://60.6.198.33:30008/www/index.html#/xyfblist/${token}`
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8082/www/index.html#/xyfblist/${token}`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }else{
+                        this.thirdPage=`http://60.6.198.33:30008/www/index.html#/xyfblist/${token}`
+                        // let url = encodeURIComponent(`http://yancheng.bit-service.com:8081/www/index.html#/xyfblist/${token}`)
+                        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }
             }
         }
     }
