@@ -3475,6 +3475,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		if(hddy.sjywmc == '期房买卖'){
 			await gyfejy(modulesData)
 		}
+		if(hddy.sjywmc.indexOf('现房买卖')>=0 ){
+			await gyfejy(modulesData)
+		}
 	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
