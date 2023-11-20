@@ -1119,7 +1119,11 @@ export default {
         return false
       }
 
-      if (this.ywxh == '15935') {
+      if (this.ywxh == '15807'&&item.jzhwzht == '商品现房'&&this.versionType.indexOf('北海')>=0) {
+        this.showsubmitxsxksp = true
+        return false
+      }
+      if (this.ywxh == '8095'&&this.versionType.indexOf('北海')>=0) {
         this.showsubmitxsxksp = true
         return false
       }
