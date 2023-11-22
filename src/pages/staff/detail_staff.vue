@@ -908,6 +908,7 @@ export default {
               this.modulesData.jd_ql.dyq[0].qlqsrq =  data.DKKSSJ 
               this.modulesData.jd_ql.dyq[0].qljsrq =  data.DKJSSJ
               this.modulesData.jd_ql.dyq[0].cjjg =  data.ZZQSE
+              this.modulesData.jd_ql.dyq[0].pgjg =  data.DYWJZ 
               this.modulesData.jd_ql.dyq[0].dklb = '公积金贷款'
             }
           })
