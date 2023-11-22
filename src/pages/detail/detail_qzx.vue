@@ -102,6 +102,71 @@
                           <bit-select label="建筑物状态" v-model="ywData.zh.qzh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
                             item-value="dickey" disabled></bit-select>
                         </v-col>
+                       
+                      </v-row>
+                      <div class="bit-title">
+                        <bit-title title="国有土地使用权证"></bit-title>
+                      </div>
+                      <v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" disabled v-model="ywData.zh.qzh.tdsyzh" clearable auto-grow></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue"
+                          auto-grow v-model="ywData.zh.qzh.tdyt" clearable></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地使用权批准面积" auto-grow disabled v-model='ywData.zh.qzh.zdmj'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="权证类型" auto-grow disabled v-model='ywData.zh.qzh.qllx'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地使用权取得方式" auto-grow disabled v-model='ywData.zh.qzh.qdfs'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="发证日期" auto-grow disabled v-model='ywData.zh.qzh.fzrq'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-date label="使用权起始日期" disabled v-model='ywData.zh.qzh.qsrq' :today="false"></bit-date>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-date label="使用权终止日期" disabled v-model='ywData.zh.qzh.zzrq' :today="false"></bit-date>
+                        </v-col>
+                      </v-row>
+                      <div class="bit-title" v-if="isBeiHai" >
+                        <bit-title title="建设用地规划许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jsydghxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="用地面积" v-model='ywData.zh.qzh.ydmj' auto-grow disabled></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"></v-col>
+                      </v-row>
+                      <div v-if="isBeiHai" class="bit-title">
+                        <bit-title title="建设工程规划许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jsgcghxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.qzh.rjl' suffix="%"></bit-input>
+                        </v-col>
+                      </v-row>
+                      <div v-if="isBeiHai" class="bit-title">
+                        <bit-title title="建筑工程施工许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jzgcsgxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="建筑规模" v-model='ywData.zh.qzh.xmztz' auto-grow disabled></bit-input>
+                        </v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -184,6 +249,70 @@
                               item-value="dickey" disabled></bit-select>
                           </v-col>
                         </v-row>
+                        <div class="bit-title">
+                        <bit-title title="国有土地使用权证"></bit-title>
+                      </div>
+                      <v-row class="pa-0 ma-0">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" disabled v-model="ywData.zh.xzh.tdsyzh" clearable auto-grow></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地批准用途" disabled :items="$selectList.tdyt" itemText="dickey" itemValue="dicvalue"
+                          auto-grow v-model="ywData.zh.xzh.tdyt" clearable></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地使用权批准面积" auto-grow disabled v-model='ywData.zh.xzh.zdmj'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="权证类型" auto-grow disabled v-model='ywData.zh.xzh.qllx'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="土地使用权取得方式" auto-grow disabled v-model='ywData.zh.xzh.qdfs'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="发证日期" auto-grow disabled v-model='ywData.zh.xzh.fzrq'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-date label="使用权起始日期" disabled v-model='ywData.zh.xzh.qsrq' :today="false"></bit-date>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-date label="使用权终止日期" disabled v-model='ywData.zh.xzh.zzrq' :today="false"></bit-date>
+                        </v-col>
+                      </v-row>
+                      <div class="bit-title" v-if="isBeiHai" >
+                        <bit-title title="建设用地规划许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jsydghxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="用地面积" v-model='ywData.zh.xzh.ydmj' auto-grow disabled></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6"></v-col>
+                      </v-row>
+                      <div v-if="isBeiHai" class="bit-title">
+                        <bit-title title="建设工程规划许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jsgcghxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.xzh.rjl' suffix="%"></bit-input>
+                        </v-col>
+                      </v-row>
+                      <div v-if="isBeiHai" class="bit-title">
+                        <bit-title title="建筑工程施工许可证"></bit-title>
+                      </div>
+                      <v-row v-if="isBeiHai" class="pa-0 ma-0">
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jzgcsgxkzh'></bit-input>
+                        </v-col>
+                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="建筑规模" v-model='ywData.zh.xzh.xmztz' auto-grow disabled></bit-input>
+                        </v-col>
+                      </v-row>
                       </v-card-text>
                     </v-card>
                   </div>
@@ -1024,6 +1153,7 @@ export default {
     },
     //匹配期房
     matchedQFFn(item) {
+      console.log(item)
       this.fkeyword = '';
       this.selected = item.qf;
       this.qfDialog.item = item;

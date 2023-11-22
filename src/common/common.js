@@ -3475,6 +3475,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		if(hddy.sjywmc == '期房买卖'){
 			await gyfejy(modulesData)
 		}
+		if(hddy.sjywmc.indexOf('现房买卖')>=0 ){
+			await gyfejy(modulesData)
+		}
 	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
@@ -5501,6 +5504,13 @@ const fileCheck = (ywbh,data)=>{
 						}
 						if(item.wjmc=='转入方银行卡'){
 							item.sfbc = 0
+						}
+					})
+				}
+				if(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0){
+					file.total.forEach(item=>{
+						if(item.wjmc=='公积金支付购房首付款确认表'){
+                            item.sfbc = 0
 						}
 					})
 				}

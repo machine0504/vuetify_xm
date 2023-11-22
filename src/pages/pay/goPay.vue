@@ -941,7 +941,7 @@ export default {
             this.getPayList();
             return;
           }
-          if (!sc.isYCSMT()) {
+          if (sc.isYCSMT()) {
             //我的盐城平台  走APP支付 拉取sdk
             //移动端------
             let u = navigator.userAgent;
@@ -1004,11 +1004,11 @@ export default {
     },
     calliosnative(payUrl) {
       //调用我的盐城APP-苹果  sdk
-      // window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
-      var a=document.createElement('a')
-      a.setAttribute('href',payUrl)
-      document.body.appendChild(a)
-      a.click()
+      window.webkit.messageHandlers.calliosnative.postMessage({ url: payUrl });
+      // var a=document.createElement('a')
+      // a.setAttribute('href',payUrl)
+      // document.body.appendChild(a)
+      // a.click()
     },
     callAndroidnative(payUrl) {
       //调用我的盐城APP-安卓  sdk
