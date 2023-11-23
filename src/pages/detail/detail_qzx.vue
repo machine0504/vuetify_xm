@@ -882,7 +882,6 @@ export default {
               fn: async () => {
                 if(this.versionType.indexOf('北海')>=0){
                   
-                  
                   let obj = this.ValidateHouseInfO()
                   let str = obj.str
                   let submit = obj.submit
@@ -934,7 +933,7 @@ export default {
         this.ywData.zh.f.forEach(item=>{
           if(item.qf.length==0){
             submit = false
-            XFhouseinfo.push(item.xf.fh)
+            XFhouseinfo.push(item.xf)
           }else{
             item.qf.forEach(qf=>{
               qfArr.push(qf.fbm)
@@ -945,15 +944,33 @@ export default {
         this.ywData.zh.qf.forEach(qf=>{
           if(qfArr.indexOf(qf.fbm)<0){
             submit = false
-            QFhouseinfo.push(qf.fh)
+            QFhouseinfo.push(qf)
           }
         })
         if(!submit){
           if(XFhouseinfo.length>0){
-            str =  `以下现房房号未匹配:${XFhouseinfo.toString()}`
+            let xfstr = ''
+            XFhouseinfo.forEach(item=>{
+              if(xfstr == ''){
+                xfstr = xfstr +item.dy+item.fh
+              }else{
+                xfstr = xfstr+','+item.dy+item.fh
+              }
+              
+            })
+            str =  `以下现房未匹配:${xfstr}`
           }
           if(QFhouseinfo.length>0){
-            str = str +  ` 以下期房房号未匹配:${QFhouseinfo.toString()}`
+            let qfstr = ''
+            QFhouseinfo.forEach(item=>{
+              if(qfstr == ''){
+                qfstr = qfstr +item.dy+item.fh
+              }else{
+                qfstr = qfstr+','+item.dy+item.fh
+              }
+              
+            })
+            str = str +  ` 以下期房未匹配:${qfstr}`
           }
         }
        
@@ -1148,21 +1165,31 @@ export default {
                 fn: async () => {
                   if (this.formValidateFn()) {
                     //保存
-                    await this.$loading.show();
-                    await this.saveFn(this.ywData, async res => {
-                      //提交流程
-                      await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
-                        await this.$loading.hide();
-                        await this.$confirm('提交成功!', [
+                    if(this.versionType.indexOf('北海')>=0){
+                      let obj = this.ValidateHouseInfO()
+                      let str = obj.str
+                      let submit = obj.submit
+                      if(!submit){
+                        this.$confirm(str, [
                           {
-                            text: '知道了',
+                            text: '取消',
                             onPress: async () => {
-                              await this.$bit.router.replace('/list_history');
+                            }
+                          },
+                          {
+                            text: '继续提交',
+                            onPress: async () => {
+                              this.submitfn()
                             }
                           }
                         ]);
-                      });
-                    });
+                        return false
+                      }else{
+                        this.submitfn()
+                      }
+                    }else{
+                      this.submitfn()
+                    }
                   }
                 }
               }
