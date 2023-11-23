@@ -138,36 +138,85 @@ const returnImgUrl = ( img ) => {
 	}
 }
 //身份证读卡器
-const sfzduka = () =>{
+const sfzduka = (versionType) =>{
+	console.log('sfz:',versionType)
 	return new Promise((resolve,reject)=>{
-		$.ajax({
-			"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
-			"type": "get",
-			"cache": false,
-			"dataType": "jsonp",
-			"jsonp": "callback",
-			success: function (data) {
-				if(data.resultFlag==0){
-					let peopleInfo={
-						value:{
-							dz:data.resultContent.certAddress,
-							grqch:data.resultContent.partyName,
-							zjhm:data.resultContent.certNumber,
-							zjlb:'居民身份证'
+		if(versionType.indexOf('延安')!=-1){
+			$.ajax({
+				"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
+				"type": "get",
+				"cache": false,
+				"dataType": "jsonp",
+				"jsonp": "callback",
+				success: function (data) {
+					if(data.resultFlag==0){
+						let peopleInfo={
+							value:{
+								dz:data.resultContent.certAddress,
+								grqch:data.resultContent.partyName,
+								zjhm:data.resultContent.certNumber,
+								zjlb:'居民身份证'
+							}
 						}
+						resolve(peopleInfo)
+					}else{
+						reject('读卡失败,请检查设备或手动录入!')
 					}
-					resolve(peopleInfo)
-				}else{
+				},
+				complete: function () {
+	
+				},
+				error: function (err) {
 					reject('读卡失败,请检查设备或手动录入!')
 				}
-			},
-			complete: function () {
-
-			},
-			error: function (err) {
-				reject('读卡失败,请检查设备或手动录入!')
-			}
-		});
+			});
+		}else if(versionType.indexOf('铜陵')!=-1){
+			var params = "";
+			var httpurl = "http://127.0.0.1:33088/";
+			var readnew=0
+			var url = httpurl + "function=get_idcard&readnew="+readnew;
+			console.log('铜陵')
+			$.ajax({
+				type: "post",
+				url: url,
+				dataType: "json",
+				data: params,
+				success: function(data){
+					if(data.code != 0){
+						console.log('不匹配返回数据:',data)
+						reject(JSON.stringify(data))
+					}
+					else{
+						console.log('匹配返回数据:',data)
+						let peopleInfo={
+							value:{
+								dz:data.IDCardInfo.address,
+								grqch:data.IDCardInfo.name,
+								zjhm:data.IDCardInfo.cardID,
+								zjlb:'居民身份证'
+							}
+						}
+						resolve(peopleInfo)
+						// show = document.getElementById("result");			
+						// show.innerText =
+						// 		"姓名：" + data.IDCardInfo.name + "     " + 
+						// 		"性别：" + data.IDCardInfo.sex + "     " + 
+						// 		"生日：" + data.IDCardInfo.birthday + "     " + 
+						// 		"地址：" + data.IDCardInfo.address + "     " + 
+						// 		"身份证号：" + data.IDCardInfo.cardID + "     " + 
+						// 		"发卡机构：" + data.IDCardInfo.issueOrgan + "     " + 
+						// 		"有效时间：" + data.IDCardInfo.validStart + "-" + data.IDCardInfo.validEnd + "     " + 
+						// 		data.time;
+	
+						// var strImageList1 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.photoBase64 + "\" class=\"new_image\" />";
+						// var strImageList2 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.aImg + "\" class=\"new_image\" />";
+						// var strImageList3 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.bImg + "\" class=\"new_image\" />";
+						// var strImageList4 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.abImg + "\" class=\"new_image\" />";
+						// document.getElementById("image_list_div").innerHTML = strImageList1 + strImageList2 + strImageList3 + strImageList4 ;
+					}
+				}
+			});
+		}
 	})
 }
 //cordova拍照上传
