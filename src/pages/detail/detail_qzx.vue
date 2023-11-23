@@ -43,6 +43,10 @@
                   <v-card outlined>
                     <v-card-text class="pa-1 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
+                        <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
+                            label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
+                        </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
                         </v-col>
@@ -156,6 +160,9 @@
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.qzh.rjl' suffix="%"></bit-input>
                         </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
+                        </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
                         <bit-title title="建筑工程施工许可证"></bit-title>
@@ -190,6 +197,10 @@
                     <v-card outlined>
                       <v-card-text class="pa-1 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
+                          <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                            <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
+                              label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
+                          </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                             <bit-input :disabled="!canEditFn()" auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
                           </v-col>
@@ -300,6 +311,9 @@
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.xzh.rjl' suffix="%"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -523,7 +537,7 @@
           </template>
           <template v-if="ywData.zh.xzh&&ywData.zh.xzh.lpb">
             <!-- 楼盘表 -->
-            <lpb :hddy="ywdy.hddy" :zl="ywData.zh.xzh.zl" :data="ywData.zh.xzh.lpb" ref="lpb" viewOnly></lpb>
+            <lpb :hddy="ywdy.hddy" :jzhwzht="'3'" :zl="ywData.zh.xzh.zl" :data="ywData.zh.xzh.lpb" ref="lpb" viewOnly></lpb>
           </template>
         </v-tab-item>
       </template>
@@ -563,7 +577,7 @@
           </div>
         </div>
         <div class="pop-table" style="height: calc(100% - 103px);">
-          <v-data-table class="bit-table-2 bit-table-qzx" ref="bitTable2Ref" :headers="qfHeaders" :items="ywData.zh.qf" height="100%" :mobile-breakpoint="959" item-key="fh" hide-default-footer fixed-header :single-expand="singleExpand" :expanded.sync="expanded1" :search="fkeyword" :show-select="true" :single-select="false" v-model="selected" disable-pagination disable-sort>
+          <v-data-table class="bit-table-2 bit-table-qzx" ref="bitTable2Ref" :headers="qfHeaders" :items="ywData.zh.qf" height="100%" :mobile-breakpoint="959" item-key="fbm" hide-default-footer fixed-header :single-expand="singleExpand" :expanded.sync="expanded1" :search="fkeyword" :show-select="true" :single-select="false" v-model="selected" disable-pagination disable-sort>
             <template v-slot:header.data-table-select></template>
             <!-- 操作 -->
             <template v-slot:item.btns="{ item }">
@@ -680,6 +694,7 @@ export default {
       expanded1: [],
       selected: [],
       singleExpand: true,
+      xzqh:[],
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       qfDialog: {
         show: false,
@@ -696,6 +711,23 @@ export default {
   },
   async activated() {
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+    let xaqhArr = JSON.parse(localStorage.getItem("allXZQH"));
+        this.xzqh = [];
+        xaqhArr.forEach((item) => {
+          this.xzqh.push({
+            dicvalue: item.dicvalue,
+            dickey: item.dickey,
+          });
+          item.shiList.forEach((shi) => {
+            this.xzqh.push({
+              dicvalue: shi.dicvalue,
+              dickey: shi.dickey,
+            });
+            shi.qxList.forEach((qx) => {
+              this.xzqh.push(qx);
+            });
+          });
+        });
     this.grInfo = grInfo;
     if (this.$route.query.ywxh && this.$route.query.ywbh) {
       this.ywxh = this.$route.query.ywxh;
@@ -849,21 +881,12 @@ export default {
               color: '#FF9652',
               fn: async () => {
                 if(this.versionType.indexOf('北海')>=0){
-                  let submit = true
-                  let houseinfo = []
-
-                  try {
-                    this.ywData.zh.f.forEach(item=>{
-                      if(item.isMatched==='否'){
-                        submit = false
-                       
-                        houseinfo.push(item.xf.fh)
-                      }
-                    })
-                  } catch (err) {}
-
+                  
+                  let obj = this.ValidateHouseInfO()
+                  let str = obj.str
+                  let submit = obj.submit
                   if(!submit){
-                    this.$confirm(`以下房号未匹配:${houseinfo.toString()}`, [
+                    this.$confirm(str, [
                       {
                         text: '取消',
                         onPress: async () => {
@@ -900,6 +923,62 @@ export default {
       this.hiddenLoadFn(false);
       await this.$loading.hide();
     },
+    ValidateHouseInfO(){
+      let QFhouseinfo = []
+      let qfArr= []
+      let XFhouseinfo = []
+      let submit = true
+      let str = ''
+      try {
+        this.ywData.zh.f.forEach(item=>{
+          if(item.qf.length==0){
+            submit = false
+            XFhouseinfo.push(item.xf)
+          }else{
+            item.qf.forEach(qf=>{
+              qfArr.push(qf.fbm)
+            })
+          }
+        })
+
+        this.ywData.zh.qf.forEach(qf=>{
+          if(qfArr.indexOf(qf.fbm)<0){
+            submit = false
+            QFhouseinfo.push(qf)
+          }
+        })
+        if(!submit){
+          if(XFhouseinfo.length>0){
+            let xfstr = ''
+            XFhouseinfo.forEach(item=>{
+              if(xfstr == ''){
+                xfstr = xfstr +item.dy+item.fh
+              }else{
+                xfstr = xfstr+','+item.dy+item.fh
+              }
+              
+            })
+            str =  `以下现房未匹配:${xfstr}`
+          }
+          if(QFhouseinfo.length>0){
+            let qfstr = ''
+            QFhouseinfo.forEach(item=>{
+              if(qfstr == ''){
+                qfstr = qfstr +item.dy+item.fh
+              }else{
+                qfstr = qfstr+','+item.dy+item.fh
+              }
+              
+            })
+            str = str +  ` 以下期房未匹配:${qfstr}`
+          }
+        }
+       
+        let returnObj = {submit:submit,str:str}
+        return returnObj
+      } catch (err) {}
+    },
+    //判断房屋是否匹配完成
     async submitfn(){
       if (this.formValidateFn()) {
                   //保存
@@ -1086,21 +1165,31 @@ export default {
                 fn: async () => {
                   if (this.formValidateFn()) {
                     //保存
-                    await this.$loading.show();
-                    await this.saveFn(this.ywData, async res => {
-                      //提交流程
-                      await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
-                        await this.$loading.hide();
-                        await this.$confirm('提交成功!', [
+                    if(this.versionType.indexOf('北海')>=0){
+                      let obj = this.ValidateHouseInfO()
+                      let str = obj.str
+                      let submit = obj.submit
+                      if(!submit){
+                        this.$confirm(str, [
                           {
-                            text: '知道了',
+                            text: '取消',
                             onPress: async () => {
-                              await this.$bit.router.replace('/list_history');
+                            }
+                          },
+                          {
+                            text: '继续提交',
+                            onPress: async () => {
+                              this.submitfn()
                             }
                           }
                         ]);
-                      });
-                    });
+                        return false
+                      }else{
+                        this.submitfn()
+                      }
+                    }else{
+                      this.submitfn()
+                    }
                   }
                 }
               }

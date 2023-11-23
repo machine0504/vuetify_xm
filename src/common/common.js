@@ -3151,14 +3151,12 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				modulesData.jd_ql.syq.forEach( val => {
 					val.cjjg = val.cjjg ? val.cjjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].cjjg:'');
 					val.pgjg = val.pgjg ? val.pgjg : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].pgjg:'');
-					val.htsxrq = val.htsxrq ? val.htsxrq : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].htsxrq:'')
 					val.sm = val.sm ? val.sm : ((modulesData.yd_ql&&modulesData.yd_ql.syq&&modulesData.yd_ql.syq[ 0 ])?modulesData.yd_ql.syq[ 0 ].sm:'')
 				} )
 			}
 			//限制  现在支持将登一个人
 			if ( modulesData.jd_ql && modulesData.jd_ql.xzq.length > 0 && hddy.hdczqllb == '限制权'&&hddy.llywmc.indexOf('注销')==-1 ) {
 				modulesData.jd_ql.xzq.forEach( val => {
-					val.htsxrq = modulesData.jd_ql.xzq[ 0 ].htsxrq;
 					val.qlqsrq = modulesData.jd_ql.xzq[ 0 ].qlqsrq;
 					val.qljsrq = modulesData.jd_ql.xzq[ 0 ].qljsrq;
 					val.sm = val.sm ? val.sm : modulesData.jd_ql.xzq[ 0 ].sm;
@@ -3524,6 +3522,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 		if(hddy.sjywmc == '期房买卖'){
 			await gyfejy(modulesData)
 		}
+		if(hddy.sjywmc.indexOf('现房买卖')>=0 ){
+			await gyfejy(modulesData)
+		}
 	}
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
@@ -3564,13 +3565,6 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 				getXnzzh( ywbh, hddy, async ( ) => {
 					xgzcFn( ywbh, hddy, async ( ) => {
 						sqzxrValidateFn( modulesData, hddy, async ( ) => {
-							if ( modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' && hddy.sjywmc.indexOf( '注销' ) == -1 ) {
-								modulesData.jd_ql.syq.forEach( val => {
-									if(!val.htsxrq){
-										val.htsxrq = returnTodayFn( ).dateStr;	
-									}
-								} )
-							}
 							await saveFn( modulesData, hddy, ywxh, ywbh ).then( async res => {
 								judgeJtfcmxInfoFn(ywbh, hddy,async ()=>{
 									await jyBhYhk(modulesData,ywbh).then(async res=>{
@@ -5553,9 +5547,7 @@ const fileCheck = (ywbh,data)=>{
 						}
 					})
 				}
-			}
-			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
-				if(!(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0)){
+				if(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0){
 					file.total.forEach(item=>{
 						if(item.wjmc=='公积金支付购房首付款确认表'){
                             item.sfbc = 0

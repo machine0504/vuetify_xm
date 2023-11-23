@@ -175,7 +175,8 @@ export default {
                                 this.qlarr[0].qlqsrq =  data.DKKSSJ 
                                 this.qlarr[0].qljsrq =  data.DKJSSJ
                                 this.qlarr[0].cjjg =  data.ZZQSE
-                                this.qlarr[0].dklb = '公积金贷款'
+                                this.qlarr[0].cjjg =  data.DYWJZ 
+                                this.qlarr[0].pgjg = '公积金贷款'
                                 this.$forceUpdate();
                             }catch(e){
                                 this.$message.error('未自动获取到公积金贷款信息，请手工填写')
