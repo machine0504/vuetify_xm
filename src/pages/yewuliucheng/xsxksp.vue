@@ -50,7 +50,8 @@ export default {
     watch:{
         async dialog(nval){
             if(this.dialog==true){
-                this.jgrq = null
+                let data =  await this.$http.post('/businesszy/zh/jgrqIsExist',{ywbh:this.ywbh})
+                this.jgrq = data.jgrq
                 this.showdio = this.dialog
             }
         },

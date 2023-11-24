@@ -87,6 +87,12 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
+					<template v-else-if="versionType.indexOf('北海')>=0&&(item.sjywmc.indexOf('期房买卖')!=-1 )">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 					<template v-else>
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
 							楼盘表
@@ -100,7 +106,7 @@
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
 						<template v-for="(zh,index) in item.lpbData">
 							<div  :key="'lpb_index_'+index">
-								<lpb :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
+								<lpb :jzhwzht="item.jzhwzht" :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
 							</div>
 						</template>
 					</td>
@@ -466,6 +472,59 @@ export default {
 				})
 			})
 			return returnData;
+		},
+		//期房买卖注销直接申请
+		beihaiapply(item){
+			this.$loading.show()
+			this.selectYWBH = item.ywbh
+			this.$api.queryDetailData({ ywbh: this.selectYWBH}).then(async res=>{
+				let postData = {
+					hd:{
+						zxyy:'',
+						ywxlxh:this.ywdy.ywxl[0].ywdyxh
+					},
+					jd_f:null,
+					yd_f:null,
+					jd_gr:[],
+					jd_ql:res.jd_ql,
+					yd_gr:[],
+					yd_ql:res.yd_ql,
+					ssywbh:this.selectYWBH
+				}
+				if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
+					postData.yd_f = {...res.yd_f};
+				}
+				if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
+					postData.jd_f = {...res.jd_f};
+				}
+				//删除代理人
+				if(res.jd_gr&&res.jd_gr.length>0){
+					postData.jd_gr = res.jd_gr.filter(gr=>{
+						gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
+						return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
+					});
+				}
+				if(res.yd_gr&&res.yd_gr.length>0){
+					postData.yd_gr = res.yd_gr.filter(gr=>{
+						gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
+						return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
+					});
+				}
+				
+				if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+					postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'yd');
+				}
+				if(this.$bit.isJDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
+					postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
+				}
+				this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(res1=>{
+					this.$loading.hide();
+					this.$message.success('业务生成成功!');
+					this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+				})
+				await this.$loading.hide();
+			})
+			
 		},
 		//申请业务
 		async applyFn(){
