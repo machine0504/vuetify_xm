@@ -187,7 +187,10 @@ const sfzduka = (versionType) =>{
 						//判断是不是外国人永久居留证-通过cardID判断
 						//新版本永居证 首位数字位'9'
 						//旧版本永居证 由三位国籍代码+12位数字组成 如PAK+XXXXXXX
-						if(data.IDCardInfo.cardID.substring(0,1)=='9'||isNaN(Number(data.IDCardInfo.cardID.substring(0,1)))){
+						console.log('打印0:',data)
+						console.log('打印1:',data.IDCardInfo.cardID.substring(0,1))
+						console.log('打印2:',isNaN(Number(data.IDCardInfo.cardID.substring(0,1))))
+						if((data.IDCardInfo.cardID.substring(0,1)=='9')||(isNaN(Number(data.IDCardInfo.cardID.substring(0,1))))){
 							let peopleInfo={
 								value:{
 									dz:data.IDCardInfo.nation,
@@ -196,7 +199,6 @@ const sfzduka = (versionType) =>{
 									zjlb:'外国人永久居留身份证'
 								}
 							}
-							
 							resolve(peopleInfo)
 						}else{
 							let peopleInfo={
