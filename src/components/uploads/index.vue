@@ -30,7 +30,7 @@
             <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht">
+        <v-col cols="4" lg="2" xl="1" v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !disXsba">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -246,6 +246,7 @@ export default {
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
+      disXsba:true,//邢台-现售备案附件上传办结后应能补件不能删除件
       disSp: false,
       disWqbaht: false,//网签备案合同
 
@@ -323,6 +324,7 @@ export default {
     },
   },
   created() {
+    console.log(15233,this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1||this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1)) {
         this.disXcz = false
@@ -331,6 +333,10 @@ export default {
       }
     } else {
       this.disXcz = false
+    }
+    //邢台-现售备案附件上传办结后应能补件不能删除件
+    if(window.baseConfig.versionType.indexOf('邢台') != -1 &&this.modulesData.hd.sjywmc.indexOf('现售备案') != -1 &&this.modulesData.hd.hdmc=='审批'&&this.modulesData.hd.hdwzh=='尾活动'){
+      this.disXsba=false
     }
     if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
       this.disSp = true

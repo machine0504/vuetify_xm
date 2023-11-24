@@ -139,7 +139,6 @@ const returnImgUrl = ( img ) => {
 }
 //身份证读卡器
 const sfzduka = (versionType) =>{
-	console.log('sfz:',versionType)
 	return new Promise((resolve,reject)=>{
 		if(versionType.indexOf('延安')!=-1){
 			$.ajax({
@@ -175,7 +174,6 @@ const sfzduka = (versionType) =>{
 			var httpurl = "http://127.0.0.1:33088/";
 			var readnew=0
 			var url = httpurl + "function=get_idcard&readnew="+readnew;
-			console.log('铜陵')
 			$.ajax({
 				type: "post",
 				url: url,
@@ -183,20 +181,34 @@ const sfzduka = (versionType) =>{
 				data: params,
 				success: function(data){
 					if(data.code != 0){
-						console.log('不匹配返回数据:',data)
 						reject(JSON.stringify(data))
 					}
 					else{
-						console.log('匹配返回数据:',data)
-						let peopleInfo={
-							value:{
-								dz:data.IDCardInfo.address,
-								grqch:data.IDCardInfo.name,
-								zjhm:data.IDCardInfo.cardID,
-								zjlb:'居民身份证'
+						//判断是不是外国人永久居留证-通过cardID判断
+						//新版本永居证 首位数字位'9'
+						//旧版本永居证 由三位国籍代码+12位数字组成 如PAK+XXXXXXX
+						if(data.IDCardInfo.cardID.substring(0,1)=='9'||isNaN(Number(data.IDCardInfo.cardID.substring(0,1)))){
+							let peopleInfo={
+								value:{
+									dz:data.IDCardInfo.nation,
+									grqch:data.IDCardInfo.address,
+									zjhm:data.IDCardInfo.cardID,
+									zjlb:'外国人永久居留身份证'
+								}
 							}
+							
+							resolve(peopleInfo)
+						}else{
+							let peopleInfo={
+								value:{
+									dz:data.IDCardInfo.address,
+									grqch:data.IDCardInfo.name,
+									zjhm:data.IDCardInfo.cardID,
+									zjlb:'居民身份证'
+								}
+							}
+							resolve(peopleInfo)
 						}
-						resolve(peopleInfo)
 						// show = document.getElementById("result");			
 						// show.innerText =
 						// 		"姓名：" + data.IDCardInfo.name + "     " + 
@@ -207,7 +219,6 @@ const sfzduka = (versionType) =>{
 						// 		"发卡机构：" + data.IDCardInfo.issueOrgan + "     " + 
 						// 		"有效时间：" + data.IDCardInfo.validStart + "-" + data.IDCardInfo.validEnd + "     " + 
 						// 		data.time;
-	
 						// var strImageList1 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.photoBase64 + "\" class=\"new_image\" />";
 						// var strImageList2 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.aImg + "\" class=\"new_image\" />";
 						// var strImageList3 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.bImg + "\" class=\"new_image\" />";

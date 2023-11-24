@@ -698,7 +698,7 @@ export default {
     */
     async cardOCR(data) {
       return new Promise((resolve, reject) => {
-        if(window.baseConfig.versionType.indexOf('延安')!=-1){
+        if(window.baseConfig.versionType.indexOf('延安')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
           this.$bit.sfzduka(window.baseConfig.versionType).then(res=>{
             resolve(res)
           }).catch(err=>{

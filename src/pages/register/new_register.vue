@@ -229,7 +229,7 @@ export default {
             grqch: "",
             zjlb:'',
             //数据字典
-            zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).personzjlb,
+            zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).zjzl_ty,
             zjhm: "",
             password: "",
             passwordSet:"",
