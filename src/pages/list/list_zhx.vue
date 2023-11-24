@@ -100,7 +100,7 @@
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
 						<template v-for="(zh,index) in item.lpbData">
 							<div  :key="'lpb_index_'+index">
-								<lpb :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
+								<lpb :jzhwzht="item.jzhwzht" :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
 							</div>
 						</template>
 					</td>

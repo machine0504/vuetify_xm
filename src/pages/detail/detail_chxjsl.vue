@@ -39,6 +39,14 @@
                     :rules="formRules.NOEmpty">
                   </bit-input>
                 </v-col>
+                <v-col  v-if="ywdy.hddy.sjywmc.indexOf('注销') <0&&isBeiHai&&ywdy.hddy.hdwzh != '首活动'&&grInfo.dwinfo.dwlb.indexOf('住建')!=-1"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <bit-date
+                        label="竣工备案日期"
+                        v-model="jgrq"
+                        :rules="validateRules.NOEmpty"
+                        :today="false"
+                    ></bit-date>
+                </v-col>
               </v-row>
             </v-card-text>
           </v-card>
@@ -260,6 +268,11 @@
         </v-btn>
       </div>
     </div>
+    <div class="bottom-button" v-else-if="isBeiHai&&ywdy.hddy.hdwzh != '首活动'&&grInfo.dwinfo.dwlb.indexOf('住建')!=-1">
+      <v-btn class="bit-button px-2 mx-2" x-large min-width="90" depressed @click="saveDate" >
+        保存
+        </v-btn>
+    </div>
   </div>
 </template>
 
@@ -277,6 +290,7 @@ export default {
   },
   data() {
     return {
+      jgrq:null,
       formRules,
       tab: "开发企业",
       ywbh: "",
@@ -367,6 +381,13 @@ export default {
     this.ywPdfPushTrigger();
   },
   methods: {
+    saveDate(){
+      this.$loading.show()
+      this.$http.post('/businesszy/zh/saveJgrq',{ywbh:this.ywbh,jgrq:this.jgrq}).then(res=>{
+        this.$loading.hide()
+        this.$message.success('保存成功')
+      })
+    },
     //新增一个excel文件上传功能
     uploadFileExcel(e) {
       let that = this
