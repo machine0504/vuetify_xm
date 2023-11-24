@@ -43,7 +43,7 @@
                   <bit-date
                         label="竣工备案日期"
                         v-model="jgrq"
-                        :rules="validateRules.NOEmpty"
+                        :rules="formRules.NOEmpty"
                         :today="false"
                     ></bit-date>
                 </v-col>
@@ -269,9 +269,12 @@
       </div>
     </div>
     <div class="bottom-button" v-else-if="isBeiHai&&ywdy.hddy.hdwzh != '首活动'&&grInfo.dwinfo.dwlb.indexOf('住建')!=-1">
-      <v-btn class="bit-button px-2 mx-2" x-large min-width="90" depressed @click="saveDate" >
+      <div>
+        <v-btn class="bit-button px-2 mx-2" x-large min-width="90" depressed @click="saveDate" >
         保存
         </v-btn>
+      </div>
+      
     </div>
   </div>
 </template>
@@ -291,6 +294,7 @@ export default {
   data() {
     return {
       jgrq:null,
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       formRules,
       tab: "开发企业",
       ywbh: "",
@@ -379,11 +383,16 @@ export default {
     this.getDetailDataFn();
     this.initExcel(this.ywbht);
     this.ywPdfPushTrigger();
+    if(this.ywdy.hddy.sjywmc.indexOf('注销') <0&&this.isBeiHai&&this.ywdy.hddy.hdwzh != '首活动'&&this.grInfo.dwinfo.dwlb.indexOf('住建')!=-1){
+      this.$http.post('/businesszy/zh/jgrqIsExist',{ywbh:this.ywbht}).then(res=>{
+        this.jgrq = res.jgrq
+      })
+    }
   },
   methods: {
     saveDate(){
       this.$loading.show()
-      this.$http.post('/businesszy/zh/saveJgrq',{ywbh:this.ywbh,jgrq:this.jgrq}).then(res=>{
+      this.$http.post('/businesszy/zh/saveJgrq',{ywbh:this.ywbht,jgrq:this.jgrq}).then(res=>{
         this.$loading.hide()
         this.$message.success('保存成功')
       })

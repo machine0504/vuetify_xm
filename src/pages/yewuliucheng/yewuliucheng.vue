@@ -1127,6 +1127,10 @@ export default {
         this.showsubmitxsxksp = true
         return false
       }
+      if (this.ywxh == '8094'&&this.versionType.indexOf('北海')>=0) {
+        this.showsubmitxsxksp = true
+        return false
+      }
 
 
       //这里是重庆特殊的提交方案  判断签名签字是否完成 没完成则显示签名/签章按钮
