@@ -548,6 +548,15 @@
           <span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
         </v-tab>
         <v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
+          <div class="info-box-item" v-for="(scwj, index) in bgfj" :key="index + 'scwj'">
+          <div class="info-title"><span></span>已上传现房数据</div>
+          <div class="info-file">
+            <div class="upload-file">
+              <img src="../../assets/excel.jpg" alt @click="exportExclefILE(scwj.wjxh)" />
+              <div class="file-title">{{ scwj.wjmc }}</div>
+            </div>
+          </div>
+        </div>
           <up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
         </v-tab-item>
       </template>
@@ -695,6 +704,7 @@ export default {
       selected: [],
       singleExpand: true,
       xzqh:[],
+      bgfj:[],
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
       qfDialog: {
         show: false,
@@ -732,6 +742,7 @@ export default {
     if (this.$route.query.ywxh && this.$route.query.ywbh) {
       this.ywxh = this.$route.query.ywxh;
       this.ywbh = this.$route.query.ywbh;
+      this.initExcel()
       await this.init();
     } else {
       await this.$loading.hide();
@@ -765,6 +776,20 @@ export default {
             this.btnTypeFn();
           });
         });
+      });
+    },
+    initExcel() {
+      this.$http.post("/chcgba/ywsjwjhx", {ywbh: this.ywbh,wjlx:'xls'}).then((res) => {
+        this.bgfj = res;
+      });
+    },
+    exportExclefILE(wjx) {
+      this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {
+        if (res.excelDate != null && res.excelDate != undefined) {
+          this.saveData(res.excelDate, res.fileName);
+        } else {
+          this.$message.error("导出文件失败");
+        }
       });
     },
     //根据ywxh获取ywdy
@@ -1397,4 +1422,93 @@ export default {
   height: 34px !important;
   margin-left: 5px;
 }
+.info-box-item {
+  height: 172px;
+  width: 100%;
+
+  box-sizing: border-box;
+
+  .info-title {
+    width: 100%;
+    height: 24px;
+
+    span {
+      display: inline-block;
+      width: 6px;
+
+      height: 13px;
+      background-color: #ffb25a;
+      margin-right: 8px;
+    }
+  }
+
+  .info-file {
+    padding: 12px;
+    height: 126px;
+    box-sizing: border-box;
+    position: relative;
+
+    .input {
+      position: absolute;
+      z-index: 10;
+      left: 12px;
+      top: 12px;
+      width: 102px;
+      height: 102px;
+      background: none;
+      cursor: pointer;
+
+      input {
+        display: none;
+      }
+
+      label {
+        display: inline-block;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+    }
+
+    .upload-file {
+      width: 102px;
+      height: 102px;
+      border: 1px dashed #8a8a8a;
+      padding-top: 0px;
+      box-sizing: border-box;
+      margin-top: 0px;
+      border-radius: 10px;
+      position: relative;
+
+      img {
+        width: 100px;
+        height: 100px;
+      }
+
+      .file-title {
+        position: absolute;
+        bottom: -30px;
+        left: -10px;
+        height: 30px;
+        text-align: left;
+        font-size: 16px;
+        line-height: 30px;
+        width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .delete-img {
+        position: absolute;
+        top: -15px;
+        right: -15px;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+      }
+    }
+  }
+}
+
 </style>
