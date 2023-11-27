@@ -77,6 +77,10 @@
                   <bit-select label="联机端口" v-model="devicedk" :items="dkList" itemValue="dicvalue" itemText="dickey">
                   </bit-select>
                 </template>
+                <template v-if="deviceType=='pingban'&&versionType.indexOf('铜陵')!=-1">
+                  <bit-select label="读卡模式" v-model="dkms" :items="dkmsList" itemValue="dicvalue" itemText="dickey">
+                  </bit-select>
+                </template>
               </div>
               <v-btn
                 v-if="!connectOk"
@@ -211,6 +215,11 @@ export default {
         {dicvalue:'1818',dickey:'1818'},
         {dicvalue:'1819',dickey:'1819'}
       ],
+      dkms:'蓝牙模式',
+      dkmsList:[
+        {dicvalue:'蓝牙模式',dickey:'蓝牙模式'},
+        {dicvalue:'USB模式',dickey:'USB模式'}
+      ],
       //已连接
       connectOk: false,
       //已断开
@@ -232,7 +241,8 @@ export default {
       firstConc:1,//第一次连接,
       reconnectAttempts : 0,//连接次数
       maxReconnectAttempts :10,//最大连接次数
-      disableConnet:false,//手动断开以后 禁止重连
+      disableConnet:false,//手动断开以后 禁止重连，
+      versionType:window.baseConfig.versionType
     };
   },
   created() {
@@ -698,7 +708,7 @@ export default {
     */
     async cardOCR(data) {
       return new Promise((resolve, reject) => {
-        if(window.baseConfig.versionType.indexOf('延安')!=-1||window.baseConfig.versionType.indexOf('铜陵')!=-1){
+        if(window.baseConfig.versionType.indexOf('延安')!=-1||(window.baseConfig.versionType.indexOf('铜陵')!=-1&&this.dkms=='USB模式')){
           this.$bit.sfzduka(window.baseConfig.versionType).then(res=>{
             resolve(res)
           }).catch(err=>{
