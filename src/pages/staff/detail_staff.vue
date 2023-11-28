@@ -35,11 +35,16 @@
               <span class="bit-hidden">{{ initTabFn(`tab_yd_f_${index}`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-              <ydF2 v-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销')||xzhlist.length<1" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+              <div v-if="ywdy.hddy.sjywmc=='现房限制新建'||ywdy.hddy.sjywmc=='现房限制注销'">
+                 <bit-title >{{ hCountNo >= 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
+                   <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
+                    <lpb :multipleChoice="ywdy.hddy.sjywmc=='现房限制新建'||ywdy.hddy.sjywmc=='现房限制注销'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                  </v-row> 
+              </div>
+              <ydF2 v-else-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销')||xzhlist.length<1" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
               <div v-else>
                 <bit-title >{{ hCountNo >= 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
                 <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
-                 
                   <lpb :multipleChoice="ywdy.hddy.sjywmc=='期房限制备案新建'||ywdy.hddy.sjywmc=='期房限制备案注销'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
                 </v-row>
               </div>
@@ -827,6 +832,9 @@ export default {
             if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'){
               this.qlchange('query')
             }
+            if (this.ywdy.hddy.sjywmc == '现房限制新建'){
+              this.qlchange('query')
+            }
             if (callback) {
               callback();
             }
@@ -856,7 +864,9 @@ export default {
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
         //这里请求一下楼盘表的数据
-        if (this.versionType.indexOf('北海') >= 0 && this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销') {
+        if ((this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销'))||
+             this.ywdy.hddy.sjywmc == '现房限制新建'||
+             this.ywdy.hddy.sjywmc == '现房限制注销') {
           let searcharr = []
           this.xzhlist = []
           this.modulesData.yd_f.zhlist.forEach(zh => {
@@ -900,7 +910,7 @@ export default {
           
         }
 
-
+        
         if(this.modulesData.hd.hdwzh == '首活动'&&this.versionType.indexOf('延安')>=0 && this.grInfo.dwinfo.dwlb.indexOf('公积金中心')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖抵(抵押)')>=0){
           this.$http.post('/spfzjjg/gjjGetDkxx',{ywbh:this.ywbh}).then(res=>{
             let data = JSON.parse(res)
@@ -1806,7 +1816,7 @@ export default {
     hinfochange() {
       //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
       return new Promise((reslove) => {
-        if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建')) {
+        if ((this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建'))||this.ywdy.hddy.sjywmc == '现房限制新建') {
           let index = 0
           this.tabArr.forEach((item, i) => {
             if (item.indexOf('tab_jd_gr_') >= 0) {
@@ -1818,6 +1828,7 @@ export default {
             this.$loading.hide()
             return false
           }
+
           this.isLoad = true
           let zlist = []
           this.xzhlist.forEach(item => {
@@ -1840,7 +1851,10 @@ export default {
           this.qlchange('save')
           this.isLoad = false
           reslove()
-        } else if(this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案注销')){
+        } else if(
+          (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案注销'))||
+           this.ywdy.hddy.sjywmc == '现房限制注销'
+          ){
           this.isLoad = true
           let zlist = []
           this.xzhlist.forEach(item => {
@@ -1894,6 +1908,7 @@ export default {
     },
     //北海限制新建 人权转换方法
     qlchange(str){
+      console.log(this.modulesData.yd_f.zhlist)
       if(str == 'query'){
         let jdgr = []
         this.modulesData.jd_gr.forEach(item=>{
@@ -1920,9 +1935,12 @@ export default {
       }else{
         let sm = this.modulesData.jd_ql.xzq[0].sm
         this.modulesData.jd_ql.xzq = []
+    
+       
         this.modulesData.jd_gr.forEach(gr=>{
           this.modulesData.yd_f.zhlist.forEach(zh=>{
             zh.hlist.forEach(h=>{
+              console.log(h)
               if(gr.qllb == '限制权'){
                 gr.xzqql.zjhm = gr.zjhm
                 gr.xzqql.grqch = gr.grqch
@@ -1941,8 +1959,41 @@ export default {
               }
             })
           })
-         
         })
+        let syqobj =   JSON.parse(JSON.stringify( this.modulesData.yd_ql.syq[0]))
+        let xzqobj =   JSON.parse(JSON.stringify( this.modulesData.yd_ql.xzq[0]))
+        let dyqobj =   JSON.parse(JSON.stringify( this.modulesData.yd_ql.dyq[0]))
+        let yyqobj =   JSON.parse(JSON.stringify( this.modulesData.yd_ql.yyq[0]))
+        this.modulesData.yd_ql.syq = []
+        this.modulesData.yd_ql.xzq = []
+        this.modulesData.yd_ql.dyq = []
+        this.modulesData.yd_ql.yyq = []
+        this.modulesData.yd_f.zhlist.forEach(zh=>{
+            zh.hlist.forEach(h=>{
+              syqobj.djdydm = h.hdjdydm
+              syqobj.hdjdydm = h.hdjdydm
+              syqobj.fbm = h.fbm
+
+              xzqobj.djdydm = h.hdjdydm
+              xzqobj.hdjdydm = h.hdjdydm
+              xzqobj.fbm = h.fbm
+
+              dyqobj.djdydm = h.hdjdydm
+              dyqobj.hdjdydm = h.hdjdydm
+              dyqobj.fbm = h.fbm
+
+              yyqobj.djdydm = h.hdjdydm
+              yyqobj.hdjdydm = h.hdjdydm
+              yyqobj.fbm = h.fbm
+
+              
+              this.modulesData.yd_ql.syq.push(JSON.parse(JSON.stringify( syqobj)))
+              this.modulesData.yd_ql.xzq.push(JSON.parse(JSON.stringify( xzqobj)))
+              this.modulesData.yd_ql.dyq.push(JSON.parse(JSON.stringify( dyqobj)))
+              this.modulesData.yd_ql.yyq.push(JSON.parse(JSON.stringify( yyqobj)))
+            })
+        })
+          
       }
     },
   }

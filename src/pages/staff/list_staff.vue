@@ -53,6 +53,29 @@
             </v-btn>
           </div>
         </template>
+        <template v-else-if="
+            ywdy.hddy.llywmc.indexOf('现房限制') != -1 &&
+            $bit.isStaffFn() === '是'
+          ">
+          <div class="r">
+            <!-- 期房 -->
+            <template v-if="ywdy.hddy.llywmc.indexOf('现房') != -1">
+              <bit-input class="search-input" v-model="searchData.keyWord" required auto-grow label="关键词" placeholder="请输入全称、证件号码、项目名称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+            </template>
+          </div>
+          <div class="r">
+            <!-- 面对面 -->
+            <template>
+              <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
+            </template>
+            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn3">
+              <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+          </div>
+        </template>
         <template v-else>
           <div class="r">
             <!-- 存量房 -->
@@ -153,10 +176,19 @@
           <template v-slot:header.data-table-select></template>
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">
+            <template v-if="
+               
+                ywdy.hddy.sjywmc.indexOf('现房限制') != -1
+              ">
+              <v-btn class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
+                楼盘表
+                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+              </v-btn>
+            </template>
             <!-- 业务办理 房 -->
             <template v-if="
-                ywdy.hddy.llywmc.indexOf('存量房') != -1 ||
-                ywdy.hddy.llywmc.indexOf('现房') != -1
+                (ywdy.hddy.llywmc.indexOf('存量房') != -1 ||
+                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1
               ">
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
                 申请
@@ -249,6 +281,7 @@
     <!-- 申请按钮 -->
     <div class="create-btn-div" v-if="showSelect">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasq">申请</span>
+      <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
     </div>
     <!-- 单位列表 -->
@@ -835,6 +868,34 @@ export default {
       // 	this.showSelect = true;
       // 	this.selectDivShow = true;
       // 	this.headers = this.headers.filter(val=>{return val.value!='btns'})
+      if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
+        this.headers = [{
+              text: "小区/院号",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "20%",
+              value: "xq",
+            },
+            {
+              text: "坐落",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "30%",
+              value: "zl",
+            },
+            {
+              text: "操作",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "20%",
+              value: "btns",
+            },
+            ];
+        this.showSelect = true;
+      }
       // }
       if (
         this.ywdy.hddy.sjywmc == "期房限制备案新建" &&
@@ -1002,6 +1063,9 @@ export default {
       if (this.versionType.indexOf("延安") != -1 && this.jfjfz) {
         url = "/v1/business/getJfjfzList";
       }
+      if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
+        url = "/businesslpb/getLpbZh1";
+      }
       await this.$http
         .post(
           url, {
@@ -1018,7 +1082,16 @@ export default {
         }
         )
         .then(async (res) => {
-          if (connect == true) {
+          if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
+            this.listData = [
+              ...this.listData,
+              ...res.zh1.filter((val) => {
+                val.uuid = this.$bit.uuid();
+                return val;
+              }),
+            ];
+          }
+          else if (connect == true) {
             this.listData = [
               ...this.listData,
               ...res.filter((val) => {
@@ -2252,6 +2325,59 @@ export default {
               this.grInfo
             );
           }
+          //加入多个房子
+          indexModulesData.yd_f.zhlist = zhlist;
+          //初始化快递信息
+          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+          //生成业务
+          await this.$bit
+            .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
+            .then(async (res) => {
+              await this.$loading.hide();
+              await this.$message.success("业务创建成功!");
+              await this.$bit.router.replace("/detail_staff", {
+                ywbh: res,
+                ywxh: this.ywxh,
+              });
+            });
+        });
+    },
+    async xfxzbasq() {
+      this.$loading.show();
+      let zhlist = this.dealSelectHFn();
+      console.log(zhlist);
+      if (zhlist.length < 1) {
+        this.$loading.hide();
+        this.$message.warning("请先选择不动产!");
+        return false;
+      }
+      let data = {
+        ywxh: this.ywxh,
+        ...zhlist[0].hlist[0],
+        ...{
+          dqdwlb: this.grInfo.dqdwlb,
+          llywmc: this.ywdy.hddy.llywmc,
+          sjywmc: this.ywdy.hddy.sjywmc,
+          ...this.searchData,
+        },
+      };
+      this.$http
+        .post("/businesslpb/getHouseDetail", data, {
+          bitload: false
+        })
+        .then(async (res) => {
+          let indexModulesData = await this.$bit.modulesDataFn(res);
+          indexModulesData.ywxh = this.ywxh;
+          indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
+            zhlist[0].hlist[0].ywxl :
+            "";
+          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            indexModulesData = this.$bit.addJDQLFn(
+              indexModulesData,
+              this.ywdy.hddy,
+              this.grInfo
+            );
+          
           //加入多个房子
           indexModulesData.yd_f.zhlist = zhlist;
           //初始化快递信息

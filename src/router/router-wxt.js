@@ -1004,6 +1004,11 @@ export default [
 		name: 'ownershipSearch',
 		component: () => import('@/pages/ownershipSearch/index')
 	},
+	{
+		path: '/ownershipSearchbj',
+		name: 'ownershipSearchbj',
+		component: () => import('@/pages/ownershipSearch/indexbj')
+	},
 	//2022-8-17 房屋权属查询证明批量申请页面
 	{
 		path: '/ownershipSearchBatch',

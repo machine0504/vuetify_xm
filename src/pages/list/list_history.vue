@@ -448,7 +448,11 @@ export default {
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('户新建') != -1) {
         this.$bit.router.push('/detail_zhxj', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
-        this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })
+		  if(this.versionType.indexOf('宝鸡') != -1){
+			 this.$bit.router.push('/ownershipSearchbj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+		  }else{
+			 this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh }) 
+		  }  
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
