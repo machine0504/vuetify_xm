@@ -35,10 +35,10 @@
               <span class="bit-hidden">{{ initTabFn(`tab_yd_f_${index}`) }}</span>
             </v-tab>
             <v-tab-item :value="`tab_yd_f_${index}`" :key="'index_yd_f' + index">
-              <div v-if="ywdy.hddy.sjywmc=='现房限制新建'">
+              <div v-if="ywdy.hddy.sjywmc=='现房限制新建'||ywdy.hddy.sjywmc=='现房限制注销'">
                  <bit-title >{{ hCountNo >= 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
                    <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
-                    <lpb :multipleChoice="ywdy.hddy.sjywmc=='现房限制新建'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+                    <lpb :multipleChoice="ywdy.hddy.sjywmc=='现房限制新建'||ywdy.hddy.sjywmc=='现房限制注销'" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
                   </v-row> 
               </div>
               <ydF2 v-else-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销')||xzhlist.length<1" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
@@ -864,7 +864,9 @@ export default {
         }
         this.isFQR = this.$bit.isFQRFn(res, this.ywdy.hddy);
         //这里请求一下楼盘表的数据
-        if ((this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销'))||this.ywdy.hddy.sjywmc == '现房限制新建') {
+        if ((this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc=='期房限制备案注销'))||
+             this.ywdy.hddy.sjywmc == '现房限制新建'||
+             this.ywdy.hddy.sjywmc == '现房限制注销') {
           let searcharr = []
           this.xzhlist = []
           this.modulesData.yd_f.zhlist.forEach(zh => {
@@ -1849,7 +1851,10 @@ export default {
           this.qlchange('save')
           this.isLoad = false
           reslove()
-        } else if(this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案注销')){
+        } else if(
+          (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案注销'))||
+           this.ywdy.hddy.sjywmc == '现房限制注销'
+          ){
           this.isLoad = true
           let zlist = []
           this.xzhlist.forEach(item => {
