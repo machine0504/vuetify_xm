@@ -120,6 +120,7 @@ export default {
                navigator.device.capture.captureVideo(onSuccess, onError, {limit: 1,duration: 15,quality: 1});
                //录制成功
                async function onSuccess(mediaFiles) {
+                try{
                   var i, path, len;
                   //遍历获取录制的文件(iOS只支持一次录制一个视频或音频)
                   for (i = 0, len = mediaFiles.length; i < len; i += 1) {
@@ -127,7 +128,7 @@ export default {
                     if(isIOS){
                         path='file:///'+'var'+path.split('/var')[1]
                     }
-                    that.$loading.show()
+                    await that.$loading.show()
                     await window.resolveLocalFileSystemURI(path,
                         function (fileEntry) {
                             fileEntry.file(
@@ -159,6 +160,8 @@ export default {
                                 function (evt) { 
                                     //failed to get file
                                     that.$loading.hide()
+                                    alert(evt)
+                                    alert(JSON.stringify(evt))
                                     that.$confirm(`读取视频文件错误`,[{
                                         text:'知道了'
                                     }])
@@ -176,10 +179,16 @@ export default {
                         }
                     );
                   }
+                }
+                catch(err){
+                    that.$confirm(JSON.stringify(err),[{
+                        text:'知道了'
+                    }])
+                }
                }
                 //录制失败
-                function onError(error) {
-                    that.$confirm(`操作失败,错误码:${error.code}`,[{
+               async function onError(error) {
+                    await that.$confirm(`操作失败,错误码:${error.code}`,[{
                         text:'知道了'
                     }])
                 }
