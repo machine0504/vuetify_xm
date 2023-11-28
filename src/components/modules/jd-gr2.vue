@@ -715,7 +715,7 @@ export default {
             })
           }
         } else {
-          if(this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+          if(this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc == '现房限制新建'){
             this.data.jd_gr.unshift({
               qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
               grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
