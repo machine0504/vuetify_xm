@@ -381,10 +381,6 @@ export default {
 				 this.tab = 'tab_hd_1'
 				 return
 		}
-		if (!this.$refs.uploads.validate()) {
-		  this.tab = 'tab_zjlb_0'
-		  return
-		}
 		this.$confirm("提交后不可修改，是否继续?", [{
 		  text: "取消",
 		  onPress: () => {
