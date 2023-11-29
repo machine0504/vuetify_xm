@@ -786,11 +786,30 @@ export default {
     exportExclefILE(wjx) {
       this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {
         if (res.excelDate != null && res.excelDate != undefined) {
-          this.saveData(res.excelDate, res.fileName);
+          this.saveDataFile(res.excelDate, res.fileName);
         } else {
           this.$message.error("导出文件失败");
         }
       });
+    },
+    saveDataFile(data, filename) {
+      let byteString = atob(data); //base64 解码
+      let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
+      let intArray = new Uint8Array(arrayBuffer); //创建视图
+      for (let i = 0; i < byteString.length; i++) {
+        intArray[i] = byteString.charCodeAt(i);
+      }
+      let blob = new Blob([intArray], {
+        type: "application/vnd.ms-excel;charset=utf-8;",
+      });
+      let objectUrl = URL.createObjectURL(blob);
+      let aLink = document.createElement("a"); //新添加的  尝试
+      let evt = document.createEvent("HTMLEvents");
+      evt.initEvent("click", true, true);
+      aLink.download = filename; //新添加的  尝试
+      aLink.href = objectUrl;
+      aLink.click();
+      document.body.removeChild(aLink);
     },
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
