@@ -1307,7 +1307,7 @@ export default {
       this.$forceUpdate();
     },
     gyqkfn() {
-      if (this.versionType.indexOf('延安') >= 0) {
+      if (this.versionType.indexOf('延安') >= 0||this.versionType.indexOf('北海') >= 0) {
         if (this.jd_length > 1) {
           this.gyqk = this.tempSelectList.gyqk.filter(item => {
             return item.dickey == '按份共有' || item.dickey == '共同共有'
@@ -1329,7 +1329,7 @@ export default {
     },
 
     changeDelete() {
-      if (this.versionType.indexOf('延安') >= 0) {
+      if (this.versionType.indexOf('延安') >= 0||this.versionType.indexOf('北海') >= 0) {
         let gr = this.data.jd_gr.filter(gr => {
           return gr.qllb == '所有权'
         })
