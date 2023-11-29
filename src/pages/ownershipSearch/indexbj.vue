@@ -421,7 +421,7 @@ export default {
 			  zjr: []
 			}).then(async res => {
 			  this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
-				 this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+				 this.$api.submitData({ hdxh: 83005, ywbh: this.ywbh, yijian: "同意" }).then(res => {
 				  this.$message.success('提交成功')
 				  this.$loading.hide()
 				  this.$router.push('/list_history')
