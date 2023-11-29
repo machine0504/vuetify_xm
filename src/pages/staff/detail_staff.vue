@@ -42,6 +42,7 @@
                   </v-row> 
               </div>
               <ydF2 v-else-if="versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销')||xzhlist.length<1" :ref="`tab_yd_f_${index}`" :title="sort.showName" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></ydF2>
+             
               <div v-else>
                 <bit-title >{{ hCountNo >= 1 ? `(总套数:${hCountNo})` : '' }}  </bit-title>
                 <v-row class="pa-0 ma-0" v-for="(item, i) in xzhlist" :key="i + 'loupan'">
@@ -455,6 +456,9 @@ export default {
             return item.wjmc == '来文材料'
           })
         }
+      }
+      if(this.ywdy.hddy.sjywmc == '现房限制新建'||this.ywdy.hddy.sjywmc == '现房限制注销'){
+        return false
       }
       this.ywxlChangeFn(nVal);
     },
@@ -1814,7 +1818,7 @@ export default {
       this.init()
     },
     hinfochange() {
-      //||this.ywdy.hddy.sjywmc=='期房限制备案注销'
+
       return new Promise((reslove) => {
         if ((this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc == '期房限制备案新建'))||this.ywdy.hddy.sjywmc == '现房限制新建') {
           let index = 0
