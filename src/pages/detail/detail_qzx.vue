@@ -713,6 +713,11 @@ export default {
           this.qfDialog.show = false;
         },
         ok: () => {
+          this.qfDialog.item.isMatched = '是'
+          if(this.selected.length == 0){
+            this.qfDialog.item.isMatched = '否'
+          }
+         
           this.qfDialog.item.qf = this.selected;
           this.qfDialog.show = false;
         }
