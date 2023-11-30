@@ -32,7 +32,7 @@
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" noDefault required auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'syq', ql)" :items="syqrOpts" itemValue="zjhm" itemText="grqch" :rules="formRules.NOEmpty"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <div class="select-container" v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc == '期房买卖'" >
+                    <div class="select-container" v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc == '期房买卖'||ywdy.hddy.sjywmc == '现房买卖')" >
                       <v-select 
                         class="bit-select-com bit-required "
                         :menu-props="{contentClass:'bit-multiple-select-com-menu',offsetY:true}"
@@ -930,7 +930,7 @@ export default {
     },
     changegyqk(index){
       console.log(this.data.jd_ql.syq)
-      if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc == '期房买卖'){
+      if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '现房买卖')){
         let gyqk = []
         this.data.jd_ql.syq.forEach(item=>{
           if(gyqk.indexOf(item.gyqk)<0&&item.gyqk!=undefined&&item.gyqk!=null){

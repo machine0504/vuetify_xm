@@ -329,6 +329,10 @@ export default [
 		path: '/clf_cz',
 		name: 'clf_cz',
 		component: ( ) => import( '@/pages/cq_clf/list_clf_cz.vue' ),
+	},{
+		path: '/test_zjjg',
+		name: 'test_zjjg',
+		component: ( ) => import( '@/pages/cq_clf/test.vue' ),
 	},
 	{
 		path: '/fwcz_clf_cz',
