@@ -639,7 +639,7 @@ export default {
           url = '/spxf/business/house/info';
           dqdwlb = this.grInfo.dqdwlb;
         }
-        let data = { ...this.searchData, ywxh: this.ywxh, ...h, ...postObjData, ...{ dqdwlb: dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc } };
+        let data = { ...this.searchData, ywxh: this.ywxh, ...h, ...postObjData,jzhwzht:3, ...{ dqdwlb: dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc } };
         postArr.push(this.$http.post(url, data, { bitload: false }));
       })
       return postArr;
