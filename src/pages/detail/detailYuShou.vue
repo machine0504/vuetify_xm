@@ -1810,6 +1810,9 @@ export default {
 				  if(this.ywData.jd_f.xmztz==null){ 
 				  	  this.jsxmData.xmztz = item.xmztz;
 				  }
+				  if(this.ywData.jd_f.ydmj==null){
+				  	  this.ywData.jd_f.ydmj = item.zdmj;
+				  }
 				  //this.ywData.jd_f.jzmj = item.jzmj;
 				  this.jsxmData.rjl = item.rjl;
 				  this.jsxmData.jsydghxkzh = item.jsydghxkzh;

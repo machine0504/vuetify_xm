@@ -65,7 +65,7 @@
                           <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
                         </v-col>
 						<!-- 20220916曾彦宁20220908 -->
-						<v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].jyywzmzshm !='' " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<v-col v-if="versionType.indexOf('北海')>=0 && ywdy.hddy.hdwzh == '尾活动' " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 						  <bit-input disabled auto-grow label="现售许可证号" v-model="ywData.jd_ql.syq[0].jyywzmzshm"></bit-input>
 						</v-col>
 						<v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].qlqsrq" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1716,6 +1716,9 @@ export default {
 				  }
 				  if(this.ywData.jd_f.xmztz==null){
 				  	  this.jsxmData.xmztz = item.xmztz;
+				  }
+				  if(this.ywData.jd_f.ydmj==null){
+				  	  this.ywData.jd_f.ydmj = item.zdmj;
 				  }
 				  //this.ywData.jd_f.jzmj = item.jzmj;
 				  this.jsxmData.rjl = item.rjl;
