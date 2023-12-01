@@ -383,8 +383,8 @@ export default [
 	},
 	{
 		path: '/list_staff',
-		name: 'list_staff',
-		component: () => import('@/pages/staff/list_staff'),
+		name: 'staff_list',
+		component: () => import('@/pages/staff/staff_list'),
 		meta: {
 			auth: true
 		}
