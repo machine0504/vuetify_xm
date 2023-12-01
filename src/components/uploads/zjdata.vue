@@ -644,7 +644,7 @@ export default {
   },
   async created() {
     //铜陵多合一查询条目
-    if (this.versionType.indexOf('铜陵') >= 0 && this.$bit.deviceType == 'PC') {
+    if ((this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('延安') >= 0) && this.$bit.deviceType == 'PC') {
       this.getDHYitems()
     }
     //铜陵添加监听事件
