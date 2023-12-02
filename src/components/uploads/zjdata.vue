@@ -175,7 +175,7 @@
               <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
                 <span style="font-size: 16px">拉取资料</span>
               </v-btn>
-              <v-btn class="add-btn" depressed text color="primary" @click="openDHYDialog(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1&&$bit.deviceType == 'PC'">
+              <v-btn class="add-btn" depressed text color="primary" @click="openDHYDialog(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&(versionType.indexOf('铜陵') !== -1||versionType.indexOf('延安') !== -1)&&$bit.deviceType == 'PC'">
                 <span style="font-size: 16px">多合一查询</span>
               </v-btn>
             </div>
