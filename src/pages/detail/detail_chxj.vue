@@ -177,6 +177,7 @@ export default {
         }
     },
     mounted(){
+        this.$loading.hide()
         if(this.grInfo.dwinfo.dwlb!='住建/房管'){
              this.zh.kfqy = this.grInfo.dwinfo.dwxh
         }
