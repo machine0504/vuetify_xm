@@ -163,6 +163,8 @@ const showZJJG = (hddy,modulesData)=>{
 	let versionType = window.baseConfig.versionType;
 	if((versionType.indexOf('铜陵')!=-1&&window.baseConfig.lb.indexOf('测试')==-1)){
 		return false;
+	}else if(versionType.indexOf('延安')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
+		return false;
 	}else{
 		if(containVersionTypeFn(ZJJG_LIST,ZJJG_LIST_NO)){
 			if(hddy.sjywmc=='存量房买卖合同注销'){
