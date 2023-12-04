@@ -177,11 +177,16 @@ export default {
           title:'友情提醒,您可点击个人办件进度查询随时查看申请业务进度和退件原因,如遇退件,可根据退件原因补充完善材料,并重新提交即可继续办理'
         }
       ],
-      textArray:[]
+      textArray:[],
+
+      requestInfo:true
     }
   },
-
+  destroyed(){
+    this.requestInfo = false
+  },
   async created() {
+    
     // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
     //   console.log(512,res)
     // })
@@ -192,7 +197,7 @@ export default {
     // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
     // console.log(str)
    
-   
+    this.requestInfo = true
     //重新加载以后清除掉  vuex中不需要加载的参数
     await this.$store.commit("appBar/clearNokeepdata", 'home')
     if (document.body.clientWidth <= 320) {
@@ -425,6 +430,9 @@ export default {
       }}
     },
     getInfoFn(hdxh,index){
+      if(!this.requestInfo){
+        return false
+      }
       let hdxginfo = hdxh
       let indexinfo = index + 5
       let request = [
