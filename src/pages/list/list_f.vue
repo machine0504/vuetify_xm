@@ -544,7 +544,7 @@ export default {
 				}else{
 					url = '/businesslpb/getHouseDetail';
 				}
-				let data = {...this.searchData,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let data = {...this.searchData, jzhwzht:2,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
 				postArr.push(this.$http.post(url,data,{bitload:false}));	
 			})
 			return postArr;
