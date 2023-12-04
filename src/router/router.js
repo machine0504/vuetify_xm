@@ -326,9 +326,10 @@ router.beforeEach(async (to, from, next) => {
 		console.log(e)
 		quanxian = true
 	}
+	Vue.prototype.$loading.hide()
 	if (quanxian && quanxian.data == false) {
 		Vue.prototype.$message.error('您无相关权限')
-		Vue.prototype.$loading.hide()
+		
 	} else if (to.path.indexOf('/list_staff_f') != -1) {
 		next(to.fullPath.replace('list_staff_f', 'list_f'));
 	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && (window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
