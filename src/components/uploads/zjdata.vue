@@ -1365,7 +1365,8 @@ export default {
         useMobileTerminal: "false",
         CertificateType: this.zjName(this.currentItem.wjmc),
         userName: this.staffUserList[this.staffUserIndex].grqch,
-        userNumber: this.staffUserList[this.staffUserIndex].zjhm
+        userNumber: this.staffUserList[this.staffUserIndex].zjhm,
+        wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
         this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
         this.WSTToken = res.token
@@ -1382,7 +1383,8 @@ export default {
         useMobileTerminal: "false",
         CertificateType: this.TLDzzzlistSelectArr[0],
         userName: this.staffUserList[this.staffUserIndex].grqch,
-        userNumber: this.staffUserList[this.staffUserIndex].zjhm
+        userNumber: this.staffUserList[this.staffUserIndex].zjhm,
+        wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
         this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
         this.WSTToken = res.token
@@ -1394,7 +1396,8 @@ export default {
         useMobileTerminal: "false",
         CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr[0] : this.zjName(this.currentItem.wjmc),
         userName: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].grqch : this.grInfo.grqch,
-        userNumber: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].zjhm : this.grInfo.zjhm
+        userNumber: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].zjhm : this.grInfo.zjhm,
+        wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
         this.WSTQRCode = "data:image/jpeg;base64," + res.qrCode
         this.WSTToken = res.token
@@ -1405,7 +1408,8 @@ export default {
       this.$http.post(this.isMultipleModel ? '/adiAllPost/dsj-dzzz-zzxzList' : '/adiAllPost/dsj-dzzz-zzxz', {
         CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr.join(',') : this.zjName(this.currentItem.wjmc),
         authToken: this.WSTToken,
-        ywbh: this.ywbh
+        ywbh: this.ywbh,
+        wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
         if (this.isMultipleModel) {
           if (res.dataList) {
@@ -1637,6 +1641,7 @@ export default {
         CertificateType: this.TLDzzzlistSelectArr.join(','),
         authToken: token,
         ywbh: this.ywbh,
+        wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
         if (res.dataList) {
           res.dataList.forEach(getedFile => {

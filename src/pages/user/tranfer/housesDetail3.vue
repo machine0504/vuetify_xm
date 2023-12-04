@@ -516,7 +516,8 @@ export default {
 					zjhm: this.grInfo.zjhm,
 					bdcdyh: hdjdydm,
           bdcqzh: bdcqzh,
-					useMobileTerminal:"false"
+					useMobileTerminal:"false",
+          wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
 				}).then(res => {
           this.wstcode='data:image/jpeg;base64,'+res.qrCode
           this.wstfvToken=res.fvtoken

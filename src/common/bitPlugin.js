@@ -403,7 +403,8 @@ const pluginsFn = (versionType) => {
 					Vue.prototype.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
 						userNumber: grInfo.zjhm,
 						userName: grInfo.grqch,
-						CertificateType: CertificateType
+						CertificateType: CertificateType,
+						wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
 					}).then(res => {
 						if (window.hydra) {
 							window.hydra.customPlugin({
@@ -437,6 +438,7 @@ const pluginsFn = (versionType) => {
 						zjhm: grInfo.zjhm,
 						bdcdyh: hdjdydm,
 						bdcqzh: bdcqzh,
+						wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
 					}).then(res => {
 						if (window.hydra) {
 							window.hydra.customPlugin({
