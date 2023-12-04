@@ -12,8 +12,28 @@
     <!-- 查询 -->
     <template>
       <div class="search-div" ref="searchDiv">
+				<template v-if="ywxh&&ywxh=='18326'">
+					<div class="r">
+					  <!-- 面对面 -->
+					  <template>
+					    <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="单位全称" placeholder="请输入单位全称"></bit-input>
+					    <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+					  </template>
+					</div>
+					<div class="r">
+					  <!-- 面对面 -->
+					  <template>
+					    <bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+					    <bit-input class="search-input" v-model="searchData.xmzl" auto-grow label="项目坐落" placeholder="项目坐落"></bit-input>
+					  </template>
+					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn5">
+					    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+					    搜索
+					  </v-btn>
+					</div>
+				</template>
         <!-- 20230802 铜陵 面对面修改查询条件 全称 证件号码 合同号 -->
-        <template v-if="
+        <template v-else-if="
             versionType.indexOf('铜陵') != -1 &&
             ywdy.hddy.llywmc === '商品期房转移：网签资管备案|收款|预告登记新建'
           ">
@@ -279,7 +299,7 @@
       </div>
     </template>
     <!-- 申请按钮 -->
-    <div class="create-btn-div" v-if="showSelect">
+    <div class="create-btn-div" v-if="showSelect&&ywxh!='18326'">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasq">申请</span>
       <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
@@ -492,7 +512,65 @@ export default {
         },
         ];
       } else if (val) {
-        if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
+				if(this.ywxh=='18326'){
+					this.headers = [{
+					  text: "权利人",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "grqch",
+					},
+					{
+					  text: "坐落",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "zl",
+					},
+					{
+					  text: "是否已查封",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "sfcf",
+					},
+					{
+					  text: "是否已抵押",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "sfdy",
+					},
+					{
+					  text: "是否已落宗",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "hdjdydm",
+					},
+					{
+					  text: "规划用途",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "ghyt",
+					},
+					{
+					  text: "备注",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "bz",
+					},
+					{
+					  text: "是否抵押",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "sfcjdyyw",
+					},
+					];
+				}else if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
           if (
             this.ywdy.hddy.llywmc.indexOf("存量房") != -1 ||
             this.ywdy.hddy.llywmc.indexOf("现房") != -1
@@ -1340,7 +1418,7 @@ export default {
       }
       await this.getDwListByESFn(this.searchData.keyWord);
     },
-    //搜索3
+    //搜索4
     async searchFn4() {
       this.$setSearch("list_staff", this.searchData);
       if (!this.searchData.grqch || !this.searchData.zjhm) {
@@ -1353,6 +1431,16 @@ export default {
       }
       await this.searchFn(this.searchData);
     },
+		//搜索5
+		async searchFn5() {
+		  this.$setSearch("list_staff", this.searchData);
+		  if (!this.searchData.grqch || !this.searchData.zjhm) {
+		    await this.$message.warning("请输入要查询的单位全称和证件号码!");
+		    return false;
+		  }
+			await this.$loading.show();
+		  await this.getListDataCLFFn(this.searchData);
+		},
     //申请业务
     async goApplyFn(item) {
       console.log(item)
