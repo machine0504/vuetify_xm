@@ -2296,6 +2296,7 @@ export default {
           sjywmc: this.ywdy.hddy.sjywmc,
           ...this.searchData,
         },
+        jzhwzt:2
       };
       this.$http
         .post("/businesslpb/getHouseDetail", data, {
@@ -2360,6 +2361,7 @@ export default {
           sjywmc: this.ywdy.hddy.sjywmc,
           ...this.searchData,
         },
+        jzhwzt:3
       };
       this.$http
         .post("/businesslpb/getHouseDetail", data, {
