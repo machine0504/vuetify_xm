@@ -882,7 +882,11 @@ export default {
               ywxh: this.ywxh,
               grqch: this.modulesData.yd_gr[0].grqch,
               zhdjdydm: zh.xqyh + zh.lh,
-              zjhm:this.modulesData.yd_gr[0].zjhm
+              zjhm:this.modulesData.yd_gr[0].zjhm,
+              jzhwzht:2
+            }
+            if( this.ywdy.hddy.sjywmc.indexOf('现房')>=0){
+              obh.jzhwzht = 3
             }
             let obj = { zl: zh.zl }
             this.xzhlist.push(obj)
