@@ -4,6 +4,7 @@
 			<div class="search-div">
 				<div class="r">
 					<bit-input class="search-input" label="请输入关键字" v-model="query" auto-grow></bit-input>
+					<bit-input class="search-input" label="" v-model="query" auto-grow></bit-input>
 					<v-btn @click="searchDataFn" class="mb-1 ml-2 mt-1" color="primary">
 						<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 						搜索
