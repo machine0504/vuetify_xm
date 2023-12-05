@@ -1114,7 +1114,12 @@ export default {
             fileName: fileFirstName,
             suffix: fileType
           }).then(async res => {
-            await that.analysisQzxExcelData(res.wjxh);
+            await that.analysisQzxExcelData(res.wjxh,()=>{
+              that.$loading.show();
+              that.saveFn(that.ywData,  res => {
+                location.reload()
+              });
+            });
           });
         };
       } else {
@@ -1122,7 +1127,7 @@ export default {
       }
     },
     //匹配
-    async analysisQzxExcelData(wjxh) {
+    async analysisQzxExcelData(wjxh,callback) {
       await this.$message.success('上传成功!正在匹配...请等待!');
       await this.$http.post('/v2/business/analysisQzxExcelData', { wjxh, ywbh: this.ywbh }).then(async res => {
         this.ywData = res;
@@ -1247,6 +1252,9 @@ export default {
         }
         await this.$message.success('匹配完成,请仔细核对数据!');
         await this.$loading.hide();
+        if(callback){
+          callback()
+        }
       }).catch(async err => {
         await this.$loading.hide();
       })
