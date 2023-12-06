@@ -18,12 +18,15 @@
         </v-row>
         <v-row >
         <v-col cols="12">
-          <div id="spfpzysthbchart" class="mychart"></div>
+          <div id="tjje" class="mychart"></div>
         </v-col>
+       
         <v-col cols="12">
           <div id="tstj" class="mychart"></div>
         </v-col>
-     
+        <v-col cols="12">
+          <div id="tjmj" class="mychart"></div>
+        </v-col>
       </v-row>
    
     </v-container>
@@ -102,15 +105,18 @@
         }
         this.$http.post('/bms/bigData/queryFyfbYwCountByType',{beginTime:this.startTime,endTime:this.endTime,type:this.classification}).then(res=>{
            
-            const myChart =  echarts.init(document.getElementById('spfpzysthbchart'))
+            const tjje =  echarts.init(document.getElementById('tjje'))
             const tstj =  echarts.init(document.getElementById('tstj'))
-            let text1 = '存量房交易情况按时间统计'
+            const tjmj =  echarts.init(document.getElementById('tjmj'))
+            let text1 = '存量房交易金额按时间统计'
             let text2 = '存量房交易套数按时间统计'
+            let text3 = '存量房交易面积按时间统计'
             if(this.classification == 'yt'){
-                text1 = '存量房交易情况按用途统计'
+                text1 = '存量房交易金额按用途统计'
                 text2 = '存量房交易套数按用途统计'
+                text3 = '存量房交易面积按用途统计'
             }
-            const option = {
+            const optionje = {
                 title: {
                     text:text1
                 },
@@ -118,7 +124,7 @@
                     trigger: 'axis'
                 },
                 legend: {
-                    data: ['总金额(万元)', '总面积(㎡)']
+                    data: ['总金额(万元)']
                 },
                 xAxis: {
                     type: 'category',
@@ -133,6 +139,26 @@
                         type: 'line',
                         name: '总金额(万元)',
                     },
+                ]
+            };
+            const optionmj = {
+                title: {
+                    text:text3
+                },
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['总面积(㎡)']
+                },
+                xAxis: {
+                    type: 'category',
+                    data:this.classification == 'yt'? res.listData.map(item => item.yt): res.listData.map(item => item.wcsj)
+                },
+                yAxis: {
+                    type: 'value'
+                },
+                series: [
                     {
                         data: res.listData.map(item => item.zmj),
                         type: 'bar',
@@ -165,7 +191,8 @@
                     },
                 ]
             };
-            myChart.setOption(option);
+            tjje.setOption(optionje);
+            tjmj.setOption(optionmj);
             tstj.setOption(optiontj);
         })
       },
