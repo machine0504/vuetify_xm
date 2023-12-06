@@ -17,12 +17,13 @@
             </v-col>
         </v-row>
         <v-row >
-        <v-col cols="12">
-          <div id="tjje" class="mychart"></div>
-        </v-col>
+        
        
         <v-col cols="12">
           <div id="tstj" class="mychart"></div>
+        </v-col>
+        <v-col cols="12">
+          <div id="tjje" class="mychart"></div>
         </v-col>
         <v-col cols="12">
           <div id="tjmj" class="mychart"></div>
@@ -138,6 +139,7 @@
                         data: res.listData.map(item => item.zjg/10000),
                         type: 'line',
                         name: '总金额(万元)',
+                        color: 'rgb(63,218,213)',
                     },
                 ]
             };
@@ -163,6 +165,7 @@
                         data: res.listData.map(item => item.zmj),
                         type: 'bar',
                         name: '总面积(㎡)',
+                        color: 'rgb(25,118,210)',
                     }
                 ]
             };
@@ -188,6 +191,7 @@
                         data: res.listData.map(item => item.ts),
                         type: 'bar',
                         name: '总套数',
+                        color: 'rgb(25,118,210)'
                     },
                 ]
             };
