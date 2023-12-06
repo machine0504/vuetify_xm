@@ -209,7 +209,7 @@
                 }
                 if(this.zt==1||this.zt==2){
                     this.getDwListByESFn(()=>{
-                        this.$http.post('/adiAllPost/fyxxfb-get',{ grqch:this.grqch,xmmc:this.xmmc,cxsj:'zh'}).then(res=>{
+                        this.$http.post('/adiAllPost/fyxxfb-get',{ ...this.pageInfo,grqch:this.grqch,xmmc:this.xmmc,cxsj:'zh'}).then(res=>{
                             this.listData = res.rows
                         })
                     })
