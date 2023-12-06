@@ -5764,6 +5764,7 @@ const  gyfejy = (data)=>{
 		if(data.jd_ql.syq.length>1&&data.jd_ql.syq[0].gyqk=='单独所有'){
             Vue.prototype.$loading.hide()
 			Vue.prototype.$message.error('共有情况异常无法提交审核!')
+			return false
 		}
 		if(data.jd_ql.syq[0].gyqk!='按份共有'){
 			ressolve()
@@ -5776,6 +5777,7 @@ const  gyfejy = (data)=>{
 		if(Number(gyfe)!=100){
 			Vue.prototype.$loading.hide()
 			Vue.prototype.$message.error('买方共有份额之和不等于100')
+			return false
 		}else{ressolve()}
 	
 	})

@@ -24,6 +24,8 @@
             v-tablePullLoading:[listLoad]="pullLoadingFn"
             disable-filtering
             disable-sort
+            item-key="uuid"
+            :expanded.sync="expanded"
             >
             <template v-slot:item.cjsj="{ item }">
                 <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
@@ -40,15 +42,20 @@
                         <v-btn @click="goDetail(item)" class="ml-1 l0" color="primary">详情</v-btn>
                     </div>
                     <div  v-if='zt==1'>
-                        <v-btn  class="ml-1 l0" color="warning">楼盘表</v-btn>
+                        <v-btn  class="ml-1 l0" color="warning" @click="switchExpandFn(item)">楼盘表</v-btn>
                        
                     </div>
                     <div  v-if='zt==2'>
-                        <v-btn  class="ml-1 l0" color="warning">楼盘表</v-btn>
+                        <v-btn  class="ml-1 l0" color="warning" @click="switchExpandFn(item)">楼盘表</v-btn>
                     </div>
                 </div>
                
             </template>
+            <template v-slot:expanded-item="{ headers, item }">
+            <td :colspan="headers.length" class="py-3 px-3 pt-2">
+              <lpb  :zl="item.zl" :data="item.lpb" :height="+resultRefH - 150" ref="lpb"></lpb>
+            </td>
+          </template>
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
                 <bit-empty tip=""></bit-empty>
@@ -80,10 +87,12 @@
 
 <script>
 	
-	
+	import lpb from "@/components/modules/lpb.vue";
 	export default {
         name:'list_clf_zjjg',
-		
+		components: {
+            lpb
+        },
 		data(){
             return {
 			versionType:window.baseConfig.versionType,
@@ -120,7 +129,7 @@
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             pageInfo:{
                 currPageNo : 1,
-				pageSize : 20,
+				pageSize : 30,
             },
 
            
@@ -141,6 +150,7 @@
             keyword:'',
             grqch:'',
             xmmc:'',
+            expanded: [],
             }
 		},
         watch: {
@@ -174,9 +184,11 @@
                     ]
                 }else if(this.zt==1||this.zt==2){
                     this.headers=[
-                    { text: '业务编号', align: 'center', value: 'ywbh' },
-                    { text: '项目名称', align: 'center', value: 'cjjg' },
-                    { text: '幢坐落', align: 'center', value: 'cjjg' },
+                   
+                    { text: '项目名称', align: 'center', value: 'JYZQC' },
+                    { text: '房屋状态', align: 'center', value: 'FWZT' },
+                    { text: '幢号', align: 'center', value: 'LH' },
+                    { text: '开发企业名称', align: 'center', value: 'JYZQC' },
                     { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
                     ]
                 }
@@ -184,14 +196,18 @@
                 this.listData = []
                 this.pageInfo = {
                     currPageNo : 1,
-                    pageSize : 20,
+                    pageSize : 30,
                 }
                 if(this.zt==0){
                     this.$http.post('/bms/search/pageQueryCQFyfbAllList',{... this.pageInfo}).then(res=>{
                         this.listData = res.rows
                     })
                 }else {
-                    this.listData= []
+                    this.getDwListByESFn(()=>{
+                        this.$http.post('/adiAllPost/fyxxfb-get',{ ...this.pageInfo,grqch:this.grqch,xmmc:this.xmmc,cxsj:'zh'}).then(res=>{
+                            this.listData = [...this.listData,... res.LPBJCSJ.filter((val) => {val.uuid = this.$bit.uuid();return val;}),];
+                        })
+                    })
                 }
             },
             //搜索时点击的方法
@@ -199,7 +215,7 @@
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
-				    pageSize : 20,
+				    pageSize : 30,
                 }
                 this.listData = []
                 if(this.zt==0){
@@ -210,7 +226,7 @@
                 if(this.zt==1||this.zt==2){
                     this.getDwListByESFn(()=>{
                         this.$http.post('/adiAllPost/fyxxfb-get',{ ...this.pageInfo,grqch:this.grqch,xmmc:this.xmmc,cxsj:'zh'}).then(res=>{
-                            this.listData = res.rows
+                            this.listData = [...this.listData,... res.LPBJCSJ.filter((val) => {val.uuid = this.$bit.uuid();return val;}),];
                         })
                     })
                 }
@@ -221,22 +237,33 @@
                     this.$message.error('已无更多数据');
                     return false;
                 }
-                if (!this.listLoad) {
-                    this.listLoad = true;
-                    this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1;
-                    this.$http.post('/bms/search/pageQueryCQFyfbAllList', { ...this.pageInfo }).then(res => {
-                        this.$loading.hide();
-                        this.listLoad = false;
+                if(this.zt == 0){
+                    if (!this.listLoad) {
+                        this.listLoad = true;
+                        this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1;
+                        this.$http.post('/bms/search/pageQueryCQFyfbAllList', { ...this.pageInfo }).then(res => {
+                            this.$loading.hide();
+                            this.listLoad = false;
 
-                        if (res.rows.length < 20) {
-                            this.showLIstMore = true;
-                        }
-                        if (this.pageInfo.currPageNo == 1) {
-                            this.yewuItems = res.rows;
-                        } else {
-                            this.yewuItems = [...this.yewuItems, ...res];
-                        }
-                    });
+                            if (res.rows.length < 20) {
+                                this.showLIstMore = true;
+                            }
+                            if (this.pageInfo.currPageNo == 1) {
+                                this.yewuItems = res.rows;
+                            } else {
+                                this.yewuItems = [...this.yewuItems, ...res];
+                            }
+                        });
+                    }
+                }else{
+                    if (!this.listLoad){
+                        this.listLoad = true;
+                        this.pageInfo.currPageNo = this.pageInfo.currPageNo + 1;
+                        this.$http.post('/adiAllPost/fyxxfb-get',{ ...this.pageInfo,grqch:this.grqch,xmmc:this.xmmc,cxsj:'zh'}).then(res=>{
+                            this.listLoad = false;
+                            this.listData = [...this.listData,... res.LPBJCSJ.filter((val) => {val.uuid = this.$bit.uuid();return val;}),];
+                        })
+                    }
                 }
 		    },
 		
@@ -273,6 +300,36 @@
                         callback()
                     }
                 });
+            },
+            switchExpandFn(item){
+                if(this.expanded.lenght>0&&item.uuid == this.expanded[0].uuid){
+                    this.expanded = [] 
+                    return false
+                }
+                this.expanded = []
+                if (item.lpb){
+                    this.expanded.push(item)
+                }else{
+                    let zhdjdym = item.XQ+item.LH
+                    this.$http.post("/adiAllPost/fyxxfb-get",{grqch:item.JYZQC,fbm:-10000,zhdjdydm:zhdjdym,zjhm:item.JYZZJHM,cxsj:'',jzhwzht:item.FWZT}).then(res=>{
+                        res.LPBJCSJ.forEach(item=>{
+                            item.qsc = item.myc
+                        })
+                        if (res.LPBJCSJ&&res.LPBJCSJ.length>0) {
+                            item.lpb = this.$bit.housesGroupFn(
+                                res.LPBJCSJ, {},
+                                this.resultRefW - 24
+                            );
+                            this.expanded.push(item)
+                            this.$loading.hide();
+                        } else {
+                            this.$loading.hide();
+                            this.$confirm("未查询到该幢下户信息!", [{
+                                text: "知道了"
+                            },]);
+                        }
+                    })
+                }
             },
             //取消收藏
             async deletePersonCollectFn(item){
