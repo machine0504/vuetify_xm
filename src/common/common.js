@@ -819,7 +819,12 @@ const returnCanSelectFn = (h,hddy)=>{
 		h = {}
 	};
 	if(hddy&&hddy.hdbgdnr&&hddy.hdbgdnr.indexOf('转移')!=-1){
+		
 		if (hddy.hdczqllb == '所有权' || hddy.hdczqllb == '抵押权' || hddy.hdczqllb == '用益权') {
+			//20231207 邢台闫老师要求添加不限制在建工程抵押发起
+			if(dqCity.indexOf('邢台')>=0&&hddy.sjywmc == '在建工程抵押'&&h.xzq === 'true'){
+				return true;
+			}
 			if (hddy.hdczqllb == '抵押权'&&h.syq === 'true') {
 				return true;
 			}
