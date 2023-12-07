@@ -331,7 +331,8 @@ export default {
             grqch: this.data.yd_gr[0].grqch,
             zhdjdydm: zh.xqyh + zh.lh,
             zjhm: this.data.yd_gr[0].zjhm,
-            jzhwzht:zh.jzhwzht
+            jzhwzht:zh.jzhwzht,
+            dqdwlb:'开发企业'
           }
           let obj = { zl: zh.zl }
           this.xzhlist.push(obj)
