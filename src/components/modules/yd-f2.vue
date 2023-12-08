@@ -118,7 +118,7 @@
     </v-form>
     <div v-if="houseDrawer" class="showHouse">
       <div v-for="zh in xzhlist" :key="zh.lh">
-        <lpb :multipleChoice="true" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(zh.hlist)"
+        <lpb :multipleChoice="true" :jzhwzht="zh.jzhwzht" :hddy="ywdy.hddy" @changehouse="changehouse" :data="$bit.housesGroupFn(zh.hlist)"
           :zl="zh.zl" ref="lpb"></lpb>
       </div>
       <div class="house-button">
@@ -330,7 +330,9 @@ export default {
             ywxh: this.data.ywxh,
             grqch: this.data.yd_gr[0].grqch,
             zhdjdydm: zh.xqyh + zh.lh,
-            zjhm: this.data.yd_gr[0].zjhm
+            zjhm: this.data.yd_gr[0].zjhm,
+            jzhwzht:zh.jzhwzht,
+            dqdwlb:'开发企业'
           }
           let obj = { zl: zh.zl }
           this.xzhlist.push(obj)

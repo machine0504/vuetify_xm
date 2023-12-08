@@ -299,7 +299,7 @@
       </div>
     </template>
     <!-- 申请按钮 -->
-    <div class="create-btn-div" v-if="showSelect&&ywxh!='18326'">
+    <div class="create-btn-div" v-if="showSelect">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasq">申请</span>
       <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
@@ -512,65 +512,7 @@ export default {
         },
         ];
       } else if (val) {
-				if(this.ywxh=='18326'){
-					this.headers = [{
-					  text: "权利人",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "grqch",
-					},
-					{
-					  text: "坐落",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "zl",
-					},
-					{
-					  text: "是否已查封",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "sfcf",
-					},
-					{
-					  text: "是否已抵押",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "sfdy",
-					},
-					{
-					  text: "是否已落宗",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "hdjdydm",
-					},
-					{
-					  text: "规划用途",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "ghyt",
-					},
-					{
-					  text: "备注",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "bz",
-					},
-					{
-					  text: "是否抵押",
-					  align: "center",
-					  sortable: false,
-					  class: "bit-table-header",
-					  value: "sfcjdyyw",
-					},
-					];
-				}else if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
+				if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
           if (
             this.ywdy.hddy.llywmc.indexOf("存量房") != -1 ||
             this.ywdy.hddy.llywmc.indexOf("现房") != -1
@@ -815,7 +757,58 @@ export default {
           }
         }
       } else {
-        if (
+        if(this.ywdy.hddy.llywmc.indexOf("国有资产查询") != -1){
+					this.headers = [{
+					  text: "权利人",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "grqch",
+					},
+					{
+					  text: "坐落",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "zl",
+					},
+					{
+					  text: "是否已查封",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "sfcf",
+					},
+					{
+					  text: "是否已抵押",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "sfdy",
+					},
+					{
+					  text: "是否已落宗",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "hdjdydm",
+					},
+					{
+					  text: "规划用途",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "ghyt",
+					},
+					{
+					  text: "备注",
+					  align: "center",
+					  sortable: false,
+					  class: "bit-table-header",
+					  value: "bz",
+					},
+					];
+				}else if (
           this.ywdy.hddy.llywmc.indexOf("存量房") != -1 ||
           this.ywdy.hddy.llywmc.indexOf("现房") != -1
         ) {
@@ -1075,7 +1068,7 @@ export default {
         }
         )
         .then(async (res) => {
-          if (connect == true) {
+          if (connect === true) {
             this.listData = [
               ...this.listData,
               ...res.filter((val) => {
@@ -1438,6 +1431,8 @@ export default {
 		    await this.$message.warning("请输入要查询的单位全称和证件号码!");
 		    return false;
 		  }
+			this.dwlistDialog = false;
+			this.pageData.currPageNo = 1;
 			await this.$loading.show();
 		  await this.getListDataCLFFn(this.searchData);
 		},
