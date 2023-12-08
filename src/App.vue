@@ -1083,7 +1083,7 @@ export default {
             let urlObj = this.$bit.transformUrlToObj(url.result);
             let chongqing = window.baseConfig.versionType.indexOf('重庆') != -1
             let beihai = window.baseConfig.versionType.indexOf('北海') != -1
-			let baoji = window.baseConfig.versionType.indexOf('宝鸡') != -1
+			      let baoji = window.baseConfig.versionType.indexOf('宝鸡') != -1
             if (urlObj.SXBM) {
               //连云港 事项编码：SXBM 目前取值 LYGSXD 
               //调用方法  人脸识别 plugins.bitKyc
@@ -1128,7 +1128,10 @@ export default {
               this.$confirm('二维码识别不清晰,请重试!', [{ text: '好的' }]);
             }
           }).catch(err => {
-            this.$message.error(err);
+            // this.$message.error(err);
+            this.$confirm(err,[{
+              text:'知道了'
+            }])
           });
         }
       }else{

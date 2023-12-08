@@ -281,8 +281,9 @@ const pluginsFn = (versionType) => {
 							if (url.result === "cancel") {
 								return;
 							} else {
-								alert('sm:' + error)
-								reject('扫描调取失败,请重试!')
+								// alert('sm:' + error)
+								// reject('扫描调取失败,请重试!')
+								reject(`${error.result},错误代码:${error.resultCode},请重试或从相册选取!`)
 							}
 						}
 						);
@@ -415,6 +416,7 @@ const pluginsFn = (versionType) => {
 										accessToken: res1.accessToken
 									}).then(res2 => {
 										res1.fvtoken = res.fvtoken;
+										res1.token=res.token;
 										res1.msg = '活体核验成功'
 										resolve(res1)
 									})
@@ -449,6 +451,7 @@ const pluginsFn = (versionType) => {
 										accessToken: res1.accessToken
 									}, { errorHandle: false }).then(res2 => {
 										res1.fvtoken = res.fvtoken;
+										res1.token=res.token;
 										res1.msg = '活体核验成功'
 										resolve(res1)
 									}).catch(err2 => {
