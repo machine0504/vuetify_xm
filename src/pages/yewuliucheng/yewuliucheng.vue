@@ -953,6 +953,9 @@ export default {
 		  }
 	  }//普通的提交页面
       else {
+        if(item.sjywmc.indexOf('期转现新建')>=0){
+          await this.validateQzx(item.ywbh)
+        }
         if (this.yjnr != '' && this.yjnr != null) {
           this.$loading.show()
           this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
@@ -984,6 +987,21 @@ export default {
           });
         }
       }
+    },
+    validateQzx(ywbh){
+      return new Promise(reslove=>{
+        this.$http.post('/v2/business/listNoMatchHouse',{ywbh:ywbh}).then(res=>{
+          if(res.qfList||res.xfList){
+            if(res.qfList.length>0||res.xfList.length>0){
+              let str =`该业务期房以下未匹配:${res.qfList.toString()},该业务现房以下未匹配:${res.xfList}`
+              this.$confirm(str,[{text:'取消'},{text:'继续提交',onPress:async()=>{reslove()}}])
+              return false
+            }
+          }
+          reslove()
+          
+        })
+      })
     },
 	async validateXtfwqszmCando(ywbh) {
 		let  Zlvalidate = "YES";
