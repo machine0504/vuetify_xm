@@ -915,9 +915,14 @@ export default [
 		component: () => import('@/pages/business_statistics/business_statistics_clf')
 	},
 	{
-		path: '/business_statistics_clf_qcy',
-		name: 'business_statistics_clf_qcy',
-		component: () => import('@/pages/business_statistics/business_statistics_clf_qcy')
+		path: '/business_clf_qcy',
+		name: 'business_clf_qcy',
+		component: () => import('@/pages/business_statistics/business_clf_qcy')
+	},
+	{
+		path: '/business_Bi',
+		name: 'business_Bi',
+		component: () => import('@/pages/business_statistics/business_Bi')
 	},
 	//20220429 一万五评价
 	{

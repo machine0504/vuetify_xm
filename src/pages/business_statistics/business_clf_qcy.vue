@@ -1,4 +1,5 @@
 <template>
+  <div class="page">
     <v-container>
         <v-row >
             <v-col cols="12" sm="12" md="6" lg="4">
@@ -31,12 +32,12 @@
       </v-row>
    
     </v-container>
-  
+  </div>
   </template>
   <script>
   import echarts from 'echarts'
   export default {
-    name: '',
+    name: 'business_clf_qcy',
     data() {
       return {
         isXingtai: window.baseConfig.versionType.indexOf('邢台') != -1,
@@ -206,6 +207,16 @@
   }
   </script>
   <style scoped>
+  .page{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+   
+    height: 100%;
+}
   .flex {
     display: flex;
     justify-content: flex-start;

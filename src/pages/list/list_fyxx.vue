@@ -71,13 +71,13 @@
 					<v-icon>mdi-home-lock</v-icon>
 				</v-btn>
 				<v-btn>
-					<span>期房</span>
+					<span>期房与现房</span>
 					<v-icon>mdi-home-lock-open</v-icon>
 				</v-btn>
-                <v-btn v-if="grInfo.dwinfo.dwlb!='经纪企业'">
+                <!-- <v-btn v-if="grInfo.dwinfo.dwlb!='经纪企业'">
 					<span>现房</span>
 					<v-icon>mdi-cash-multiple</v-icon>
-				</v-btn>
+				</v-btn> -->
 		</v-bottom-navigation>
 
 
