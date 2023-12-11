@@ -1381,7 +1381,7 @@ export default {
       this.multipleStaffSelectDialog = false
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
-        CertificateType: this.TLDzzzlistSelectArr[0],
+        CertificateType: this.TLDzzzlistSelectArr.join(','),
         userName: this.staffUserList[this.staffUserIndex].grqch,
         userNumber: this.staffUserList[this.staffUserIndex].zjhm,
         wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
@@ -1770,7 +1770,7 @@ export default {
         this.$message.error('请选择要获取的证件名称！')
         return
       }
-      window.bitPlugins.dzzz(this.TLDzzzlistSelectArr[0]).then(res => {
+      window.bitPlugins.dzzz(this.TLDzzzlistSelectArr.join(',')).then(res => {
         this.getMultipleTLDzzz(res.token)
       })
     },
