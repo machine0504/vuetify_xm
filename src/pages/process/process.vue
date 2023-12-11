@@ -382,12 +382,15 @@
                                   </v-btn>
                                 </template>
                               </div>
-							  <div v-if="versionType.indexOf('铜陵') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局'))">
-							    <template v-for="(htBt, htBtIndex) in ht.wj">
-							      <v-btn v-if="htBt.mc && htBt.mc.indexOf('完税证明')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-							        <span>{{ htBt.mc }}</span>
-							      </v-btn>
-							    </template>
+							  <div v-if="versionType.indexOf('铜陵') != -1 && lc.zt == '0' && lc.hdmc == ht.jd">
+								<template v-for="(htBt, htBtIndex) in ht.wj">
+								  <v-btn v-if="htBt.mc && htBt.mc.indexOf('完税证明')!=-1 && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局')" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+									<span>{{ htBt.mc }}</span>
+								  </v-btn>
+								  <v-btn v-if="htBt.mc && htBt.mc.indexOf('登记费票')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+									<span>{{ htBt.mc }}</span>
+								  </v-btn>
+								</template>
 							  </div>
 							  <div v-if="versionType.indexOf('邢台') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局'))">
 							    <template v-for="(htBt, htBtIndex) in ht.wj">
