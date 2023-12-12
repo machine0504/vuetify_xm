@@ -633,6 +633,26 @@ export default {
 									color: '#FF9652',
 									fn: async () => {
 									//将渲染幢的数据 赋值给逻辑幢
+									if(this.isBeiHai){
+										let filelist = await this.$api.getZjList({ ywbh: this.ywbh })
+										let fileCheck = {
+											isPass:true,
+											fileName:[]
+										}
+										filelist.total.forEach(item=>{
+											if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+											fileCheck.isPass = false
+											fileCheck.fileName.push(item.wjmc)
+											}
+										})
+										if(!fileCheck.isPass){
+											this.$loading.hide( );
+													this.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+											text: '知道了'
+											} ] )
+											return false
+										}
+									}
 									this.zhuanginfo(()=>{
                                        this.$loading.show()
                                        this.$api

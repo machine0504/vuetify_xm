@@ -1223,8 +1223,14 @@ export default {
     },
     //获取房屋的信息和历史
     async getHInfoAndHistoryFn(h) {
+      let jzhwzht = ''
+      if(h.jzhwzht){
+        jzhwzht = h.jzhwzht
+      }else{
+        jzhwzht = this.jzhwzht
+      }
       await this.$loading.show();
-      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm }, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:h.jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
+      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm }, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
         console.log(res)
         this.tab = 'tab_fwxx';
         this.dialogInfoHistory.show = true;

@@ -382,12 +382,15 @@
                                   </v-btn>
                                 </template>
                               </div>
-							  <div v-if="versionType.indexOf('铜陵') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局'))">
-							    <template v-for="(htBt, htBtIndex) in ht.wj">
-							      <v-btn v-if="htBt.mc && htBt.mc.indexOf('完税证明')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
-							        <span>{{ htBt.mc }}</span>
-							      </v-btn>
-							    </template>
+							  <div v-if="versionType.indexOf('铜陵') != -1 && lc.zt == '0' && lc.hdmc == ht.jd">
+								<template v-for="(htBt, htBtIndex) in ht.wj">
+								  <v-btn v-if="htBt.mc && htBt.mc.indexOf('完税证明')!=-1 && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局')" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+									<span>{{ htBt.mc }}</span>
+								  </v-btn>
+								  <v-btn v-if="htBt.mc && htBt.mc.indexOf('登记费票')!=-1" :key="htBtIndex" style="margin:5px;" dark small color="indigo" @click="goPdfViewFn(htBt.lj,htBt.mc)">
+									<span>{{ htBt.mc }}</span>
+								  </v-btn>
+								</template>
 							  </div>
 							  <div v-if="versionType.indexOf('邢台') != -1 && lc.zt == '0' && lc.hdmc == ht.jd && (grInfo.dwinfo && (grInfo.dwinfo.dwlb=='住建/房管' || grInfo.dwinfo.dwlb=='资规局'))">
 							    <template v-for="(htBt, htBtIndex) in ht.wj">
@@ -1279,26 +1282,26 @@ export default {
             })
           }
         }
-        //莫可衡20220512-006,使用“存量房网签备案登记申请表”，为了避免前台用错，所以需要把“申请表”给去掉
-        if (window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('盐城') != -1) {
-          if (this.ywdy.hddy.sjywmc.indexOf('存量房') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1) {
-            let fileFilterArr = ['申请表']
-            this.processHtData.forEach(item => {
-              item.wj = item.wj.filter(wjmc => {
-                return fileFilterArr.indexOf(wjmc.mc) < 0
-              })
-            })
-          }
-        }
-
-        if (window.baseConfig.versionType.indexOf('府谷') != -1) {
-          let fileFilterArr = ['受理单']
-          this.processHtData.forEach(item => {
-            item.wj = item.wj.filter(wjmc => {
-              return fileFilterArr.indexOf(wjmc.mc) < 0
-            })
-          })
-        }
+       //莫可衡20220512-006,使用“存量房网签备案登记申请表”，为了避免前台用错，所以需要把“申请表”给去掉
+       if (window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('盐城') != -1) {
+         if (this.ywdy.hddy.sjywmc.indexOf('存量房') != -1 || this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1 || this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1) {
+           let fileFilterArr = ['申请表']
+           this.processHtData.forEach(item => {
+             item.wj = item.wj.filter(wjmc => {
+               return fileFilterArr.indexOf(wjmc.mc) < 0
+             })
+           })
+         }
+       }
+       
+       if (window.baseConfig.versionType.indexOf('府谷') != -1 || window.baseConfig.versionType.indexOf('北海') != -1) {
+         let fileFilterArr = ['受理单']
+         this.processHtData.forEach(item => {
+           item.wj = item.wj.filter(wjmc => {
+             return fileFilterArr.indexOf(wjmc.mc) < 0
+           })
+         })
+       }
 
         //吴冰20220525-003,使用“一窗受理申请表”，所以需要把“申请表”给去掉
         if (window.baseConfig.versionType.indexOf('连云港') != -1) {

@@ -929,8 +929,15 @@ export default {
       }
     },
     changegyqk(index){
-      console.log(this.data.jd_ql.syq)
       if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '现房买卖')){
+        if(this.data.jd_ql.syq[0].gyqk == '单独所有'&&this.data.jd_ql.syq.length>1){
+          this.$nextTick(()=>{
+            this.data.jd_ql.syq[index].gyqk = null
+            this.$message.error('房屋为单独所有,无法添加买方!')
+            this.$forceUpdate()
+            return false
+          })
+        }
         let gyqk = []
         this.data.jd_ql.syq.forEach(item=>{
           if(gyqk.indexOf(item.gyqk)<0&&item.gyqk!=undefined&&item.gyqk!=null){
@@ -944,6 +951,7 @@ export default {
             this.$forceUpdate()
           })
         }
+
       }
     }
   }

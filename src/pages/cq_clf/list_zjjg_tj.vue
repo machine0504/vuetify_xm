@@ -1,9 +1,9 @@
 <template>
 	<div class='yewu-box'>
-        <div class="search-area"  ref="searchRef">
-            <v-row>
+        <div class="search-area"  ref="searchRef" v-if="versionType.indexOf('重庆') !=-1">
+            <v-row >
                
-                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                     <bit-select auto-grow label="监管银行" :noDefault='true' :items="jgyhData" itemText="dwqch" itemValue="dwqch" v-model="searchInfo.dwqc" ></bit-select>
                 </v-col>
                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -20,12 +20,30 @@
                 </v-col> -->
               
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
-                    <v-btn @click='searchFn'  color="primary">搜索</v-btn>
+                    <v-btn v-if="versionType.indexOf('重庆') !=-1" @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
                     <v-btn @click='exportExcel' style="margin-left:5px"  color="primary">导出</v-btn>
                 </v-col>
             </v-row>
         </div>
+		<div class="search-area"  ref="searchRef" v-if="versionType.indexOf('邢台') !=-1">
+			<div class="modules-content">
+				<div class="bit-title">
+				  <bit-title title="日|月报表"></bit-title>
+				</div>
+				<v-row >
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-date label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
+					</v-col>
+					<v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
+						<v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+						<v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
+						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn>
+					</v-col>
+				</v-row>
+			</div>
+		</div>
+		
         <!-- <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
@@ -141,32 +159,95 @@
             paginationFn(){
                 this.listData = this.allData.slice((this.pageInfo.currPageNo*10-9),this.pageInfo.currPageNo*10)
             },
+			exportDayandMonthExcel(value){
+				if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
+					kssj = this.searchInfo.kssj.toString();
+					let dayDate='';
+					let kssj='';
+					let id='';
+					if(value==0){
+						dayDate = kssj.substring(0,10);
+						id='1300';
+					}else{
+						dayDate = kssj.substring(0,7);
+						id='1305';
+					}
+					console.log('dayDate', dayDate)
+					this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=${id}_datamonth:${dayDate}`;
+					console.log('allurl', this.allurl)
+					this.systemJudge();
+				}else{
+					this.$message.error("请先选择日期!");
+				}
+			},
             exportExcel(){
-                let validate =true
-                for(let key in this.searchInfo){
-                    if(this.searchInfo[key]==''&&this.searchInfo[key]==null&&this.searchInfo[key]==undefined){
-                        validate = false
-                    }
-                }
-                if(validate){
-                    this.$loading.show()
-                    let filename = '存量房统计报表'
-                    let filetype = 'xlsx'
-                    http_no_response.get(`/export/downloadTableFile?parameter=${52192}&dwqc=${this.searchInfo.dwqc}&kssj=${this.searchInfo.kssj}&jssj=${this.searchInfo.jssj}`,{responseType: 'arraybuffer'}).then(res=>{
-                        let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
-                        let objectUrl = URL.createObjectURL(blob);
-                        let aLink =  document.createElement('a');//新添加的  尝试
-                        let evt = document.createEvent("HTMLEvents");
-                        evt.initEvent("click",true,true);
-                        aLink.download = filename+'.'+filetype;//新添加的  尝试
-                        aLink.href= objectUrl;
-                        aLink.click() 
-                        this.$loading.hide()
-                    })
-                }else{
-                     this.$message.error('请先查询信息')
-                }
+				let validate =true
+				for(let key in this.searchInfo){
+					if(this.searchInfo[key]==''&&this.searchInfo[key]==null&&this.searchInfo[key]==undefined){
+						validate = false
+					}
+				}
+				if(validate){
+					this.$loading.show()
+					let filename = '存量房统计报表'
+					let filetype = 'xlsx'
+					http_no_response.get(`/export/downloadTableFile?parameter=${52192}&dwqc=${this.searchInfo.dwqc}&kssj=${this.searchInfo.kssj}&jssj=${this.searchInfo.jssj}`,{responseType: 'arraybuffer'}).then(res=>{
+						let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+						let objectUrl = URL.createObjectURL(blob);
+						let aLink =  document.createElement('a');//新添加的  尝试
+						let evt = document.createEvent("HTMLEvents");
+						evt.initEvent("click",true,true);
+						aLink.download = filename+'.'+filetype;//新添加的  尝试
+						aLink.href= objectUrl;
+						aLink.click() 
+						this.$loading.hide()
+					})
+				}else{
+					 this.$message.error('请先查询信息')
+				}
             },
+			systemJudge() {
+			  function checkMobile() {
+			    var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
+			      "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
+			      "MIDP-2.0", "MMEF20", "MOT-V", "NetFront", "Newt", "Nintendo Wii", "Nitro", "Nokia",
+			      "Opera Mini", "Opera Mobi",
+			      "Palm", "Playstation Portable", "portalmmm", "Proxinet", "ProxiNet",
+			      "SHARP-TQ-GX10", "Small", "SonyEricsson", "Symbian OS", "SymbianOS", "TS21i-10", "UP.Browser", "UP.Link",
+			      "Windows CE", "WinWAP", "Android", "iPhone", "iPod", "iPad", "Windows Phone", "HTC"/*, "GTB"*/);
+			    var pda_app_name_list = new Array("Microsoft Pocket Internet Explorer");
+			    var user_agent = navigator.userAgent.toString();
+			    for (let i = 0; i < pda_user_agent_list.length; i++) {
+			      if (user_agent.indexOf(pda_user_agent_list[i]) >= 0) {
+			        return true;
+			      }
+			    }
+			    var appName = navigator.appName.toString();
+			    for (let i = 0; i < pda_app_name_list.length; i++) {
+			      if (user_agent.indexOf(pda_app_name_list[i]) >= 0) {
+			        return true;
+			      }
+			    }
+			    return false;
+			  }
+			  if (checkMobile()) {
+			    //移动端------
+			    let u = navigator.userAgent;
+			    let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+			    let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+			    if (isAndroid) {
+			      //这个是安卓操作系统
+			      window.location.href = this.allurl;
+			    }
+			    if (isIOS) {
+			      //这个是ios操作系统
+			      this.dialog_xiazai = true;//使用复制链接的方法
+			    }
+			  } else {
+			    //pc端------------
+			    window.open(this.allurl);
+			  }
+			},
         }
 }
 </script>

@@ -819,7 +819,12 @@ const returnCanSelectFn = (h,hddy)=>{
 		h = {}
 	};
 	if(hddy&&hddy.hdbgdnr&&hddy.hdbgdnr.indexOf('转移')!=-1){
+		
 		if (hddy.hdczqllb == '所有权' || hddy.hdczqllb == '抵押权' || hddy.hdczqllb == '用益权') {
+			//20231207 邢台闫老师要求添加不限制在建工程抵押发起
+			if(dqCity.indexOf('邢台')>=0&&hddy.sjywmc == '在建工程抵押'&&h.xzq === 'true'){
+				return true;
+			}
 			if (hddy.hdczqllb == '抵押权'&&h.syq === 'true') {
 				return true;
 			}
@@ -5768,6 +5773,11 @@ const validateScroll = (form) =>{
 //校验共有份额
 const  gyfejy = (data)=>{
 	return new Promise(ressolve=>{
+		if(data.jd_ql.syq.length>1&&data.jd_ql.syq[0].gyqk=='单独所有'){
+            Vue.prototype.$loading.hide()
+			Vue.prototype.$message.error('共有情况异常无法提交审核!')
+			return false
+		}
 		if(data.jd_ql.syq[0].gyqk!='按份共有'){
 			ressolve()
 			return false
@@ -5779,6 +5789,7 @@ const  gyfejy = (data)=>{
 		if(Number(gyfe)!=100){
 			Vue.prototype.$loading.hide()
 			Vue.prototype.$message.error('买方共有份额之和不等于100')
+			return false
 		}else{ressolve()}
 	
 	})

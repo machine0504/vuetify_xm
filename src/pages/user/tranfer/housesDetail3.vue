@@ -496,7 +496,7 @@ export default {
             zjhm:this.grInfo.zjhm,
             bdcqzh:bdcqzh,
             bdcdyh:hdjdydm,
-            accessToken:res.fvtoken
+            accessToken:res.token
           },{errorHandle:false}).then(res1=>{
             if(res1.dataList){
               this.bdcqz=res1.dataList
@@ -520,7 +520,7 @@ export default {
           wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
 				}).then(res => {
           this.wstcode='data:image/jpeg;base64,'+res.qrCode
-          this.wstfvToken=res.fvtoken
+          this.wstfvToken=res.token
         })
     },
     //皖事通下载不动产产权证

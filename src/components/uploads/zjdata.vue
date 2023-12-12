@@ -1381,7 +1381,7 @@ export default {
       this.multipleStaffSelectDialog = false
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
-        CertificateType: this.TLDzzzlistSelectArr[0],
+        CertificateType: this.TLDzzzlistSelectArr.join(','),
         userName: this.staffUserList[this.staffUserIndex].grqch,
         userNumber: this.staffUserList[this.staffUserIndex].zjhm,
         wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
@@ -1394,7 +1394,7 @@ export default {
     getWSTQRCode() {
       this.$http.post('/adiAllPost/dsj-dzzz-wstUnAuthToken', {
         useMobileTerminal: "false",
-        CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr[0] : this.zjName(this.currentItem.wjmc),
+        CertificateType: this.isMultipleModel ? this.TLDzzzlistSelectArr.join(',') : this.zjName(this.currentItem.wjmc),
         userName: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].grqch : this.grInfo.grqch,
         userNumber: this.isStaff == '是' ? this.staffUserList[this.staffUserIndex].zjhm : this.grInfo.zjhm,
         wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
@@ -1770,8 +1770,8 @@ export default {
         this.$message.error('请选择要获取的证件名称！')
         return
       }
-      window.bitPlugins.dzzz(this.TLDzzzlistSelectArr[0]).then(res => {
-        this.getMultipleTLDzzz(res.fvtoken)
+      window.bitPlugins.dzzz(this.TLDzzzlistSelectArr.join(',')).then(res => {
+        this.getMultipleTLDzzz(res.token)
       })
     },
     //铜陵人扫码枪批量获取电子证照
@@ -1788,7 +1788,7 @@ export default {
       window.bitPlugins.dzzz(this.zjName(wjmc)).then(res => {
         this.$http.post('/adiAllPost/dsj-dzzz-authTokenZzxz', {
           CertificateType: this.zjName(wjmc),
-          accessToken: res.accessToken,
+          accessToken: res.token,
           fvtoken: res.fvtoken,
           ywbh: this.ywbh,
         }).then(res => {

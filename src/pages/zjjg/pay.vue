@@ -451,6 +451,7 @@ export default {
 			tabArr: [],
 			tab: '',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+			isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
 			versionType: window.baseConfig.versionType,
 			btnType: {},
 			ywxh: '',
@@ -1053,6 +1054,26 @@ export default {
 									str: `提交管理部门`,
 									color: '#FF9652',
 									fn: async () => {
+										if(this.isBeiHai){
+											let filelist = await this.$api.getZjList({ ywbh: this.ywbh })
+											let fileCheck = {
+												isPass:true,
+												fileName:[]
+											}
+											filelist.total.forEach(item=>{
+												if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+												fileCheck.isPass = false
+												fileCheck.fileName.push(item.wjmc)
+												}
+											})
+											if(!fileCheck.isPass){
+												this.$loading.hide()
+														this.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+												text: '知道了'
+												} ] )
+												return false
+											}
+										}
 										// try{
 										// 	await this.$http.post('/v2/business/validateCanDone',{ywxh: 18625,ywbh:this.ywbh})
 										// }catch(e){
