@@ -1351,35 +1351,42 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公证' ) != -1){
 		isStaffStr = '是'
-	}else if ( (( window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1 ) && grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1) ||(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公积金' ) != -1) ) {
-		let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
-		if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
-			sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
-		}
-		if(window.baseConfig.versionType.indexOf( '马鞍山' ) != -1){
-			sjywmcArr = ['存量房抵押','存量房最高额抵押']
-		}
-		if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){  
-			sjywmcArr = ['存量房抵押','存量房最高额抵押']
-		}
-		if(window.baseConfig.versionType.indexOf( '盐城' ) != -1){
-			sjywmcArr = ['存量房买卖抵']
-		}
-		let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
-		if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
-				return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
-			} ) != -1 ) {
-			if ( modulesData && modulesData.xgr ) {
-				if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
-					isStaffStr = '是'
-				}
-				if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心') ) {
+	}else if (window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1) {
+		if(grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1||(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公积金' ) != -1)||(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1)){
+			let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
+			if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
+				sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
+			}
+			if(window.baseConfig.versionType.indexOf( '马鞍山' ) != -1){
+				sjywmcArr = ['存量房抵押','存量房最高额抵押']
+			}
+			if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1){  
+				sjywmcArr = ['存量房抵押','存量房最高额抵押']
+			}
+			if(window.baseConfig.versionType.indexOf( '盐城' ) != -1){
+				sjywmcArr = ['存量房买卖抵']
+			}
+			if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1){
+				sjywmcArr = ['存量房抵押注销', '存量房最高额抵押', '存量房抵押', '期房买卖抵']
+			}
+			let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
+			if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
+					return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
+				} ) != -1 ) {
+				if ( modulesData && modulesData.xgr ) {
+					if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
+						isStaffStr = '是'
+					}
+					if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心') ) {
+						isStaffStr = '是'
+					}
+				} else {
 					isStaffStr = '是'
 				}
 			} else {
-				isStaffStr = '是'
+				isStaffStr = '否'
 			}
-		} else {
+		}else {
 			isStaffStr = '否'
 		}
 	} else {
