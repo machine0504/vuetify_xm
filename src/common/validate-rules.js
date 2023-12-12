@@ -498,7 +498,7 @@ const strIndexOfFn = (str,arr)=>{
 }
 //不允许有特殊字符
 export const zfRules = [
-	v=>!(/[`~,.<>;':"/[\]|{}()*?=_+-]/.test(v)||strIndexOfFn(v,['《','》','（','）','。','【','】','·']))||'不能出现特殊字符'
+	v=>!(/[`~,.<>;':"/[\]|{}*?=_+-]/.test(v)||strIndexOfFn(v,['《','》','。','【','】','·']))||'不能出现特殊字符'
 ]
 //只能位数字和大写字母
 export const onlyNumberAndUppercase = [
