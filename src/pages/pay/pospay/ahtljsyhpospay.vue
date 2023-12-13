@@ -556,7 +556,13 @@ export default {
         }).then(res=>{
           console.log(res)
           if(res){
-            this.yikaqingImgUrl=res.payUrl
+            if(res.payUrl){
+              this.yikaqingImgUrl=res.payUrl
+            }else{
+              this.$confirm('未返回支付地址(payurl)!',[{
+                text:'知道了'
+              }])
+            }
           }
         })
       }else {
