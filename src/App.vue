@@ -1121,7 +1121,7 @@ export default {
               }
             }
             //这里添加重庆二维码扫描识别
-            else if (url.result.indexOf('http') != -1 && (chongqing || beihai) && url.result.indexOf('/ii/#') != -1) {
+            else if (url.result.indexOf('http') != -1 && (chongqing || beihai || baoji) && url.result.indexOf('/ii/#') != -1) {
               this.$bit.router.push(url.result.split('/ii/#')[1])
             }
             else {
