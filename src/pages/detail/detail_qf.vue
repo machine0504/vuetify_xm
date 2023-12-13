@@ -296,7 +296,7 @@ import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind'
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jcxzf,jdQl2,jcxzq,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
+	components: { hd2,jdGr2,jcxzf,jdQl2,jcxzq,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan, },
 	data() {
 		return {
 			tabArr:[],
