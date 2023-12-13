@@ -1681,6 +1681,11 @@ export default {
             this.dlr = s.grxx[i]
           }
         }
+		//判断grlb=法定代表人不存在
+		console.log('法定代表人信息',this.fr)
+		if(this.fr && this.fr.grqch==null){
+			this.fr =s.grxx[0];
+		}
         this.ywData = res1;
         this.jdqlData = res1.jd_ql.syq;
         this.jdrData = res1.jd_gr;
