@@ -5,8 +5,12 @@
       <div class="bit-title">
         <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }} <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'"
             color="primary" @click="houseDrawer = true">修改房屋</v-btn> </bit-title>
-
       </div>
+      <div v-if="ywdy.hddy.sjywmc=='在建工程抵押'">
+          <v-row class="pa-0 ma-0" v-for="(item, i) in data.yd_f.zhlist" :key="i + 'loupan'">
+            <lpb  :hddy="ywdy.hddy"  :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
+          </v-row>          
+        </div>
       <!-- 宗地 -->
       <!-- <template>
 				<div class="modules-content">
@@ -36,84 +40,86 @@
 				</div>
 			</template> -->
       <!-- 幢 -->
-      <template v-if="data.yd_f.zhlist && data.yd_f.zhlist.length > 0">
-        <div class="modules-content" v-for="(zh, index) in data.yd_f.zhlist" :key="'index_zh' + index">
-          <template v-if="zh.hlist && zh.hlist.length > 0">
-            <v-card outlined class="pa-1">
-              <v-card outlined class="pa-1 mb-2" v-for="(f, index) in zh.hlist.slice(0, endIndex)"
-                :key="'index_yd_f' + index">
-                <div class="del-btn-div" v-if="false">
-                  <v-btn title="移除" class="del-btn" depressed text color="error" @click="delFFn(f)">
-                    <v-icon size="36">mdi-minus-circle</v-icon>
-                  </v-btn>
-                </div>
-                <v-card-text class="pa-1 pb-3 pt-1">
-                  <v-row class="pa-0 ma-0">
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!(data.hd.hdjdydmAbled == true && canEdit())"
-                        :required="data.hd.hdjdydmAbled == true && canEdit()" auto-grow label="不动产单元号"
-                        v-model="f.hdjdydm"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input disabled auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
-                    </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
-                      <bit-input v-if="isStaff == '是'" :disabled="!canEdit()" :required="canEdit()" auto-grow label="所在层"
-                        v-model="f.qsc" :rules="formRules.NOEmpty"></bit-input>
-                      <bit-input v-else disabled auto-grow label="所在层" v-model="f.qsc"></bit-input>
-                    </v-col>
-                    <template
-                      v-if="versionType.indexOf('北海') != -1 && ywdy.hddy.llywmc.indexOf('期房') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1 || ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+      <div v-else>
+        <template v-if="data.yd_f.zhlist && data.yd_f.zhlist.length > 0">
+          <div class="modules-content" v-for="(zh, index) in data.yd_f.zhlist" :key="'index_zh' + index">
+            <template v-if="zh.hlist && zh.hlist.length > 0">
+              <v-card outlined class="pa-1">
+                <v-card outlined class="pa-1 mb-2" v-for="(f, index) in zh.hlist.slice(0, endIndex)"
+                  :key="'index_yd_f' + index">
+                  <div class="del-btn-div" v-if="false">
+                    <v-btn title="移除" class="del-btn" depressed text color="error" @click="delFFn(f)">
+                      <v-icon size="36">mdi-minus-circle</v-icon>
+                    </v-btn>
+                  </div>
+                  <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="装修水平" v-model="f.zxsp"></bit-input>
+                        <bit-input :disabled="!(data.hd.hdjdydmAbled == true && canEdit())"
+                          :required="data.hd.hdjdydmAbled == true && canEdit()" auto-grow label="不动产单元号"
+                          v-model="f.hdjdydm"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canCjjgEdit()" :required="f.zxsp && (f.zxsp + '').indexOf('精装') != -1" auto-grow
-                          label="装修均价" v-model="f.zxdj" suffix="元/平方米"
-                          :rules="(f.zxsp && (f.zxsp + '').indexOf('精装') != -1) ? formRules.moneyRules : []"></bit-input>
+                        <bit-input disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
-                    </template>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="规划用途" v-model="f.ghyt"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="房屋类型" v-model="f.fwlx"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input disabled auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
+                        <bit-input v-if="isStaff == '是'" :disabled="!canEdit()" :required="canEdit()" auto-grow label="所在层"
+                          v-model="f.qsc" :rules="formRules.NOEmpty"></bit-input>
+                        <bit-input v-else disabled auto-grow label="所在层" v-model="f.qsc"></bit-input>
+                      </v-col>
+                      <template
+                        v-if="versionType.indexOf('北海') != -1 && ywdy.hddy.llywmc.indexOf('期房') != -1 && ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1 || ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="装修水平" v-model="f.zxsp"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input :disabled="!canCjjgEdit()" :required="f.zxsp && (f.zxsp + '').indexOf('精装') != -1" auto-grow
+                            label="装修均价" v-model="f.zxdj" suffix="元/平方米"
+                            :rules="(f.zxsp && (f.zxsp + '').indexOf('精装') != -1) ? formRules.moneyRules : []"></bit-input>
+                        </v-col>
+                      </template>
 
-                    <template
-                      v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1 || ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount > 1">
-                        <bit-input v-if="isStaff === '是' && $bitconfig.showWY()" :disabled="!canCjjgEdit()"
-                          :required="canCjjgEdit()" uppercase auto-grow label="成交价格" v-model="f.cjjg" suffix="万元"
-                          :rules="canCjjgEdit() ? nsdjRules() : []"></bit-input>
-                        <bit-input v-else :disabled="!canCjjgEdit()" :required="canCjjgEdit()" uppercase auto-grow
-                          label="成交价格" v-model="f.cjjg" suffix="元" :rules="canCjjgEdit() ? nsdjRules() : []"></bit-input>
-                      </v-col>
-                    </template>
-                  </v-row>
-                </v-card-text>
+                      <template
+                        v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1 || ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount > 1">
+                          <bit-input v-if="isStaff === '是' && $bitconfig.showWY()" :disabled="!canCjjgEdit()"
+                            :required="canCjjgEdit()" uppercase auto-grow label="成交价格" v-model="f.cjjg" suffix="万元"
+                            :rules="canCjjgEdit() ? nsdjRules() : []"></bit-input>
+                          <bit-input v-else :disabled="!canCjjgEdit()" :required="canCjjgEdit()" uppercase auto-grow
+                            label="成交价格" v-model="f.cjjg" suffix="元" :rules="canCjjgEdit() ? nsdjRules() : []"></bit-input>
+                        </v-col>
+                      </template>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
               </v-card>
-            </v-card>
-          </template>
-        </div>
-        <div v-if="endIndex < maxEndIndex"
-          style="display: flex;justify-content: center;align-items: center;margin:20px 0 10px;">
-          <v-btn color="primary" large @click="endIndexFn">加载更多</v-btn>
-        </div>
+            </template>
+          </div>
+          <div v-if="endIndex < maxEndIndex"
+            style="display: flex;justify-content: center;align-items: center;margin:20px 0 10px;">
+            <v-btn color="primary" large @click="endIndexFn">加载更多</v-btn>
+          </div>
 
-      </template>
+        </template>
+      </div>
 
     </v-form>
     <div v-if="houseDrawer" class="showHouse">
