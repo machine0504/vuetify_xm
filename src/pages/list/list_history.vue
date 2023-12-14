@@ -321,7 +321,7 @@ export default {
     //取消
     async cancelFn(item) {
       //北海存量房买卖删除业务添加校验  如果有买方同意则不允许删除业务 需要买卖双方签字确认才能删除  有子账号则要注销业务才能删除
-      if ((item.sjywmc == '存量房买卖抵(买卖)' || item.sjywmc == '存量房转移（买卖）') && this.versionType.indexOf('北海') >= 0) {
+      if ((item.sjywmc == '存量房买卖抵(买卖)' || item.sjywmc == '存量房转移（买卖）'||item.sjywmc =='现房买卖') && this.versionType.indexOf('北海') >= 0) {
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
         if (sfty && !sfty.isPass) {
           if (sfty.sfczzzh) {
