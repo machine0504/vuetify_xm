@@ -1636,7 +1636,7 @@ export default {
       })
     },
     //铜陵批量获取电子证照
-    getMultipleTLDzzz(token) {
+    getMultipleTLDzzz(token,accessToken='') {
       if (!token) {
         this.$message.error('请输入token!')
         return
@@ -1644,6 +1644,7 @@ export default {
       this.$http.post('/adiAllPost/dsj-dzzz-zzxzList', {
         CertificateType: this.TLDzzzlistSelectArr.join(','),
         authToken: token,
+        accessToken:accessToken,
         ywbh: this.ywbh,
         wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
       }).then(res => {
@@ -1775,7 +1776,7 @@ export default {
         return
       }
       window.bitPlugins.dzzz(this.TLDzzzlistSelectArr.join(',')).then(res => {
-        this.getMultipleTLDzzz(res.token)
+        this.getMultipleTLDzzz(res.token,res.accessToken)
       })
     },
     //铜陵人扫码枪批量获取电子证照
@@ -1792,7 +1793,8 @@ export default {
       window.bitPlugins.dzzz(this.zjName(wjmc)).then(res => {
         this.$http.post('/adiAllPost/dsj-dzzz-authTokenZzxz', {
           CertificateType: this.zjName(wjmc),
-          accessToken: res.token,
+          toekn: res.token,
+          accessToken: res.accessToken,
           fvtoken: res.fvtoken,
           ywbh: this.ywbh,
         }).then(res => {

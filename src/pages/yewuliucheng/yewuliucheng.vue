@@ -883,7 +883,7 @@ export default {
           })
 
         }
-      }  else if (this.ywxh == '83007' && this.versionType.indexOf('邢台') != -1) {//邢台房屋权属查询
+      } else if (this.ywxh == '83007' && this.versionType.indexOf('邢台') != -1) {//邢台房屋权属查询
 		  if (this.yjnr != '' && this.yjnr != null) {
 		    this.$loading.show()
 			let zlbzBoolean = await this.validateXtfwqszmCando(item.ywbh);
@@ -904,7 +904,7 @@ export default {
 		    this.$message.error('意见内容不能为空')
 		  }
 		  
-	  } else if (item.llywmc == '现售许可新建' && this.versionType.indexOf('北海') != -1) {//现售许可新建增加房屋校验
+	    } else if (item.llywmc == '现售许可新建' && this.versionType.indexOf('北海') != -1) {//现售许可新建增加房屋校验
 		  if (this.yjnr != '' && this.yjnr != null) {
 				let sendData = {};
 				sendData.ywxh = this.ywxh;
@@ -951,8 +951,7 @@ export default {
 		  } else {
 		    this.$message.error('意见内容不能为空')
 		  }
-	  }//普通的提交页面
-      else {
+	    }else {//普通的提交页面
         if(item.sjywmc.indexOf('期转现新建')>=0){
           await this.validateQzx(item.ywbh)
         }
@@ -1141,7 +1140,7 @@ export default {
         this.showsubmitxsxksp = true
         return false
       }
-      if (this.ywxh == '8095'&&this.versionType.indexOf('北海')>=0) {
+      if (this.ywxh == '8096'&&this.versionType.indexOf('北海')>=0) {
         this.showsubmitxsxksp = true
         return false
       }

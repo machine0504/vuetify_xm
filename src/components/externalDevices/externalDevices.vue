@@ -81,6 +81,10 @@
                   <bit-select label="读卡模式" v-model="dkms" :items="dkmsList" itemValue="dicvalue" itemText="dickey">
                   </bit-select>
                 </template>
+                <template v-if="deviceType=='pingban'&&versionType.indexOf('延安')!=-1">
+                  <bit-select label="读卡模式" v-model="yadkms" :items="yadkmsList" itemValue="dicvalue" itemText="dickey">
+                  </bit-select>
+                </template>
               </div>
               <v-btn
                 v-if="!connectOk"
@@ -219,6 +223,12 @@ export default {
       dkmsList:[
         {dicvalue:'蓝牙模式',dickey:'蓝牙模式'},
         {dicvalue:'USB模式',dickey:'USB模式'}
+      ],
+      //延安读卡模式
+      yadkms:'居民身份证',
+      yadkmsList:[
+        {dicvalue:'居民身份证',dickey:'居民身份证'},
+        {dicvalue:'外国人永久居留身份证',dickey:'外国人永久居留身份证'}
       ],
       //已连接
       connectOk: false,
@@ -709,7 +719,7 @@ export default {
     async cardOCR(data) {
       return new Promise((resolve, reject) => {
         if(window.baseConfig.versionType.indexOf('延安')!=-1||(window.baseConfig.versionType.indexOf('铜陵')!=-1&&this.dkms=='USB模式')){
-          this.$bit.sfzduka(window.baseConfig.versionType).then(res=>{
+          this.$bit.sfzduka(window.baseConfig.versionType,this.yadkms).then(res=>{
             resolve(res)
           }).catch(err=>{
             this.$message.error(err)

@@ -114,8 +114,8 @@
 		    this.searchFndata()
 		},
         mounted(){
-            this.$refs.resultRef.style.height = `calc(100% - ${160}px)`
-            this.resultRefH = this.$refs.resultRef.offsetHeight
+            //this.$refs.resultRef.style.height = `calc(100% - ${160}px)`
+            //this.resultRefH = this.$refs.resultRef.offsetHeight
         },
        
 		

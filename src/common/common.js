@@ -138,37 +138,84 @@ const returnImgUrl = ( img ) => {
 	}
 }
 //身份证读卡器
-const sfzduka = (versionType) =>{
+const sfzduka = (versionType,dkms='居民身份证') =>{
 	return new Promise((resolve,reject)=>{
 		if(versionType.indexOf('延安')!=-1){
-			$.ajax({
-				"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
-				"type": "get",
-				"cache": false,
-				"dataType": "jsonp",
-				"jsonp": "callback",
-				success: function (data) {
-					if(data.resultFlag==0){
-						let peopleInfo={
-							value:{
-								dz:data.resultContent.certAddress,
-								grqch:data.resultContent.partyName,
-								zjhm:data.resultContent.certNumber,
-								zjlb:'居民身份证'
+			if(dkms=='居民身份证'){
+				$.ajax({
+					"url": "http://localhost:8099/?cmd=readcardnomal&charset=utf8",
+					"type": "get",
+					"cache": false,
+					"dataType": "jsonp",
+					"jsonp": "callback",
+					success: function (data) {
+						if(data.resultFlag==0){
+							let peopleInfo={
+								value:{
+									dz:data.resultContent.certAddress,
+									grqch:data.resultContent.partyName,
+									zjhm:data.resultContent.certNumber,
+									zjlb:'居民身份证'
+								}
 							}
+							resolve(peopleInfo)
+						}else{
+							reject('读卡失败,请检查设备或手动录入!')
 						}
-						resolve(peopleInfo)
-					}else{
+					},
+					complete: function () {
+		
+					},
+					error: function (err) {
 						reject('读卡失败,请检查设备或手动录入!')
 					}
-				},
-				complete: function () {
-	
-				},
-				error: function (err) {
-					reject('读卡失败,请检查设备或手动录入!')
-				}
-			});
+				});
+			}else{
+				var params = "";
+				var httpurl = "http://127.0.0.1:33088/";
+				var readnew=0
+				var url = httpurl + "function=get_idcard&readnew="+readnew;
+				$.ajax({
+					type: "post",
+					url: url,
+					dataType: "json",
+					data: params,
+					success: function(data){
+						if(data.code != 0){
+							reject(JSON.stringify(data))
+						}
+						else{
+							//判断是不是外国人永久居留证-通过cardID判断
+							//新版本永居证 首位数字位'9'
+							//旧版本永居证 由三位国籍代码+12位数字组成 如PAK+XXXXXXX
+							console.log('打印0:',data)
+							console.log('打印1:',data.IDCardInfo.cardID.substring(0,1))
+							console.log('打印2:',isNaN(Number(data.IDCardInfo.cardID.substring(0,1))))
+							if((data.IDCardInfo.cardID.substring(0,1)=='9')||(isNaN(Number(data.IDCardInfo.cardID.substring(0,1))))){
+								let peopleInfo={
+									value:{
+										dz:data.IDCardInfo.nation,
+										grqch:data.IDCardInfo.address,
+										zjhm:data.IDCardInfo.cardID,
+										zjlb:'外国人永久居留身份证'
+									}
+								}
+								resolve(peopleInfo)
+							}else{
+								let peopleInfo={
+									value:{
+										dz:data.IDCardInfo.address,
+										grqch:data.IDCardInfo.name,
+										zjhm:data.IDCardInfo.cardID,
+										zjlb:'居民身份证'
+									}
+								}
+								resolve(peopleInfo)
+							}
+						}
+					}
+				});
+			}
 		}else if(versionType.indexOf('铜陵')!=-1){
 			var params = "";
 			var httpurl = "http://127.0.0.1:33088/";
@@ -211,21 +258,6 @@ const sfzduka = (versionType) =>{
 							}
 							resolve(peopleInfo)
 						}
-						// show = document.getElementById("result");			
-						// show.innerText =
-						// 		"姓名：" + data.IDCardInfo.name + "     " + 
-						// 		"性别：" + data.IDCardInfo.sex + "     " + 
-						// 		"生日：" + data.IDCardInfo.birthday + "     " + 
-						// 		"地址：" + data.IDCardInfo.address + "     " + 
-						// 		"身份证号：" + data.IDCardInfo.cardID + "     " + 
-						// 		"发卡机构：" + data.IDCardInfo.issueOrgan + "     " + 
-						// 		"有效时间：" + data.IDCardInfo.validStart + "-" + data.IDCardInfo.validEnd + "     " + 
-						// 		data.time;
-						// var strImageList1 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.photoBase64 + "\" class=\"new_image\" />";
-						// var strImageList2 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.aImg + "\" class=\"new_image\" />";
-						// var strImageList3 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.bImg + "\" class=\"new_image\" />";
-						// var strImageList4 = "<img src=\"data:image/jpg;base64," + data.IDCardInfo.abImg + "\" class=\"new_image\" />";
-						// document.getElementById("image_list_div").innerHTML = strImageList1 + strImageList2 + strImageList3 + strImageList4 ;
 					}
 				}
 			});
