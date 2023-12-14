@@ -36,7 +36,15 @@ export default {
                     window.open('http://106.44.154.123/www/index.html#/bsznya')
                     this.$router.replace('/index')
                 }
-            } else{
+            }else if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+                if(window.baseConfig.lb.indexOf('测试')!=-1){   
+                    window.open('http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/tlbsznlist')
+                    this.$router.replace('/index')
+                }else{
+                    window.open('https://yth.tlsbdc.cn/ii/www/index.html#/tlbsznlist')
+                    this.$router.replace('/index')
+                }
+            }else{
                 window.open('http://jiyuan.bit-service.com:8002/www/index.html#/bszn')
                 this.$router.replace('/index')
             }
@@ -76,6 +84,12 @@ export default {
                     this.thirdPage='http://106.44.154.123:30003/www/index.html#/bsznya'
                 }else{
                     this.thirdPage='http://106.44.154.123/www/index.html#/bsznya'
+                }
+            }else if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+                if(window.baseConfig.lb.indexOf('测试')!=-1){
+                    this.thirdPage='http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/tlbsznlist'
+                }else{
+                    this.thirdPage='http://jiyuan.bit-service.com:8002/www/index.html#/bszn'
                 }
             }
             else{
