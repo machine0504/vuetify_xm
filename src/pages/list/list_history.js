@@ -84,6 +84,7 @@ export default {
 	},
 	//获取列表数据
 	getListDataFn:async function(){
+		await _this.$loading.show()
 		let esObj = {
 			query: _this.searchData.keyword,
 			currPageNo : _this.tablePageData.currPageNo,
@@ -92,7 +93,7 @@ export default {
 			zt:_this.zt,
 		}
 		console.log(esObj)
-		await _this.$http.post('/bms/search/pageSearch',esObj).then(async res=>{
+		await _this.$http.post('/bms/search/pageSearch',esObj,{ bitload: false }).then(async res=>{
 			if(_this.tablePageData.currPageNo==1){
 				_this.tablePageData.currPageNo = 1;
 				_this.listData = [];
@@ -103,6 +104,7 @@ export default {
 			console.log(_this.listData)
 			_this.isLoad = false;
 			_this.listLoad = false;
+			await _this.$loading.hide();
 		})
 	},
 	//判断是否是发起人

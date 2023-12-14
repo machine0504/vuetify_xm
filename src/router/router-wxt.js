@@ -6,6 +6,14 @@ export default [
 	// 	component: ( ) => import( '@/pages/test/wxtTest' )
 	// }, 
 	{
+		path: '/query_nontax',
+		name: 'query_nontax',
+		component: () => import('@/pages/query_nontax/query_nontax'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},{
 		path: '/applyzy_self',
 		name: 'applyzy_self',
 		component: () => import('@/pages/apply/applyzy_self'),
