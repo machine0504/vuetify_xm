@@ -89,7 +89,7 @@ export default {
                 if(window.baseConfig.lb.indexOf('测试')!=-1){
                     this.thirdPage='http://ythtest.tlsbdc.cn:8080/ii/www/index.html#/tlbsznlist'
                 }else{
-                    this.thirdPage='http://jiyuan.bit-service.com:8002/www/index.html#/bszn'
+                    this.thirdPage='https://yth.tlsbdc.cn/ii/www/index.html#/tlbsznlist'
                 }
             }
             else{
