@@ -1140,7 +1140,7 @@ export default {
         this.showsubmitxsxksp = true
         return false
       }
-      if (this.ywxh == '8095'&&this.versionType.indexOf('北海')>=0) {
+      if (this.ywxh == '8096'&&this.versionType.indexOf('北海')>=0) {
         this.showsubmitxsxksp = true
         return false
       }

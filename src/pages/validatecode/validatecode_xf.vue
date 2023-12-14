@@ -796,7 +796,81 @@ export default {
 					]);
 				}
 			}
-			
+			if(this.versionType.indexOf('北海')>=0&&(this.$route.query.cancel&&this.$route.query.cancel==='cancel')){
+				let sfyd = ''
+				let qllb = '所有权'
+				let grlb= ''
+				let shouwbtn = false
+				this.modulesData.jd_gr.forEach(item=>{
+					if(item.zjhm==this.grInfo.zjhm){
+						sfyd = '将登'
+						grlb = '受让方'
+						shouwbtn = true
+					}
+				})
+				this.modulesData.yd_gr.forEach(item=>{
+					if(item.zjhm==this.grInfo.zjhm){
+						sfyd = '已登'
+						grlb = '出让方'
+						shouwbtn = true
+					}
+				})
+                this.btnType = {
+					tip:'确认同意删除该笔存量房买卖业务!',
+					btns:[
+						{
+							str: `同意删除`,
+							color: '#FF9652',
+							fn: async () => {
+								if(this.$bit.deviceType=='PC'){
+									this.cancel= 'cancel'
+                                    this.qianZiScan=true
+									this.signType=0
+									this.grType={sfyd,qllb:'所有权',grlb}
+								}else{
+									this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res=>{
+										let sfyd = ''
+										let qllb = '所有权'
+										let grlb= ''
+										this.modulesData.jd_gr.forEach(item=>{
+											if(item.zjhm==this.grInfo.zjhm){
+												sfyd = '将登'
+												grlb = '受让方'
+											}
+										})
+										this.modulesData.yd_gr.forEach(item=>{
+											if(item.zjhm==this.grInfo.zjhm){
+												sfyd = '已登'
+												grlb = '出让方'
+											}
+										})
+										await this.$loading.show();
+										await this.$bit.ywConfirm(this.ywbh,{sfty:'撤件同意',sfyd,qllb,grlb}).then(async res1=>{
+												this.$loading.show()
+												let sfty = await this.$http.get('/validate/validate/is/agree?ywbh='+this.ywbh)
+												if(sfty&&!sfty.isPass){
+													this.$message.success('同意成功')
+                                                    this.$bit.router.replace('/list_history')
+												}else{
+													await this.$api.ywCancel({ ywbh: this.ywbh, hddyxh: this.hddyxh })
+													this.$message.success('业务已删除完成')
+													this.$bit.router.replace('/index')
+												}
+												
+											
+										})
+									})
+									
+								}
+								
+							}
+						},
+					]
+				}
+				if(!shouwbtn){
+					this.btnType.btns = []
+				}
+			}
 			
 			this.isLoad = false;
 			//动态设置高度
