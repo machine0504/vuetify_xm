@@ -1243,13 +1243,16 @@ export default {
           }
           return item
         }) : [];
-        this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx.map(item => {
+        try{
+          this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx.map(item => {
           if (item.djsj.indexOf('T')) {
             item.djsj = this.$bit.bitDateFormat(item.djsj)
           }
           item.qszt = item.qszt == 1 ? '现势' : '历史'
           return item
         }) : [];
+        }catch(e){}
+        
         this.dialogInfoHistory.info.xzxzxx = res[1].xzxzxx ? res[1].xzxzxx : [];
         this.dialogInfoHistory.info.wxzjxx = res[1].wxzjxx ? res[1].wxzjxx : [];
         this.dialogInfoHistory.info.fwyw = res[0] ? res[0] : []
