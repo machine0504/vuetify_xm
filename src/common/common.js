@@ -1411,10 +1411,10 @@ const isStaffFn = ( modulesData, hddy ) => {
 					return ( val.indexOf( sjywmc + '' ) != -1 || ( sjywmc + '' ).indexOf( val ) != -1 )
 				} ) != -1 ) {
 				if ( modulesData && modulesData.xgr ) {
-					if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心') ) {
+					if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心'||modulesData.xgr.yd_xgr.dwlb == '担保企业') ) {
 						isStaffStr = '是'
 					}
-					if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心') ) {
+					if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心'||modulesData.xgr.yd_xgr.dwlb == '担保企业') ) {
 						isStaffStr = '是'
 					}
 				} else {

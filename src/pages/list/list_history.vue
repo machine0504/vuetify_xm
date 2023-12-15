@@ -283,7 +283,7 @@ export default {
     await listHistoryFn.init(this)
   },
   async beforeRouteLeave(to, from, next) {
-    try { this.closeFn() } catch (e) { console.log(e) }
+    try { this.closeFn() } catch (e) { }
 
     next();
   },
