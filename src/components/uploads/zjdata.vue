@@ -1313,6 +1313,7 @@ export default {
       }
       if (this.isStaff == '是') {
         this.staffUserList = []
+        console.log(48566,this.data)
         if (this.data.yd_gr.length > 0) {
           this.data.yd_gr.forEach(item => {
             if (item.zjhm && item.grqch && !this.staffUserList.some(i => i.zjhm == item.zjhm && i.grqch == item.grqch)) {
@@ -1325,6 +1326,17 @@ export default {
         }
         if (this.data.jd_gr.length > 0) {
           this.data.jd_gr.forEach(item => {
+            if (item.zjhm && item.grqch && !this.staffUserList.some(i => i.zjhm == item.zjhm && i.grqch == item.grqch)) {
+              this.staffUserList.push({
+                grqch: item.grqch,
+                zjhm: item.zjhm,
+              })
+            }
+          })
+        }
+        //添加代理人
+        if (this.data.zjr.length > 0) {
+          this.data.zjr.forEach(item => {
             if (item.zjhm && item.grqch && !this.staffUserList.some(i => i.zjhm == item.zjhm && i.grqch == item.grqch)) {
               this.staffUserList.push({
                 grqch: item.grqch,
