@@ -326,7 +326,9 @@ router.beforeEach(async (to, from, next) => {
 		console.log(e)
 		quanxian = true
 	}
-	Vue.prototype.$loading.hide()
+	if(to.path.indexOf('/list_history') == -1){
+		Vue.prototype.$loading.hide();
+	}
 	if (quanxian && quanxian.data == false) {
 		Vue.prototype.$message.error('您无相关权限')
 	} else if (to.path.indexOf('/list_staff_f') != -1) {

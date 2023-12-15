@@ -13,7 +13,7 @@
       </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
-          <bit-title title="附件资料">
+          <bit-title :title="title">
             <slot name='title'></slot>
             <template slot="btn" v-if="uploadEdit">
               <v-btn class="add-btn" depressed text color="primary" @click="getList" v-if="isgetList && $bit.deviceType == 'Mobile'">
@@ -599,6 +599,10 @@ export default {
       type: [Boolean, String],
       default: true,
     },
+		title: {
+		  type:String,
+		  default: "附件资料",
+		},
     notitle: {
       type: Boolean,
       default: false,
