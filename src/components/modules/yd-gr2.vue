@@ -17,7 +17,7 @@
         </template>
         <template v-if="data.yd_gr.length > 0">
           <template v-for="(gr, index) in data.yd_gr">
-            <div class="modules-content" v-if="gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1" :key="'index_yd_gr' + index">
+            <div class="modules-content" v-if="(gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1)||gr.grlb.indexOf('代理')>=0" :key="'index_yd_gr' + index">
               <v-card outlined>
                 <div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
                   <template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
