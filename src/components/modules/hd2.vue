@@ -446,6 +446,7 @@ export default {
     }, */
     //拟售单价和最低限价校验
     nsdjRules() {
+      return []
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return [];
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {

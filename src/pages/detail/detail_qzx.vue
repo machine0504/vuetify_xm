@@ -155,13 +155,13 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jsgcghxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.ghxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.qzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
+                          <bit-input label="规划编号" auto-grow disabled ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -169,7 +169,7 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jzgcsgxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.sgxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="建筑规模" v-model='ywData.zh.qzh.xmztz' auto-grow disabled></bit-input>
@@ -307,13 +307,13 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jsgcghxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.ghxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.xzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
+                          <bit-input label="规划编号" auto-grow disabled  ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -321,7 +321,7 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jzgcsgxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.sgxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="建筑规模" v-model='ywData.zh.xzh.xmztz' auto-grow disabled></bit-input>
