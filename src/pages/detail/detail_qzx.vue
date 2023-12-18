@@ -161,7 +161,7 @@
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.qzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled ></bit-input>
+                          <bit-input label="规划编号" v-model='ywData.zh.qzh.lbm' auto-grow disabled ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -313,7 +313,7 @@
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.xzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled  ></bit-input>
+                          <bit-input label="规划编号" v-model='ywData.zh.qzh.lbm' auto-grow disabled  ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
