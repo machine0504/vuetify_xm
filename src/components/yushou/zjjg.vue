@@ -1,7 +1,7 @@
 <template>
 	<v-form ref="form_dyqk" lazy-validation v-if="show">
 		<!-- 业务 -->
-		<div class="modules-div" v-if="versionType.indexOf('北海')<0">
+		<div class="modules-div" v-if="isOtherVersion">
 			<v-card flat>
 				<div class="bit-title"><bit-title title="业务"></bit-title></div>
 				<v-card outlined>
@@ -19,14 +19,14 @@
 			<div class="modules-div">
 				<div class="bit-title">
 					<bit-title title="资金监管">
-						<template slot="btn" v-if="versionType.indexOf('北海')<0">
+						<template slot="btn" v-if="isOtherVersion">
 							<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="zjjgAddFn()"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 						</template>
 					</bit-title>
 				</div>
 				<div v-for="(jg, index) in data.businessinfo.zjjgxxData" :key="'indexzjjg_' + index">
 					<v-card outlined>
-						<div class="del-btn-div" v-if="versionType.indexOf('北海')<0">
+						<div class="del-btn-div" v-if="isOtherVersion">
 							<v-btn title="移除" class="del-btn" depressed text color="error" @click="zjjgDelFn(jg)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
 						</div>
 						<v-card-text class="pa-2 pb-3 pt-1">
@@ -159,6 +159,8 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			zjjgxxData:[],
 			zjjgxxList:[],
+			isBHVersion:false,
+			isOtherVersion:false,
 		};
 	},
 	watch: {},
@@ -175,11 +177,17 @@ export default {
 			this.can_Edit = false
 			this.checkbox = true 
 		}
+		//判断页签是否显示
+		if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
+				  this.isBHVersion = true;
+		}else{
+				  this.isOtherVersion = true;
+		}
 		console.log('组件获取的数据:',this.data)
 		await this.getZjjgxxListByDwqchFn(async ()=>{
 			await this.getYsxkdyxxFn(async ()=>{
 				this.show = true;
-				if(this.versionType.indexOf('北海')>=0){
+				if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('合浦')>=0){
 					console.log('资金监管信息获取值',this.data.businessinfo.zjjgxxData);
 					if(this.data.businessinfo.zjjgxxData && this.data.businessinfo.zjjgxxData.length==0){
 						this.zjjgAddFn();
@@ -199,7 +207,7 @@ export default {
 			return true;
 		},
 		isEdit(){
-			if(this.versionType.indexOf('北海')>=0){
+			if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('合浦')>=0){
 				return false;
 			}else if(this.versionType.indexOf('盐城')>=0 &&this.ywdy.ywdy.llywmc.indexOf("预售许可新建") != -1&& this.data.ssywbh !=null){
 				return false;
@@ -270,7 +278,7 @@ export default {
 			}
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:zjywbh},{bitload:false}).then(async res=>{
 				this.data.businessinfo.zjjgxxData = res.ysxkzjjgxx;
-				if(this.versionType.indexOf('北海')>=0){
+				if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('合浦')>=0){
 					console.log('北海资金监管资金监管信息获取值',this.zjjgxxList);
 					for(let l = 0; this.zjjgxxList.length > l; l++){
 						if(this.jgxybh && this.jgxybh==this.zjjgxxList[l].jgxybh){

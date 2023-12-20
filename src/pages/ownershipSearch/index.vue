@@ -209,7 +209,7 @@ export default {
       relationshipArr: ['配偶', '子女', '本人'],
       zjlbData: [],
       rangeArr: [],
-      cxfw: ''
+      cxfw: '宝鸡市'
     }
   },
   created() {

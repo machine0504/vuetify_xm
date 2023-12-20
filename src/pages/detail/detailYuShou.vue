@@ -1,7 +1,7 @@
 <template>
   <div class="page-apply-yuShou" v-if="ifShow">
     <!-- 上一步、下一步 -->
-    <div v-if="versionType.indexOf('北海')<0" class="step-tools">
+    <div v-if="isOtherVersion" class="step-tools">
       <span class="tool" title="上一步" v-if="Step != 0" @click="stepBack">
         <v-icon>mdi-arrow-left</v-icon>
       </span>
@@ -13,7 +13,7 @@
     </div>
     <div class="step">
       <div>
-        <v-tabs v-if="versionType.indexOf('北海')<0" v-model="Step" center-active left>
+        <v-tabs v-if="isOtherVersion" v-model="Step" center-active left>
           <v-tabs-slider color="#F6844A"></v-tabs-slider>
           <v-tab :value="0">1.业务</v-tab>
           <v-tab :value="1">2.开发企业</v-tab>
@@ -31,7 +31,7 @@
           <v-tab :value="13">14.预售行为承诺</v-tab>
           <v-tab :value="14" v-if="this.ywbh != ''">15.附件上传</v-tab>
         </v-tabs>
-        <v-tabs v-if="versionType.indexOf('北海')>=0" center-active left>
+        <v-tabs v-if="isBHVersion" center-active left>
           <v-tabs-slider color="#F6844A"></v-tabs-slider>
           <v-tab @click='Step=0' :value="0">1.业务</v-tab>
           <v-tab @click='Step=1' :value="1">2.开发企业</v-tab>
@@ -60,10 +60,10 @@
                           <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
                         </v-col>
                         <!-- 20220916曾彦宁20220908 -->
-                        <v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].jyywzmzshm !='' " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="isBHVersion && ywData.jd_ql.syq[0].jyywzmzshm !='' " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="预售许可证号" v-model="ywData.jd_ql.syq[0].jyywzmzshm"></bit-input>
                         </v-col>
-                        <v-col v-if="versionType.indexOf('北海')>=0 && ywData.jd_ql.syq[0].qlqsrq" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="isBHVersion && ywData.jd_ql.syq[0].qlqsrq" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-date disabled auto-grow label="发证日期" v-model="ywData.jd_ql.syq[0].qlqsrq" :today="false"></bit-date>
                         </v-col>
                         <v-col v-if="ywdy.ywdy.llywmc.indexOf('注销') !=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -138,13 +138,13 @@
                           <bit-input label="企业委托代理人电话号码" v-model="dlr.lxdh" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
 
-                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="isOtherVersion" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="项目负责人全称" v-model="xmfzr.grqch" :disabled="!canEdit_dw"></bit-input>
                         </v-col>
-                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="isOtherVersion" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="项目负责人身份证号码" v-model="xmfzr.zjhm" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
-                        <v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="isOtherVersion" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="项目负责人电话号码" v-model="xmfzr.lxdh" auto-grow :disabled="!canEdit_dw"></bit-input>
                         </v-col>
 
@@ -329,7 +329,7 @@
           <div class="modules-div">
             <v-card flat>
               <div class="modules-content">
-                <div v-if="versionType.indexOf('北海')<0">
+                <div v-if="isOtherVersion">
                   <div class="bit-title">
                     <bit-title title="业务"></bit-title>
                   </div>
@@ -354,7 +354,7 @@
                     <add-ress :edit="canEditFn()" :area="{sheng:jsxmData.sheng,shi:jsxmData.shi,qx:jsxmData.qx}" @areaChange="areaChangeFn"></add-ress>
                     <v-row class="pa-0 ma-0">
 
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('北海')>=0">
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isBHVersion">
                         <bit-input label="项目坐落" :disabled="!canEdit" required v-model="jsxmData.xmzl" clearable auto-grow></bit-input>
                       </v-col>
 
@@ -372,7 +372,7 @@
                 <div style="margin-top: 10px;" v-for="(zmx, index) in zhlist" :key="'indexBcmx_' + index">
                   <v-card outlined>
                     <v-card-text class="pa-2 pb-3 pt-1">
-                      <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')<0">
+                      <v-row class="pa-0 ma-0" v-if="isOtherVersion">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-select label="幢号编制单位" :disabled="!canEdit" v-model="zmx.zhbzdw" :items="$selectList.xmzlbzdw" item-text="dickey" item-value="dickey"></bit-select>
                         </v-col>
@@ -423,7 +423,7 @@
                           <bit-input label="当前工程形象进度" :disabled="!canEdit" v-model="zmx.dqgcxxjd" clearable auto-grow></bit-input>
                         </v-col>
                       </v-row>
-                      <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')>=0">
+                      <v-row class="pa-0 ma-0" v-if="isBHVersion">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="幢号" disabled v-model="zmx.lh" auto-grow clearable></bit-input>
                         </v-col>
@@ -438,7 +438,7 @@
                   </v-card>
                 </div>
 
-                <div v-if="versionType.indexOf('北海')>=0">
+                <div v-if="isBHVersion">
                   <div class="bit-title">
                     <bit-title title="国有土地使用权证"></bit-title>
                   </div>
@@ -537,11 +537,11 @@
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
-                <div class="pa-2" v-if="(versionType.indexOf('北海') !== -1 ||  versionType.indexOf('盐城') !== -1)">
+                <div class="pa-2" v-if="(isBHVersion ||  versionType.indexOf('盐城') !== -1)">
                   <ysxklpb :ywbh="ywbh" :ywdy="ywdy" :data="ywData" :zhlist="zhlist"></ysxklpb>
                 </div>
 
-                <div v-if="versionType.indexOf('北海')<0" class="modules-content">
+                <div v-if="isOtherVersion" class="modules-content">
                   <v-card-text class="pa-2 pb-3 pt-1">
                     <span style="color: forestgreen;">
                       <p>*本公司承诺：</p>
@@ -610,7 +610,7 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input label="目前在建期数" :disabled="!canEdit" v-model="jsxmData.mqzjqs" auto-grow clearable></bit-input>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('合浦')<0">
                     <bit-date label="拟竣工日期" :disabled="!canEdit" v-model="jsxmData.jgrq" :today="false"></bit-date>
                   </v-col>
 
@@ -635,7 +635,7 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input label="所属项目期数" :disabled="!canEdit" v-model="jd.ssxmqs" auto-grow clearable></bit-input>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('合浦')<0">
                       <bit-date label="拟竣工时间" :disabled="!canEdit" v-model="jd.jgrq" :today="false"></bit-date>
                     </v-col>
 
@@ -667,7 +667,7 @@
       <div class="pa-2" v-if="Step == 7">
         <v-form ref="form" lazy-validation>
           <template v-if="zhlist && zhlist.length > 0">
-            <div class="modules-div" v-if="versionType.indexOf('北海')<0">
+            <div class="modules-div" v-if="isOtherVersion">
               <v-card flat>
                 <div class="bit-title">
                   <bit-title title="业务"></bit-title>
@@ -686,7 +686,7 @@
                 </v-card>
               </v-card>
             </div>
-            <div class="modules-div" v-if="versionType.indexOf('北海')<0">
+            <div class="modules-div" v-if="isOtherVersion">
               <v-card flat>
                 <div class="bit-title">
                   <bit-title title="项目"></bit-title>
@@ -709,7 +709,7 @@
                   <bit-title title="价格备案"></bit-title>
                 </div>
                 <v-card outlined>
-                  <v-card-text v-if="versionType.indexOf('北海')<0" class="pa-2 pb-3 pt-1">
+                  <v-card-text v-if="isOtherVersion" class="pa-2 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input label="幢号" disabled v-model="item.lh" auto-grow clearable></bit-input>
@@ -750,7 +750,7 @@
                       </v-col>
                     </v-row>
                   </v-card-text>
-                  <v-card-text v-if="versionType.indexOf('北海')>=0" class="pa-2 pb-3 pt-1">
+                  <v-card-text v-if="isBHVersion" class="pa-2 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input label="幢号" disabled v-model="item.lh" auto-grow clearable></bit-input>
@@ -1384,7 +1384,9 @@ export default {
       },
       jdbData: [],
       pqData: [],
-      isfuzhi: true
+      isfuzhi: true,
+	  isBHVersion:false,
+	  isOtherVersion:false,
     };
   },
   async activated() {
@@ -1460,9 +1462,9 @@ export default {
     canAppearImportBtn(value) {
       ///拟售单价
       if (value == 1) {
-        if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1 && window.baseConfig.versionType.indexOf("合浦") == -1) && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
-        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+        } else if ((window.baseConfig.versionType.indexOf("邢台") == -1 && window.baseConfig.versionType.indexOf("北海") == -1 && window.baseConfig.versionType.indexOf("合浦") == -1) && this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           return true;
         } else {
           return false;
@@ -1548,6 +1550,12 @@ export default {
         "qljsrq": null,
       };
       this.in_Param();
+	  //判断页签是否显示
+	  if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
+		  this.isBHVersion = true;
+	  }else{
+		  this.isOtherVersion = true;
+	  }
 
       //判断楼盘表拟售单价显示
       if (this.versionType.indexOf('邢台') != -1) {
@@ -1599,7 +1607,7 @@ export default {
 
         if (this.ywdy.hddy.hdwzh == '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
           this.canEdit = true;
-          if (this.versionType.indexOf('北海') != -1) {
+          if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
             this.canEdit_dw = false;
           } else {
             this.canEdit_dw = true;
@@ -1725,7 +1733,7 @@ export default {
             this.bcysts++;
             this.bcysmj += this.zhlist[i].hlist[l].jzmj;
             this.zhlist[i].hlist[l].sfyx = '1';
-			if(this.versionType.indexOf('北海') != -1){
+			if(this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1){
 				this.zhlist[i].jzhwzht = '期房';
 			}
           }
@@ -1753,7 +1761,7 @@ export default {
         }).catch(err => {
 
         })
-		if(this.versionType.indexOf('北海') != -1){
+		if(this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1){
 			this.getChcgbaYwInfo();
 		}
         this.$loading.hide();
@@ -1840,7 +1848,7 @@ export default {
 	},
     async validateXmxx() {
       let xmvalidate = false;
-      if (this.versionType.indexOf('北海') != -1) {
+      if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
         xmvalidate = true;
       } else {
         if (this.jsxmData.xmmc) {
@@ -2207,7 +2215,7 @@ export default {
         if (this.$refs.form.validate()) {
           let xmxxBoolean = await this.validateXmxx();
           if (xmxxBoolean) {
-            if (this.versionType.indexOf('北海') != -1) {
+            if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
               await this.$loading.show();
               //保存提交
               this.savesubmitFn();
