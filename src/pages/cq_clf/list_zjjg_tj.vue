@@ -161,14 +161,10 @@
             },
 			exportDayandMonthExcel(value){
 				if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
-					kssj = this.searchInfo.kssj.toString();
-					let dayDate='';
-					let kssj='';
-					let id='';
-					if(value==0){
-						dayDate = kssj.substring(0,10);
-						id='1300';
-					}else{
+					let kssj = this.searchInfo.kssj.toString();
+					let dayDate=kssj.substring(0,10);
+					let id='1300';
+					if(value==1){
 						dayDate = kssj.substring(0,7);
 						id='1305';
 					}

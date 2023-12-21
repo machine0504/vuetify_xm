@@ -223,7 +223,27 @@ export default {
   mounted() {
     if (this.versionType.indexOf('宝鸡') != -1) {
       this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
-    }
+      console.log('当前登录信息',this.dqgrInfo)
+	  if(this.dqgrInfo && this.dqgrInfo.dwinfo){
+		  if(this.dqgrInfo.dwinfo.dwqch.indexOf('岐山')!=-1){
+			  this.cxfw='岐山县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('扶风')!=-1){
+			  this.cxfw='扶风县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('眉县')!=-1){
+			  this.cxfw='眉县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('陇县')!=-1){
+			  this.cxfw='陇县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('千阳')!=-1){
+			  this.cxfw='千阳县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('麟游')!=-1){
+			  this.cxfw='麟游县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('凤县')!=-1){
+			  this.cxfw='凤县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('太白')!=-1){
+			  this.cxfw='太白县';
+		  }
+	  }
+	}
     if (this.$route.query.ywbh) {
       this.init()
     } else if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
