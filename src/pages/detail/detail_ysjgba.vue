@@ -227,6 +227,7 @@ export default {
       //保存信息
       saveInfo: {},
       isBeiHai: window.baseConfig.versionType.indexOf("北海") != -1,
+	  isHepu: window.baseConfig.versionType.indexOf("合浦") != -1,
       ywxh: "",
       zjlbData: [],
       zxqh: [],
@@ -256,9 +257,9 @@ export default {
 	  canAppearImportBtn(value) {
 	  	///拟售单价
 	  	if(value==1){
-	  		if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+	  		if ( (this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh === '首活动' && this.ywdy.hddy.xtmc == '一体化' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 	  		  return true;
-	  		} else if (window.baseConfig.versionType.indexOf("北海") != -1 && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh != '首活动' && this.saveInfo.hd.zt==0 && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
+	  		} else if ( (this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案") != -1  && this.ywdy.hddy.hdwzh != '首活动' && this.saveInfo.hd.zt==0 && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管' && this.ywdy.ywdy.llywmc.indexOf("注销") == -1) {
 	  		  return true;
 	  		} else {
 	  		  return false;
