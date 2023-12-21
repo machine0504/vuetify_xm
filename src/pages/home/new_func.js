@@ -352,6 +352,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'sqbdcdj'
     }
+    //宝鸡-有房企业 涉企不动产转移
+    let sqbdczy={
+        hdzsmc:'涉企不动产转移',
+        sjywmc:'涉企不动产转移',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991');
+        },
+        hdtb:window.baseConfig.versionType.indexOf('宝鸡') != -1?'宝鸡_合同网签.png':'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'sqbdczy'
+    }
     //延安二手房转移登记及水电气(暖)联动过户
     let esfzydj={
         hdzsmc:'二手房转移及水电气(暖)联动过户',
@@ -534,6 +546,9 @@ function customMenuAddGroup(menu){
             else if(v.fzmc=='存量房业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
+                }
+                if(window.baseConfig.versionType.indexOf('宝鸡') != -1&&grInfo.dqdwlb=='有房单位'){
+                    menu[i].children.push(sqbdczy)
                 }
                 // if(window.baseConfig.versionType.indexOf('邢台') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                 //     menu[i].children.push(xtfyzx)
