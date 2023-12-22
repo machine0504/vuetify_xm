@@ -21,9 +21,9 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('铜陵')>=0">
                       <bit-select label="查询用途" :items="items" :disabled="disabled" item-text="text" item-value="value" v-model="cxyt"></bit-select>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('宝鸡')>=0">
+                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('宝鸡')>=0">
                       <bit-select required label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dickey" v-model="cxfw"></bit-select>
-                    </v-col>
+                    </v-col> -->
                   </v-row>
                 </v-card-text>
               </v-card>
@@ -209,7 +209,7 @@ export default {
       relationshipArr: ['配偶', '子女', '本人'],
       zjlbData: [],
       rangeArr: [],
-      cxfw: ''
+      cxfw: '宝鸡市'
     }
   },
   created() {
@@ -223,7 +223,27 @@ export default {
   mounted() {
     if (this.versionType.indexOf('宝鸡') != -1) {
       this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
-    }
+      console.log('当前登录信息',this.dqgrInfo)
+	  if(this.dqgrInfo && this.dqgrInfo.dwinfo){
+		  if(this.dqgrInfo.dwinfo.dwqch.indexOf('岐山')!=-1){
+			  this.cxfw='岐山县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('扶风')!=-1){
+			  this.cxfw='扶风县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('眉县')!=-1){
+			  this.cxfw='眉县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('陇县')!=-1){
+			  this.cxfw='陇县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('千阳')!=-1){
+			  this.cxfw='千阳县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('麟游')!=-1){
+			  this.cxfw='麟游县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('凤县')!=-1){
+			  this.cxfw='凤县';
+		  }else if(this.dqgrInfo.dwinfo.dwqch.indexOf('太白')!=-1){
+			  this.cxfw='太白县';
+		  }
+	  }
+	}
     if (this.$route.query.ywbh) {
       this.init()
     } else if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
@@ -571,17 +591,10 @@ export default {
         zjjg: {},
         zjr: []
       }).then(async res => {
-		  if (this.versionType.indexOf('宝鸡') >= 0) {
-		    this.$http.post("/export/bjJtfwxxQuerymxfile", { ywbh: this.ywbh, qx: this.cxfw }).then(async res => {
-		      this.$loading.hide()
-		      this.$message.success('保存成功')
-		      //await this.$router.push('/list_history')
-		    })
-		  }else{
-			  this.$loading.hide()
-			  this.$message.success('保存成功')
-			  await this.$router.push('/list_history')
-		  }
+		  this.$loading.hide()
+		  this.$message.success('保存成功')
+		  await this.$router.push('/list_history')
+
         // if (this.versionType.indexOf('铜陵') != -1) {
         //   await this.isSpouse()
         // } else {

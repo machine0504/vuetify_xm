@@ -1039,6 +1039,12 @@ export default [
 		name: 'ownershipSearchLog',
 		component: () => import('@/pages/ownershipSearch/log')
 	},
+	//20231221一检查档
+	{
+		path: '/yjcd',
+		name: 'yjcd',
+		component: () => import('@/pages/ownershipSearch/yjcd')
+	},
 	//2022-9-15 快递信息详情
 	{
 		path: '/expressDetail',

@@ -371,6 +371,10 @@
 			        }
 			      }
 			    });
+			  }else if(this.versionType.indexOf('北海') != -1 && (this.ywxh == 10990 || this.ywxh == 9710 || this.ywxh == 11310)){
+				  this.$http.post("/export/bhmmBazm", { ywbh: item.ywbh}).then( res => {
+					 console.log('备案证明调用成功！');
+				  }) 
 			  }
 			},
 			//回退

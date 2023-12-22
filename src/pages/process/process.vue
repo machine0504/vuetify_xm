@@ -1482,7 +1482,10 @@ export default {
         this.ywmc = res.jbxx.llywmc;
         this.hdbh = res.jbxx.hdbh;
         if (this.isBeihai) {
-          this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
+          try{
+            this.cjr = res['cjrmc-dw'].indexOf('有房家庭') != -1 ? res['cjrmc-dw'].split('-')[0] : res['cjrmc-dw']
+          }catch(e){}
+          
           this.rzData = res['flow-status'] ? res['flow-status'].sort((a, b) => {
             return new Date(a.cjsj) - new Date(b.cjsj);
           }) : res.ywrz

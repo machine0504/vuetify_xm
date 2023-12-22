@@ -58,21 +58,6 @@
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
                       </v-col>
-					  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-					          <bit-select
-					              :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)"
-					              label="关联幢"
-					              :items="ywData.yd_f.zhlist"
-					              itemText="lh"
-					              itemValue="lh"
-					              returnItem
-					              noDefault
-								  required
-					  			@change='selectchangezhuang($event)'
-					  			:rules="formRules.NOEmpty"
-					  			v-model='showzhuang'
-					          ></bit-select>
-					  	</v-col>
                     </v-row>
                   </v-card-text>
                 </v-card>
@@ -82,7 +67,7 @@
                 <bit-title title="资金名录关联"></bit-title>
               </div>
               <template v-for="(zh, index) in ywData.yd_f.zhlist">
-                <div class="modules-content mt-2" style='padding-bottom:100px' v-if='zh.lh==showzhuang' :key="'indext2_'+index" >
+                <div class="modules-content mt-2" :key="index">
                   <v-card outlined>
                     <v-card-text class="pa-1 pb-3 pt-1">
                       <v-row class="pa-0 ma-0">
@@ -112,16 +97,16 @@
                           </div>
                           <v-row class="pa-0 ma-0">
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-select label="收款企业全称" required :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" :items="fundDirectory" itemText="dwqch" itemValue="yhzh" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}' :rules="formRules.NOEmpty" v-model='skqy.yhzh'></bit-select>
+                              <bit-select label="收款企业全称" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" :items="fundDirectory" itemText="dwqch" itemValue="yhzh" returnItem noDefault @change='(e)=>{selectchangeFund(index,skqyInx,e)}'  v-model='skqy.yhzh'></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                               <bit-input label="银行账号" disabled v-model='skqy.yhzh'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" required :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" :rules="formRules.NOEmpty" v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
+                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)"  v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" required :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" suffix="元" :rules="formRules.NOEmpty" v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" suffix="元"  v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
@@ -222,7 +207,6 @@ export default {
       versionType: window.baseConfig.versionType,
       btnType: {},
       ywxh: '',
-	  showzhuang:'',
       hddy: {},
       ywbh: '',
       ywData: {
@@ -365,23 +349,6 @@ export default {
         }
       });
     },
-	//改变幢的方法
-	selectchangezhuang(v){
-		console.log('改变幢数据',v)
-		this.ywData.yd_f.zhlist.forEach(item=>{
-			if(item.lh!=v){
-				item.skdw = [{
-					khh: '',
-					yhzh: '',
-					dwqch: '',
-					dwxh: '',
-					zjhm: '',
-					hth: '',
-					htje: ''
-				}];
-			}
-		})
-	},
     //获取业务详情
     async getDetailDataFn(callback) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
@@ -398,25 +365,21 @@ export default {
         res.yd_f.zhlist.forEach(zh => {
           zh.lpbShow = false;
           if (zh.skdw && zh.skdw.length > 0) {
-				zh.skdw = zh.skdw.map(item => {
-				  item.hth = item.sm ? item.sm.hth : ''
-				  item.htje = item.sm ? item.sm.htje : ''
-				  if(item.hth && item.hth !=''){
-					  this.showzhuang = zh.lh
-				  }
-				  return item
-				})
+            zh.skdw = zh.skdw.map(item => {
+              item.hth = item.sm ? item.sm.hth : ''
+              item.htje = item.sm ? item.sm.htje : ''
+              return item
+            })
           } else {
-			  this.showzhuang =  res.yd_f.zhlist[0].lh
-			  zh.skdw = [{
-				khh: '',
-				yhzh: '',
-				dwqch: '',
-				dwxh: '',
-				zjhm: '',
-				hth: '',
-				htje: ''
-			  }];
+            zh.skdw = [{
+              khh: '',
+              yhzh: '',
+              dwqch: '',
+              dwxh: '',
+              zjhm: '',
+              hth: '',
+              htje: ''
+            }]
           }
         })
         this.ywData = res;
@@ -611,26 +574,22 @@ export default {
         }
       }
       saveDataObj.yd_f.zhlist.forEach(zh => {
-		  if(this.showzhuang==zh.lh){
-			  zh.skdw = zh.skdw.map(skdw => {
-			    let newSkdw = {
-			      khh: skdw.khh,
-			      yhzh: skdw.yhzh,
-			      dwqch: skdw.dwqch,
-			      //dwxh: skdw.dwxh,
-			      zjhm: skdw.zjhm,
-			      sm: {
-			        hth: skdw.hth,
-			        htje: skdw.htje
-			      }
-			    }
-			    return newSkdw
-			  })
-		  }else{
-			zh.skdw=[];  
-		  }
+        zh.skdw = zh.skdw.map(skdw => {
+          let newSkdw = {
+            khh: skdw.khh,
+            yhzh: skdw.yhzh,
+            dwqch: skdw.dwqch,
+            //dwxh: skdw.dwxh,
+            zjhm: skdw.zjhm,
+            sm: {
+              hth: skdw.hth,
+              htje: skdw.htje
+            }
+          }
+          return newSkdw
+        })
       })
-      console.log('保存名录关联信息',saveDataObj);
+      console.log(saveDataObj);
       await this.$api.saveData(saveDataObj).then(async res => {
         if (callback) {
           callback();
@@ -791,4 +750,4 @@ export default {
   justify-content: center;
   align-items: center;
 }
-</style>
+</style>

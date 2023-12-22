@@ -155,13 +155,13 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jsgcghxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.ghxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.qzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
+                          <bit-input label="规划编号" v-model='ywData.zh.qzh.lbm' auto-grow disabled ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -169,7 +169,7 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.jzgcsgxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.qzh.sgxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="建筑规模" v-model='ywData.zh.qzh.xmztz' auto-grow disabled></bit-input>
@@ -183,7 +183,7 @@
             <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xzh">
               <bit-title title="现幢">
                 <template slot="btn">
-                  <div style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
+                  <div v-if="ywdy.hddy.hdmc=='申请'" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
                     <input title="" type="file" @change="uploadFileExcel($event)" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; " accept=".xlsx,.xls" />
                     <span style="color:#1976d2;">重新匹配</span>
                     <v-icon style="width: 36px;font-size: 30px;color:#1976d2;">mdi-cloud-upload</v-icon>
@@ -307,13 +307,13 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jsgcghxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.ghxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="容积率" auto-grow disabled v-model='ywData.zh.xzh.rjl' suffix="%"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="规划编号" auto-grow disabled  suffix="%"></bit-input>
+                          <bit-input label="规划编号" v-model='ywData.zh.qzh.lbm' auto-grow disabled  ></bit-input>
                         </v-col>
                       </v-row>
                       <div v-if="isBeiHai" class="bit-title">
@@ -321,7 +321,7 @@
                       </div>
                       <v-row v-if="isBeiHai" class="pa-0 ma-0">
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.jzgcsgxkzh'></bit-input>
+                          <bit-input label="证号" auto-grow disabled v-model='ywData.zh.xzh.sgxkzh'></bit-input>
                         </v-col>
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-input label="建筑规模" v-model='ywData.zh.xzh.xmztz' auto-grow disabled></bit-input>
@@ -401,7 +401,7 @@
                       <div class="f-div" :style="{'align-items':item.qf&&item.qf.length>0?'flex-start':'initial'}">
                         <div class="f-div-l">
                           <bit-title title="期房:">
-                            <template slot="btn" v-if="item.qf&&item.qf.length>0">
+                            <template slot="btn" v-if="ywdy.hddy.hdmc=='申请'&&item.qf&&item.qf.length>0">
                               <v-btn style="margin: 5px 5px 0;" small color="warning" @click="matchedQFFn(item)">
                                 重新匹配
                               </v-btn>
