@@ -95,8 +95,8 @@
 
                         <!-- 三方登录 -->
                         <div  class='form-third-box'>
-                            <div class='form-third-box-item'     @click='lognJszw'>
-                                <img src='../../assets/jszw.png' />
+                            <div class='form-third-box-item' @click='lognJszw'>
+                                <img src='../../assets/jszw.png'  title="江苏政务服务"/>
                             </div>
                             <div  class='form-third-box-itemtwo' v-if='false' @click='lognJszw'>
                                 <img src='../../assets/shuzizhengshu.png' />
@@ -149,7 +149,18 @@
                  </div>
             </div>
         </div>
-      
+				
+				<div class="lx-box" v-if="isDFQ">
+					<div class="content">
+						<div class="t">有问题?请联系我们</div>
+						<div class="b">
+							<span>大丰不动产登记部门：朱琳(<span class="dh">83823212</span>)、孙肇海(<span class="dh">83823216</span>)</span>
+							<span>大丰税务部门：陈海燕(<span class="dh">83927029</span>)</span>
+							<span>大丰住建部门：曹斌(<span class="dh">83535345</span>)</span>
+							<span>平台异常、故障：李工</span>
+						</div>
+					</div>
+				</div>
             
     </div>
 </template>
@@ -764,12 +775,14 @@ html{
                   height: 42px;
                   width: 100%;
                   margin-top: 10px;
-                  cursor: pointer;
+									display:flex;
+									justify-content: center;
+									align-items: center;
                   .form-third-box-item{
                       height: 42px;
                       width: 42px;
-                      float: left;
                       margin-right: 10px;
+											cursor: pointer;
                       img{
                           width: 42px;
                           height: 42px;
@@ -778,8 +791,8 @@ html{
                   .form-third-box-itemtwo{
                       height: 42px;
                       width: 142px;
-                      float: left;
                       margin-right: 10px;
+											cursor: pointer;
                       img{
                           width: 142px;
                           height: 42px;
@@ -845,7 +858,39 @@ html{
           
       }
   }
-  
+  .lx-box{
+		width: 100%;
+		background: #fff;
+		.content{
+			width: 1200px;
+			margin-left: auto;
+			margin-right: auto;
+			padding-top: 15px;
+			box-sizing: border-box;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			.t{
+				margin: 10px;
+			}
+			.b{
+				display: flex;
+				justify-content: space-around;
+				align-items: center;
+				flex-wrap: wrap;
+				span{
+					white-space: nowrap;
+					margin: 0 15px;
+					line-height: 28px;
+					.dh{
+						margin: 0;
+						color:#1d87d1;
+					}
+				}
+			}
+		}
+	}
   .test{
       color: #1d87d1;
       font-size: 24px;
