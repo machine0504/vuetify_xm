@@ -314,7 +314,7 @@
         </template>
       </v-form>
     </div>
-    <v-container v-show="scanShow" class="pa-5 pa-md-6 pa-lg-10" style="display: flex; justify-content: center; align-items: center">
+    <!-- <v-container v-show="scanShow" class="pa-5 pa-md-6 pa-lg-10" style="display: flex; justify-content: center; align-items: center">
       <v-card max-width="375" elevation="12" style="position: relative; width: 100%">
         <v-row class="ma-0 px-5" justify="center" style="padding-top: 20px; flex-direction: column; align-items: center">
           <template>
@@ -339,7 +339,7 @@
           <v-btn class="px-3" large dark color="#FF9652" @click="close">关闭</v-btn>
         </div>
       </v-card>
-    </v-container>
+    </v-container> -->
   </div>
 </template>
 <script>
