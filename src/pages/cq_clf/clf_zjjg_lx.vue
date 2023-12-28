@@ -83,7 +83,7 @@ import { formRules } from '@/common/validate-rules.js';
         },
         mounted(){
             this.$loading.show()
-            this.$api.getDwListByDwlb({dwlb:'监管银行'}).then(res=>{
+            this.$api.getDwListByDwlb({dwlb:'监管银行',js:'存量房监管账户'}).then(res=>{
                 this.jgyh = res
                 this.$loading.hide()
             })
