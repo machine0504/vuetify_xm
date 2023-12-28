@@ -278,4 +278,25 @@ export default [{
   name:'wx_result',
   component: () => import('../pages/wx/result')
 },
+//宝鸡二维码查询核验相关界面
+{
+  path:'/bj/fczmcx',
+  name:'fczmcx',
+  component: () => import('../pages/scan_hy/fczmcx')
+},
+{
+  path:'/bj/zszmcx',
+  name:'zszmcx',
+  component: () => import('../pages/scan_hy/zszmcx')
+},
+{
+  path:'/bj/zsftcx',
+  name:'zsftcx',
+  component: () => import('../pages/scan_hy/zsftcx')
+},
+{
+  path:'/bj/cdzmcx',
+  name:'cdzmcx',
+  component: () => import('../pages/scan_hy/cdzmcx')
+}
 ]

@@ -24,7 +24,8 @@
               <v-btn color="error" @click="carmerShow = false" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                  grInfo.dqdwlb.indexOf('住建') != -1||
-                 grInfo.dqdwlb.indexOf('银行') != -1) &&
+                 grInfo.dqdwlb.indexOf('银行') != -1||
+                 grInfo.dqdwlb.indexOf('担保企业') != -1) &&
                 $bit.deviceType == 'PC' &&
                 carmerShow &&
                 versionType.indexOf('盐城') == -1
@@ -32,7 +33,8 @@
               <v-btn color="primary" @click="highCarmer" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                 grInfo.dqdwlb.indexOf('住建') != -1||
-                grInfo.dqdwlb.indexOf('银行') != -1
+                grInfo.dqdwlb.indexOf('银行') != -1||
+                grInfo.dqdwlb.indexOf('担保企业') != -1
                 ) &&
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
