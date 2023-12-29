@@ -369,6 +369,12 @@ export default [
 	
 	},
 	{
+		path: '/qf_dz',
+		name: 'list_qf_dz',
+		component: ( ) => import( '@/pages/list/list_qf_dz.vue' ),
+	
+	},
+	{
 		path: '/clf_dz_yw_xq',
 		name: 'clf_dz_yw_xq',
 		component: ( ) => import( '@/pages/cq_clf/clf_dz_yw_xq.vue' ),

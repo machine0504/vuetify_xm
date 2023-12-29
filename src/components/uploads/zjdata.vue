@@ -24,7 +24,8 @@
               <v-btn color="error" @click="carmerShow = false" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                  grInfo.dqdwlb.indexOf('住建') != -1||
-                 grInfo.dqdwlb.indexOf('银行') != -1) &&
+                 grInfo.dqdwlb.indexOf('银行') != -1||
+                 grInfo.dqdwlb.indexOf('担保企业') != -1) &&
                 $bit.deviceType == 'PC' &&
                 carmerShow &&
                 versionType.indexOf('盐城') == -1
@@ -32,7 +33,8 @@
               <v-btn color="primary" @click="highCarmer" v-if="
                 (grInfo.dqdwlb.indexOf('资规') != -1 ||
                 grInfo.dqdwlb.indexOf('住建') != -1||
-                grInfo.dqdwlb.indexOf('银行') != -1
+                grInfo.dqdwlb.indexOf('银行') != -1||
+                grInfo.dqdwlb.indexOf('担保企业') != -1
                 ) &&
                 $bit.deviceType == 'PC' &&
                 uploadEdit&&
@@ -77,7 +79,7 @@
               <span v-else-if="up.wjmc=='户口簿图片'"><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}(户口本首页、监护人页、未成年人页):</span>
               <span v-else><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}:</span>
             </div>
-            <up-load :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <up-load :filelist="zjlistData"  :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
           </template>
           <template v-if="up.wjmc !== '电子签名'&&ywxlxh!='ownershipSearch'">
             <span style="
@@ -179,7 +181,7 @@
                 <span style="font-size: 16px">多合一查询</span>
               </v-btn>
             </div>
-            <up-load v-if="up.wjmc!='视频询问'" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <up-load v-if="up.wjmc!='视频询问'"  :filelist="zjlistData" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
             <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
             <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>

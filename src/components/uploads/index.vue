@@ -307,6 +307,10 @@ export default {
     zjchange:{
       type: String,
       default: '',
+    },
+    filelist:{
+      type: Array,
+      default: [],
     }
   },
   watch: {
@@ -317,7 +321,7 @@ export default {
           window.localStorage.setItem('ext-device-code', val)
         }
       }
-    },
+    },  
     imgdata(val) {
       this.uoloadList = val
       this.$previewRefresh()
@@ -441,7 +445,17 @@ export default {
   methods: {
     //放大展示图片
     priviewImg(item) {
-      this.$hevueImgPreview(this.compressImg(item, 1))
+      let imglist = []
+      this.filelist.forEach(list=>{
+        list.uploadList.forEach(file=>{
+          if(this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'pdf'&&this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'PDF'){
+            imglist.push(this.$bit.returnImgUrl(file))
+          }
+        })
+      })
+      let url = this.$bit.returnImgUrl(item)
+      let index = imglist.indexOf(url)
+      this.$hevueImgPreview({multiple: true, nowImgIndex: index, imgList:imglist})
     },
     download(item) {
       console.log(item)

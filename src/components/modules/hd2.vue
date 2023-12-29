@@ -42,7 +42,7 @@
                     <bit-input disabled auto-grow label="业务细类名称" :value="chhongqingmc"></bit-input>
                   </v-col>
                 </template>
-                <template v-else-if="ywdy.hddy.sjywmc == '期房限制备案注销'&&versionType.indexOf('北海')!=-1">
+                <template v-else-if="(ywdy.hddy.sjywmc == '期房限制备案注销'||ywdy.hddy.sjywmc == '现房限制注销')&&versionType.indexOf('北海')!=-1">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
