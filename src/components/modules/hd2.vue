@@ -160,12 +160,22 @@
                   </template>
 									<!-- 资金监管余额 -->
 									<template v-if="data.zjjg&&data.zjjg.zjjgFlag===1">
-									  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-									    <bit-input disabled auto-grow label="监管子账号" v-model="data.zjjg.jgzzh"></bit-input>
-									  </v-col>
-										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-										  <bit-input disabled auto-grow label="子账号余额" v-model="data.zjjg.zzhye" suffix="元"></bit-input>
-										</v-col>
+										<template v-if="versionType.indexOf('济源')!=-1&&(ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1)">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="监管主账号" v-model="data.zjjg.jgzzh"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="主账号余额" v-model="data.zjjg.zzhye" suffix="元"></bit-input>
+											</v-col>	
+										</template>
+										<template v-else>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="监管子账号" v-model="data.zjjg.jgzzh"></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="子账号余额" v-model="data.zjjg.zzhye" suffix="元"></bit-input>
+											</v-col>	
+										</template>
 									</template>
                 </template>
                 <!-- 抵押权 -->
