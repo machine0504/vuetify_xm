@@ -12,7 +12,7 @@
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
             " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100" class="content" @click="priviewImg(item1)" />
           <img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
-          <img src="../../assets/delete.png" v-if="uploadAble && !disCdzm" style="
+          <img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm)||!xtdelete" style="
               cursor: pointer;
               position: absolute;
               top: 15px;
@@ -30,7 +30,7 @@
             <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !disXsba">
+        <v-col cols="4" lg="2" xl="1" v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !xtadd">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -246,7 +246,8 @@ export default {
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
-      disXsba:true,//邢台-现售备案附件上传办结后应能补件不能删除件
+      xtadd:true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
+      xtdelete:true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
       disSp: false,
       disWqbaht: false,//网签备案合同
 
@@ -338,9 +339,14 @@ export default {
     } else {
       this.disXcz = false
     }
-    //邢台-现售备案附件上传办结后应能补件不能删除件
-    if(window.baseConfig.versionType.indexOf('邢台') != -1 &&this.modulesData.hd.sjywmc.indexOf('现售备案') != -1 &&this.modulesData.hd.hdmc=='审批'&&this.modulesData.hd.hdwzh=='尾活动'){
-      this.disXsba=false
+    if(window.baseConfig.versionType.indexOf('邢台') != -1&& this.grInfo.dqdwlb.indexOf('住建') != -1){
+      if(this.modulesData.hd.hdwzh=='尾活动'&&this.modulesData.hd.zt==1){
+        //业务最后一步
+        this.xtadd=false
+      }else{
+        this.xtadd=false
+        this.xtdelete=false
+      }
     }
     if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
       this.disSp = true

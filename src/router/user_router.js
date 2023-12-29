@@ -298,5 +298,11 @@ export default [{
   path:'/bj/cdzmcx',
   name:'cdzmcx',
   component: () => import('../pages/scan_hy/cdzmcx')
+},
+//铜陵不动产查询次数限制
+{
+  path:'/user/setting/bdcselect',
+  name:'tl_bdcselect',
+  component: () => import('../pages/user/setting/bdcselect')
 }
 ]
