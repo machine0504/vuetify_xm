@@ -503,7 +503,7 @@ export default {
 				};
 				await this.$http.post('/spfzjjg/getXnzzh', getZzhData,{ bitload: false,errorHandle: false }).then(async (res) => {
 					if(handle){
-						await this.$message.success('获取资金监管子账户成功!');
+						await this.$message.success('同步监管信息成功!');
 						if(callback){
 							callback(); 
 						}
@@ -2207,7 +2207,7 @@ export default {
 			if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)&&this.modulesData.zjjg&&this.modulesData.zjjg.needXnzzh==1){
 				if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
 					this.btnType = {
-						tip: `请先获取监管子账号信息`,
+						tip: `请先同步监管信息`,
 						btns:[
 							{
 								str: `保存`,
@@ -2224,7 +2224,7 @@ export default {
 								}
 							},
 							{
-								str: `获取监管子账号信息`,
+								str: `同步监管信息`,
 								color: '#FF9652',
 								fn: async () => {
 									await this.$loading.show();
