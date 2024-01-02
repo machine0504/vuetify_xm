@@ -5168,6 +5168,10 @@ const DianZiQianZi = ( ywbh, callback ) => {
 			let rest = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: qianziywbh} )
 			if ( rest.type == 'fail' ) {
 				Vue.prototype.$confirm( rest.message, [ {
+					text: '前往签章',onPress: () => {
+						Vue.prototype.$router.push('/hqqzywlb')
+					  }
+				} , {
 					text: '知道了'
 				} ] );
 				return false
