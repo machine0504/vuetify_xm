@@ -92,7 +92,7 @@ export default {
     if (this.$bit.deviceType == "Mobile") {
       window.bitPlugins.bitScan().then((url) => {
         console.log(123,url)
-        url = url.replace(/ /g, ""); //去掉可能的空格
+        url = url.result.replace(/ /g, ""); //去掉可能的空格
         var ywbh = url.split("ywbh:")[1];
         this.$http
           .post("/myhouse/business/codeVerification", {
