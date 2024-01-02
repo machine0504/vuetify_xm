@@ -102,10 +102,6 @@
                         <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                           <bit-date label="竣工日期" disabled v-model='ywData.zh.qzh.jgrq' :today="false"></bit-date>
                         </v-col>
-                        <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                          <bit-select label="建筑物状态" v-model="ywData.zh.qzh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
-                            item-value="dickey" disabled></bit-select>
-                        </v-col>
                        
                       </v-row>
                       <div class="bit-title">
@@ -255,10 +251,7 @@
                           <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                             <bit-date label="竣工日期" disabled v-model='ywData.zh.xzh.jgrq' :today="false"></bit-date>
                           </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-select label="建筑物状态" v-model="ywData.zh.xzh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
-                              item-value="dickey" disabled></bit-select>
-                          </v-col>
+                      
                         </v-row>
                         <div class="bit-title">
                         <bit-title title="国有土地使用权证"></bit-title>
