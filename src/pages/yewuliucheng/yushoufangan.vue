@@ -64,7 +64,7 @@
 					>
 					   签字/签章
 					</v-btn>
-					<v-btn class='tijiaoanniu' style='margin-left:30px'   :disabled='!ShowTiJiao'    rounded @click="tijiao(2)">
+					<v-btn class='tijiaoanniu' style='margin-left:30px'      rounded @click="tijiao(2)">
 						提交
 					</v-btn>
 					
@@ -275,7 +275,7 @@ export default {
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
                 this.$loading.show()
-                this.$api.submitData({hdxh:21517,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                     this.$loading.hide()
                     this.$message.success('审核成功')
                     this.showdio = false
