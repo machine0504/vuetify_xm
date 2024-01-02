@@ -54,6 +54,7 @@ export default {
   created() {
     if (this.$bit.deviceType == "Mobile") {
       window.bitPlugins.bitScan().then((url) => {
+        console.log(123,url)
         url=JSON.parse(url)
         url.llywmc='证书证明核验'
         this.$http
