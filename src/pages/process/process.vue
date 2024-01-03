@@ -1294,7 +1294,7 @@ export default {
          }
        }
        
-       if (window.baseConfig.versionType.indexOf('府谷') != -1 || window.baseConfig.versionType.indexOf('北海') != -1) {
+       if (window.baseConfig.versionType.indexOf('府谷') != -1 || window.baseConfig.versionType.indexOf('北海') != -1 || window.baseConfig.versionType.indexOf('铜陵') != -1) {
          let fileFilterArr = ['受理单']
          this.processHtData.forEach(item => {
            item.wj = item.wj.filter(wjmc => {
