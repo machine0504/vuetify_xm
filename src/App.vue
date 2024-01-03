@@ -168,7 +168,7 @@
         </div>
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
-      </template>
+			</template>
       <!-- app升级 -->
       <template v-if="!appShow && !updateData.await">
         <v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">

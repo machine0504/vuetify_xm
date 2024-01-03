@@ -1470,3 +1470,20 @@ select:-ms-input-placeholder {
 	background-color: #1976d2 !important;
 	color: #fff !important;
 }
+
+.chat-input .bit-input-com.v-text-field{
+	margin: 0;
+}
+.chat-input .bit-input-com.v-text-field > .v-input__control > .v-input__slot:before, .chat-input .bit-input-com.v-text-field > .v-input__control > .v-input__slot:after{
+	content: none !important;
+}
+.chat-input .bit-input-com.v-text-field>.v-input__control>.v-input__slot>.v-text-field__slot{
+	padding-bottom: 1px;
+}
+.chat-input .bit-input-com.v-textarea textarea{
+	margin-top: 7px;
+	line-height: 24px;
+}
+.chat-input .bit-input-com:not(.bit-select-com).v-textarea .v-input__slot{
+	margin-bottom: 4px;
+}
