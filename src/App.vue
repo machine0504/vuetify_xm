@@ -346,6 +346,7 @@
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
+
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 import leftlist from '@/components/left_list/left_list.vue';
 import hzheader from '@/components/hanzhong/hzheader.vue';

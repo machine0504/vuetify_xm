@@ -1,87 +1,65 @@
 <template>
   <div class="chat-container">
+		<div class="chat-title">
+			<template v-if="$chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
+				<span>{{name.split('_')[0]==='znkf'?`${name.split('_')[1]}的咨询`:name.split('_')[0]}}</span>
+			</template>
+			<template v-else>
+				<span>{{name.split('_')[0]==='znkf'?'人工咨询':name.split('_')[0]}}</span>
+			</template>
+		</div>
 		<div class="chat-content">
-			<div class="chat-scroll">
+			<div class="chat-scroll" ref="chatScrollRef">
 				<div class="list-chat">
-					<div class="chat-item chat-item-left">
-						<div class="chat-item-t">
-							<span>2024-01-02 22:28</span>
-						</div>
-						<div class="chat-item-b">
-							<div class="chat-item-b-l">
-								<v-img src="@/assets/avtar.png"></v-img>
-							</div>
-							<div class="chat-item-b-r">
-								<div class="chat-item-b-t">
-									<span>人工客服01号</span>
+					<template v-for="(list,index) in messageList">
+						<template v-if="list.from === grInfo.im_UserID">
+							<div class="chat-item chat-item-right" :key="'list_right_'+index">
+								<div class="chat-item-t">
+									<span>{{$bit.bitDateFormat(+`${list.time}000`)}}</span>
 								</div>
-								<div class="chat-item-b-b">
-									<span>这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决</span>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="chat-item chat-item-right">
-						<div class="chat-item-t">
-							<span>2024-01-02 22:28</span>
-						</div>
-						<div class="chat-item-b">
-							<div class="chat-item-b-l">
-								<div class="chat-item-b-t">
-									<span>人工客服01号</span>
-								</div>
-								<div class="chat-item-b-b">
-									<span>这个问题怎么</span>
+								<div class="chat-item-b">
+									<div class="chat-item-b-l">
+										<div class="chat-item-b-t">
+											<span>{{list.nick.split('_')[0]}}: </span>
+										</div>
+										<div class="chat-item-b-b">
+											<span>{{list.payload.text}}</span>
+										</div>
+									</div>
+									<div class="chat-item-b-r">
+										<v-img src="@/assets/avtar.png"></v-img>
+									</div>	
 								</div>
 							</div>
-							<div class="chat-item-b-r">
-								<v-img src="@/assets/avtar.png"></v-img>
-							</div>	
-						</div>
-					</div>
-					<div class="chat-item chat-item-left">
-						<div class="chat-item-t">
-							<span>2024-01-02 22:28</span>
-						</div>
-						<div class="chat-item-b">
-							<div class="chat-item-b-l">
-								<v-img src="@/assets/avtar.png"></v-img>
-							</div>
-							<div class="chat-item-b-r">
-								<div class="chat-item-b-t">
-									<span>人工客服01号</span>
+						</template>
+						<template v-else>
+							<div class="chat-item chat-item-left" :key="'list_left_'+index">
+								<div class="chat-item-t">
+									<span>{{$bit.bitDateFormat(+`${list.time}000`)}}</span>
 								</div>
-								<div class="chat-item-b-b">
-									<span>这个问题怎么么</span>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="chat-item chat-item-left">
-						<div class="chat-item-t">
-							<span>2024-01-02 22:28</span>
-						</div>
-						<div class="chat-item-b">
-							<div class="chat-item-b-l">
-								<v-img src="@/assets/avtar.png"></v-img>
-							</div>
-							<div class="chat-item-b-r">
-								<div class="chat-item-b-t">
-									<span>人工客服01号</span>
-								</div>
-								<div class="chat-item-b-b">
-									<span>这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决这个问题怎么解决这题怎么解决</span>
+								<div class="chat-item-b">
+									<div class="chat-item-b-l">
+										<v-img src="@/assets/avtar.png"></v-img>
+									</div>
+									<div class="chat-item-b-r">
+										<div class="chat-item-b-t">
+											<span>{{list.nick.split('_')[0]}}: </span>
+										</div>
+										<div class="chat-item-b-b">
+											<span>{{list.payload.text}}</span>
+										</div>
+									</div>
 								</div>
 							</div>
-						</div>
-					</div>
+						</template>
+					</template>
 				</div>
 			</div>
 		</div>
 		<div class="chat-btn">
 			<div class="chat-btn-t">
 				<bit-input class="chat-input" v-model="msgInput" auto-grow placeholder="请输入..."></bit-input>
-				<v-btn class="bit-button chat-button" dark color="#FF9652" >发送</v-btn>
+				<v-btn class="bit-button chat-button" dark color="#FF9652" @click="sendMsg">发送</v-btn>
 			</div>
 			<div class="chat-btn-b"></div>
 		</div>
@@ -90,13 +68,62 @@
 
 <script>
 	export default {
+		name:'bitIm-chat',
 		data(){
 			return {
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 				msgInput:"",
+				name:'',
+				groupID:'',
+				conversationID:'',
+				messageList:[],
 			}
 		},
+		async activated() {
+			this.name = decodeURIComponent(this.$route.query.name);
+			this.groupID = this.$route.query.groupID;
+			this.conversationID = this.$route.query.conversationID;
+			await this.getMessageList();
+		},
 		methods:{
-			
+			//获取消息列表
+			async getMessageList(nextReqMessageID){
+				await this.$loading.show();
+				await this.$chatIm.chat.getMessageList({conversationID:this.conversationID}).then(async list=>{
+					console.log(list)
+					this.messageList = list.data.messageList;
+					this.chatScrollToBottom()
+				})
+			},
+			//发送消息
+			async sendMsg(){
+				let message = this.$chatIm.chat.createTextMessage({
+				  to: this.groupID,
+				  conversationType: this.$chatIm.TencentCloudChat.TYPES.CONV_GROUP,
+				  payload: {
+				    text: this.msgInput
+				  }
+				});
+				this.msgInput = '';
+				this.$chatIm.chat.sendMessage(message).then(async res=>{
+				  console.log('发送成功:',res);
+					
+					this.chatScrollToBottom(res.data.message)
+				}).catch(err=> {
+				  console.warn('发送失败:', err);
+				});
+			},
+			//界面滚动
+			chatScrollToBottom(message){
+				if(message){
+					this.messageList.push(message);
+				}
+				let timer = setTimeout(async ()=>{
+					clearTimeout(timer);
+					this.$refs.chatScrollRef.scrollTop = this.$refs.chatScrollRef.scrollHeight;
+					await this.$loading.hide();
+				},350)
+			},
 		}
 	}
 </script>
@@ -112,6 +139,17 @@
 		align-items: center;
 		flex-direction: column;
 		flex-wrap: nowrap;
+		.chat-title{
+			padding: 0 20px;
+			width: 100%;
+			height: 40px;
+			background-color: #fff;
+			display: flex;
+			justify-content: flex-start;
+			align-items: center;
+			box-sizing: border-box;
+			border-bottom: 1px solid #eee;
+		}
 		.chat-content{
 			width: 100%;
 			flex: 1;
@@ -139,9 +177,9 @@
 							display: flex;
 							justify-content: center;
 							align-items: center;
-							font-size: 14px;
+							font-size: 13px;
 							color: #999;
-							margin-bottom: 10px;
+							margin-bottom: 5px;
 						}
 						.chat-item-b{
 							width: 100%;

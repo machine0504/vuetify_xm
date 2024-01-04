@@ -3,17 +3,23 @@
 		<div class="list-content">
 			<div class="list-items">
 				<template v-for="(item,index) in listData">
-					<div class="list-item" :key="'item_'+index">
+					<div class="list-item" :key="'item_'+index" @click="clickItem(item)">
 						<div class="list-item-l">
 							<v-img src="@/assets/avtar.png"></v-img>
 						</div>
 						<div class="list-item-r">
 							<div class="list-item-r-t">
-								<span class="l">人工客服</span>
-								<span class="r">2024-01-02 22:28</span>
+								<template v-if="$chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
+									<span class="l">{{item.groupProfile.name.split('_')[0]==='znkf'?`${item.groupProfile.name.split('_')[1]}的咨询`:item.groupProfile.name.split('_')[0]}}</span>
+								</template>
+								<template v-else>
+									<span class="l">{{item.groupProfile.name.split('_')[0]==='znkf'?'人工咨询':item.groupProfile.name.split('_')[0]}}</span>
+								</template>
+								<span class="r">{{$bit.bitDateFormat(+`${item.lastMessage.lastTime}000`)}}</span>
 							</div>
 							<div class="list-item-r-b">
-								这个问题怎么解决这题怎么解决
+								<span>{{item.lastMessage.nick.split('_')[0]}}: </span>
+								<span>{{item.lastMessage.messageForShow}}</span>
 							</div>
 						</div>
 					</div>
@@ -26,13 +32,30 @@
 
 <script>
 	export default {
+		name:'bitIm-list',
 		data(){
 			return {
-				listData:[{},{}]
+				listData:[],
+				grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			}
 		},
+		async activated() {
+			await this.$loading.show();
+			await this.getConversationList();
+		},
 		methods:{
-			
+			//获取会话列表
+			async getConversationList(){
+				await this.$chatIm.chat.getConversationList({type: this.$chatIm.TencentCloudChat.TYPES.CONV_GROUP}).then(async list=>{
+					this.listData = list.data.conversationList;
+					console.log(this.listData)
+					await this.$loading.hide();
+				})
+			},
+			//点击会话
+			clickItem(item){
+				this.$bit.router.push('/bitim/chat',{conversationID:item.conversationID,groupID:item.groupProfile.groupID,name:encodeURIComponent(item.groupProfile.name)})
+			},
 		}
 	}
 </script>
@@ -54,9 +77,9 @@
 					margin: 16px 0;
 					cursor: pointer;
 					.list-item-l{
-						width: 40px;
-						min-width: 40px;
-						height: 40px;
+						width: 50px;
+						min-width: 50px;
+						height: 50px;
 						border-radius: 50%;
 						overflow: hidden;
 						margin-right: 16px;
@@ -71,6 +94,7 @@
 							justify-content: space-between;
 							align-items: center;
 							overflow: hidden;
+							margin-bottom: 5px;
 							.l{
 								flex: 1;
 								white-space: nowrap;
@@ -91,6 +115,7 @@
 							overflow: hidden;
 							text-overflow: ellipsis;
 							color: #999;
+							height: 21px;
 						}
 					}
 				}

@@ -4960,7 +4960,7 @@ const canEditFn2 = ( data, confirm, ywdy, modules, zd ) => {
 //时间戳 转换 日期 输出格式 YYYY-MM-DD HH:MM:SS
 const bitDateFormat = ( timestamp ) => {
 	try {
-		let dateTime = timestamp ? new Date( timestamp ) : new Date( );
+		let dateTime = (timestamp+'') ? new Date( timestamp ) : new Date( );
 		let year = dateTime.getFullYear( );
 		let month = dateTime.getMonth( ) + 1;
 		let day = dateTime.getDate( );
@@ -4970,7 +4970,7 @@ const bitDateFormat = ( timestamp ) => {
 		month = month > 9 ? month : ( '0' + month );
 		day = day > 9 ? day : ( '0' + day );
 		h = h > 9 ? h : ( '0' + h );
-		m = m > 9 ? h : ( '0' + m );
+		m = m > 9 ? m : ( '0' + m );
 		s = s > 9 ? s : ( '0' + s );
 		return `${year}-${month}-${day} ${h}:${m}:${s}`;
 	} catch ( e ) {

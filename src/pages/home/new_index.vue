@@ -135,16 +135,21 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
+		<bitChat ref="bitChatRef"></bitChat>
   </div>
+	
 </template>
 <script>
 /* eslint-disable */
-import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func'
-import {http_no_response} from '@/common/http'
-import Notice from './components/slider.vue'
+import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func';
+import {http_no_response} from '@/common/http';
+import Notice from './components/slider.vue';
+import bitChat from '@/components/bitChat/bitChat.vue';
+import TencentCloudChat from '@tencentcloud/chat';
+import Vue from 'vue';
 export default {
   name:'home',
-  components: {Notice},
+  components: {Notice,bitChat},
   data() {
     return {
       //用户ID
@@ -252,15 +257,26 @@ export default {
       await this.$loading.show()
       await this.$api.getGrInfo().then(async (res) => {
           this.roles = res.roles
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb
-          //存到vuex
-          await this.$store.commit('userInfo/set', res)
-          let _topath_ = this.topathFn()
-          if (_topath_) {
-            await this.$bit.router.push(decodeURIComponent(_topath_))
-          } else {
-            await this.useInitFn()
-          }
+          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+					await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
+						res.userinfo.im_SDKAppID = re.SDKAppID;
+						res.userinfo.im_UserID = re.UserID;
+						res.userinfo.im_UserSig = re.UserSig;
+						//腾讯IM
+						let options = {
+						  SDKAppID: res.userinfo.im_SDKAppID,
+						};
+						let chat = TencentCloudChat.create(options);
+						await this.$chatIm.init(chat,TencentCloudChat,res.userinfo.im_UserID,res.userinfo.im_UserSig,res.userinfo.grxh);
+						//存到vuex
+						await this.$store.commit('userInfo/set', res)
+						let _topath_ = this.topathFn()
+						if (_topath_) {
+						  await this.$bit.router.push(decodeURIComponent(_topath_))
+						} else {
+						  await this.useInitFn()
+						}
+					})
         })
         .catch((err) => {})
     } else {

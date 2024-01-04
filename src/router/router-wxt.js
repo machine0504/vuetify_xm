@@ -1220,11 +1220,19 @@ export default [
 	{
 		path: '/bitim/list',
 		name: 'bitim_list',
-		component: () => import('@/pages/bitIM/list')
+		component: () => import('@/pages/bitIM/list'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/bitim/chat',
 		name: 'bitim_chat',
-		component: () => import('@/pages/bitIM/chat')
+		component: () => import('@/pages/bitIM/chat'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 ]
