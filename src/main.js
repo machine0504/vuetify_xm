@@ -22,7 +22,7 @@ function onMessageReceived(event){
 	}catch{}
 	event.data.forEach((message) => {
 		if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_TEXT) {
-			console.log('文本消息:',message);
+			console.log('文本消息:',message,app);
 			if(bitImChatVueComponent&&bitImChatVueComponent.conversationID===message.conversationID){
 				bitImChatVueComponent.chatScrollToBottom(message);
 			}
@@ -61,7 +61,7 @@ function onConversationListUpdated(event){
 			})
 		}
 	}catch{}
-	console.log('IM监听会话：',event.data);
+	console.log('IM监听会话：',event.data,app);
 	if(bitImListVueComponent){
 		bitImListVueComponent.getConversationList();
 	}
