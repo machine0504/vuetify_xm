@@ -375,6 +375,12 @@ export default [
 	
 	},
 	{
+		path: '/spf_cz',
+		name: 'list_spf_cz',
+		component: ( ) => import( '@/pages/list/list_spf_cz.vue' ),
+	
+	},
+	{
 		path: '/clf_dz_yw_xq',
 		name: 'clf_dz_yw_xq',
 		component: ( ) => import( '@/pages/cq_clf/clf_dz_yw_xq.vue' ),

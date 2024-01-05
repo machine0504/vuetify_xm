@@ -58,7 +58,9 @@
                 </el-table-column>
             </el-table>
         </div>
-        
+        <div  class="text-center pt-2" >
+            <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
+        </div>
        
        
 	</div>
@@ -122,7 +124,7 @@
                 }
                 this.pageInfo.currPageNo = 1
                 this.searchInfo = {}
-                this.$http.post('/spfzjjg/getSpfZjjgDzResult',{...pagesearch}).then(res=>{
+                this.$http.post('/spfzjjg/checkDzResult',{...pagesearch}).then(res=>{
                     this.allData = res
                     this.pageCount =Math.ceil( this.allData.length/10)
                     this.paginationFn()
@@ -143,7 +145,7 @@
                     let jyfqsj = this.searchInfo.jssj.toString()
                     searchInfoFn.jssj = jyfqsj.substring(0,10)
                 }
-                this.$http.post('/spfzjjg/getSpfZjjgDzResult',{...searchInfoFn}).then(res=>{
+                this.$http.post('/spfzjjg/checkDzResult',{...searchInfoFn}).then(res=>{
                     this.allData = res
                     this.pageCount =Math.ceil( this.allData.length/10)
                     this.paginationFn()

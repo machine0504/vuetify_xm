@@ -3612,7 +3612,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			Vue.prototype.$loading.show( )
 		}
 	}
-	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
+	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1&&window.baseConfig.versionType.indexOf( '测试' ) == -1 ) {
 		//邢台市 继承和法院判决都不需要签字 住建不发起三方签字
 		let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
 		// if(modulesData.hd.ywxlxh=='18221'||modulesData.hd.ywxlxh=='18200'){
@@ -5170,6 +5170,10 @@ const DianZiQianZi = ( ywbh, callback ) => {
 			let rest = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-allSealkeyStatus', {ywbh: qianziywbh} )
 			if ( rest.type == 'fail' ) {
 				Vue.prototype.$confirm( rest.message, [ {
+					text: '前往签章',onPress: () => {
+						Vue.prototype.$router.push('/hqqzywlb')
+					  }
+				} , {
 					text: '知道了'
 				} ] );
 				return false
