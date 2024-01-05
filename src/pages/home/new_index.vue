@@ -135,7 +135,7 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
-		<bitChat ref="bitChatRef"></bitChat>
+		<bitChat ref="bitChatRef" v-if="versionType.indexOf('铜陵')!=-1"></bitChat>
   </div>
 	
 </template>
@@ -257,20 +257,31 @@ export default {
       await this.$api.getGrInfo().then(async (res) => {
           this.roles = res.roles
           res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-					await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
-						res.userinfo.im_SDKAppID = re.SDKAppID;
-						res.userinfo.im_UserID = re.UserID;
-						res.userinfo.im_UserSig = re.UserSig;
+					if(this.versionType.indexOf('铜陵')!=-1){
+						await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
+							res.userinfo.im_SDKAppID = re.SDKAppID;
+							res.userinfo.im_UserID = re.UserID;
+							res.userinfo.im_UserSig = re.UserSig;
+							//存到vuex
+							await this.$store.commit('userInfo/set', res);
+							await this.$bit.chatIm.init();
+							let _topath_ = this.topathFn()
+							if (_topath_) {
+							  await this.$bit.router.push(decodeURIComponent(_topath_))
+							} else {
+							  await this.useInitFn()
+							}
+						})
+					}else{
 						//存到vuex
 						await this.$store.commit('userInfo/set', res);
-						await this.$bit.chatIm.init();
 						let _topath_ = this.topathFn()
 						if (_topath_) {
 						  await this.$bit.router.push(decodeURIComponent(_topath_))
 						} else {
 						  await this.useInitFn()
 						}
-					})
+					}	
         })
         .catch((err) => {})
     } else {

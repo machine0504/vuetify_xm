@@ -5954,7 +5954,7 @@ import TencentCloudChat from '@tencentcloud/chat';
 const chatIm = {
 	chat:null,
 	tencentCloudChat:null,
-	kfUserIdList:['979cab95ca7a9d1fc51c8e7b9436af1b'],
+	kfUserIdList:['979cab95ca7a9d1fc51c8e7b9436af1b','cb113c72d35d57247a6ef87c896271d2'],
 	init:async ()=>{
 		let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 		let userId = grInfo.im_UserID;
