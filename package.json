@@ -9,6 +9,7 @@
 	},
 	"dependencies": {
 		"@jiaminghi/data-view": "2.7.3",
+		"@tencentcloud/chat": "^3.2.3",
 		"address-parse": "^1.2.7",
 		"animate.css": "^4.1.0",
 		"axios": "^0.19.2",
@@ -84,7 +85,7 @@
 			"no-empty": 0,
 			"no-unreachable": 0,
 			"no-unused-components": 0,
-			"no-missing-whitespace-between-attributes":0
+			"no-missing-whitespace-between-attributes": 0
 		}
 	},
 	"browserslist": [

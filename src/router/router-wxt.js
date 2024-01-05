@@ -1217,4 +1217,22 @@ export default [
 		name: 'ownershipSearchVerify',
 		component: () => import('@/pages/ownershipSearch/verify')
 	},
+	{
+		path: '/bitim/list',
+		name: 'bitim_list',
+		component: () => import('@/pages/bitIM/list'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
+		path: '/bitim/chat',
+		name: 'bitim_chat',
+		component: () => import('@/pages/bitIM/chat'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
 ]

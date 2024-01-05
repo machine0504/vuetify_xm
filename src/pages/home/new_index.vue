@@ -135,16 +135,20 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
+		<bitChat ref="bitChatRef" v-if="versionType.indexOf('铜陵')!=-1"></bitChat>
   </div>
+	
 </template>
 <script>
 /* eslint-disable */
-import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func'
-import {http_no_response} from '@/common/http'
-import Notice from './components/slider.vue'
+import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func';
+import {http_no_response} from '@/common/http';
+import Notice from './components/slider.vue';
+import bitChat from '@/components/bitChat/bitChat.vue';
+import Vue from 'vue';
 export default {
   name:'home',
-  components: {Notice},
+  components: {Notice,bitChat},
   data() {
     return {
       //用户ID
@@ -252,15 +256,32 @@ export default {
       await this.$loading.show()
       await this.$api.getGrInfo().then(async (res) => {
           this.roles = res.roles
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb
-          //存到vuex
-          await this.$store.commit('userInfo/set', res)
-          let _topath_ = this.topathFn()
-          if (_topath_) {
-            await this.$bit.router.push(decodeURIComponent(_topath_))
-          } else {
-            await this.useInitFn()
-          }
+          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+					if(this.versionType.indexOf('铜陵')!=-1){
+						await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
+							res.userinfo.im_SDKAppID = re.SDKAppID;
+							res.userinfo.im_UserID = re.UserID;
+							res.userinfo.im_UserSig = re.UserSig;
+							//存到vuex
+							await this.$store.commit('userInfo/set', res);
+							await this.$bit.chatIm.init();
+							let _topath_ = this.topathFn()
+							if (_topath_) {
+							  await this.$bit.router.push(decodeURIComponent(_topath_))
+							} else {
+							  await this.useInitFn()
+							}
+						})
+					}else{
+						//存到vuex
+						await this.$store.commit('userInfo/set', res);
+						let _topath_ = this.topathFn()
+						if (_topath_) {
+						  await this.$bit.router.push(decodeURIComponent(_topath_))
+						} else {
+						  await this.useInitFn()
+						}
+					}	
         })
         .catch((err) => {})
     } else {

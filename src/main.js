@@ -5,6 +5,8 @@ import router from './router/router';
 import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import '@/directives/index';
+
+
 //图片懒加载
 import VueLazyload from 'vue-lazyload' 
 Vue.use(VueLazyload, {
@@ -280,9 +282,11 @@ Vue.directive('fixed-scroll', ScrollBar)
 Vue.prototype.$xtmc = ''
 
 Vue.prototype.$eventBus = new Vue()
-new Vue({
+const app= new Vue({
   vuetify,
   store,
   router,
   render: h => h(App)
 }).$mount('#app')
+
+export default app;

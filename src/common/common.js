@@ -10,6 +10,8 @@ import modulesConfig from '@/common/modulesConfig.js';
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
+Vue.prototype.$bitEventBus = new Vue()
+
 const session = {
 	clear: ( ) => {
 		let notClearNames = [ 'lastCity', 'tempSelectList', 'amapLocation' ,'_wstToken'];
@@ -4960,7 +4962,7 @@ const canEditFn2 = ( data, confirm, ywdy, modules, zd ) => {
 //时间戳 转换 日期 输出格式 YYYY-MM-DD HH:MM:SS
 const bitDateFormat = ( timestamp ) => {
 	try {
-		let dateTime = timestamp ? new Date( timestamp ) : new Date( );
+		let dateTime = (timestamp+'') ? new Date( timestamp ) : new Date( );
 		let year = dateTime.getFullYear( );
 		let month = dateTime.getMonth( ) + 1;
 		let day = dateTime.getDate( );
@@ -4970,7 +4972,7 @@ const bitDateFormat = ( timestamp ) => {
 		month = month > 9 ? month : ( '0' + month );
 		day = day > 9 ? day : ( '0' + day );
 		h = h > 9 ? h : ( '0' + h );
-		m = m > 9 ? h : ( '0' + m );
+		m = m > 9 ? m : ( '0' + m );
 		s = s > 9 ? s : ( '0' + s );
 		return `${year}-${month}-${day} ${h}:${m}:${s}`;
 	} catch ( e ) {
@@ -5885,6 +5887,106 @@ const wxface=(data,returnUrlObj={},llywmc,repalce)=>{
 		}
 	}])
 }
+
+//IM
+// 创建自定义事件
+var messageReceivedEvent = document.createEvent("HTMLEvents");
+var conversationListUpdatedEvent = document.createEvent("HTMLEvents");
+// 初始化自定义事件
+messageReceivedEvent.initEvent("onMessageReceivedEvent", false, true);
+conversationListUpdatedEvent.initEvent("onConversationListUpdatedEvent", false, true);
+
+//IM监听消息
+let onMessageReceived = function (event){
+	event.data.forEach((message) => {
+		if (message.type === chatIm.tencentCloudChat.TYPES.MSG_TEXT) {
+			console.log('文本消息');
+			Vue.prototype.$bitEventBus.$emit('onMessageReceivedEmit',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_IMAGE) {
+			console.log('图片消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_SOUND) {
+			console.log('音频消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_VIDEO) {
+			console.log('视频消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_FILE) {
+			console.log('文件消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_CUSTOM) {
+			console.log('自定义消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_MERGER) {
+			console.log('合并消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_LOCATION) {
+			console.log('地理位置消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_GRP_TIP) {
+			console.log('群提示消息:',message);
+		} else if (message.type === Vue.prototype.$chatIm.TencentCloudChat.TYPES.MSG_GRP_SYS_NOTICE) {
+			console.log('群系统通知:',message);
+		}
+	});
+}
+//IM监听会话
+let onConversationListUpdated = function (event){
+	console.log('IM监听会话');
+	Vue.prototype.$bitEventBus.$emit('oConversationListUpdatedEmit','');
+}
+
+let imSdkReady = function(){
+	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+	chatIm.chat.getGroupList().then(async list=>{
+		console.log(list)
+		let kfIndex = -1; 
+		if(list&&list.data&&list.data.groupList&&list.data.groupList.length>0){
+			kfIndex = await list.data.groupList.findIndex(val=>val.groupID===`znkf_${grInfo.grxh}`);
+		}
+		if(kfIndex!=-1){
+			await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.MESSAGE_RECEIVED, onMessageReceived);
+			await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.CONVERSATION_LIST_UPDATED, onConversationListUpdated);
+			console.log('初始化IM结束1!');
+			Vue.prototype.$loading.hide();
+		}else{
+			await Vue.prototype.$http.post('/chat/createGroup',{Type:'znkf',UserID:grInfo.im_UserID},{bitload: false }).then(async r=>{
+				await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.MESSAGE_RECEIVED, onMessageReceived);
+				await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.CONVERSATION_LIST_UPDATED, onConversationListUpdated);
+				console.log('初始化IM结束2!');
+				Vue.prototype.$loading.hide();
+			})	
+		}
+	})
+}
+//IM全局
+import TencentCloudChat from '@tencentcloud/chat';
+
+const chatIm = {
+	chat:null,
+	tencentCloudChat:null,
+	kfUserIdList:['979cab95ca7a9d1fc51c8e7b9436af1b','cb113c72d35d57247a6ef87c896271d2'],
+	init:async ()=>{
+		let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
+		let userId = grInfo.im_UserID;
+		let userSig = grInfo.im_UserSig;
+		if(!chatIm.chat){
+			chatIm.tencentCloudChat = TencentCloudChat;
+			chatIm.sDKAppID = grInfo.im_SDKAppID;
+			chatIm.chat = chatIm.tencentCloudChat.create({SDKAppID:chatIm.sDKAppID});
+		}
+		console.log(chatIm.chat.getLoginUser(),'===',userId)
+		if(chatIm.chat.getLoginUser()!=userId){
+			Vue.prototype.$loading.show();
+			console.log('初始化IM开始!');
+			if(chatIm.chat.getLoginUser()){
+				await chatIm.chat.logout();
+			}
+			chatIm.chat.login({userID: userId, userSig: userSig}).then(async()=>{
+				console.log('IM登录:',chatIm.chat.getLoginUser())
+				chatIm.chat.on(chatIm.tencentCloudChat.EVENT.SDK_READY,imSdkReady);
+			});
+		}else{
+			console.log('IM已初始化!');
+		}
+	}
+}
+
+
+
 export default {
 	sm2EncryptionFn,
 	session,
@@ -5975,5 +6077,6 @@ export default {
 	resizeImg,
 	validateScroll,
 	roundFun,
-	wxface
+	wxface,
+	chatIm
 }
