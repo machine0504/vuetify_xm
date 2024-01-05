@@ -9,7 +9,7 @@
 						</div>
 						<div class="list-item-r">
 							<div class="list-item-r-t">
-								<template v-if="$chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
+								<template v-if="$bit.chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
 									<span class="l">{{item.groupProfile.name.split('_')[0]==='znkf'?`${item.groupProfile.name.split('_')[1]}的咨询`:item.groupProfile.name.split('_')[0]}}</span>
 								</template>
 								<template v-else>
@@ -42,11 +42,19 @@
 		async activated() {
 			await this.$loading.show();
 			await this.getConversationList();
+			this.$bitEventBus.$on('oConversationListUpdatedEmit',async ()=>{
+				console.log('oConversationListUpdatedEmit')
+				await this.getConversationList();
+			});
+		},
+		async beforeRouteLeave(to, from, next) {
+		  await this.$bitEventBus.$off('oConversationListUpdatedEmit');
+		  next();
 		},
 		methods:{
 			//获取会话列表
 			async getConversationList(){
-				await this.$chatIm.chat.getConversationList({type: this.$chatIm.TencentCloudChat.TYPES.CONV_GROUP}).then(async list=>{
+				await this.$bit.chatIm.chat.getConversationList({type: this.$bit.chatIm.tencentCloudChat.TYPES.CONV_GROUP}).then(async list=>{
 					this.listData = list.data.conversationList;
 					console.log(this.listData)
 					await this.$loading.hide();

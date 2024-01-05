@@ -1,7 +1,7 @@
 <template>
   <div class="chat-container">
 		<div class="chat-title">
-			<template v-if="$chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
+			<template v-if="$bit.chatIm.kfUserIdList.indexOf(grInfo.im_UserID)!=-1">
 				<span>{{name.split('_')[0]==='znkf'?`${name.split('_')[1]}的咨询`:name.split('_')[0]}}</span>
 			</template>
 			<template v-else>
@@ -20,7 +20,7 @@
 								<div class="chat-item-b">
 									<div class="chat-item-b-l">
 										<div class="chat-item-b-t">
-											<span>{{list.nick.split('_')[0]}}: </span>
+											<span>{{list.nick.split('_')[0]}}</span>
 										</div>
 										<div class="chat-item-b-b">
 											<span>{{list.payload.text}}</span>
@@ -43,7 +43,7 @@
 									</div>
 									<div class="chat-item-b-r">
 										<div class="chat-item-b-t">
-											<span>{{list.nick.split('_')[0]}}: </span>
+											<span>{{list.nick.split('_')[0]}}</span>
 										</div>
 										<div class="chat-item-b-b">
 											<span>{{list.payload.text}}</span>
@@ -84,12 +84,20 @@
 			this.groupID = this.$route.query.groupID;
 			this.conversationID = this.$route.query.conversationID;
 			await this.getMessageList();
+			this.$bitEventBus.$on('onMessageReceivedEmit',async message=>{
+				console.log('onMessageReceivedEmit',message)
+				await this.chatScrollToBottom(message);
+			});
+		},
+		async beforeRouteLeave(to, from, next) {
+			await this.$bitEventBus.$off('onMessageReceivedEmit');
+		  next();
 		},
 		methods:{
 			//获取消息列表
 			async getMessageList(nextReqMessageID){
 				await this.$loading.show();
-				await this.$chatIm.chat.getMessageList({conversationID:this.conversationID}).then(async list=>{
+				await this.$bit.chatIm.chat.getMessageList({conversationID:this.conversationID}).then(async list=>{
 					console.log(list)
 					this.messageList = list.data.messageList;
 					this.chatScrollToBottom()
@@ -97,15 +105,15 @@
 			},
 			//发送消息
 			async sendMsg(){
-				let message = this.$chatIm.chat.createTextMessage({
+				let message = this.$bit.chatIm.chat.createTextMessage({
 				  to: this.groupID,
-				  conversationType: this.$chatIm.TencentCloudChat.TYPES.CONV_GROUP,
+				  conversationType: this.$bit.chatIm.tencentCloudChat.TYPES.CONV_GROUP,
 				  payload: {
 				    text: this.msgInput
 				  }
 				});
 				this.msgInput = '';
-				this.$chatIm.chat.sendMessage(message).then(async res=>{
+				this.$bit.chatIm.chat.sendMessage(message).then(async res=>{
 				  console.log('发送成功:',res);
 					
 					this.chatScrollToBottom(res.data.message)

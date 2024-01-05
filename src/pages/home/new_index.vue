@@ -145,7 +145,6 @@ import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './
 import {http_no_response} from '@/common/http';
 import Notice from './components/slider.vue';
 import bitChat from '@/components/bitChat/bitChat.vue';
-import TencentCloudChat from '@tencentcloud/chat';
 import Vue from 'vue';
 export default {
   name:'home',
@@ -262,14 +261,9 @@ export default {
 						res.userinfo.im_SDKAppID = re.SDKAppID;
 						res.userinfo.im_UserID = re.UserID;
 						res.userinfo.im_UserSig = re.UserSig;
-						//腾讯IM
-						let options = {
-						  SDKAppID: res.userinfo.im_SDKAppID,
-						};
-						let chat = TencentCloudChat.create(options);
-						await this.$chatIm.init(chat,TencentCloudChat,res.userinfo.im_UserID,res.userinfo.im_UserSig,res.userinfo.grxh);
 						//存到vuex
-						await this.$store.commit('userInfo/set', res)
+						await this.$store.commit('userInfo/set', res);
+						await this.$bit.chatIm.init();
 						let _topath_ = this.topathFn()
 						if (_topath_) {
 						  await this.$bit.router.push(decodeURIComponent(_topath_))

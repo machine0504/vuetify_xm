@@ -36,10 +36,10 @@ export default {
   methods: {
     //登录
 		bitChatLogin(){
-			if(this.$chatIm.kfUserIdList.indexOf(this.grInfo.im_UserID)!=-1){
+			if(this.$bit.chatIm.kfUserIdList.indexOf(this.grInfo.im_UserID)!=-1){
 				this.$bit.router.push('/bitim/list')
 			}else{
-				this.$chatIm.chat.getConversationList([`GROUPznkf_${this.grInfo.grxh}`]).then(async list=>{
+				this.$bit.chatIm.chat.getConversationList([`GROUPznkf_${this.grInfo.grxh}`]).then(async list=>{
 					let item = list.data.conversationList[0];
 					console.log(item)
 					if(!item){return false}
