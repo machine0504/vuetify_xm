@@ -181,23 +181,23 @@ export default {
               uuid: "",
             })
             .then((res) => {
-              if(this.ctt_dw.dwlb=='银行'&&window.baseConfig.versionType.indexOf('济源')!=-1){
-                this.$http.post("/workflow/submit", {
-                  hdxh: '7648',
-                  ywbh: this.$route.query.ywbh,
-                  yijian: this.yijian,
-                  uuid: "",
-                }).then(res1=>{
-                  this.$confirm("提交成功", [
-                    {
-                      text: "知道了",
-                      onPress: () => {
-                        this.$router.replace("/index");
-                      },
-                    },
-                  ]);
-                })
-              }else{
+              // if(this.ctt_dw.dwlb=='银行'&&window.baseConfig.versionType.indexOf('济源')!=-1){
+              //   this.$http.post("/workflow/submit", {
+              //     hdxh: '7648',
+              //     ywbh: this.$route.query.ywbh,
+              //     yijian: this.yijian,
+              //     uuid: "",
+              //   }).then(res1=>{
+              //     this.$confirm("提交成功", [
+              //       {
+              //         text: "知道了",
+              //         onPress: () => {
+              //           this.$router.replace("/index");
+              //         },
+              //       },
+              //     ]);
+              //   })
+              // }else{
                 this.$confirm("提交成功", [
                   {
                     text: "知道了",
@@ -206,7 +206,7 @@ export default {
                     },
                   },
                 ]);
-              }
+              // }
             });
         } else {
           this.dialog.flag = false;

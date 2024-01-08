@@ -171,7 +171,7 @@
 								"></v-list-item-title>
             </v-list-item-content>
             <v-chip @click="item.zt === '审核中'&&item.ywmcxh==7648 ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb,item)" v-if="item.dwlb !== '消费者'" small text-color="white" :color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'">
-              {{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':item.hdwzh === '首活动'?'被退回':'待审核' }}
+              {{ item.hdwzh === '首活动'&&item.ywmcxh==7648 ? '重新编辑并发送' : item.zt === '已审核' ? item.zt : item.ywmcxh==7648?'发送二维码审核':item.hdwzh === '首活动'?'待审核':'待审核' }}
             </v-chip>
           </v-list-item>
           <v-pagination v-model="dqDwcurrPageNo" :length="dqDwListTotal" :total-visible="7" @input="changePageDw" class="my-4" v-if="searchShow&&dqDwListTotal > 1" color="#6595f4"></v-pagination>
@@ -1122,7 +1122,7 @@ export default {
             text: '知道了'
           }])
         } else if (item.hdwzh == '首活动') {
-          this.$confirm('该单位注册业务被回退,请依次点击“个人-首页-我的业务”进行查看!', [{
+          this.$confirm('请依次点击“个人-首页-我的业务”进行查看详情!', [{
             text: '知道了'
           }])
         }

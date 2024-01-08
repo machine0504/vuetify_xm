@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <template v-if="cdxx">
+    <template v-if="cdxx&&cdxx.checkType=='bdcqzm'">
       <div class="title">
         <div class="item">登记证明信息:</div>
       </div>
@@ -41,6 +41,59 @@
         <div class="item_val" v-html="cdxx.fj"></div>
       </div>
     </template>
+    <template v-if="cdxx&&cdxx.checkType=='bdcqzs'">
+      <div class="title">
+        <div class="item">不动产权证信息:</div>
+      </div>
+      <div class="zd">
+        <div class="item-key">登记证号:</div>
+        <div class="item_val">{{cdxx.qzh}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">登记时间:</div>
+        <div class="item_val">{{cdxx.djsj}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">权利人:</div>
+        <div class="item_val">{{cdxx.qlr}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">共有情况:</div>
+        <div class="item_val">{{cdxx.gyqk}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">坐落:</div>
+        <div class="item_val">{{cdxx.zl}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">不动产单元号:</div>
+        <div class="item_val">{{cdxx.bdcdyh}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">权力类型:</div>
+        <div class="item_val">{{cdxx.qllx}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">权力性质:</div>
+        <div class="item_val">{{cdxx.qlxz}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">用途:</div>
+        <div class="item_val">{{cdxx.yt}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">面积:</div>
+        <div class="item_val">{{cdxx.mj}}</div>
+      </div>
+     <div class="zd">
+        <div class="item-key">使用期限:</div>
+        <div class="item_val" v-html="cdxx.syqx"></div>
+      </div>
+     <div class="zd">
+        <div class="item-key">权利其它情况:</div>
+        <div class="item_val" v-html="cdxx.qlqtzk"></div>
+      </div>
+    </template>
   </v-container>
 </template>
 <script>
@@ -54,6 +107,7 @@ export default {
   created() {
     if (this.$bit.deviceType == "Mobile") {
       window.bitPlugins.bitScan().then((url) => {
+        // let url='{"id":"202312180376","stanid":"1622","certid":"1895304","type":"1"}'
         console.log(123,url)
         url=JSON.parse(url.result)
         url.llywmc='证书证明核验'
