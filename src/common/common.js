@@ -5943,7 +5943,7 @@ let imSdkReady = function(){
 			console.log('初始化IM结束1!');
 			Vue.prototype.$loading.hide();
 		}else{
-			await Vue.prototype.$http.post('/chat/createGroup',{Type:'znkf',UserID:grInfo.im_UserID},{bitload: false }).then(async r=>{
+			await Vue.prototype.$http.post('/chat/createGroup',{Type:'znkf',UserID:grInfo.im_UserID},{bitload: false,errorHandle:false }).then(async r=>{
 				await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.MESSAGE_RECEIVED, onMessageReceived);
 				await chatIm.chat.on(chatIm.tencentCloudChat.EVENT.CONVERSATION_LIST_UPDATED, onConversationListUpdated);
 				console.log('初始化IM结束2!');
