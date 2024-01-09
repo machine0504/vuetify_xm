@@ -56,16 +56,37 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//分享-小程序webview 
-		// plugins.bitShare = async (shareObj) => {
-		// 	return new Promise(async (resolve, reject) => {
-		// 		let postData = {
-		// 			url: shareObj.imageUrl,
-		// 			title: '一体化-二维码分享',
-		// 			image: shareObj.imageUrl
-		// 		};
-		// 		Vue.prototype.$wx.miniProgram.postMessage({ data: JSON.stringify(postData) });
-		// 	});
-		// };
+		plugins.bitShare = async (shareObj) => {
+			return new Promise(async (resolve, reject) => {
+				let dqurl=window.location.href.split('#')[0]
+				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
+					Vue.prototype.$wx.config({
+						debug: false,
+						appId: res.appid,
+						timestamp: res.timestamp, // 由后端生成
+						nonceStr: res.noncestr, // 由后端生成
+						signature: res.signature, // 由后端生成
+						jsApiList: ['updateAppMessageShareData']
+					})
+					setTimeout(()=>{
+						Vue.prototype.$wx.ready(()=>{
+							Vue.prototype.$wx.updateAppMessageShareData({
+							title: '幸福智能-二维码', // 分享标题
+							desc: '请进入幸福智能小程序,扫描此二维码', // 分享描述
+							link: 'https://www.fangwinwin.com.cn/ii/#/', // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
+							imgUrl: shareObj.imageUrl, // 分享图标
+							success: res=> {
+									resolve('分享成功')
+								},
+							fail: err=> {
+									reject('分享成功')
+								}
+							})
+						})
+					},300)
+				})
+			});
+		};
 		//保存图片到本地相册-小程序webview(无直接分享好友功能提供)
 		plugins.getPhoto = async (base64) => {
 			console.log('getPhoto',base64)

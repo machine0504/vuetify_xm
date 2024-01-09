@@ -90,33 +90,63 @@ export default {
   created() {
     this.getDqdate();
     if (this.$bit.deviceType == "Mobile") {
-      window.bitPlugins.bitScan().then((url) => {
-        console.log(123,url)
-        url = url.result.replace(/ /g, ""); //去掉可能的空格
-        var ywbh = url.split("ywbh:")[1];
-        this.$http
-          .post("/myhouse/business/codeVerification", {
-            llywmc: "查档证明核验",
-            ywbh: ywbh,
-          })
-          .then((res) => {
-            console.log(res);
-            if(res.cdxx&&res.cdxx.length>0){
-                this.cdxx = res.cdxx;
-            }else{
-                this.$confirm('查询无结果!',[{
-                    text:'知道了',
-                    onPress:()=>{
+      window.bitPlugins
+        .bitScan()
+        .then((url) => {
+          console.log(123, url);
+          if (url.result.indexOf("ywbh") != -1) {
+            url = url.result.replace(/ /g, ""); //去掉可能的空格
+            var ywbh = url.split("ywbh:")[1];
+            this.$http
+              .post("/myhouse/business/codeVerification", {
+                llywmc: "查档证明核验",
+                ywbh: ywbh,
+              })
+              .then((res) => {
+                console.log(res);
+                if (res.cdxx && res.cdxx.length > 0) {
+                  this.cdxx = res.cdxx;
+                } else {
+                  this.$confirm("查询无结果!", [
+                    {
+                      text: "知道了",
+                      onPress: () => {
                         this.$router.push("/index");
-                    }
-                }])
-            }
-          });
-      }).catch(err=>{
-        this.$confirm(err,[{
-            text:'知道了'
-        }])
-      })
+                      },
+                    },
+                  ]);
+                }
+              });
+          } else {//宝鸡微信公众号 二维码
+            this.$http
+              .post("/myhouse/business/codeVerification", {
+                llywmc: "查档证明核验",
+                activeid: url.result,
+              })
+              .then((res) => {
+                console.log(res);
+                if (res.cdxx && res.cdxx.length > 0) {
+                  this.cdxx = res.cdxx;
+                } else {
+                  this.$confirm("查询无结果!", [
+                    {
+                      text: "知道了",
+                      onPress: () => {
+                        this.$router.push("/index");
+                      },
+                    },
+                  ]);
+                }
+              });
+          }
+        })
+        .catch((err) => {
+          this.$confirm(err, [
+            {
+              text: "知道了",
+            },
+          ]);
+        });
     } else {
       this.$confirm("请在手机APP中操作", [
         {
