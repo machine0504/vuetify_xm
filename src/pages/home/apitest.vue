@@ -14,6 +14,12 @@
     <v-btn
       color="info"
       style="margin-right: 16px; margin-bottom: 12px"
+      @click="wxpay"
+      >微信支付测试</v-btn
+    >
+    <v-btn
+      color="info"
+      style="margin-right: 16px; margin-bottom: 12px"
       @click="test2"
       >二维码测试</v-btn
     >
@@ -473,6 +479,13 @@ export default {
         .catch((err) => {
           this.$message.error(err)
         })
+    },
+    wxpay(){
+      window.bitPlugins.wxPay().then(res=>{
+        this.$message.success(res)
+      }).catch(err=>{
+        this.$message.error(err)
+      })
     },
     test2() {
       window.bitPlugins

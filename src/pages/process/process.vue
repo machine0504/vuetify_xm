@@ -1509,6 +1509,11 @@ export default {
       await this.$loading.show();
       await this.getProcessFn();
     },
+	//刷新登记费票
+	async refreshDjfpFn() {
+	  await this.$loading.show();
+	  await this.getProcessHt();
+	},
     //查看合同
     goPdfViewFn(url, htmc) {
       if (url != null && url.indexOf("einvoice.jsczt.cn") != -1) {
@@ -1523,9 +1528,39 @@ export default {
           this.getNumPages(url);
           this.dialog = true
         } else if (this.versionType.indexOf('铜陵') >= 0 && htmc == '登记费票') {
-          this.wszmlj = window.baseConfig.baseUrl + url
-          this.getNumPages(url);
-          this.dialog = true
+			if(url.indexOf("ywbh") != -1 && url.indexOf("export") != -1){
+				this.$http.post(`/adiAllPost/yth-dzpj-fsxt`, { ywbh: this.ywbh }).then(res => {
+					console.log('登记费票调用结果',res)
+					if(res && res.indexOf("成功") !=-1){
+						this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.ywbh }).then( res => {
+							if(res && res.length>0){
+								for(let i = 0; res.length > i; i++) {
+									for (let j = 0; res[i].wj.length > j; j++) {
+										if(res[i].wj[j].mc=='登记费票'){
+											url=res[i].wj[j].lj;
+										}
+									}
+								}
+							}
+						});
+						console.log('查询登记费票结果结果',url)
+					}else{
+						this.goDjfpxx();
+					}
+					console.log('查询登记费票结果结果2222',url)
+					if(url.indexOf("ywbh") != -1 && url.indexOf("export") != -1){
+						this.goDjfpxx();
+					}else{
+						this.getNumPages(url);
+						this.dialog = true	
+					}
+				})
+			}else{
+				console.log('已经存在登记费票，不需要调用',url)
+				this.wszmlj = window.baseConfig.baseUrl + url
+				this.getNumPages(url);
+				this.dialog = true
+			}
         } else if (this.versionType.indexOf('宝鸡') >= 0 && (htmc == '抵押证明' || htmc == '产权证')) {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('北海') >= 0) {
@@ -1580,7 +1615,13 @@ export default {
       this.$confirm('此功能正在开发中!', [{ text: '知道了' }]);
       //window.bitPlugins.bitWebView(`http://218.92.10.26:8090/unicloudinlet.html`);
     },
-
+    goDjfpxx(){
+		this.$confirm('暂未查到登记费票，请重试！', [{text: '知道了',onPress: async () => {
+					this.refreshDjfpFn();
+				}
+			}
+		]);
+	},
     //支付结果状态查询
     //支付结果状态查询
     payReload() {

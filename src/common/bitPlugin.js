@@ -1,7 +1,6 @@
 /* eslint-disable */
 import axios from 'axios';
 import Vue from 'vue';
-import { type } from 'jquery';
 const storage = window.localStorage || localStorage;
 const pluginsFn = (versionType) => {
 	let plugins = {};
@@ -56,16 +55,37 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//分享-小程序webview 
-		// plugins.bitShare = async (shareObj) => {
-		// 	return new Promise(async (resolve, reject) => {
-		// 		let postData = {
-		// 			url: shareObj.imageUrl,
-		// 			title: '一体化-二维码分享',
-		// 			image: shareObj.imageUrl
-		// 		};
-		// 		Vue.prototype.$wx.miniProgram.postMessage({ data: JSON.stringify(postData) });
-		// 	});
-		// };
+		plugins.bitShare = async (shareObj) => {
+			return new Promise(async (resolve, reject) => {
+				let dqurl=window.location.href.split('#')[0]
+				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
+					Vue.prototype.$wx.config({
+						debug: false,
+						appId: res.appid,
+						timestamp: res.timestamp, // 由后端生成
+						nonceStr: res.noncestr, // 由后端生成
+						signature: res.signature, // 由后端生成
+						jsApiList: ['updateAppMessageShareData']
+					})
+					setTimeout(()=>{
+						Vue.prototype.$wx.ready(()=>{
+							Vue.prototype.$wx.updateAppMessageShareData({
+							title: '幸福智能-二维码', // 分享标题
+							desc: '请进入幸福智能小程序,扫描此二维码', // 分享描述
+							link: 'https://www.fangwinwin.com.cn/ii/#/', // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
+							imgUrl: shareObj.imageUrl, // 分享图标
+							success: res=> {
+									resolve('分享成功!')
+								},
+							fail: err=> {
+									reject('分享失败!')
+								}
+							})
+						})
+					},300)
+				})
+			});
+		};
 		//保存图片到本地相册-小程序webview(无直接分享好友功能提供)
 		plugins.getPhoto = async (base64) => {
 			console.log('getPhoto',base64)
@@ -147,6 +167,55 @@ const pluginsFn = (versionType) => {
 							})
 						})
 					},300)
+				})
+			})
+		}
+		function onBridgeReady(res){
+			WeixinJSBridge.invoke('getBrandWCPayRequest', {
+				appId:'wx826500d4df851e31', //公众号ID，由商户传入 需要后台接口返回 目前没有
+				timeStamp:`${res.extendInfo.tiemStamp}`,
+				nonceStr:res.extendInfo.randomStr,
+				package:`prepay_id=${res.extendInfo.prepay_id}`,
+				signType:'RSA',
+				paySign:res.extendInfo.paySign
+			},
+			function(response){
+				console.log('wxpay',response)
+				return response
+			})
+		}
+		//微信支付
+		plugins.wxPay= async () =>{
+			return new Promise((resolve,reject)=>{
+				//创建订单-测试数据
+				Vue.prototype.$http.post('/sfzj/member/topup',{
+					openid:"onqKY5R1qcEqMG-bLQKlWK2whQv8",//由小程序传入openid到webview 需存储起来
+					payType:"gr",
+					vipLevel:{
+						id: "1",
+						je: 0.01,
+						qx: "1年",
+						yj: 99
+					},
+					yx:"544088599@qq.com"
+				}).then(res=>{
+					if (typeof WeixinJSBridge == "undefined") {
+						if (document.addEventListener) {
+							document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
+						} else if (document.attachEvent) {
+							document.attachEvent('WeixinJSBridgeReady', onBridgeReady);
+							document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
+						}
+					} else {
+						let response=onBridgeReady(res);
+						if (response.err_msg == "get_brand_wcpay_request:ok") {
+							// 使用以上方式判断前端返回,微信团队郑重提示：
+							//res.err_msg将在用户支付成功后返回ok，但并不保证它绝对可靠。
+							resolve('支付成功!')
+						}else{
+							reject('支付失败!')
+						}
+					}
 				})
 			})
 		}

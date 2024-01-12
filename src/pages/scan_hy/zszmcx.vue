@@ -70,11 +70,11 @@
         <div class="item_val">{{cdxx.bdcdyh}}</div>
       </div>
      <div class="zd">
-        <div class="item-key">权力类型:</div>
+        <div class="item-key">权利类型:</div>
         <div class="item_val">{{cdxx.qllx}}</div>
       </div>
      <div class="zd">
-        <div class="item-key">权力性质:</div>
+        <div class="item-key">权利性质:</div>
         <div class="item_val">{{cdxx.qlxz}}</div>
       </div>
      <div class="zd">
@@ -92,6 +92,10 @@
      <div class="zd">
         <div class="item-key">权利其它情况:</div>
         <div class="item_val" v-html="cdxx.qlqtzk"></div>
+      </div>
+     <div class="zd">
+        <div class="item-key">附记:</div>
+        <div class="item_val" v-html="cdxx.fj"></div>
       </div>
     </template>
   </v-container>

@@ -378,6 +378,14 @@ export default {
         })
         zlist.push(obj)
       })
+      let syq = JSON.parse(JSON.stringify( this.data.yd_ql.syq[0]))
+      let dyq = JSON.parse(JSON.stringify( this.data.yd_ql.dyq[0]))
+      let xzq = JSON.parse(JSON.stringify( this.data.yd_ql.dyq[0]))
+      let yyq = JSON.parse(JSON.stringify( this.data.yd_ql.dyq[0]))
+      let syqarr = []
+      let dyqarr = []
+      let xzqarr = []
+      let yyqarr = []
       this.data.yd_f.zhlist.forEach(zh => {
         zlist.forEach(xgz => {
           if (zh.zl == xgz.zl) {
@@ -385,6 +393,40 @@ export default {
           }
         })
       })
+      this.data.yd_f.zhlist.forEach(zh=>{
+        zh.hlist.forEach(h=>{
+          syq.djdydm = h.hdjdydm
+          syq.fbm = h.fbm
+          syq.hdjdydm = h.hdjdydm
+          syq.zl=h.zl
+          syqarr.push(JSON.parse(JSON.stringify( syq)))
+
+          dyq.djdydm = h.hdjdydm
+          dyq.fbm = h.fbm
+          dyq.hdjdydm = h.hdjdydm
+          dyq.zl=h.zl
+          dyqarr.push(JSON.parse(JSON.stringify( dyq)))
+
+          xzq.djdydm = h.hdjdydm
+          xzq.fbm = h.fbm
+          xzq.hdjdydm = h.hdjdydm
+          xzq.zl=h.zl
+          xzqarr.push(JSON.parse(JSON.stringify( xzq)))
+
+          yyq.djdydm = h.hdjdydm
+          yyq.fbm = h.fbm
+          yyq.hdjdydm = h.hdjdydm
+          yyq.zl=h.zl
+          yyqarr.push(JSON.parse(JSON.stringify( yyq)))
+
+
+        })
+      })
+      this.data.yd_ql.syq = syqarr
+      this.data.yd_ql.dyq = dyqarr
+      this.data.yd_ql.xzq = xzqarr
+      this.data.yd_ql.yyq = yyqarr
+      
       this.$loading.show()
       this.$api.saveData(this.data).then(res => {
         this.$message.success('房屋信息修改成功')
