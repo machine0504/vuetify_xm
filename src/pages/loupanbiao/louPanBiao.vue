@@ -697,10 +697,15 @@ export default {
           //初始化快递信息
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
           //生成业务
+					 await this.$loading.hide();
           await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res => {
             await this.$loading.hide();
             await this.$message.success('业务创建成功!');
-            await this.$bit.router.replace('/detail_qf', { ywbh: res, ywxh: this.ywxh });
+						if(this.$bit.isStaffFn()==='是'){
+							await this.$bit.router.replace('/detail_staff', { ywbh: res, ywxh: this.ywxh });
+						}else{
+							await this.$bit.router.replace('/detail_qf', { ywbh: res, ywxh: this.ywxh });
+						}
           });
         });
       } else {
