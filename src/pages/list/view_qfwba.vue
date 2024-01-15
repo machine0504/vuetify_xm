@@ -285,9 +285,19 @@
 			},
 			//输出备案证明
 			async goBacxzmFn(item) {
-				let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1804&ywbh=${item.ywbh}`
-				const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
-				this.$router.push(allUrl) 
+				let url = `${window.baseConfig.baseUrl}/export/file/download?id=1804&ywbh=${item.ywbh}`;
+				await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh}).then(async res => {
+					if (res && res.length > 0) {
+					  for (let i = 0; res.length > i; i++) {
+						for (let j = 0; res[i].wj.length > j; j++) {
+						  if (res[i].wj[j].mc && res[i].wj[j].mc.indexOf('备案证明') != -1 ) {
+							 url = res[i].wj[j].lj;
+						  }
+						}
+					  }
+					}
+				  });
+				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url)});
 			},
  
     }

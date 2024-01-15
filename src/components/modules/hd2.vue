@@ -218,6 +218,9 @@
               <v-col v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.llywmc.indexOf('补证换证') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
+              <v-col v-if="versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+              </v-col>
             </v-row>
           </v-card-text>
         </v-card>
@@ -540,6 +543,29 @@ export default {
         ])
 
 
+      }
+    },
+    selectchange_next(e){
+      this.$loading.show()
+      if (e == '否'){
+        this.$http.post('/jgdzqz/bcywsfxyqz',{
+          ywbh:this.ywbh,
+          ywsfxyqz:'否',
+          type:'dw'
+        }).then(res1=>{
+          this.$message.success('已关闭电子签章')
+          this.$loading.hide()
+          
+        })
+      }else{
+        this.$http.post('/jgdzqz/bcywsfxyqz',{
+          ywbh:this.ywbh,
+          ywsfxyqz:'是',
+          type:'dw'
+        }).then(res1=>{
+          this.$message.success('已开启电子签章')
+          this.$loading.hide()
+        })
       }
     },
     DZQMQZ() {

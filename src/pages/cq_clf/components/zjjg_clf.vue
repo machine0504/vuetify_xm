@@ -1484,6 +1484,22 @@ export default {
 					gr  = [...gr,...dw.grxx]
 				})
 				this.yd_gr_data =  gr
+				let grqch = []
+				this.yd_gr_data.forEach(item=>{
+					if(grqch.indexOf(item.grqch)<0){
+						grqch.push(item.grqch)
+					}
+				})
+				this.datainfo.yd_gr.forEach(item=>{
+					if(grqch.indexOf(item.dwqch)<0){
+						if(item.grqch==''||item.grqch==undefined||item.grqch==null){
+							item.grqch = item.dwqch
+						}
+						this.yd_gr_data.push(item)
+					}
+
+				})
+				
 			}else{
 				this.yd_gr_data = []
 				let grxx =  this.datainfo.yd_gr.filter(val=>{
@@ -1492,6 +1508,7 @@ export default {
 					}
 				})
 				grxx.forEach(gr=>{
+					
 					let isdlr = false
 					this.datainfo.zjr.forEach(zjr=>{
 						if(this.datainfo.hd.agentInfo&&this.datainfo.hd.agentInfo[gr.zjhm]&&this.datainfo.hd.agentInfo[gr.zjhm].indexOf(zjr.zjhm)>=0){
@@ -1521,6 +1538,21 @@ export default {
 					gr  = [...gr,...dw.grxx]
 				})
 				this.jd_gr_data =  gr
+				
+				let grqch = []
+				this.jd_gr_data.forEach(item=>{
+					if(grqch.indexOf(item.grqch)<0){
+						grqch.push(item.grqch)
+					}
+				})
+				this.datainfo.jd_gr.forEach(item=>{
+					if(grqch.indexOf(item.dwqch)<0){
+						if(item.grqch==''||item.grqch==undefined||item.grqch==null){
+							item.grqch = item.dwqch
+						}
+						this.jd_gr_data.push(item)
+					}
+				})
 			}else{
 				this.jd_gr_data= []
                 let grxx =  this.datainfo.jd_gr.filter(val=>{
@@ -1529,6 +1561,9 @@ export default {
 					}
 				})
 				grxx.forEach(gr=>{
+					if(gr.grqch==''||gr.grqch==undefined||gr.grqch==null){
+						gr.grqch = gr.dwqch
+					}
 					let isdlr = false
 					this.datainfo.zjr.forEach(zjr=>{
 						if(this.datainfo.hd.agentInfo&&this.datainfo.hd.agentInfo[gr.zjhm]&&this.datainfo.hd.agentInfo[gr.zjhm].indexOf(zjr.zjhm)>=0){
