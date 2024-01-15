@@ -251,6 +251,50 @@
 										</v-card>
 									</div>
 								</div>
+								<!-- 监管机构 -->
+								<div v-if="gr.js === '监管机构'" :key="index">
+									<div class="bit-title"><bit-title title="监管机构"></bit-title></div>
+									<div class="modules-content">
+										<v-card outlined>
+											<v-card-text class="pa-1 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构名称" v-model="gr.dwqch"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构信用代码" v-model="gr.zjhm"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构地址" v-model="gr.dz"></bit-input>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构电话" v-model="gr.lxdh"></bit-input>
+													</v-col>
+												</v-row>
+											</v-card-text>
+										</v-card>
+									</div>
+									<!-- 代理人 -->
+									<template v-for="(dl, index1) in gr.grxx">
+										<div class="modules-content mt-2" :key="index1" v-if="dl.grlb === '代理人'">
+											<v-card outlined>
+												<v-card-text class="pa-1 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+										</div>
+									</template>
+								</div>
 							</template>
 						</v-form>
 					</div>
@@ -891,7 +935,8 @@ export default {
 			//添加开发企业 监管银行 监理企业 施工企业
 			let existJgyh = false,
 				existJlqy = false,
-				existSgqy = false;
+				existSgqy = false,
+				existJgjg = false;
 			data.jd_gr.forEach(val => {
 				if (val.js === '监管银行') {
 					existJgyh = true;
@@ -901,6 +946,9 @@ export default {
 				}
 				if (val.js === '施工企业') {
 					existSgqy = true;
+				}
+				if (val.js === '监管机构') {
+					existJgjg = true;
 				}
 			});
 			if (this.type === 'validatecode_jgyh'||(this.confirmData.isFQR === '是'&&(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('汉中')!=-1))) {
@@ -961,6 +1009,19 @@ export default {
 						grxx: []
 					});
 				}
+				if(this.versionType.indexOf('济源')!=-1){
+					if (!existJgjg) {
+						data.jd_gr.push({
+							dwlb: '监管机构',
+							js: '监管机构',
+							dwqch: '',
+							zjlb: '',
+							zjhm: '',
+							grxx: []
+						});
+					}
+				}
+				
 			}
 			//添加法定代表人
 			data.jd_gr.forEach(val => {
