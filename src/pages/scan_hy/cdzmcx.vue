@@ -76,6 +76,80 @@
         <v-divider></v-divider>
       </div>
     </template>
+    <template v-if="cdxx_gzh && cdxx_gzh.length > 0">
+      <div class="title">
+        <div class="item">查档人信息:</div>
+      </div>
+      <v-divider></v-divider>
+      <div class="content">
+        <div class="item">
+          <span class="item-key">姓名:</span>
+          <span class="item-value">{{ grInfo.grqch }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">证件号码:</span>
+          <span class="item-value">{{ grInfo.zjhm }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">查档日期:</span>
+          <span class="item-value">{{ formattedDate }}</span>
+        </div>
+        <v-divider></v-divider>
+      </div>
+      <div class="title">
+        <div class="item">房屋信息:</div>
+      </div>
+      <v-divider></v-divider>
+      <div class="content" v-for="(item, index) in cdxx_gzh" :key="index">
+        <div class="item">
+          <span class="item-key">姓名及证件号码:</span>
+          <span class="item-value">{{item.RPNAME}}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">权证号码:</span>
+          <span class="item-value">{{ item.CERTPOSTID }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">不动产坐落:</span>
+          <span class="item-value">{{ item.BRLOCATION }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">用途:</span>
+          <span class="item-value">{{ item.BRUSAGE }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">土地性质:</span>
+          <span class="item-value">{{ item.LANDTYPE }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">占有份额:</span>
+          <span class="item-value">{{ item.RIGHTRATIO }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">建筑面积:</span>
+          <span class="item-value">{{ item.BUILDAREA }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">套内面积:</span>
+          <span class="item-value">/</span>
+        </div>
+        <div class="item">
+          <span class="item-key">限制状态:</span>
+          <span class="item-value">{{ item.CFTYPE }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">抵押状态:</span>
+          <span class="item-value">{{ item.DYTYPE }}</span>
+        </div>
+        <div class="item">
+          <span class="item-key">竣工日期:</span>
+          <span class="item-value">{{
+            item.JGRQ ? item.JGRQ.split(" ")[0] : "/"
+          }}</span>
+        </div>
+        <v-divider></v-divider>
+      </div>
+    </template>
   </v-container>
 </template>
 <script>
@@ -83,6 +157,7 @@ export default {
   data() {
     return {
       cdxx: null,
+      cdxx_gzh:null,
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       formattedDate: "",
     };
@@ -125,8 +200,8 @@ export default {
               })
               .then((res) => {
                 console.log(res);
-                if (res.cdxx && res.cdxx.length > 0) {
-                  this.cdxx = res.cdxx;
+                if (res.data && res.data.length > 0) {
+                  this.cdxx_gzh = res.data;
                 } else {
                   this.$confirm("查询无结果!", [
                     {
