@@ -3,9 +3,9 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input class="search-input bdcdyh" label="个人全称" placeholder="请输入个人全称" v-model="zjhm"></bit-input>
-                    <bit-input class="search-input bdcdyh" label="证件号码" placeholder="请输入证件号码" v-model="zjhm"></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input class="search-input bdcdyh" v-model="search.grqch" label="个人全称" placeholder="请输入个人全称" ></bit-input>
+                    <bit-input class="search-input bdcdyh" v-model="search.zjhm" label="证件号码" placeholder="请输入证件号码" ></bit-input>
+                    <v-btn class="mb-1 ml-2 mt-1" @click="searchFn" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -31,7 +31,7 @@
             <template v-slot:item.btns="{item}">
                 <div style="text-align:right">
                 <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
-                    确认备案
+                    备案确认
                 </v-btn>
                 </div>
             </template>
@@ -76,6 +76,8 @@ import { formRules } from '@/common/validate-rules.js';
             
         
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+            grqch:null,
+            zjhm:null,
             pageInfo:{
                 currPageNo : 1,
 				pageSize : 20,
@@ -84,16 +86,31 @@ import { formRules } from '@/common/validate-rules.js';
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             lsShow:false,
             showLIstMore:false,
-            data:{},
             hth:'',
             jianguan:false,
             zzlbinfo:[{text:'自有款',value:0},{text:'公积金',value:1},{text:'商业贷款',value:2}],
-            zzlb:null
+            zzlb:null,
+            search:{},
+            ywxh:null,
+            ywdy:null,
             }
 		},
   
 		async created() {
-		    this.searchFndata()
+            if(this.$route.query.ywxh){
+			    this.ywxh = this.$route.query.ywxh;
+                this.$api.getYwdy({ ywmcxh:this.ywxh  }).then(res=>{
+                    this.ywdy = res;
+                    if (this.ywdy.ywxl.length == 0) {
+                        this.ywdy.ywxl.push(this.ywdy.hddy);
+                    }
+                })
+            }
+		    if(this.grInfo.dwinfo.dwlb=='有房家庭'){
+                this.search.grqch = this.grInfo.grqch
+                this.search.zjhm = this.grInfo.zjhm
+                this.searchFn()
+            }
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${60}px)`
@@ -101,14 +118,7 @@ import { formRules } from '@/common/validate-rules.js';
         },
 		
 		methods: {
-            searchFndata(){
-                this.searchFn()
-            },
-            //搜索时点击的方法
-            searchDataFn(){
-                this.$loading.show()
-                this.searchFn()
-            },
+          
        
             //滚动时列表查询
             pullLoadingFn(){
@@ -116,8 +126,10 @@ import { formRules } from '@/common/validate-rules.js';
             },
             //初始化
 			async searchFn(){
+                this.grqch = this.search.grqch
+                this.zjhm = this.search.zjhm
                 this.listData = []
-                this.$http.post('/businesswqba/getwqbalist',{grqch:'李三',zjhm:'320911200011110003'}).then(res=>{
+                this.$http.post('/businesswqba/getwqbalist',{grqch:this.grqch ,zjhm:this.zjhm}).then(res=>{
                     this.listData =res
                     console.log(this.listData)
                    
@@ -125,13 +137,20 @@ import { formRules } from '@/common/validate-rules.js';
                 })
 			},
             apply(item){
-                this.$confirm(`是否发起冲正?`,
+                let grqch = this.grqch
+                this.$confirm(`是否发起商品房交易备案确认业务?`,
                     [
                         { text: '取消'},
                         { text: '确定' ,onPress:()=>{
                         this.$loading.show()
-                        this.$http.post('/spfzjjg/doZzhTksq',{yhjylsh:item.yhjylsh}).then(res=>{
-                            this.$message.success('冲正完成')
+                        this.$http.post('/businesswqba/getwqba',{grqch:this.grqch,zjhm:this.zjhm,hdjdydm:item.hdjdydm}).then(res=>{
+                           let data = res
+                           data.ywxh = this.ywxh
+                           data.hd.ywxlxh =  this.ywdy.ywxl[0].ywdyxh
+                           this.$api.saveData( data ).then(res=>{
+                               this.$router.push('detail_qf?')
+                               this.$router.push({path:"/detail_qf",query:{ywbh:res,ywxh:this.ywxh}})
+                           })
                         })
                         }}
                     
