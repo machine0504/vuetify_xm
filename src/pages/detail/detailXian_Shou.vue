@@ -424,6 +424,12 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="当前工程形象进度" :disabled="!canEdit" v-model="zmx.dqgcxxjd" clearable auto-grow></bit-input>
                         </v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')>=0">
+						  <bit-input label="竣工验收备案表编号" :disabled="!canEdit" v-model="zmx.kgjgwyqk" clearable auto-grow></bit-input>
+						</v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')>=0">
+						  <bit-input label="租赁经营单位" :disabled="!canEdit" v-model="zmx.zljydw" clearable auto-grow></bit-input>
+						</v-col>
                       </v-row>
                       <v-row class="pa-0 ma-0" v-if="versionType.indexOf('北海')>=0">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1614,6 +1620,11 @@ export default {
             this.dlr = s.grxx[i]
           }
         }
+		//判断grlb=法定代表人不存在
+		console.log('法定代表人信息',this.fr)
+		if(this.fr && this.fr.grqch==null){
+			this.fr =s.grxx[0];
+		}
         this.ywData = res1;
         this.jdqlData = res1.jd_ql.syq;
         this.jdrData = res1.jd_gr;
