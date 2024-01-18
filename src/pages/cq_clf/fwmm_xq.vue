@@ -302,6 +302,9 @@ export default {
     async mounted(){
         if (window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
             this.needscan =  true
+            if(window.baseConfig.versionType.indexOf( '重庆' ) != -1&&this.grInfo.dwinfo.dwlb=='保证企业'){
+                this.needscan =  false
+            }
         }
     },
     watch:{

@@ -269,7 +269,12 @@ export default {
                                   
                                     this.$loading.show()
                                     this.$api.saveData(data).then(res=>{
-                                        this.$bit.router.replace('/detail_zjr',{ywbh:res,ywxh:data.ywxh})
+                                        if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
+                                            this.$bit.router.replace('/fwmm_xq',{ywbh:res,ywxh:data.ywxh})
+                                        }else{
+                                            this.$bit.router.replace('/detail_zjr',{ywbh:res,ywxh:data.ywxh})
+                                        }
+                                        
                                     })
                                 
                                    
