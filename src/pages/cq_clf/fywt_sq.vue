@@ -288,7 +288,7 @@ export default {
 			}
 		},
         filechange(e){
-            console.log(e)
+         
         },
         //获取业务信息
 		initYw(){
