@@ -486,7 +486,11 @@ export default {
     jzhwzht:{
       type: String,
       default: '2'
-    }
+    },
+    showinfo:{
+      type: Boolean,
+      default: true
+    },
   },
   async mounted() {
     //20220616 北海需求 资金监管协议备案 只能整幢选择
@@ -632,6 +636,9 @@ export default {
   },
   created() {
     this.allzd = [...this.allzdProp, ...this.allzd];
+    if(!this.showinfo){
+      this.allzd = [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' },]
+    }
     this.showZDArr = [...this.showZDArrProp, ...this.showZDArr];
   },
   methods: {

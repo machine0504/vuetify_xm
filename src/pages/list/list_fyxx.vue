@@ -53,7 +53,7 @@
             </template>
             <template v-slot:expanded-item="{ headers, item }">
             <td :colspan="headers.length" class="py-3 px-3 pt-2">
-              <lpb  :zl="item.zl" :data="item.lpb" :height="+resultRefH - 150" ref="lpb"></lpb>
+              <lpb  :zl="item.zl" :showinfo="false" :data="item.lpb" :height="+resultRefH - 150" ref="lpb"></lpb>
             </td>
           </template>
             <!-- 未获取到或匹配到数据 -->

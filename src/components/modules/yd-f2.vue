@@ -3,8 +3,13 @@
   <div class="modules-div">
     <v-form ref="form_yd_f2" lazy-validation>
       <div class="bit-title">
-        <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }} <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'"
-            color="primary" @click="houseDrawer = true">修改房屋</v-btn> </bit-title>
+        <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }} 
+          <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'"
+            color="primary" @click="houseDrawer = true">修改房屋</v-btn> 
+          <v-btn color="primary" @click="selectFwHistory" v-if="grInfo.dqdwlb.indexOf('住建')!=-1&&versionType.indexOf('邢台')!=-1">
+            交易历史
+          </v-btn>
+          </bit-title>
       </div>
       <div v-if="ywdy.hddy.sjywmc=='在建工程抵押'">
           <v-row class="pa-0 ma-0" v-for="(item, i) in data.yd_f.zhlist" :key="i + 'loupan'">
@@ -120,7 +125,105 @@
 
         </template>
       </div>
-
+      <v-dialog v-model="dialogFWXX" scrollable max-width="90%">
+        <v-card>
+          <v-card-text style="height: 300px;padding:10px 0">
+            <v-expansion-panels popout focusable>
+              <v-expansion-panel v-for="(item, i) in JYWQBASJ" :key="i">
+                <v-expansion-panel-header>
+                  {{i+1}}.{{ item.SJYWMC }}
+                </v-expansion-panel-header>
+                <v-expansion-panel-content>
+                  <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWBH">
+                      <bit-input disabled auto-grow label="业务编号" v-model="item.YWBH"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWLB">
+                      <bit-input disabled auto-grow label="业务类别" v-model="item.YWLB"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.LLYWMC">
+                      <bit-input disabled auto-grow label="业务大类" v-model="item.LLYWMC"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.SJYWMC">
+                      <bit-input disabled auto-grow label="业务细类" v-model="item.SJYWMC"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.JDQLRMC">
+                      <bit-input disabled auto-grow label="将登权利人名称" v-model="item.JDQLRMC"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.JDQLRZJLB">
+                      <bit-input disabled auto-grow label="将登权利人证件类别" v-model="item.JDQLRZJLB"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.JDQLRZJHM">
+                      <bit-input disabled auto-grow label="将登权利人证件号码" v-model="item.JDQLRZJHM"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YDQLRMC">
+                      <bit-input disabled auto-grow label="已登权利人名称" v-model="item.YDQLRMC"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YDQLRZJLB">
+                      <bit-input disabled auto-grow label="已登权利人证件类别" v-model="item.YDQLRZJLB"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YDQLRZJHM">
+                      <bit-input disabled auto-grow label="已登权利人证件号码" v-model="item.YDQLRZJHM"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.CJSJ">
+                      <bit-input disabled auto-grow label="创建时间" v-model="item.CJSJ"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.CJR">
+                      <bit-input disabled auto-grow label="创建人" v-model="item.CJR"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWBJSJ">
+                      <bit-input disabled auto-grow label="办结时间" v-model="item.YWBJSJ"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.GYFS">
+                      <bit-input disabled auto-grow label="共有方式" v-model="item.GYFS"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.SZFE">
+                      <bit-input disabled auto-grow label="所占份额" v-model="item.SZFE"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.CJDJ">
+                      <bit-input disabled auto-grow label="成交单价" v-model="item.CJDJ"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.CJJE">
+                      <bit-input disabled auto-grow label="成交金额" v-model="item.CJJE"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.FKLX">
+                      <bit-input disabled auto-grow label="付款类型" v-model="item.FKLX"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.PGJG">
+                      <bit-input disabled auto-grow label="评估价格" v-model="item.PGJG"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.DKFS">
+                      <bit-input disabled auto-grow label="贷款方式" v-model="item.DKFS"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.JDZH">
+                      <bit-input disabled auto-grow label="将登证号" v-model="item.JDZH"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YDZH">
+                      <bit-input disabled auto-grow label="已登证号" v-model="item.YDZH"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.HDBZ">
+                      <bit-input disabled auto-grow label="活动步骤" v-model="item.HDBZ"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.SFBJ">
+                      <bit-input disabled auto-grow label="是否办结" v-model="item.SFBJ"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.JDFWZL">
+                      <bit-input disabled auto-grow label="将登房屋座落" v-model="item.JDFWZL"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YDFWZL">
+                      <bit-input disabled auto-grow label="已登房屋座落" v-model="item.YDFWZL"></bit-input>
+                    </v-col>
+                  </v-row>
+                </v-expansion-panel-content>
+              </v-expansion-panel>
+            </v-expansion-panels>
+          </v-card-text>
+          <v-divider></v-divider>
+          <v-card-actions style="display: flex;justify-content: flex-end;">
+            <v-btn color="red darken-1" text @click="dialogFWXX = false">关闭</v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </v-form>
     <div v-if="houseDrawer" class="showHouse">
       <div v-for="zh in xzhlist" :key="zh.lh">
@@ -195,13 +298,17 @@ export default {
       maxEndIndex: 0,
 
       houseDrawer: false,
-      xzhlist: []
+      xzhlist: [],
+      //
+      JYWQBASJ:null,
+      dialogFWXX:false,
+      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
   },
   created() { },
   watch: {},
-  mounted() {
-    this.gethouseinfo()
+  async mounted() {
+    await this.gethouseinfo()
     this.data.yd_f.zhlist.forEach(val => {
       this.hCountNo += val.hlist.length;
       this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
@@ -218,6 +325,18 @@ export default {
         await this.$loading.hide();
       }, 1500)
 
+    },
+    //邢台住建 查询存量房交易历史 缪代旭 2024-01-15
+    async selectFwHistory(){
+      this.dialogFWXX=true
+        await  this.$api.getAdi('ywls-get-all',{
+          fwbm:this.data.yd_f.zhlist[0].hlist[0].fbm?this.data.yd_f.zhlist[0].hlist[0].fbm:'',
+          bdcdydm:this.data.yd_f.zhlist[0].hlist[0].hdjdydm?this.data.yd_f.zhlist[0].hlist[0].hdjdydm:'',
+          zl:this.data.yd_f.zhlist[0].hlist[0].zl?this.data.yd_f.zhlist[0].hlist[0].zl:'',
+         }).then(res=>{
+          console.log(1525,res)
+          this.JYWQBASJ=res.JYWQBASJ
+         })
     },
     reset() {
       this.$refs.form_yd_f2.reset();
