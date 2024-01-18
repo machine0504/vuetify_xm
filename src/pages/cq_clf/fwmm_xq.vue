@@ -57,10 +57,10 @@
 						<div style='padding-top:10px'><v-btn color="primary" @click='exportWord(52175)'>夫妻约定</v-btn><v-btn style="margin-left: 10px;" color="primary" @click='exportWord(52181)'>婚姻状况声明书</v-btn></div>
 					</div>
 				</template>
-                <up-load v-if="versionType.indexOf('重庆')<0||!faceStatus" :ywbh="ywbh" :sfzupload='false' :data='modulesData' :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
+                <up-load v-if="versionType.indexOf('重庆')<0||!faceStatus||grInfo.dwinfo.dwlb=='保证企业'" :ywbh="ywbh" :sfzupload='false' :data='modulesData' :confirm="confirmData"  :uploadAble="infoCanEdit" :zjlbData="fileList"></up-load>
                 
-                <title_new v-if="versionType.indexOf('重庆')>=0&&faceStatus" :title="`请确认买卖双方信息无误后再开始电子签名`"></title_new>
-                <people_info v-if="versionType.indexOf('重庆')>=0&&faceStatus" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
+                <title_new v-if="versionType.indexOf('重庆')>=0&&faceStatus&&grInfo.dwinfo.dwlb!='保证企业'" :title="`请确认买卖双方信息无误后再开始电子签名`"></title_new>
+                <people_info v-if="versionType.indexOf('重庆')>=0&&faceStatus&&grInfo.dwinfo.dwlb!='保证企业'" :caneditinfo ='infoCanEdit' :ywdy="ywdy" :ywbh='ywbh' :datainfo="modulesData"></people_info>
             </div>
             <!-- //预览合同信息 -->
             <div v-show="status=='5'">
@@ -571,7 +571,7 @@ export default {
                     })
                 }
                 this.fileSort()
-                if(!this.sfdlr&&this.faceStatus&&this.versionType.indexOf('重庆')>=0){
+                if(!this.sfdlr&&this.faceStatus&&this.versionType.indexOf('重庆')>=0&&this.grInfo.dwinfo.dwlb!='保证企业'){
                     this.fileList = []
                 }
             })
@@ -581,7 +581,7 @@ export default {
             this.isFqr = (this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)=='是')
 			this.btnType = {backFn:'否',btns:[]}
             //添加容错 如果没有开始电子签章 且不是代理人或者 线下签模式
-            if(this.QianZiZhuangTai.status==0&&this.status=='5'&&this.versionType.indexOf('重庆')>=0&&!this.sfdlr&&this.faceStatus){
+            if(this.QianZiZhuangTai.status==0&&this.status=='5'&&this.versionType.indexOf('重庆')>=0&&!this.sfdlr&&this.faceStatus&&this.grInfo.dwinfo.dwlb!='保证企业'){
                 this.status = 1
             }
             if(this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
@@ -633,6 +633,7 @@ export default {
                         })
                     }
                     else if(this.QianZiZhuangTai.status==0||!this.needscan){
+                        
                         if(this.status=='1'){
                             this.btnType.btns.push({str: `下一步`,color: '#1976d2',
                             fn: async () => {
@@ -833,7 +834,11 @@ export default {
                         if(this.status=='4'){
                             this.btnType.btns.push({str: `上一步`,color: '#1976d2',fn:()=>{this.noValidateSave()}})
                             let str = ''
-                            if( this.needscan){if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
+                            if( this.needscan){
+                                if(this.sfdlr||!this.faceStatus){str ='线下签'}else{str ='开始电子签名'}}else{str ='邀请买卖双方扫码确认'}
+                                if(this.grInfo.dwinfo.dwlb=='保证企业'){
+                                    str ='线下签'
+                                }
                             this.btnType.btns.push({str: str,color: '#1976d2',
                                 fn:async ()=>{
                                     let fujianBoolean = await this.validatefile()
@@ -845,6 +850,11 @@ export default {
                                         }
                                         return false
                                     }
+                                    if(!fujianBoolean&&this.grInfo.dwinfo.dwlb=='保证企业'){
+                                        this.$message.error('附件资料未上传完成')
+                                        return false
+                                    }
+                                    
                                     let validateObj = {
                                         hdjdydm:'',
                                         grqch:"",
@@ -954,6 +964,9 @@ export default {
                             }
                         }
                         if(this.status=='5'&&!this.needscan){
+                            if(this.grInfo.dwinfo.dwlb=='保证企业'){
+                                this.showsubmit = true
+                            }
                             if(this.showsubmit){
                                 let infoStr = '提交'
                                 if(this.ywdy.hddy.sjywmc.indexOf('抵')>=0&&this.versionType.indexOf('延安')<0){

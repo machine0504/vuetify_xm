@@ -14,7 +14,7 @@
                         required
                         label="买卖方式"
                         :noDefault='true'
-                        :items="fangshi" v-model='saveObj.hd.ywxlxh'  item-text="text" item-value="value"
+                        :items="fangshi" v-model='ywxlxh'  item-text="text" item-value="value"
                     ></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -129,12 +129,17 @@ export default {
             sfcf:'',
             sfjz:'',
             sfcs:window.baseConfig.lb,
-            qx:[]
+            qx:[],
+
+            ywxlxh:null,
         }
     },
     mounted(){
         this.addGrFn()
         this.btnTypeFn()
+        if(this.versionType.indexOf('重庆')>=0){
+            this.fangshi = [{text:'存量房买卖',value:'18233'},{text:'存量房买卖抵',value:'17789'}]
+        }
     },
     methods:{
         addGrFn(){
@@ -188,7 +193,7 @@ export default {
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
-                                    let data = {}
+                                    let data = {hd:{ywxlxh:this.ywxlxh}}
                                     //组装已登权利
                                     let ql = this.saveObj.yd_ql.syq[0]
                                     this.saveObj.yd_ql.syq = []
@@ -229,12 +234,10 @@ export default {
                                         }
                                         this.saveObj.yd_ql.syq.push(qlobj)
                                     })
-
                                     data.yd_gr = yd_gr
                                     data.yd_ql =  this.saveObj.yd_ql
                                     data.yd_f = this.saveObj.yd_f
-                                    data.hd = this.saveObj.hd
-                                    if(this.saveObj.ywxlxh == '18233'){
+                                    if(this.ywxlxh == '18233'){
                                         data.ywxh = '15991'
                                     }else{
                                         data.ywxh = '17869'
