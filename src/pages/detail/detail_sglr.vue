@@ -137,6 +137,7 @@ export default {
     mounted(){
         this.addGrFn()
         this.btnTypeFn()
+        console.log('test')
         if(this.versionType.indexOf('重庆')>=0){
             this.fangshi = [{text:'存量房买卖',value:'18233'},{text:'存量房买卖抵',value:'17789'}]
         }
