@@ -454,6 +454,7 @@ export default {
 		//获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+				this.modulesData.sfsmjrjd = '是';
 				//获取联系信息
 				await this.$bit.getLxxxFn(res,this.ywdy.hddy).then(async resModulesData=>{
 					this.modulesData = await this.$bit.modulesDataFn(resModulesData);

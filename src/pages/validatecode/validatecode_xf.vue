@@ -446,6 +446,7 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				let indexModulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
+				indexModulesData.sfsmjrjd = '是';
 				//获取联系信息
 				await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async(resModulesData)=>{
 					this.modulesData = this.autofillFn(resModulesData);
