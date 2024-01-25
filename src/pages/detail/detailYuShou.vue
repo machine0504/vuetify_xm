@@ -1699,6 +1699,7 @@ export default {
 			  } 
 			}
 		}
+		console.log('改了信息',this.fr)
         this.ywData = res1;
         this.jdqlData = res1.jd_ql.syq;
         this.jdrData = res1.jd_gr;

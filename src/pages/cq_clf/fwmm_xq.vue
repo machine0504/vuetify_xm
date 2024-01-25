@@ -210,6 +210,7 @@ export default {
 		this.ywbh = this.$route.query.ywbh
 		this.ywxh = this.$route.query.ywxh
 		this.ywdy = await this.getYwdy()
+        
         //获取回显信息
 	    await this.initYw()
         //查询贷款金额
@@ -300,6 +301,7 @@ export default {
         }
     },
     async mounted(){
+        
         if (window.baseConfig.versionType.indexOf( '重庆' ) != -1|| window.baseConfig.versionType.indexOf( '邢台' ) != -1){
             this.needscan =  true
             if(window.baseConfig.versionType.indexOf( '重庆' ) != -1&&this.grInfo.dwinfo.dwlb=='保证企业'){
