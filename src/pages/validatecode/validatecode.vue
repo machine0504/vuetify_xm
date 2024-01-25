@@ -543,7 +543,7 @@ export default {
 		async getDetailDataFn(callback) {
 			await this.$api
 				.queryDetailData({ ywbh: this.ywbh })
-				.then(async res => {sfsmjrjd
+				.then(async res => {
 					this.modulesData = await this.$bit.modulesDataFn(res);
 					this.modulesData.sfsmjrjd = '是';
 					//初始赋值
