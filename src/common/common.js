@@ -5325,6 +5325,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
 		let dqArr = ['盐城','重庆','北海','体验区'];
 		if(window.baseConfig.versionType.indexOf('测试')>=0){
 			dqArr.push('延安')
+			dqArr.push('邢台')
 		}
 		let versionType = window.baseConfig.versionType.replace('测试','').replace('市','').replace('县','');
 		 if(hddy.llywmc.indexOf('存量房')!=-1&&hddy.hdczqllb=='所有权'&&hddy.sjywmc.indexOf('注销')==-1&&dqArr.indexOf(versionType)!=-1){

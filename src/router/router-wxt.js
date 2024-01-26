@@ -742,6 +742,14 @@ export default [
 		meta: {
 			auth: true
 		}
+	},//存量房资金监管业务业务
+	{
+		path: '/detail_zjjgcz',
+		name: 'detail_zjjgcz',
+		component: () => import('@/pages/detail/detail_zjjgcz'),
+		meta: {
+			auth: true
+		}
 	},
 	//期房资金监管退款
 	{
