@@ -2217,13 +2217,13 @@ export default {
       }
 
       //这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
-      if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 &&
-        !this.isHouseInfo &&
-        this.versionType.indexOf('邢台') >= 0 &&
-        this.ywdy.hddy.hdwzh == '首活动' &&
-        (this.modulesData.hd.ywxlxh == '18176' || this.modulesData.hd.ywxlxh == '17789')) {
-        this.btnType = { tip: `请确认以上信息,如实无误!`, backFn: '否', btns: [{ str: `请先完成房源发布`, color: '#808080', }] }
-      }
+      // if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 &&
+      //   !this.isHouseInfo &&
+      //   this.versionType.indexOf('邢台') >= 0 &&
+      //   this.ywdy.hddy.hdwzh == '首活动' &&
+      //   (this.modulesData.hd.ywxlxh == '18176' || this.modulesData.hd.ywxlxh == '17789')) {
+      //   this.btnType = { tip: `请确认以上信息,如实无误!`, backFn: '否', btns: [{ str: `请先完成房源发布`, color: '#808080', }] }
+      // }
 
       //20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
       if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1 && this.ywdy.hddy.hdmc != '申请' && this.modulesData.hd.hdmc != '申请') {

@@ -474,6 +474,18 @@
 														<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
 													</template>
 												</v-col>
+												<v-col v-if="ywData.hd.sjly.indexOf('第三方')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input
+															:disabled="!canEditFn()"
+															:required="canEditFn()"
+															uppercase
+															auto-grow
+															label="幢监管面积"
+															v-model="zh.dytdmj"
+															@input="jy_jgzijin"
+															:rules="canEditFn()?formRules.NOEmpty:[]"
+														></bit-input>
+												</v-col>
 												<template v-if="versionType.indexOf('北海')==-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
@@ -1604,6 +1616,10 @@ export default {
 		//20210722 地上监管资金、地下监管资金单位改为元 。
 		//20210723 地上监管资金、地下监管资金 项目 幢  监管金额 单位都改为元 。
 		jgzjzjeChangeFn() {
+			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly.indexOf('第三方')>=0){
+				this.jy_jgzijin()
+				return false
+			}
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
@@ -1625,6 +1641,27 @@ export default {
 				xmjgzjzje +=  +zh.jgzjzje;
 			});
 			this.ywData.yd_f.jgzjzje = xmjgzjzje;
+		},
+
+		jy_jgzijin(){
+            try {
+				let xmjgzjzje = 0;
+				this.ywData.yd_f.zhlist.forEach(zh=>{
+					zh.jgzjzje = zh.dytdmj*zh.dsjgzj*1000/1000 
+					if(this.ywData.yd_f.jgzjzje==Infinity|| this.ywData.yd_f.jgzjzje==undefined||this.ywData.yd_f.jgzjzje==null){
+						zh.jgzjzje = null
+					}else{
+						xmjgzjzje = xmjgzjzje + zh.jgzjzje
+					}
+					console.log(zh.jgzjzje)
+				})
+				this.ywData.yd_f.jgzjzje = xmjgzjzje;
+				
+				
+				
+			} catch (error) {
+				
+			}
 		},
 		//开发企业放到第一位
 		qypx(){
