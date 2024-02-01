@@ -1616,6 +1616,9 @@ export default {
 		//20210722 地上监管资金、地下监管资金单位改为元 。
 		//20210723 地上监管资金、地下监管资金 项目 幢  监管金额 单位都改为元 。
 		jgzjzjeChangeFn() {
+			if(this.ywData.hd.sjly == null|| this.ywData.hd.sjly == undefined){
+				this.ywData.hd.sjly = ''
+			}
 			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly.indexOf('第三方')>=0){
 				this.jy_jgzijin()
 				return false
