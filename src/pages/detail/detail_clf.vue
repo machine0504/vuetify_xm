@@ -334,6 +334,7 @@ export default {
     };
   },
   async activated() {
+    console.log('20240204测试')
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.qianZiScan = false
     this.grInfo = grInfo;
