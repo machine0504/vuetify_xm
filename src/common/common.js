@@ -5323,7 +5323,7 @@ const returnArrStringFn = ( objArr, zdArr, zdfh, fh ) => {
  const zjjgComFn = (modulesData, ywxh, ywbh, hddy)=>{
 	 return new Promise(async (resolve, reject)=>{
 		let dqArr = ['盐城','重庆','北海','体验区'];
-		if(window.baseConfig.versionType.indexOf('测试')>=0){
+		if(window.baseConfig.lb.indexOf('测试')>=0){
 			dqArr.push('延安')
 			dqArr.push('邢台')
 		}
