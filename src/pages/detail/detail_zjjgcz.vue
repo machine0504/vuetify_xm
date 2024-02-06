@@ -295,7 +295,30 @@ export default {
             })
             
         },
-        btnTypeFn(){},
+        btnTypeFn(){
+            this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns: [
+                    {
+                        str: `提交冲正`,
+                        color: '#FF9652',
+                        fn: async () => {
+                          await this.$loading.show();
+                          await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                            await this.$loading.hide();
+                            await this.$confirm(`提交成功!`, [{
+                              text: '知道了', onPress: async () => {
+                                await this.$bit.router.replace('/list_history');
+                              }
+                            }])
+                          })
+                        }
+                    }
+                    ]
+                }
+            this.ifShow = false
+            this.$loading.hide()
+        },
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total

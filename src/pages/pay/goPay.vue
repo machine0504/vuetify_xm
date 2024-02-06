@@ -577,7 +577,7 @@ export default {
       })
       this.$loading.show()
       this.$api.saveData(data).then(res=>{
-        this.$bit.router.push('/detail_clf_zijin', { ywbh: res, ywxh: 18665 });
+        this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 18665 });
       })
     },
     oncePay(str){
