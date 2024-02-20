@@ -550,7 +550,7 @@
             </div>
           </div>
         </div>
-          <up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
+          <up-load notitle :ywbh="ywbh" :needGetwszm="false" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="(ywdy.hddy.xtmc == '一体化'&&ywdy.hddy.hdwzh == '首活动')||isXingTai"></up-load>
         </v-tab-item>
       </template>
     </v-tabs>
@@ -666,6 +666,7 @@ export default {
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       isLoad: true,
+      isXingTai: window.baseConfig.versionType.indexOf("邢台") != -1,
       keyword: '',
       fkeyword: '',
       ywbh: '',
