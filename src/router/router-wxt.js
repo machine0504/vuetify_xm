@@ -334,7 +334,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () =>  window.baseConfig.versionType.indexOf( '盐城' ) != -1?import('@/pages/list/list_xf'):import('@/pages/list/list_xf_lpb'),
+		component: () => import('@/pages/list/list_xf_lpb'),
 		meta: {
 			auth: true
 		}
@@ -739,6 +739,14 @@ export default [
 		path: '/detail_clf_zijin',
 		name: 'detail_clf_zijin',
 		component: () => import('@/pages/detail/detail_clf_zijin'),
+		meta: {
+			auth: true
+		}
+	},//存量房资金监管业务业务
+	{
+		path: '/detail_zjjgcz',
+		name: 'detail_zjjgcz',
+		component: () => import('@/pages/detail/detail_zjjgcz'),
 		meta: {
 			auth: true
 		}

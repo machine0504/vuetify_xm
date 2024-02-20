@@ -108,6 +108,7 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				let indexModulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
+				indexModulesData.sfsmjrjd = '是';
 				if(this.$bit.isJDFn(indexModulesData,this.ywdy.hddy)=='否'){
 					indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 					indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);

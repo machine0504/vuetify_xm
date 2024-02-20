@@ -545,6 +545,7 @@ export default {
 				.queryDetailData({ ywbh: this.ywbh })
 				.then(async res => {
 					this.modulesData = await this.$bit.modulesDataFn(res);
+					this.modulesData.sfsmjrjd = '是';
 					//初始赋值
 					this.qlDefaultData.jd.syq = this.modulesData.jd_ql.syq[0] ? this.modulesData.jd_ql.syq[0] : {};
 					this.qlDefaultData.jd.dyq = this.modulesData.jd_ql.dyq[0] ? this.modulesData.jd_ql.dyq[0] : {};

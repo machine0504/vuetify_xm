@@ -312,7 +312,7 @@
 				console.log('提交信息',item);
 				this.$refs.form.validate();
 				if (this.valid) {
-					if (item.llywmc == '商品现房转移：网签资管备案|收款新建' && this.versionType.indexOf('北海') != -1) {
+					if ((item.llywmc == '商品现房转移：网签资管备案|收款新建'||item.llywmc == '商品期房转移：网签资管备案|收款新建'  )&& this.versionType.indexOf('北海') != -1) {
 						let sendData = {};
 						sendData.ywxh = this.ywxh;
 						sendData.ywbh = item.ywbh;
@@ -348,8 +348,8 @@
 				this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
 					this.dialog = false;
 					setTimeout(() => {
-						this.searchFn()
 						this.ywPdfPushTrigger(item);
+						this.searchFn();
 					}, 500);
 					this.$message.success(this.$CT.OPER_SUCCESS)
 				});

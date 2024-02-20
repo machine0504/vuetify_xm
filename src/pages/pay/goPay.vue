@@ -301,10 +301,21 @@
                 <v-col cols="5" class="text-left">资金性质：</v-col>
                 <v-col cols="7" class="text-right">{{ls.sfzjlb}}</v-col>
               </v-row>
-              <v-row cols="12" align="start" justify="end" no-gutters>
+              
+              <v-row v-if="versionType.indexOf('北海') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0" style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
                 <v-col cols="5" class="text-left">交易渠道：</v-col>
                 <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
               </v-row>
+              <v-row v-else  cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">交易渠道：</v-col>
+                <v-col cols="7" class="text-right">{{ls.zjly}}</v-col>
+              </v-row>
+              <v-row v-if="versionType.indexOf('北海') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0"  cols="12" align="start" justify="end" no-gutters>
+                <v-col cols="5" class="text-left">操作：</v-col>
+                <v-col cols="7" class="text-right"><v-btn @click="zjjcz(ls)">资金冲正</v-btn></v-col>
+              </v-row>
+
+
             </div>
           </v-card-text>
           <v-divider></v-divider>
@@ -545,6 +556,30 @@ export default {
     });
   },
   methods: {
+    zjjcz(ls){
+      this.$loading.show()
+      this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
+        let data = {
+          hd:{
+            ywxlxh:18661,
+            jylsh:ls.jylsh
+          }
+        }
+        data.ssywbh = this.ywbh
+        data.ywxh = '18665'
+        data.jd_gr  =  res.jd_gr
+        data.jd_f  =  res.jd_f
+        data.jd_ql  =  res.jd_ql
+
+        data.yd_gr  =  res.yd_gr
+        data.yd_f  =  res.yd_f
+        data.yd_ql  =  res.yd_ql
+      })
+      this.$loading.show()
+      this.$api.saveData(data).then(res=>{
+        this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 18665 });
+      })
+    },
     oncePay(str){
       let money = 0
       let zrfcsfbz = ''

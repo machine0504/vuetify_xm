@@ -569,6 +569,9 @@ export default {
 								if(hasZHMJ){
 									this.ywxh=modulesDta.ywxh
 									await this.$api.saveData(modulesDta).then(res1=>{
+										if(this.versionType.indexOf('济源')>=0){
+											this.$router.replace({path:'/zjjg_create',query:{ywbh:res1,ywxh:18605}})
+										}
 									    this.ywbh=res1			
 									    if (callback) {
 											 callback();
