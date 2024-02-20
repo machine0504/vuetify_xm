@@ -348,8 +348,8 @@
 				this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
 					this.dialog = false;
 					setTimeout(() => {
-						this.searchFn()
 						this.ywPdfPushTrigger(item);
+						this.searchFn();
 					}, 500);
 					this.$message.success(this.$CT.OPER_SUCCESS)
 				});
