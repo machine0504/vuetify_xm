@@ -6,7 +6,6 @@ export const Currency = {
     gzh: require('./baoji/images/gzh.png'),
     gzhSelect: require('./baoji/images/gzh-select.png'),
     codeGzh: require('./baoji/images/code-gzh.png'),
-    codeApp: require('./baoji/images/code-app-currency.png'),
     logo: require('./baoji/images/logo-currency.jpg'),
     zhuguan: '',
     zhuban: '',
@@ -33,6 +32,7 @@ export const Currency = {
 }
 export const BaoJi = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-currency.png'),
     logo: require('./baoji/images/LOGO.png'),
     title: '宝鸡市不动产公共服务平台',
     zhuguan: '宝鸡市自然资源和规划局',
@@ -110,6 +110,7 @@ export const BaoJi = {
 
 export const Beihai = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-download.jpg'),
     logo: require('./baoji/images/logo-beihai.png'),
     codeGzh: require('./baoji/images/code-gzh-beihai.jpg'),
     title: '北海市房地产交易中心',
@@ -117,22 +118,26 @@ export const Beihai = {
 
 export const Yanan = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-currency.png'),
     codeGzh: require('./baoji/images/code-gzh-yanan.jpg'),
     title: '延安市自然资源局',
 }
 
 export const YanCheng = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-currency.png'),
     logo: require('./baoji/images/logo-bit.png'),
     title: '盐城一体化数字平台',
 }
 
 export const TongLing = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-currency.png'),
     title: '铜陵不动产公共服务平台',
 }
 
 export const JiYuan = {
     ...Currency,
+    codeApp: require('./baoji/images/code-app-currency.png'),
     logo: require('./baoji/images/logo-jiyuan.jpg'),
 }
