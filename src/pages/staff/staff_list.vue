@@ -110,14 +110,14 @@
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
               <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
-              <bit-input class="search-input" v-if="versionType.indexOf('铜陵')>=0&&this.ywdy.hddy.sjywmc == '存量房抵押注销'" required v-model="searchData.dyzmh" auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
+              <bit-input class="search-input" v-if="versionType.indexOf('铜陵')>=0&&grInfo.dwinfo.dwlb != '银行' &&this.ywdy.hddy.sjywmc == '存量房抵押注销'" required v-model="searchData.dyzmh" auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
 
               <template v-if="
                   versionType.indexOf('铜陵') != -1 &&
                   grInfo.dwinfo.dwlb == '银行' &&
                   ywxh == '16076'
                 ">
-                <bit-input class="search-input" v-model="searchData.dyzmh" required auto-grow label="抵押证明号" placeholder="请输入坐落"></bit-input>
+                <bit-input class="search-input" v-model="searchData.dyzmh" required auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
               </template>
             </template>
             <!-- 现房 -->
@@ -1358,6 +1358,18 @@ export default {
         ) {
           if (!this.searchData.xzqhdm) {
             await this.$message.warning("请选择区划!");
+            return false;
+          }
+        }
+      }
+      if (this.ywdy.hddy.llywmc.indexOf("存量房") != -1) {
+        if (
+           this.versionType.indexOf('铜陵') != -1 &&
+          this.grInfo.dwinfo.dwlb == '银行' &&
+          this.ywxh == '16076'
+        ) {
+          if (!this.searchData.dyzmh) {
+            await this.$message.warning("请输入抵押证明号!");
             return false;
           }
         }

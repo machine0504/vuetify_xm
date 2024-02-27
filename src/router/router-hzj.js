@@ -381,6 +381,12 @@ export default [
 	
 	},
 	{
+		path: '/bhspf_cz',
+		name: 'list_bhspf_cz',
+		component: ( ) => import( '@/pages/list/list_bhspf_cz.vue' ),
+	
+	},
+	{
 		path: '/spf_ba',
 		name: 'list_spf_ba',
 		component: ( ) => import( '@/pages/list/list_spf_ba.vue' ),
