@@ -22,7 +22,7 @@
                 <v-text-field v-if="grInfo.dwinfo" :label="grInfo.dwinfo.zjlb" disabled dense prepend-icon="mdi-badge-account-horizontal-outline" :value="grInfo.dqdwlb.indexOf('有房家庭')!=-1?zjhm.replace(/^(.{6})(?:\w+)(.{4})$/,'\$1******\$2'):zjhm"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
-                <v-text-field v-if="grInfo.dwinfo" label="联系电话" disabled dense prepend-icon="mdi-tablet-android" v-model="grInfo.lxdh"></v-text-field>
+                <v-text-field v-if="grInfo.dwinfo" label="联系电话" disabled dense prepend-icon="mdi-tablet-android" :value="grInfo.lxdh.substring(0,3)+'****'+grInfo.lxdh.substring(7)"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'&&versionType.indexOf('重庆')==-1">
                 <v-text-field v-if="grInfo.dwinfo" label="微信号" dense prepend-icon="mdi-wechat" v-model="wxno" color="#9575cd" :rules="Wxnorules"></v-text-field>

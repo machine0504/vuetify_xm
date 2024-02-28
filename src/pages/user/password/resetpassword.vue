@@ -107,8 +107,8 @@ export default {
       if (this.$refs.form.validate()) {
         this.$http
           .post('/v1/user/account/changePassword', {
-            passwordold: this.oldpas,
-            passwordnew: this.newpas,
+            passwordold: this.$bit.sm2EncryptionFn(this.oldpas),
+            passwordnew: this.$bit.sm2EncryptionFn(this.newpas),
             checkData: {
               userCode: this.code,
               type: 'update',

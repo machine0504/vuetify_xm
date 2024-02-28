@@ -211,9 +211,7 @@ export default {
     }
   },
   created() {
-    this.$http.get(`/limit/info?ywbh=2022062100031`).then((res) => {
-      console.log(res)
-    })
+
   },
   computed: {
     filter() {
