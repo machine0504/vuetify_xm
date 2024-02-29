@@ -1245,7 +1245,7 @@ export default {
         this.dialogInfoHistory.info.jgbaxx = (res[1].jgbaxx && res[1].jgbaxx.length > 0) ? res[1].jgbaxx : [{}];
         this.dialogInfoHistory.info.fwjyxx = res[1].fwjyxx ? res[1].fwjyxx : [];
         this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx.map(item => {
-          if (item.rzsj.indexOf('T')) {
+          if (item.rzsj&&item.rzsj.indexOf('T')) {
             item.rzsj = this.$bit.bitDateFormat(item.rzsj)
           }
           return item

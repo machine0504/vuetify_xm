@@ -113,11 +113,11 @@ import { formRules } from '@/common/validate-rules.js';
 	        resultRefH:0,
 			headers:[
               
-                { text: '监管银行', align: 'center', value: 'jgyh' },
-                { text: '监管账户 ', align: 'center', value: 'zzh' },
-                { text: '银行流水号', align: 'center', value: 'yhjylsh' },
-                { text: '交易时间', align: 'center', value: 'jysj' },
-                { text: '本次到账金额', align: 'center', value: 'bcdzje' },
+                { text: '房屋坐落', align: 'center', value: 'fwzl' },
+                { text: '监管账户 ', align: 'center', value: 'xnzzh' },
+                { text: '银行流水号', align: 'center', value: 'jylsh' },
+                { text: '交易金额', align: 'center', value: 'jyje' },
+                { text: '业务编号', align: 'center', value: 'ywbh' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
             
@@ -165,7 +165,7 @@ import { formRules } from '@/common/validate-rules.js';
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/spfzjjg/loadXnzzhDzls',{}).then(res=>{
-                    this.listData =JSON.parse(res).lsxx
+                    this.listData =res
                     console.log(this.listData)
                    
                   
