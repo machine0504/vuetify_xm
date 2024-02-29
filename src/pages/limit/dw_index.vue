@@ -7,19 +7,19 @@
       @click:append="searchDw"
     ></v-text-field>
     <div class="wrap">
-      <v-card v-if="xzdwlist.length > 0" style="width: 35%; height: auto">
+      <v-card v-if="xzdwlist.length > 0" style="width: 80%; height: auto">
         <v-list shaped>
           <v-list-item-group multiple>
             <template v-for="(item, i) in xzdwlist">
               <v-list-item
                 :key="`item-${i}`"
-                :value="item.unitName"
-                active-class="deep-purple--text text--accent-4"
+                :value="item.dwqch"
+                active-class="#6595f4"
               >
                 <template v-slot:default="{ active }">
                   <v-list-item-content>
                     <v-list-item-title
-                      v-text="item.unitName"
+                      v-text="item.dwqch"
                     ></v-list-item-title>
                   </v-list-item-content>
 
@@ -28,7 +28,7 @@
                       :input-value="active"
                       color="deep-purple accent-4"
                       @change="
-                        checkFn(item.unitPurview, $event, item.unitId)
+                        checkFn1($event, item.dwxh)
                       "
                     ></v-checkbox>
                   </v-list-item-action>
@@ -38,7 +38,7 @@
           </v-list-item-group>
         </v-list>
       </v-card>
-      <v-card
+      <!-- <v-card
         max-height="500"
         style="overflow: auto; width: 50%;"
         v-if="treeshow"
@@ -89,9 +89,12 @@
           >
           <v-btn color="success" @click="submit">提交</v-btn>
         </div>
-      </div>
+      </div> -->
     </div>
-    <v-dialog v-model="dialog" max-width="500px" persistent>
+    <div class="btn">
+      <v-btn v-if="dwxhArr.length>0" color="#6595f4" @click="xzFn" class="btnxz">发起限制</v-btn>
+    </div>
+    <!-- <v-dialog v-model="dialog" max-width="500px" persistent>
       <v-card>
         <v-card-text style="padding: 0px 12px">
           <v-form ref="form_gz" lazy-validation v-model="valid">
@@ -139,7 +142,7 @@
           <v-btn color="success" text @click="saveCheckData"> 确认 </v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </v-container>
 </template>
 <script>
@@ -167,6 +170,7 @@ export default {
       dqlimitStartTime: '',
       dqlimitEndTime: '',
       dqdwxh: '',
+      dwxhArr:[]
     }
   },
   created() {},
@@ -202,13 +206,64 @@ export default {
         }
       }
     },
-    searchDw() {
-      this.$http
-        .get(`/limit/units?queryParams=${this.searchDwqch}`)
-        .then((res) => {
-          console.log(res)
-          this.xzdwlist = res
+    checkFn1(e, dwxh){
+      if(e){
+        this.dwxhArr.push({
+          dwxh:dwxh
         })
+        console.log(this.dwxhArr)
+      }else{
+        console.log(dwxh)
+        if(this.dwxhArr.length>0){
+          this.dwxhArr.forEach((v,i)=>{
+            if(v.dwxh==dwxh){
+              this.dwxhArr.splice(i, 1)
+            }
+          })
+          console.log(this.dwxhArr)
+        }
+      }
+    },
+    xzFn(){
+      this.$http.post('/limit/start/limitDw',{
+        ywxh:this.$route.query.ywxh,
+        optUserId:JSON.parse(localStorage.getItem('_userinfo')).grxh,
+        dws:this.dwxhArr
+      }).then(res=>{
+        this.$api.submitData({ hdxh: this.$route.query.ywxh, ywbh: res, yijian: '同意' }).then(res1=>{
+            this.$api.submitData({ hdxh: '800350', ywbh: res, yijian: '同意' }).then(res2=>{
+            this.$confirm('提交成功!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.$router.push('/index')
+              }
+            }])
+            })
+          })
+      })
+    },
+    searchDw() {
+      // this.$http
+      //   .get(`/limit/units?queryParams=${this.searchDwqch}`)
+      //   .then((res) => {
+      //     console.log(res)
+      //     this.xzdwlist = res
+      //   })
+      this.$http.post('/organization/getExaminedDwList', {
+        dwqch: this.searchDwqch,
+        // dwlb: this.dwVal
+      }).then(res => {
+        console.log(res)
+        this.xzdwlist = res
+        //单位列表去重
+        let hash = {};
+        this.xzdwlist = this.xzdwlist.reduce((preVal, curVal) => {
+          hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+          return preVal;
+        }, []);
+        // this.isLoading = false
+        // this.states = res
+      })
     },
     //选中数据
     selectData(e) {
@@ -326,5 +381,14 @@ export default {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+.btn{
+  width: 100%;
+  padding: 16px 0;
+}
+.btnxz{
+  width: 60%;
+  margin-left: 20%;
+  color:#fff;
 }
 </style>

@@ -3,7 +3,7 @@
     <v-card class="mx-auto" style="padding: 16px">
       <v-row dense>
         <v-col v-for="(item, i) in items" :key="i" cols="6">
-          <v-card :color="item.color" dark @click="item.fn">
+          <v-card :color="item.color" dark @click="goUrl(item.type)">
             <div class="d-flex flex-no-wrap justify-space-between">
               <div>
                 <v-card-title
@@ -27,19 +27,30 @@ export default {
         {
           color: 'primary',
           title: '发起单位限制',
-          fn: () => {
-            this.$bit.router.push('/fz/dw_limit')
-          },
+          type:'单位',
+          // fn: () => {
+          //   this.$bit.router.push('/fz/dw_limit')
+          // },
         },
         {
           color: '#42A5F5',
           title: '发起个人限制',
-          fn: () => {
-            this.$bit.router.push('/fz/gr_limit')
-          },
+          type:'个人',
+          // fn: () => {
+          //   this.$bit.router.push('/fz/gr_limit')
+          // },
         }
       ],
     }
   },
+  methods:{
+    goUrl(type){
+      if(type=='单位'){
+        this.$bit.router.push(`/fz/dw_limit?ywxh=${this.$route.query.ywxh}`)
+      }else{
+        this.$bit.router.push(`/fz/gr_limit?ywxh=${this.$route.query.ywxh}`)
+      }
+    }
+  }
 }
 </script>
