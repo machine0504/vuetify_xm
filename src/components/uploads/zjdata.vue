@@ -1810,7 +1810,7 @@ export default {
           token: res.token,
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
-          ywbh: this.ywbh,
+          ywbh: thihs.ywb,
           wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''  
         }).then(res => {
           if (res.dataList) {
