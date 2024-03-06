@@ -285,28 +285,25 @@ export default {
       this.js_ywbh = item.ywbh
     },
     js_limit_fn() {
-      this.$http
-        .get(
-          `/limit/unrestricted?ywbh=${this.js_ywbh}&reason=${this.js_yijian}`
-        )
+      this.$http.post(`/limit/start/secureGrDw`,{
+        ywbh:this.js_ywbh,
+        optUserId:JSON.parse(localStorage.getItem('_userinfo')).grxh,
+        ywxh:this.ywxh
+      })
         .then((res) => {
-          this.dialog1 = false
+          this.dialog1=false
           console.log(res)
-          if (res) {
-            this.$api
-              .submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' })
-              .then((res1) => {
-                this.$confirm('提交成功!', [
-                  {
-                    text: '知道了',
-                    onPress: () => {
-                      this.$router.push('/index')
-                    },
-                  },
-                ])
-              })
+          if(res){
+            this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: this.js_yijian }).then(res1=>{
+              this.$confirm('提交成功!',[{
+                text:'知道了',
+                onPress:()=>{
+                  this.$router.push('/index')
+                }
+              }])
+            })
           }
-        })
+      })
     },
     debouncewatchsrcoll() {
       if (this.timeout) {

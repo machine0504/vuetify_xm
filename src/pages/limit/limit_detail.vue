@@ -16,19 +16,91 @@
     <template v-if="xz_detail.length > 0">
       <v-card v-for="(item, i) in xz_detail" :key="i" style="padding: 16px">
         <span style="color: orange">
-          {{item.type.indexOf('解除')!=-1?String(i+1)+'、解除限制人员/单位基本信息':String(i+1)+'、限制人员/单位基本信息'}}
+          {{item.sjywmc.indexOf('解除')!=-1?String(i+1)+'、解除限制人员/单位基本信息':String(i+1)+'、限制人员/单位基本信息'}}
         </span>
         <v-row>
           <v-col cols="12" md="6" lg="4">
             <bit-input
-              :label="item.type.indexOf('解除')!=-1?'解除限制原因':'限制原因'"
+              label="理论业务名称"
               required
               auto-grow
-              :value="item.limitReason"
+              :value="item.llywmc"
               disabled
             ></bit-input>
           </v-col>
           <v-col cols="12" md="6" lg="4">
+            <bit-input
+              label="实际业务名称"
+              required
+              auto-grow
+              :value="item.sjywmc"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4">
+            <bit-input
+              label="单位全称"
+              required
+              auto-grow
+              :value="item.dwqch"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4">
+            <bit-input
+              label="单位证件号码"
+              required
+              auto-grow
+              :value="item.dwzjhm"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4">
+            <bit-input
+              label="单位序号"
+              required
+              auto-grow
+              :value="item.dwxh"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4" v-if="item.grqch">
+            <bit-input
+              label="个人全称"
+              required
+              auto-grow
+              :value="item.grqch"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4" v-if="item.grzjhm">
+            <bit-input
+              label="个人证件号码"
+              required
+              auto-grow
+              :value="item.grzjhm"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4" v-if="item.grxh">
+            <bit-input
+              label="个人序号"
+              required
+              auto-grow
+              :value="item.grxh"
+              disabled
+            ></bit-input>
+          </v-col>
+          <v-col cols="12" md="6" lg="4">
+            <bit-input
+              label="限制状态"
+              required
+              auto-grow
+              :value="item.zt?'已限制':'未限制'"
+              disabled
+            ></bit-input>
+          </v-col>
+          <!-- <v-col cols="12" md="6" lg="4">
             <bit-input
               :label="item.type.indexOf('解除')!=-1?'解除限制开始时间':'限制开始时间'"
               required
@@ -45,23 +117,23 @@
               :value="getYearMonthDay(item.limitEndTime)"
               disabled
             ></bit-input>
-          </v-col>
-          <template v-if="item.type=='个人'||item.type=='解除个人限制'">
+          </v-col> -->
+          <!-- <template v-if="item.grqch">
             <v-col cols="12" md="6" lg="4">
               <bit-input
-                :label="item.type.indexOf('解除')!=-1?'解除限制人员姓名':'限制人员姓名'"
+                :label="item.sjywmc.indexOf('解除')!=-1?'解除限制人员姓名':'限制人员姓名'"
                 required
                 auto-grow
-                :value="item.limitedPersonInfos.personName"
+                :value="item.grqch"
                 disabled
               ></bit-input>
             </v-col>
             <v-col cols="12" md="6" lg="4">
               <bit-input
-                :label="item.type.indexOf('解除')!=-1?'解除限制人员证件号码':'限制人员证件号码'"
+                :label="item.sjywmc.indexOf('解除')!=-1?'解除限制人员证件号码':'限制人员证件号码'"
                 required
                 auto-grow
-                :value="item.limitedPersonInfos.personNumber"
+                :value="item.zjhm"
                 disabled
               ></bit-input>
             </v-col>
@@ -85,9 +157,9 @@
                 disabled
               ></bit-input>
             </v-col>
-          </template>
+          </template> -->
         </v-row>
-        <template v-if="item.type=='个人'||item.type=='解除个人限制'">
+        <!-- <template v-if="item.type=='个人'||item.type=='解除个人限制'">
           <template
             v-if="item.limitedPersonInfos.limitedBusinessNames.length > 0"
           >
@@ -134,12 +206,12 @@
               </v-col>
             </v-row>
           </template>
-        </template>
+        </template> -->
       </v-card>
     </template>
     <template v-if="submit_fn">
       <div style="display: flex">
-        <div
+        <!-- <div
           style="
             width: 50%;
             height: 100px;
@@ -155,7 +227,7 @@
           <v-btn color="error" style="diaplay: block" large @click="refuse"
             >回退</v-btn
           >
-        </div>
+        </div> -->
         <div
           style="
             width: 50%;
@@ -291,9 +363,11 @@ export default {
     TextAreaAutoComplete,
   },
   async created() {
-    await this.$http.get(`/limit/info?ywbh=${this.$route.query.ywbh}`).then((res) => {
+    await this.$http.post(`/limit/queryLimitYwDetails`,{
+      ywbh:this.$route.query.ywbh
+    }).then((res) => {
       if (res) {
-        this.xz_detail = res
+        this.xz_detail = res.allYwList
         console.log(555,this.xz_detail)
       }
     })
@@ -369,14 +443,16 @@ export default {
       }
     },
     js_limit_fn() {
-      this.$http.get(
-          `/limit/unrestricted?ywbh=${this.$route.query.ywbh}&reason=${this.yijian}`
-        )
+      this.$http.post(`/limit/start/secureGrDw`,{
+        ywbh:this.$route.query.ywbh,
+        optUserId:JSON.parse(localStorage.getItem('_userinfo')).grxh,
+        ywxh:'800390'
+      })
         .then((res) => {
           this.dialog1=false
           console.log(res)
           if(res){
-            this.$api.submitData({ hdxh: '800390', ywbh: res[0].ywbh, yijian: '同意' }).then(res1=>{
+            this.$api.submitData({ hdxh: '800390', ywbh: res, yijian: this.yijian }).then(res1=>{
               this.$confirm('提交成功!',[{
                 text:'知道了',
                 onPress:()=>{

@@ -21,7 +21,6 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                 v.children.forEach(m=>{
                     m.hdczqllb=m.hdczqllb?m.hdczqllb=='无'?'其它':m.hdczqllb:'其它'
                     m.fn=async ()=>{
-                        Vue.prototype.$loading.show()
                         if (shzt === '已审核') {
                             if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
                                 console.log('2222')
