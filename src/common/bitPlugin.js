@@ -352,7 +352,7 @@ const pluginsFn = (versionType) => {
 							} else {
 								// alert('sm:' + error)
 								// reject('扫描调取失败,请重试!')
-								reject(`${error.result},错误代码:${error.resultCode},请重试或从相册选取!`)
+								reject(`识别出错,请重试或从相册选取二维码识别!`)
 							}
 						}
 						);

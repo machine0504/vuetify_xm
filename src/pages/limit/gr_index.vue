@@ -9,17 +9,17 @@
     <div class="wrap">
       <v-card v-if="xzdwlist.length > 0" style="width: 35%; height: auto">
         <v-list shaped>
-          <v-list-item-group multiple>
+          <v-list-item-group>
             <template v-for="(item, i) in xzdwlist">
               <v-list-item
                 :key="`item-${i}`"
-                :value="item.unitName"
-                active-class="deep-purple--text text--accent-4"
+                :value="item.dwqch"
+                active-class="#6595f4"
               >
                 <template v-slot:default="{ active }">
                   <v-list-item-content>
                     <v-list-item-title
-                      v-text="item.unitName"
+                      v-text="item.dwqch"
                     ></v-list-item-title>
                   </v-list-item-content>
 
@@ -30,9 +30,9 @@
                       @change="
                         checkFn(
                           $event,
-                          item.unitName,
-                          item.unitNumber,
-                          item.unitId
+                          item.dwqch,
+                          item.zjhm,
+                          item.dwxh
                         )
                       "
                     ></v-checkbox>
@@ -55,7 +55,7 @@
                 <v-list-item
                   :key="`item-${k}`"
                   :value="item1.personName+'|'+item1.personNumber+'|'+item1.phoneNum"
-                  active-class="deep-purple--text text--accent-4"
+                  active-class="#6595f4"
                 >
                   <template v-slot:default="{ active }">
                     <v-list-item-content>
@@ -69,7 +69,7 @@
                         :input-value="active"
                         color="deep-purple accent-4"
                         @change="
-                          checkGrFn(item1.personPurview, $event, item1.personId)
+                          checkGrFn($event, item1.personId)
                         "
                       ></v-checkbox>
                     </v-list-item-action>
@@ -79,7 +79,7 @@
             </v-list-item-group>
           </v-list>
         </v-card>
-        <template v-if="treeshow">
+        <!-- <template v-if="treeshow">
           <v-treeview
             selectable
             selected-color="primary"
@@ -91,9 +91,9 @@
             :search="search"
             :filter="filter"
           ></v-treeview>
-        </template>
+        </template> -->
       </v-card>
-      <div style="width: 10%" v-if="treeshow">
+      <!-- <div style="width: 10%" v-if="treeshow">
         <div class="btn_wrap">
           <v-btn
             color="error"
@@ -127,9 +127,12 @@
           >
           <v-btn color="success" @click="submit">提交</v-btn>
         </div>
-      </div>
+      </div> -->
     </div>
-    <v-dialog v-model="dialog" max-width="500px" persistent>
+    <div class="btn">
+      <v-btn v-if="grxhArr.length>0" color="#6595f4" @click="xzFn" class="btnxz">发起限制</v-btn>
+    </div>
+    <!-- <v-dialog v-model="dialog" max-width="500px" persistent>
       <v-card>
         <v-card-text style="padding: 0px 12px">
           <v-form ref="form_gz" lazy-validation v-model="valid">
@@ -177,7 +180,7 @@
           <v-btn color="success" text @click="saveCheckData"> 确认 </v-btn>
         </v-card-actions>
       </v-card>
-    </v-dialog>
+    </v-dialog> -->
   </v-container>
 </template>
 <script>
@@ -208,6 +211,7 @@ export default {
       dqlimitEndTime: '',
       dqgrxh: '',
       dqdwxh: '',
+      grxhArr:[]
     }
   },
   created() {
@@ -233,39 +237,63 @@ export default {
           })
       }
     },
-    checkGrFn(menus, e, grxh) {
-      this.treeshow = e
-      this.dqgrxh = grxh
-      if (e) {
-        this.items = menus
-        this.items.forEach((value) => {
-          value.id = value.ywdyxh
-          value.name =
-            value.hdmc +
-            '|' +
-            value.ywdyxh +
-            '|' +
-            value.llywmc +
-            '|' +
-            value.xtmc
+    checkGrFn(e, grxh) {
+      if(e){
+        this.grxhArr.push({
+          grxh:grxh
         })
-      } else {
-        if (this.submitData.length > 0) {
-          this.submitData.forEach((v, i) => {
-            if (v.limitedPeriodIds[0] == this.dqgrxh) {
-              this.submitData.splice(i, 1)
+        console.log(this.grxhArr)
+      }else{
+        console.log(grxh)
+        if(this.grxhArr.length>0){
+          this.grxhArr.forEach((v,i)=>{
+            if(v.grxh==grxh){
+              this.grxhArr.splice(i, 1)
             }
           })
+          console.log(this.grxhArr)
         }
       }
     },
     searchDw() {
-      this.$http
-        .get(`/limit/units?queryParams=${this.searchDwqch}`)
-        .then((res) => {
-          console.log(res)
-          this.xzdwlist = res
-        })
+      // this.$http
+      //   .get(`/limit/units?queryParams=${this.searchDwqch}`)
+      //   .then((res) => {
+      //     console.log(res)
+      //     this.xzdwlist = res
+      //   })
+            this.$http.post('/organization/getExaminedDwList', {
+        dwqch: this.searchDwqch,
+        // dwlb: this.dwVal
+      }).then(res => {
+        console.log(res)
+        this.xzdwlist = res
+        //单位列表去重
+        let hash = {};
+        this.xzdwlist = this.xzdwlist.reduce((preVal, curVal) => {
+          hash[curVal.dwxh] ? '' : (hash[curVal.dwxh] = true && preVal.push(curVal));
+          return preVal;
+        }, []);
+        // this.isLoading = false
+        // this.states = res
+      })
+    },
+    xzFn(){
+      this.$http.post('/limit/start/limitDw',{
+        ywxh:this.$route.query.ywxh,
+        optUserId:JSON.parse(localStorage.getItem('_userinfo')).grxh,
+        grs:this.grxhArr,
+        type:'gr'
+      }).then(res=>{
+        this.$api.submitData({ hdxh: this.$route.query.ywxh, ywbh: res, yijian: '同意' }).then(res1=>{
+            this.$confirm('提交成功!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.$router.push('/index')
+              }
+            }])
+          })
+      })
     },
     //选中数据
     selectData(e) {
@@ -378,6 +406,15 @@ export default {
   justify-content: center;
   align-items: center;
   flex-direction: column;
+}
+.btn{
+  width: 100%;
+  padding: 16px 0;
+}
+.btnxz{
+  width: 60%;
+  margin-left: 20%;
+  color:#fff;
 }
 /* .fab_btn {
   position: fixed;

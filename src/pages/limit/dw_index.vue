@@ -228,17 +228,16 @@ export default {
       this.$http.post('/limit/start/limitDw',{
         ywxh:this.$route.query.ywxh,
         optUserId:JSON.parse(localStorage.getItem('_userinfo')).grxh,
-        dws:this.dwxhArr
+        dws:this.dwxhArr,
+        type:'dw'
       }).then(res=>{
         this.$api.submitData({ hdxh: this.$route.query.ywxh, ywbh: res, yijian: '同意' }).then(res1=>{
-            this.$api.submitData({ hdxh: '800350', ywbh: res, yijian: '同意' }).then(res2=>{
             this.$confirm('提交成功!',[{
               text:'知道了',
               onPress:()=>{
                 this.$router.push('/index')
               }
             }])
-            })
           })
       })
     },
