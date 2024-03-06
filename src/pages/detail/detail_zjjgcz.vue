@@ -268,7 +268,7 @@ export default {
             return new Promise((resolve,reject)=>{
                 this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
                     this.ywdy = res;
-                    if (this.ywdy.ywxl.length == 0) {
+                    if (this.ywdy.ywxl&&this.ywdy.ywxl.length == 0) {
                         this.ywdy.ywxl.push(this.ywdy.ywdy);
                     }
                     if (this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.xtmc == "一体化") {

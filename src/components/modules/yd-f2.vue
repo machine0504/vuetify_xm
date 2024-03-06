@@ -60,8 +60,8 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!(data.hd.hdjdydmAbled == true && canEdit())"
-                          :required="data.hd.hdjdydmAbled == true && canEdit()" auto-grow label="不动产单元号"
+                        <bit-input :disabled="!(data.hd.hdjdydmAbled == true && canEdit()&&versionType.indexOf('济源') == -1)"
+                          :required="data.hd.hdjdydmAbled == true && canEdit()&&versionType.indexOf('济源') == -1" auto-grow label="不动产单元号"
                           v-model="f.hdjdydm"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
