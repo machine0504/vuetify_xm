@@ -29,6 +29,9 @@
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isBlsc">
+												<bit-input disabled auto-grow label="数据来源" v-model="ywData.hd.sjly"></bit-input>
+											</v-col>
 											<v-col v-if="ywdy.hddy.llywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input required :disabled="!canEditFn('zxyy')" auto-grow label="注销原因" v-model="ywData.hd.zxyy" :rules="formRules.NOEmpty"></bit-input>
 											</v-col>
