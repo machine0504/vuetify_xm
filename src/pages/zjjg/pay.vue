@@ -345,7 +345,7 @@
 													    v-else
                                                         :disabled="!canEditFn()"
                                                         label="收款企业全称"
-                                                        :items="skqyxx[zh.zxh]"
+                                                        :items="skqyxx[zh.zhdjdydm]"
                                                         itemText="dwqch"
                                                         itemValue="dwqch"
                                                         returnItem
@@ -574,15 +574,15 @@ export default {
 			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{
 				console.log(res)
 				res[0].skmlList.forEach(item=>{
-					if(this.skqyxx[item.zxh]){
+					if(this.skqyxx[item.zhdjdydm]){
 						let add = true
-						this.skqyxx[item.zxh].forEach(dw=>{
+						this.skqyxx[item.zhdjdydm].forEach(dw=>{
 							if(dw.dwqch== item.zjmlList[0].dwqch){
 								add = false
 							}
 						})
 						if(add){
-							this.skqyxx[item.zxh].push({
+							this.skqyxx[item.zhdjdydm].push({
 								dwqch: item.zjmlList[0].dwqch,
 								dwxh: item.zjmlList[0].dwxh,
 								lhh:item.zjmlList[0].lhh,
@@ -592,7 +592,7 @@ export default {
 						}
                       
 					}else{
-                        this.skqyxx[item.zxh] = [
+                        this.skqyxx[item.zhdjdydm] = [
 							{
 								dwqch: item.zjmlList[0].dwqch,
                                 dwxh: item.zjmlList[0].dwxh,
@@ -1196,7 +1196,7 @@ export default {
 			this.showbankdialog = true
 		},
 		changesk(index){
-			this.skqyxx[this.ywData.yd_f.zhlist[index].zxh].forEach(item=>{
+			this.skqyxx[this.ywData.yd_f.zhlist[index].zhdjdydm].forEach(item=>{
 				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
