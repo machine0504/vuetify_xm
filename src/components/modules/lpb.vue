@@ -892,6 +892,12 @@ export default {
       if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
         return false
       }
+      if(this.versionType.indexOf('北海') != -1 ){
+        if (item.llywmc.indexOf('测绘成果备案') != -1) {
+          this.$bit.router.push('/xxuploads', { ywbh: item.ywbh, ywxh: item.ywdyxh });
+        }
+        return false
+      }
       console.log(item)
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {

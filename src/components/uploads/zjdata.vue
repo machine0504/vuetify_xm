@@ -1807,10 +1807,11 @@ export default {
       window.bitPlugins.dzzz(this.zjName(wjmc)).then(res => {
         this.$http.post('/adiAllPost/dsj-dzzz-authTokenZzxz', {
           CertificateType: this.zjName(wjmc),
-          toekn: res.token,
+          token: res.token,
           accessToken: res.accessToken,
           fvtoken: res.fvtoken,
-          ywbh: this.ywbh,
+          ywbh: thihs.ywbh,
+          wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''  
         }).then(res => {
           if (res.dataList) {
             if (res.dataList[0].format == 'pdf') {

@@ -1251,7 +1251,7 @@ export default {
 		//04.19增加资金监管协议预览
 		async printHt(){
 			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52171&ywbh=${this.datainfo.zjjg.zjjgywbh}`
-			if(this.versionType.indexOf('北海')>=0 || (this.versionType.indexOf('重庆')>=0 && this.ywdy.hddy.sjywmc.indexOf('资金监管变更')!=-1)){
+			if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('邢台')>=0 || (this.versionType.indexOf('重庆')>=0 && this.ywdy.hddy.sjywmc.indexOf('资金监管变更')!=-1)){
 				if(this.datainfo.zjjg.zjjgywbh !='' && this.datainfo.zjjg.zjjgywbh !=null){
 					await this.$http.post('v1/business/queryPdfForWorkflow', { ywbh: this.datainfo.zjjg.zjjgywbh }).then(async res => {
 						let processHtData = res;
