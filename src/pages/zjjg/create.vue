@@ -29,6 +29,9 @@
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="isBlsc">
+												<bit-input disabled auto-grow label="数据来源" v-model="ywData.hd.sjly"></bit-input>
+											</v-col>
 											<v-col v-if="ywdy.hddy.llywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input required :disabled="!canEditFn('zxyy')" auto-grow label="注销原因" v-model="ywData.hd.zxyy" :rules="formRules.NOEmpty"></bit-input>
 											</v-col>
@@ -551,7 +554,7 @@
 			
 			<!-- 合同维护 -->					
 			<template v-if="versionType.indexOf('盐城')!=-1 || versionType.indexOf('济源')!=-1 ">
-				<template>
+				<template v-if="!isBlsc">
 					<template v-for="(ht, index) in htwh">
 						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
 							<span>{{ht.mc}}</span>
@@ -574,7 +577,7 @@
 			
 			<!-- 合同预览 -->
 			<template v-if="versionType.indexOf('盐城')!=-1 || versionType.indexOf('济源')!=-1">
-				<template>
+				<template v-if="!isBlsc">
 					<template v-for="(ht, index) in htyl">
 						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
 							<span>{{ht.mc}}</span>
@@ -595,7 +598,7 @@
 				</template>
 			</template>
 			<!-- 附件 -->
-			<template>
+			<template v-if="!isBlsc">
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
 					<span>附件</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_1`) }}</span>
@@ -655,7 +658,8 @@ export default {
 			jldwList: [],
 			sgdwList: [],
 			yhList: [],
-			jgyhlist:[]
+			jgyhlist:[],
+			isBlsc:false,
 		};
 	},
 	async mounted() {
@@ -839,6 +843,10 @@ export default {
 					zh.lpbShow = false;
 				})
 				this.ywData = res;
+				if(this.versionType.indexOf('济源')!=-1&&this.ywData.hd.sjly.indexOf('济源-住建-第三方')!=-1){
+					//济源资金监管半路上车
+					this.isBlsc = true
+				}
 				//触发一次 计算监管总金额 北海不触发
 				if(this.versionType.indexOf('北海')==-1){
 					this.jgzjzjeChangeFn();
@@ -1464,7 +1472,9 @@ export default {
 		},
 		//是否可编辑
 		canEditFn(zd) {
-			if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
+			if(this.isBlsc){
+				return false;
+			}else if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 				if(zd&&zd=='zxyy'){
 					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
 						console.log(111111)

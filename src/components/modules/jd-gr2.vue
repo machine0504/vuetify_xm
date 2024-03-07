@@ -92,7 +92,7 @@
                           <bit-select :disabled="!canEdit(gr)&&+gr.sfyx!=1" :required="canEdit(gr)" auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                         </v-col>
                         <!-- 20221101 住建 审批局 非首活动隐藏是否持证  PS：应保持数据的一致性-->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.sjywmc!='商品房交易备案确认'">
                           <template v-if="ywdy.hddy.hdwzh=='首活动'">
                             <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" noDefault auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                           </template>
@@ -102,7 +102,7 @@
 
                         </v-col>
                         <!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc!='商品房交易备案确认'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 													<template v-if="versionType.indexOf('铜陵')!=-1">
 														<bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋">
 														</bit-select>

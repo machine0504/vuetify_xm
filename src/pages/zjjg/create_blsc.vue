@@ -28,7 +28,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select disabled label="业务名称" v-model="ywData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input></v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh"></bit-input>
+											</v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -571,6 +573,7 @@ export default {
 									await this.$api.saveData(modulesDta).then(res1=>{
 										if(this.versionType.indexOf('济源')>=0){
 											this.$router.replace({path:'/zjjg_create',query:{ywbh:res1,ywxh:18605}})
+											return false
 										}
 									    this.ywbh=res1			
 									    if (callback) {
