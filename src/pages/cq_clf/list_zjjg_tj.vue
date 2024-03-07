@@ -26,7 +26,7 @@
                 </v-col>
             </v-row>
         </div>
-		<div class="search-area"  ref="searchRef" v-if="versionType.indexOf('邢台') !=-1">
+		<div class="search-area"  ref="searchRef" v-if="versionType.indexOf('邢台') !=-1 || versionType.indexOf('北海') !=-1">
 			<div class="modules-content">
 				<div class="bit-title">
 				  <bit-title title="日|月报表"></bit-title>
@@ -66,7 +66,7 @@
         <div class="text-center pt-2" >
             <v-pagination @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div> -->
-        <div class='table-div'  v-html='html'></div>
+        <div class='table-div' v-if="versionType.indexOf('重庆') !=-1"  v-html='html'></div>
 
        
 	</div>
