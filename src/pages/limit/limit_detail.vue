@@ -230,7 +230,7 @@
         </div> -->
         <div
           style="
-            width: 50%;
+            width: 100%;
             height: 100px;
             display: flex;
             justify-content: center;
@@ -453,12 +453,17 @@ export default {
           console.log(res)
           if(res){
             this.$api.submitData({ hdxh: '800390', ywbh: res, yijian: this.yijian }).then(res1=>{
-              this.$confirm('提交成功!',[{
-                text:'知道了',
-                onPress:()=>{
-                  this.$router.push('/index')
-                }
-              }])
+              //刷新es
+              this.$http.post('/bms/search/exsitYwbhsListToEs',{
+                ywbhs:[res]
+              }).then(res2=>{
+                this.$confirm('提交成功!',[{
+                  text:'知道了',
+                  onPress:()=>{
+                    this.$router.push('/index')
+                  }
+                }])
+              })
             })
           }
         })

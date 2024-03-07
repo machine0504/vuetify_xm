@@ -295,12 +295,17 @@ export default {
           console.log(res)
           if(res){
             this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: this.js_yijian }).then(res1=>{
-              this.$confirm('提交成功!',[{
-                text:'知道了',
-                onPress:()=>{
-                  this.$router.push('/index')
-                }
-              }])
+              //刷新es
+              this.$http.post('/bms/search/exsitYwbhsListToEs',{
+                ywbhs:[res]
+              }).then(res2=>{
+                this.$confirm('提交成功!',[{
+                  text:'知道了',
+                  onPress:()=>{
+                    this.$router.push('/index')
+                  }
+                }])
+              })
             })
           }
       })
