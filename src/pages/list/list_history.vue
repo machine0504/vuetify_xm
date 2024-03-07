@@ -469,6 +469,8 @@ export default {
           this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('出让国有建设用地使用权首次登记') != -1) {
           this.$bit.router.push('/detaile_tddj', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        } else if (item.sjywmc.indexOf('商品房资金监管退款') != -1) {
+          this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.sjywmc.indexOf('解除合同退款') != -1) {
           this.$bit.router.push('/detail_qf_tk', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("资金监管冲正") != -1) {

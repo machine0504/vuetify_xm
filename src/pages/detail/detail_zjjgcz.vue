@@ -306,7 +306,7 @@ export default {
                         color: '#FF9652',
                         fn: async () => {
                           await this.$loading.show();
-                          await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                          this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async res4 => {
                             await this.$loading.hide();
                             await this.$confirm(`提交成功!`, [{
                               text: '知道了', onPress: async () => {
