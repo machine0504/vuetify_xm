@@ -124,9 +124,9 @@
                     </v-form>
                 </v-tab-item>
 
-                <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
+                <!-- <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
 					<span>单位/个人</span>
-				</v-tab>
+				</v-tab> -->
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
                     <!-- <div class="bit-title">
                         <bit-title title="监管银行"></bit-title>
@@ -144,7 +144,7 @@
                         <bit-title title="卖方"></bit-title>
                     </div>
                     <v-card   outlined>
-                        <v-card-text v-for='(dw,indext) in  maimaidata.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
+                        <v-card-text v-for='(dw,indext) in  data.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
                             <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
                                 <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                    <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
@@ -177,11 +177,8 @@
                     </div>
                   
                     <v-card  outlined>
-                        <v-card-text v-for='(dw,indext) in maimaidata.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
+                        <v-card-text v-for='(dw,indext) in data.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
                             <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
-                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
-                                </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="姓名" v-model="dw.grqch"></bit-input>
                                 </v-col>
@@ -238,9 +235,12 @@
 
 <script>
 import btn from '@/components/modules/btn';
+import { nameExit } from '@/pages/apply/name';
+import { formRules } from '@/common/validate-rules.js';
+import upLoad from '@/components/uploads/zjdata';
 export default {
     name:'detail_zjjgcz',
-    components: { btn},
+    components: { btn,upLoad},
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
@@ -260,7 +260,9 @@ export default {
             showTabItem:false,
             data:null,
             btnType:{},
-            zjlbData:[]
+            zjlbData:[],
+            nameExit,
+            formRules
         }
     },
     methods:{
