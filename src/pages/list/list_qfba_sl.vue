@@ -120,7 +120,7 @@ import { formRules } from '@/common/validate-rules.js';
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/v2/business/jybaywList',{dwqch:this.dwqch ,ywdyxh:this.ywxh}).then(res=>{
-                    this.listData =res
+                    this.listData =res.dataList
                 })
 			},
             apply(item){
@@ -130,9 +130,11 @@ import { formRules } from '@/common/validate-rules.js';
                         { text: '取消'},
                         { text: '确定' ,onPress:()=>{
                         this.$loading.show()
-                        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res=>{
-                        
-                        })
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: '同意' }).then(res=>{
+                                this.$loading.hide()
+                                this.$message.success('受理成功')
+                                this.searchFn()
+                            })
                         }}
                     
                     ]
