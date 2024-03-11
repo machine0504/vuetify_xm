@@ -79,7 +79,7 @@
               <span v-else-if="up.wjmc=='户口簿图片'"><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}(户口本首页、监护人页、未成年人页):</span>
               <span v-else><span v-if="up.sfbc==1" style="color:red;">*</span>{{ up.wjmc }}:</span>
             </div>
-            <up-load :filelist="zjlistData"  :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <up-load :filelist="zjlistData" @refresh="refresh"  :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
           </template>
           <template v-if="up.wjmc !== '电子签名'&&ywxlxh!='ownershipSearch'">
             <span style="
@@ -146,10 +146,10 @@
 						  versionType.indexOf('连云港') !== -1&&up.wjmc=='税票' && uploadEdit&&zjEdit(up.wjmc)
 						  "><span style="font-size: 16px">获取电子税票</span>
               </v-btn>
-              <v-btn class="add-btn" color="primary" depressed text @click="videoRecord" v-if="
+              <!-- <v-btn class="add-btn" color="primary" depressed text @click="videoRecord" v-if="
               up.wjmc=='视频询问' && uploadEdit && $bit.deviceType == 'Mobile'
               "><span style="font-size: 16px">录制视频</span>
-              </v-btn>
+              </v-btn> -->
               <!-- 重庆电子证照 直接使用盐城的 2022-7-1 -->
               <v-btn class="add-btn" color="primary" depressed text @click="getYCmarry(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('重庆') !== -1 &&
@@ -181,7 +181,7 @@
                 <span style="font-size: 16px">多合一查询</span>
               </v-btn>
             </div>
-            <up-load v-if="up.wjmc!='视频询问'"  :filelist="zjlistData" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <up-load v-if="up.wjmc!='视频询问'"  :filelist="zjlistData" @refresh="refresh" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
             <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
             <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>
@@ -578,7 +578,7 @@ export default {
       TLDzzzListData: [],
       TLDzzzlistSelectArr: [],
       isMultipleModel: false,
-      isStaff: this.$bit.isStaffFn(),
+      isStaff: '',
       staffSelectDialog: false,
       multipleStaffSelectDialog: false,
       staffUserIndex: 'undefined',
@@ -671,6 +671,7 @@ export default {
     if (this.ywbh && this.needGetwszm) {
       let res = await this.$api.queryDetailData({ ywbh: this.ywbh })
       this.modulesData = await this.$bit.modulesDataFn(res);
+      this.isStaff=this.$bit.isStaffFn(this.modulesData,this.modulesData.hd)
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
       }
@@ -1317,6 +1318,7 @@ export default {
       if (str == 'multiple') {
         this.isMultipleModel = true
       }
+      console.log(122554,this.isStaff)
       if (this.isStaff == '是') {
         this.staffUserList = []
         console.log(48566,this.data)

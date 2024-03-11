@@ -405,6 +405,10 @@ export default {
         }
       }
     }
+    //所以新增的身份证/现场照等 是否能上传的判断 都加在下方
+    if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
+      this.disSfz=false
+    }
     this.cordovash = this.$app()
     if (/iphone/i.test(navigator.userAgent)) {
       this.platform = true
@@ -782,7 +786,13 @@ export default {
                   })
                 }
               } else {
-                this.dialog = true
+                if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
+                  this.$idcardUpload( this.ywbh, '', this.grInfo, this.wjxh, this.wjmc ).then(res=>{
+                      this.$emit('refresh')
+                  })
+                }else{
+                  this.dialog = true
+                }
               }
             }
           }

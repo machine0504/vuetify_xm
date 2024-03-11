@@ -1392,7 +1392,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	}else if (window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1) {
 		if(grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1||(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公积金' ) != -1)||(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1)){
-			let sjywmcArr = [ '期房买卖抵', '存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
+			let sjywmcArr = [ '期房买卖抵','存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ];
 			if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
 				sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
 			}
@@ -1406,7 +1406,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 				sjywmcArr = ['存量房买卖抵']
 			}
 			if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1){
-				sjywmcArr = ['存量房抵押注销', '存量房最高额抵押', '存量房抵押', '期房买卖抵']
+				sjywmcArr = ['存量房抵押注销', '存量房最高额抵押', '存量房抵押', '期房买卖抵','期房买卖抵(抵押)']
 			}
 			let sjywmc = ( hddy && hddy.sjywmc ) ? hddy.sjywmc : '';
 			if ( sjywmc && sjywmcArr.findIndex( ( val ) => {
@@ -1416,7 +1416,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 					if ( modulesData.xgr.yd_xgr && modulesData.xgr.yd_xgr && (modulesData.xgr.yd_xgr.dwlb == '银行'||modulesData.xgr.yd_xgr.dwlb == '公积金中心'||modulesData.xgr.yd_xgr.dwlb == '担保企业') ) {
 						isStaffStr = '是'
 					}
-					if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心'||modulesData.xgr.yd_xgr.dwlb == '担保企业') ) {
+					if ( modulesData.xgr.jd_xgr && modulesData.xgr.jd_xgr && (modulesData.xgr.jd_xgr.dwlb == '银行'||modulesData.xgr.jd_xgr.dwlb == '公积金中心'||modulesData.xgr.jd_xgr.dwlb == '担保企业') ) {
 						isStaffStr = '是'
 					}
 				} else {
@@ -1424,12 +1424,15 @@ const isStaffFn = ( modulesData, hddy ) => {
 				}
 			} else {
 				isStaffStr = '否'
+				console.log(9111111113)
 			}
 		}else {
 			isStaffStr = '否'
+			console.log(9111111112)
 		}
 	} else {
 		isStaffStr = '否'
+		console.log(9111111111)
 	}
 	return isStaffStr;
 }
@@ -2597,6 +2600,32 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								} )
 							}
 						}
+					}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+						getYwDetail(ywbh).then(response=>{
+							let grjs=false
+							if(response.yd_gr.length>0){
+								response.yd_gr.map(v=>{
+									if(v.grlb=='出让方'||v.grlb=='抵押人'){
+										if(v.zjhm==grInfo.zjhm){
+											grjs=true
+											return
+										}
+									}
+								})
+							}
+							if(v.wjmc.indexOf('视频询问')!=-1&&grjs){
+								bjspxwupload=true
+								spxwwjxh = v.wjxh;
+								spxwwjmc = v.wjmc;
+								if ( v.uploadList.length > 0 ) {
+									v.uploadList.forEach( m => {
+										if ( m.czztdm == grInfo.zjhm ) {
+											bjspxwupload = false
+										}
+									} )
+								}
+							}
+						})
 					}
 				} )
 				//为false则需要上传身份证
@@ -2644,7 +2673,8 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 												} );
 											} )
 										})
-									}else{
+									}
+									else{
 										bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
 											Vue.prototype.$signature( {
 												ywbh: ywbh,
@@ -3167,6 +3197,14 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 const sfzable = async ( ywbh ) => {
 	return new Promise( ( resolve, reject ) => {
 		Vue.prototype.$http.get( `/file/getYwZjLb/upload?ywbh=${ywbh}` ).then( res => {
+			resolve( res )
+		} )
+	} )
+}
+//获取业务详情 
+const getYwDetail = async ( ywbh ) => {
+	return new Promise( ( resolve, reject ) => {
+		Vue.prototype.$http.get( `/v2/business/queryDetailData?ywbh=${ywbh}` ).then( res => {
 			resolve( res )
 		} )
 	} )
@@ -6054,6 +6092,7 @@ export default {
 	mergeImgs,
 	objArrayUniqueFn,
 	sfzable,
+	getYwDetail,
 	revokeFn,
 	analyzeIDCard,
 	bitMath,
