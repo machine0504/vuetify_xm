@@ -2352,7 +2352,20 @@ export default {
 					}
 				}
 			}
-			
+			if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& this.ywdy.hddy.sjywmc=='商品房交易备案确认'){
+                this.btnType.btns = [{
+						str: `提交业务至开发企业`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$loading.show()
+								this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian:'同意' }).then(res=>{
+									this.$loading.hide()
+									this.$message.success('开启成功')
+									this.$bit.router.replace('/list_history')
+								})
+							}
+					}]
+			}
 			//盐城添加按钮判断
 			if(window.baseConfig.lb.indexOf('测试') != -1&&this.versionType.indexOf('盐城')>=0 &&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'&& (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
 				//添加容错  防止无相关按钮存在

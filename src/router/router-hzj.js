@@ -387,6 +387,12 @@ export default [
 	
 	},
 	{
+		path: '/qf_sl',
+		name: 'list_qfba_sl',
+		component: ( ) => import( '@/pages/list/list_qfba_sl.vue' ),
+	
+	},
+	{
 		path: '/spf_ba',
 		name: 'list_spf_ba',
 		component: ( ) => import( '@/pages/list/list_spf_ba.vue' ),

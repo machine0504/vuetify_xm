@@ -110,6 +110,7 @@ let jdwItems = [
     {name: '小区院号', id: 'jdw#xqyh'},
     {name: '楼号', id: 'jdw#lh'},
     {name: '测绘机构', id: 'jdw#chdwmc'},
+	{name: '竣工日期', id: 'jdw#jgrq'},
 ]
 
 let ydwItems = [
@@ -147,6 +148,7 @@ let ydwItems = [
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
 	{name: '房屋序号', id: 'ydw#fwdm'},
+	{name: '竣工日期', id: 'ydw#jgrq'},
 ]
 
 let jdqItems = [
