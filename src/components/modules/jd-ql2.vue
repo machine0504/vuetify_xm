@@ -373,7 +373,7 @@
                   <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'xzq', ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
-                  <template v-if="versionType.indexOf('邢台')!=-1">
+                  <template v-if="versionType.indexOf('邢台')!=-1||versionType.indexOf('宝鸡')!=-1">
                     <template v-if="data.hd.ywxlxh=='18352'||data.hd.ywxlxh=='18366'">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="限制文案号" v-model="ql.jyywzmzshm" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-input>
