@@ -221,6 +221,9 @@
               <v-col v-if="versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
+              <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+              </v-col>
             </v-row>
           </v-card-text>
         </v-card>

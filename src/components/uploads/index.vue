@@ -786,7 +786,7 @@ export default {
                   })
                 }
               } else {
-                if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
+                if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1&&this.wjmc.indexOf('身份证')!=-1){
                   this.$idcardUpload( this.ywbh, '', this.grInfo, this.wjxh, this.wjmc ).then(res=>{
                       this.$emit('refresh')
                   })
