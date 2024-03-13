@@ -373,7 +373,18 @@
                   <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'xzq', ql)" :items="xzqrOpts" itemValue="zjhm" itemText="grqch" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
-                  <template v-if="versionType.indexOf('邢台')!=-1||versionType.indexOf('宝鸡')!=-1">
+									<template v-if="versionType.indexOf('宝鸡')!=-1">
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="限制文案号" v-model="ql.jyywzmzshm" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-input>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="权利起始日期" placeholder="请选择日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+										</v-col>
+										<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+										  <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)&&data.hd.ywxlxh=='18345'" :today="false" auto-grow date label="权利结束日期" placeholder="请选择日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="(canEdit(ql)&&data.hd.ywxlxh=='18345')?formRules.NOEmpty:[]"></bit-date>
+										</v-col>
+									</template>
+                  <template v-else-if="versionType.indexOf('邢台')!=-1">
                     <template v-if="data.hd.ywxlxh=='18352'||data.hd.ywxlxh=='18366'">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="限制文案号" v-model="ql.jyywzmzshm" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-input>
@@ -396,7 +407,7 @@
                     </v-col>
 
                   </template>
-                  <template v-if="versionType.indexOf('北海')!=-1">
+                  <template v-else-if="versionType.indexOf('北海')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="限制文号" v-model="ql.jyywzmzshm" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-input>
                     </v-col>
