@@ -406,7 +406,7 @@ export default {
       }
     }
     //所以新增的身份证/现场照等 是否能上传的判断 都加在下方
-    if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
+    if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc&&this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
       this.disSfz=false
     }
     this.cordovash = this.$app()
@@ -786,7 +786,7 @@ export default {
                   })
                 }
               } else {
-                if(this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&window.baseConfig.versionType.indexOf('邢台') != -1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1&&this.wjmc.indexOf('身份证')!=-1){
+                if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc&&this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1&&this.wjmc.indexOf('身份证')!=-1){
                   this.$idcardUpload( this.ywbh, '', this.grInfo, this.wjxh, this.wjmc ).then(res=>{
                       this.$emit('refresh')
                   })

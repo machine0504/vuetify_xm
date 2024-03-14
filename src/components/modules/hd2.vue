@@ -572,6 +572,7 @@ export default {
       }
     },
     DZQMQZ() {
+      console.log(448878,this.ywdy,this.data,this.confirm)
       if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.confirm.isFQR == '是') {
         return true
       } else {
