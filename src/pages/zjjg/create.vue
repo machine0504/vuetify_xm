@@ -843,7 +843,7 @@ export default {
 					zh.lpbShow = false;
 				})
 				this.ywData = res;
-				if(this.versionType.indexOf('济源')!=-1&&this.ywData.hd.sjly.indexOf('济源-住建-第三方')!=-1){
+				if(this.versionType.indexOf('济源')!=-1&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('济源-住建-第三方')!=-1){
 					//济源资金监管半路上车
 					this.isBlsc = true
 				}
@@ -1629,7 +1629,7 @@ export default {
 			if(this.ywData.hd.sjly == null|| this.ywData.hd.sjly == undefined){
 				this.ywData.hd.sjly = ''
 			}
-			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly.indexOf('第三方')>=0){
+			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('第三方')>=0){
 				this.jy_jgzijin()
 				return false
 			}
