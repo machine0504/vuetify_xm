@@ -1234,9 +1234,9 @@ export default {
           this.$bit.router.push('/fwmm_clf_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('资金监管协议') != -1) {
           this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        }else if (item.sjywmc.indexOf('商品房资金监管退款') != -1) {
+        } else if (item.sjywmc.indexOf('商品房资金监管子账户冲正') != -1) {
           this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        }  else if (item.llywmc.indexOf('资金监管收款') != -1) {
+        } else if (item.llywmc.indexOf('资金监管收款') != -1) {
           this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('资金监管付款') != -1) {
           this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
