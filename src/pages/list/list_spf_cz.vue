@@ -167,7 +167,7 @@ import { formRules } from '@/common/validate-rules.js';
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/spfzjjg/loadZzhBmkls',{}).then(res=>{
-                    this.listData =JSON.parse(res).lsxx
+                    this.listData =res
                     console.log(this.listData)
                    
                   
