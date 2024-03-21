@@ -578,5 +578,6 @@ export default [
 		name: 'hz_zjjg_lb',
 		component: ( ) => import( '@/pages/list/hz_zjjg_lb.vue' ),
 	},
+
 	
 ] 
