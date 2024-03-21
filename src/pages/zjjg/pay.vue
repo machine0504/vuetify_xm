@@ -237,6 +237,7 @@
 												    <bit-input v-else  disabled   v-model='zh.fkjdbl' auto-grow label="节点比例" suffix="%"></bit-input>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input v-if="versionType.indexOf('北海')>=0&&zh.zjlb!='重点'" :disabled="!canEditFn()" label="付款用途" :rules="formRules.NOEmpty" auto-grow v-model='zh.fkyt'></bit-input>
                                                     <bit-select
                                                         :disabled="!canEditFn()"
                                                         label="付款用途"
@@ -363,6 +364,16 @@
 														v-model="zh.skdw[0].khh"
 														readonly
 														:rules="formRules.NOEmpty"
+													>
+													</bit-input>
+													<bit-input 
+													   v-else-if="versionType.indexOf('北海')>=0&&zh.zjlb!='重点'"
+														auto-grow 
+														label="收款企业开户行"
+														v-model="zh.skdw[0].khh"
+														readonly
+														:rules="formRules.NOEmpty"
+														@click="showbankdialogFn"
 													>
 													</bit-input>
 													<bit-autocomplete

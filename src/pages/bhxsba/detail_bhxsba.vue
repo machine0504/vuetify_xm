@@ -36,7 +36,7 @@
           </v-tab>
           <v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`">
             <div style="display: flex;justify-content: space-between;align-items: flex-start;">
-              <div class="l" style="flex: 1;margin-right: 5px;" v-if="ywData.zh.qzh">
+              <div class="l" style="flex: 1;margin-right: 5px;" v-if="ywData.zh.qf.length>0">
                 <bit-title title="期幢"></bit-title>
                 <div class="modules-div">
                   <div class="modules-content">
@@ -176,7 +176,7 @@
                   </div>
                 </div>
               </div>
-              <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xzh">
+              <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length>0">
                 <bit-title title="现幢">
                   <template slot="btn">
                     <div v-if="ywdy.hddy.hdmc=='申请'" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
@@ -327,7 +327,7 @@
                 </div>
               </div>
               <!-- 未上传excel -->
-              <div class="r" style="flex: 1;margin-left: 5px;" v-if="!ywData.zh.xzh">
+              <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.qf.length<0">
                 <bit-title title="现幢"></bit-title>
                 <div class="modules-div" style="display: flex;justify-content: center;align-items: center;">
                   <div class="upload-file" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;flex-direction: column;width: 125px;height: 150px;margin-top: 80px;">
@@ -347,12 +347,12 @@
             <span class="bit-hidden">{{ initTabFn(`tab_f_0`) }}</span>
           </v-tab>
           <v-tab-item :eager="false" :value="`tab_f_0`" :key="`tab_f_0`" style="width: 100%;height: 100%;">
-            <template v-if="!ywData.zh.xzh">
+            <template v-if="ywData.zh.xf.length<=0">
               <div style="display: flex;justify-content: center;align-items: center;width:100%;height:100%">
                 <span>请先上传excel</span>
               </div>
             </template>
-            <template v-if="ywData.zh.xzh">
+            <template v-if="ywData.zh.xf.length>0">
               <div class="f_div" ref="fdivRef">
                 <div class="f_tool_div" style="width: 75%;margin: 0 auto;">
                   <div class="search_div" style="flex: 1;">
@@ -375,7 +375,7 @@
                   </div>
                 </div>
                 <div class="f_list_div" style="height: calc(100% - 52px);">
-                  <v-data-table class="bit-table-2 bit-table-qzx" ref="bitTable2Ref" :headers="headers" :items="ywData.zh.f" height="100%" :mobile-breakpoint="959" item-key="uuid" hide-default-footer fixed-header :single-expand="singleExpand" :expanded.sync="expanded" :search="keyword" disable-pagination disable-sort>
+                  <v-data-table class="bit-table-2 bit-table-qzx" ref="bitTable2Ref" :headers="headers" :items="ywData.zh.xf" height="100%" :mobile-breakpoint="959" item-key="uuid" hide-default-footer fixed-header :single-expand="singleExpand" :expanded.sync="expanded" :search="keyword" disable-pagination disable-sort>
                     <!-- 是否匹配 -->
                     <template v-slot:item.isMatched="{ item }">
                       <template v-if="item.isMatched==='是'"><span style="color:#4caf50;font-weight: 600;">是</span></template>
@@ -383,7 +383,7 @@
                     </template>
                     <!-- 操作 -->
                     <template v-slot:item.btns="{ item }">
-                      <v-btn v-if="ywData.zh.qzh" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+                      <v-btn v-if="ywData.zh.qf.length>0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
                         详细
                         <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
                       </v-btn>
@@ -401,7 +401,7 @@
                               </template>
                             </bit-title>
                             <div class="modules-div">
-                              <template v-if="item.qf&&item.qf.length>0">
+                              <template v-if="item.qf&&item.qf.length&&item.qf.length>0">
                                 <div class="modules-content" v-for="(qf, index) in item.qf" :key="'qf_index' + index">
                                   <v-card outlined>
                                     <v-card-text class="pa-1 pb-3 pt-1">
@@ -461,37 +461,37 @@
                                   <v-card-text class="pa-1 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="房号" v-model="item.xf.fh"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="房号" v-model="item.fh"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="不动产单元号" v-model="item.xf.hdjdydm"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="不动产单元号" v-model="item.hdjdydm"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="item.xf.hx"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="item.hx"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="名义层" v-model="item.xf.mylc"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="名义层" v-model="item.mylc"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="起始层" v-model="item.xf.qsc"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="起始层" v-model="item.qsc"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="终止层" v-model="item.xf.zhzhc"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="终止层" v-model="item.zhzhc"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑面积" v-model="item.xf.jzmj"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑面积" v-model="item.jzmj"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="套内面积" v-model="item.xf.tnjzmj"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="套内面积" v-model="item.tnjzmj"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="规划用途" v-model="item.xf.ghyt"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="规划用途" v-model="item.ghyt"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑结构" v-model="item.xf.jzjg"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑结构" v-model="item.jzjg"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="item.xf.zl"></bit-input>
+                                        <bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="item.zl"></bit-input>
                                       </v-col>
                                     </v-row>
                                   </v-card-text>
@@ -679,10 +679,10 @@
         fShowModel: '全部',
         isFQR: '',
         headers: [
-          { text: '房号', align: 'center', value: 'f.fh', width: '80px' },
-          { text: '规划用途', align: 'center', value: 'f.ghyt', filterable: false },
-          { text: '建筑面积(㎡)', align: 'center', value: 'f.jzmj', filterable: false },
-          { text: '坐落', align: 'center', value: 'f.zl' },
+          { text: '房号', align: 'center', value: 'fh', width: '80px' },
+          { text: '规划用途', align: 'center', value: 'ghyt', filterable: false },
+          { text: '建筑面积(㎡)', align: 'center', value: 'jzmj', filterable: false },
+          { text: '坐落', align: 'center', value: 'zl' },
           { text: '是否匹配', align: 'center', value: 'isMatched', filter: this.matchedFn },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '80px' }
         ],
@@ -830,52 +830,28 @@
           if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm))) {
             this.isFQR = '是';
           }
-          if (this.ywData.zh.xzh) {
-            this.ywData.zh.f.sort((a, b) => {
-              if (!a.uuid) {
-                a.uuid = this.$bit.uuid();
-              }
-              if (!b.uuid) {
-                b.uuid = this.$bit.uuid();
-              }
-              if (!a.f) {
-                a.f = { ...a.xf };
-              }
-              if (!b.f) {
-                b.f = { ...b.xf };
-              }
-              if (!a.isMatched) {
-                if (a.qf && a.qf.length > 0) {
-                  a.isMatched = '是';
-                } else {
-                  a.isMatched = '否';
-                }
-              }
-              if (!b.isMatched) {
-                if (b.qf && b.qf.length > 0) {
-                  b.isMatched = '是';
-                } else {
-                  b.isMatched = '否';
-                }
-              }
-              let szA = +(a.xf.fh + '').replace(/[^0-9]/gi, '');
-              let szB = +(b.xf.fh + '').replace(/[^0-9]/gi, '');
-              return szA - szB;
-            });
-            this.ywData.zh.qf.sort((a, b) => {
-              if (!a.uuid) {
-                a.uuid = this.$bit.uuid();
-              }
-              if (!b.uuid) {
-                b.uuid = this.$bit.uuid();
-              }
-              let szA = +(a.fh + '').replace(/[^0-9]/gi, '');
-              let szB = +(b.fh + '').replace(/[^0-9]/gi, '');
-              return szA - szB;
+          if(this.ywData.zh.qf.length>0){
+            this.ywData.zh.qf.forEach(qf=>{
+                qf.uuid = this.$bit.uuid();
             })
-            this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.f.map(item => item.xf), this.ywdy.hddy);
           }
-          console.log(this.ywData)
+          if(this.ywData.zh.xf.length>0){
+            this.ywData.zh.xf.forEach(xf=>{
+                xf.uuid = this.$bit.uuid();
+            })
+            this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.xf, this.ywdy.hddy);
+          }
+          if (this.ywData.zh.qf.length>0&&this.ywData.zh.xf.length>0) {
+            this.ywData.zh.xf.forEach(xf=>{
+                xf.qf = []
+                this.ywData.zh.qf.forEach(qf=>{
+                    if(xf.qffbm.indexOf(qf.fbm)>=0){
+                        xf.qf.push(qf)
+                    }
+                })
+            })
+            }
+      
           if (callback) {
             callback();
           }
@@ -1168,7 +1144,7 @@
               let szB = +(b.fh + '').replace(/[^0-9]/gi, '');
               return szA - szB;
             })
-            this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.f.map(item => item.xf), this.ywdy.hddy);
+            this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.xf.map(item => item.xf), this.ywdy.hddy);
           }
           //按钮更新
           if (!this.ywData.zh.xzh && this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
