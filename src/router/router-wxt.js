@@ -334,7 +334,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () => import('@/pages/list/list_xf_lpb'),
+		component: () => window.baseConfig.versionType.indexOf( '盐城' ) != -1?import('@/pages/list/list_xf'):import('@/pages/list/list_xf_lpb'),
 		meta: {
 			auth: true
 		}
@@ -1242,5 +1242,20 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
+	},	//北海现售备案
+	{
+		path: '/bhxsba_list',
+		name: 'list_bhxsba',
+		component: ( ) => import( '@/pages/bhxsba/list_bhxsba.vue' ),
+	},
+	{
+		path: '/bhxsba_xq',
+		name: 'detail_bhxsba',
+		component: ( ) => import( '@/pages/bhxsba/detail_bhxsba.vue' ),
+	},
+	{
+		path: '/upload_excel',
+		name: 'upload_excel',
+		component: ( ) => import( '@/pages/bhxsba/upload_excel.vue' ),
 	},
 ]

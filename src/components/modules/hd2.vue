@@ -224,6 +224,15 @@
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
+              <v-col v-if="versionType.indexOf('邢台')>=0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房买卖' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <div style="display: flex; align-items: center">
+                  <v-checkbox class="mx-2"></v-checkbox>
+                  <span style="font-size: 16px">
+                    是否为老年人买房?
+                  </span>
+                </div>
+              </v-col>
+          
             </v-row>
           </v-card-text>
         </v-card>

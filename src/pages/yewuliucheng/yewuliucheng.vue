@@ -82,13 +82,13 @@
             <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('商品房资金监管子账户冲正')>=0||item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zlcount" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('解除合同退款')<0&&item.sjywmc.indexOf('房源信息')<0&&item.sjywmc.indexOf('房源委托')<0&&item.sjywmc.indexOf('房源发布')<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="nozzl.indexOf(item.sjywmc)<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
             </v-col>
 
@@ -432,6 +432,7 @@ export default {
 
     titletext: '业务处理',
     listLoad: false,
+    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款'],
 
     //特殊提交判断符
     showsubmitbox: false,
@@ -1234,9 +1235,9 @@ export default {
           this.$bit.router.push('/fwmm_clf_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('资金监管协议') != -1) {
           this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        }else if (item.sjywmc.indexOf('商品房资金监管退款') != -1) {
+        } else if (item.sjywmc.indexOf('商品房资金监管子账户冲正') != -1) {
           this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        }  else if (item.llywmc.indexOf('资金监管收款') != -1) {
+        } else if (item.llywmc.indexOf('资金监管收款') != -1) {
           this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('资金监管付款') != -1) {
           this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });

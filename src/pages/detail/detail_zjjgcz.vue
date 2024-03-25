@@ -124,81 +124,30 @@
                     </v-form>
                 </v-tab-item>
 
-                <!-- <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
-					<span>单位/个人</span>
-				</v-tab> -->
+                <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
+					<span>冲正信息</span>
+				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
-                    <!-- <div class="bit-title">
-                        <bit-title title="监管银行"></bit-title>
-                    </div>
-                    
-                    <v-card outlined>
-                    <v-card-text class="pa-2 pb-3 pt-1">
-                        <v-row class="pa-0 ma-0" >
-                            <bit-input disabled auto-grow  label="监管银行名称" v-model="jianguan.dwqch"></bit-input>
-                        </v-row>
-                    </v-card-text>
-                    </v-card> -->
-
-                    <div class="bit-title">
-                        <bit-title title="卖方"></bit-title>
-                    </div>
                     <v-card   outlined>
-                        <v-card-text v-for='(dw,indext) in  data.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
-                            <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
-                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                        <v-card-text  class="pa-2 pb-3 pt-1">
+                            <v-row   class="pa-0 ma-0">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="监管子账号" v-model="zjjgdata.jgzzh"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="姓名" v-model="dw.grqch"></bit-input>
+                                    <bit-input disabled auto-grow  label="银行流水号" v-model="zjjgdata.yhlsh"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="证件名称" v-model="dw.zjlb"></bit-input>
+                                    <bit-input disabled auto-grow  label="入账时间" v-model="zjjgdata.rzsj"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="证件号码" v-model="dw.zjhm"></bit-input>
+                                    <bit-input disabled auto-grow  label="入账金额" suffix="元" v-model="zjjgdata.rzje"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="电话号码" v-model="dw.lxdh"></bit-input>
+                                    <bit-input disabled auto-grow  label="冲正金额" suffix="元" v-model="zjjgdata.czje"></bit-input>
                                 </v-col>
-                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                                </v-col> -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="联系地址" v-model="dw.dz"></bit-input>
-                                </v-col>
+                           
                             </v-row>
-                        </v-card-text>
-                    </v-card>
-                    
-
-                     <div class="bit-title">
-                        <bit-title title="买方"></bit-title>
-                    </div>
-                  
-                    <v-card  outlined>
-                        <v-card-text v-for='(dw,indext) in data.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
-                            <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="姓名" v-model="dw.grqch"></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="证件名称" v-model="dw.zjlb"></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="证件号码" v-model="dw.zjhm"></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="电话号码" v-model="dw.lxdh"></bit-input>
-                                </v-col>
-                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
-                                </v-col> -->
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="联系地址" v-model="dw.dz"></bit-input>
-                                </v-col>
-                            </v-row>
-                            
                         </v-card-text>
                     </v-card>
                 </v-tab-item>
@@ -262,7 +211,8 @@ export default {
             btnType:{},
             zjlbData:[],
             nameExit,
-            formRules
+            formRules,
+            zjjgdata:{}
         }
     },
     methods:{
@@ -291,6 +241,9 @@ export default {
         getdata(callback){
             this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
                 this.data = res
+                this.$http.post('/spfzjjg/getCzxx',{ jylsh:this.data.hd.jylsh}).then(res=>{
+                    this.zjjgdata = res
+                })
                 if(callback){
                     callback()
                 }
@@ -298,7 +251,8 @@ export default {
             
         },
         btnTypeFn(){
-            this.btnType = {
+            if (this.ywdy.hddy.hdwzh === '首活动' && this.data.hd.hdwzh === '首活动') {
+                this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
                     {
@@ -318,6 +272,8 @@ export default {
                     }
                     ]
                 }
+            }
+           
             this.ifShow = false
             this.$loading.hide()
         },

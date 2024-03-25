@@ -890,9 +890,6 @@ export default {
     //详情
     async goDetailFn(item) {
       if (this.versionType.indexOf('北海') != -1 && this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
-        return false
-      }
-      if(this.versionType.indexOf('北海') != -1 ){
         if (item.llywmc.indexOf('测绘成果备案') != -1) {
           this.$bit.router.push('/xxuploads', { ywbh: item.ywbh, ywxh: item.ywdyxh });
         }

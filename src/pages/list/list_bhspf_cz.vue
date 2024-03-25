@@ -183,7 +183,8 @@ import { formRules } from '@/common/validate-rules.js';
                                 let data = {
                                     hd:{
                                         ywxlxh:18661,
-                                        jylsh:item.jylsh
+                                        jylsh:item.jylsh,
+                                        oterYwbh:item.jylsh
                                     }
                                 }
                                 data.ssywbh = item.ywbh
