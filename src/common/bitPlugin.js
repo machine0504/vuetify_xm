@@ -296,7 +296,8 @@ const pluginsFn = (versionType) => {
 										rzbd: 0,//1是通过 0是不通过
 										cwyy: resobj
 									}).then(res => {
-										reject(resobj);
+										//不直接提示json 提示msg
+										reject(resobj.msg);
 									})
 								}
 							}, function (err) {

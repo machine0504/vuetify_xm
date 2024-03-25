@@ -594,16 +594,21 @@ export default {
       this.$loading.show()
       this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz}).then(res=>{
         this.isShowOnce = true
-        thirdpay_widget.init({
-          container : 'oncepay',
-          merchant_no:res.widget_content.merchant_no,
-          merchant_order_no:res.widget_content.merchant_no,
-          amount :res.widget_content.amount,
-          widget_param:res.widget_content.widget_param,
-          device_type: 'phone',
-          effective_time : '1h ',
-          charge_url:res.widget_content.charge_url
-        })
+        if(res.payUrl){
+          console.log(res.payUrl)
+          this.$bit.router.push('/goThreePage', { payUrl: res.payUrl })
+        }else{
+          thirdpay_widget.init({
+            container : 'oncepay',
+            merchant_no:res.widget_content.merchant_no,
+            merchant_order_no:res.widget_content.merchant_no,
+            amount :res.widget_content.amount,
+            widget_param:res.widget_content.widget_param,
+            device_type: 'phone',
+            effective_time : '1h ',
+            charge_url:res.widget_content.charge_url
+          })
+        }
       })
     },
     BJBanShui() {
