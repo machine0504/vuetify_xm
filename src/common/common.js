@@ -1406,7 +1406,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 				sjywmcArr = ['存量房买卖抵']
 			}
 			if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1){
-				sjywmcArr.push(...['现房买卖');
+				sjywmcArr.push(...['现房买卖']);
 			}
 			if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1){
 				sjywmcArr = ['存量房抵押注销', '存量房最高额抵押', '存量房抵押', '期房买卖抵','期房买卖抵(抵押)','期房按揭注销']
