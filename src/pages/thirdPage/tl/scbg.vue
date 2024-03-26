@@ -1,0 +1,39 @@
+<template>
+  <div>
+        <template v-if="!thirdPage">
+        <div>
+        </div>
+    </template>
+    <template v-else>
+        <div class="wrap">
+            <a :href="thirdPage" target="_blank" class="content">点击立即前往</a>
+        </div>
+    </template>
+  </div>
+</template>
+<script>
+export default {
+  data() {
+    return {
+      thirdPage:''
+    }
+  },
+  created() {
+    if (this.$bit.deviceType == 'Mobile') {
+      if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+        // let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)
+        // this.$bit.router.push('/iframe_page', { iframeUrl: url })
+        let wstToken=localStorage.getItem('_wstToken')
+        this.thirdPage=`http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`
+      }
+    } else {
+      if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+        let wstToken=localStorage.getItem('_wstToken')
+        let url = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`
+        window.open(url, '_blank')
+        this.$router.replace('/index')
+      }
+    }
+  },
+}
+</script>
