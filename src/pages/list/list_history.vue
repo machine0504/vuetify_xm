@@ -280,6 +280,9 @@ export default {
   created() { },
   async mounted() {
     this.searchData = this.$getSearch('list_history')
+		if(this.versionType.indexOf('盐城')!=-1){
+			this.lcArr = ['受理'];
+		}
     await listHistoryFn.init(this)
   },
   async beforeRouteLeave(to, from, next) {
