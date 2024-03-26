@@ -1,13 +1,12 @@
 <template>
   <div>
-        <template v-if="!thirdPage">
-        <div>
-        </div>
+    <template v-if="!thirdPage">
+      <div></div>
     </template>
     <template v-else>
-        <div class="wrap">
-            <a :href="thirdPage" target="_blank" class="content">点击立即前往</a>
-        </div>
+      <div class="wrap">
+        <a :href="thirdPage" target="_blank" class="content" ref="myLink">点击立即前往</a>
+      </div>
     </template>
   </div>
 </template>
@@ -15,25 +14,41 @@
 export default {
   data() {
     return {
-      thirdPage:''
-    }
+      thirdPage: "",
+    };
   },
   created() {
-    if (this.$bit.deviceType == 'Mobile') {
-      if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
+    if (this.$bit.deviceType == "Mobile") {
+      if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
         // let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)
         // this.$bit.router.push('/iframe_page', { iframeUrl: url })
-        let wstToken=localStorage.getItem('_wstToken')
-        this.thirdPage=`http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`
+        if(localStorage.getItem("_wstToken")){
+            let wstToken = localStorage.getItem("_wstToken");
+            this.thirdPage = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
+            this.$refs.myLink.click()
+        }else{
+            this.$confirm('皖事通token不存在!',[{
+                text:'知道了'
+            }])
+        }
       }
     } else {
-      if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
-        let wstToken=localStorage.getItem('_wstToken')
-        let url = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`
-        window.open(url, '_blank')
-        this.$router.replace('/index')
+      if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
+        let wstToken = localStorage.getItem("_wstToken");
+        let url = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
+        window.open(url, "_blank");
+        this.$router.replace("/index");
       }
     }
   },
-}
+};
 </script>
+<style scoped>
+.wrap {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>
