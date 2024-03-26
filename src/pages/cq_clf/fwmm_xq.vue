@@ -1330,6 +1330,9 @@ export default {
                         }
                     }
                 }
+                if(this.grInfo.dwinfo.dwlb=='有房家庭' &&this.$bit.isFQRFn(this.modulesData,this.ywdy.hddy)!='是'&&!this.showButtonFamily){
+                    this.btnType.btns = [{ str:'您的姓名或证件号码有误,请核对',color: '#FF9652',fn:()=>{}}]
+                }
             }
             //这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
 			if(this.ywdy.hddy.llywmc.indexOf('存量房')!=-1&&
