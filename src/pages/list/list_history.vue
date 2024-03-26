@@ -280,6 +280,9 @@ export default {
   created() { },
   async mounted() {
     this.searchData = this.$getSearch('list_history')
+		if(this.versionType.indexOf('盐城')!=-1){
+			this.lcArr = ['受理'];
+		}
     await listHistoryFn.init(this)
   },
   async beforeRouteLeave(to, from, next) {
@@ -387,7 +390,7 @@ export default {
     //撤回
     async revokeFn(item) {
       if (window.baseConfig.versionType.indexOf('北海') >= 0 && (item.sjywmc == '存量房买卖抵(买卖)' || item.sjywmc == '存量房转移（买卖）')) {
-        this.$message.error('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!')
+        this.$confirm('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“存量房买卖合同网签备案撤销”业务申请解除买卖合同!', [{ text: '确定' }])
         return false
       }
       await this.$confirm(`业务编号:${item.ywbh},确认撤回此业务?`, [

@@ -76,7 +76,7 @@
 						楼盘表
 						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 					</v-btn>
-					<template v-if="ywxh==='8093'">
+					<template >
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="toXApplyFn(item)">
 							期转现
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -545,30 +545,20 @@ export default {
 			await this.$loading.show();
 			await this.$http.post("/businesslpb/getlpb", {...this.searchData,ywxh:this.ywxh,...postZH},{bitload:false}).then(async res=>{
 				if(res.lpb&&res.lpb.length>0){
-					let postData = {
-						ywxh:this.ywxh,
-						hd:{
-							ywxlxh:this.ywdy.ywxl[0].ywdyxh
-						},
-						zh:{
-							qzh:postZH,
-							xzh:null,
-							f:[],
-							qf:res.lpb
-						},
-					}
-					res.lpb.forEach(val=>{
-						postData.zh.f.push({
-							qf:[val],
-							xf:null
-						})
-					})
-
+					let data = {
+                        ywxh:this.ywxh,
+                        zh:{
+							qf:res.lpb,
+                            qzh:postZH,
+                        },
+                       
+                        jsxm:{},
+                        kfqy:{},
+                    }
 					//生成业务
-					await this.$http.post("/v2/business/saveQzxData", postData,{bitload:false}).then(async res1=>{
-						await this.$loading.hide();
+					this.$http.post('/v2/business/saveXfData',data,{bitload:false}).then(async res1=>{
 						await this.$message.success('业务生成成功!');
-						await this.$bit.router.push('detail_qzx',{ywxh:this.ywxh,ywbh:res1});
+						await this.$bit.router.push('bhxsba_xq',{ywxh:this.ywxh,ywbh:res1});
 					})
 				}else{
 					await this.$loading.hide();
