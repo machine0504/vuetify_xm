@@ -348,7 +348,7 @@
 				this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
 					this.dialog = false;
 					setTimeout(() => {
-						//this.ywPdfPushTrigger(item);
+						this.ywPdfPushTrigger(item);
 						this.searchFn();
 					}, 500);
 					this.$message.success(this.$CT.OPER_SUCCESS)
@@ -371,11 +371,11 @@
 			        }
 			      }
 			    });
-			  }else if(this.versionType.indexOf('北海') != -1 && (this.ywxh == 10990 || this.ywxh == 9710 || this.ywxh == 11310)){
+			  }/* else if(this.versionType.indexOf('北海') != -1 && (this.ywxh == 10990 || this.ywxh == 9710 || this.ywxh == 11310)){
 				  this.$http.post("/export/bhmmBazm", { ywbh: item.ywbh}).then( res => {
 					 console.log('备案证明调用成功！');
 				  }) 
-			  }
+			  } */
 			},
 			//回退
 			huitui(item) {

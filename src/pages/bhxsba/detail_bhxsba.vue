@@ -327,7 +327,7 @@
                 </div>
               </div>
               <!-- 未上传excel -->
-              <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.qf.length<0">
+              <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length<=0">
                 <bit-title title="现幢"></bit-title>
                 <div class="modules-div" style="display: flex;justify-content: center;align-items: center;">
                   <div class="upload-file" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;flex-direction: column;width: 125px;height: 150px;margin-top: 80px;">
@@ -711,8 +711,13 @@
             if(this.selected.length == 0){
               this.qfDialog.item.isMatched = '否'
             }
-           
             this.qfDialog.item.qf = this.selected;
+            this.qfDialog.item.qffbm = [] 
+            this.qfDialog.item.qf.forEach(qf=>{
+              this.qfDialog.item.qffbm.push(qf.fbm)
+            })
+            this.switchExpandFn( this.qfDialog.item)
+            this.switchExpandFn( this.qfDialog.item)
             this.qfDialog.show = false;
           }
         }
@@ -824,8 +829,8 @@
           });
       },
       //获取业务详情
-      async getDetailDataFn(callback) {
-        await this.$http.post('/v2/business/queryXfData', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
+      getDetailDataFn(callback) {
+        this.$http.post('/v2/business/queryXfData', { ywbh: this.ywbh }, { bitload: false }).then(async res => {
           this.ywData = res;
           if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm))) {
             this.isFQR = '是';
@@ -838,6 +843,7 @@
           if(this.ywData.zh.xf.length>0){
             this.ywData.zh.xf.forEach(xf=>{
                 xf.uuid = this.$bit.uuid();
+                xf.isMatched = '否'
             })
             this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.xf, this.ywdy.hddy);
           }
@@ -846,6 +852,7 @@
                 xf.qf = []
                 this.ywData.zh.qf.forEach(qf=>{
                     if(xf.qffbm.indexOf(qf.fbm)>=0){
+                        xf.isMatched = '是'
                         xf.qf.push(qf)
                     }
                 })
@@ -898,6 +905,7 @@
                   if(this.versionType.indexOf('北海')>=0){
                     
                     let obj = this.ValidateHouseInfO()
+                    console.log(obj)
                     let str = obj.str
                     let submit = obj.submit
                     if(!submit){
@@ -945,13 +953,13 @@
         let submit = true
         let str = ''
         try {
-          this.ywData.zh.f.forEach(item=>{
-            if(item.qf.length==0){
+          this.ywData.zh.xf.forEach(item=>{
+            if(item.qffbm.length==0){
               submit = false
-              XFhouseinfo.push(item.xf)
+              XFhouseinfo.push(item)
             }else{
-              item.qf.forEach(qf=>{
-                qfArr.push(qf.fbm)
+              item.qffbm.forEach(fbm=>{
+                qfArr.push(fbm)
               })
             }
           })
@@ -991,7 +999,9 @@
          
           let returnObj = {submit:submit,str:str}
           return returnObj
-        } catch (err) {}
+        } catch (err) {
+          console.log(err)
+        }
       },
       //判断房屋是否匹配完成
       async submitfn(){
@@ -1017,7 +1027,7 @@
       //保存saveData
       async saveFn(ywData, callback) {
         await this.$http
-          .post('/v2/business/saveQzxData', ywData, { bitload: false })
+          .post('/v2/business/saveXfData', ywData, { bitload: false })
           .then(async res => {
             if (callback) {
               callback(res);
@@ -1082,9 +1092,7 @@
             }).then(async res => {
               await that.analysisQzxExcelData(res.wjxh,()=>{
                 that.$loading.show();
-                that.saveFn(that.ywData,  res => {
-                  location.reload()
-                });
+               
               });
             });
           };
@@ -1093,137 +1101,32 @@
         }
       },
       //匹配
-      async analysisQzxExcelData(wjxh,callback) {
-        await this.$message.success('上传成功!正在匹配...请等待!');
-        await this.$http.post('/v2/business/analysisQzxExcelData', { wjxh, ywbh: this.ywbh }).then(async res => {
-          this.ywData = res;
-          //数据处理
-          if (this.ywData.hd && this.ywData.hd.cjrdwmc == this.grInfo.dwinfo.dwqch && (this.ywData.hd.cjrxh == this.grInfo.grxh || (this.ywData.hd.cjrmc == this.grInfo.grqch && this.ywData.hd.cjrzjhm == this.grInfo.zjhm))) {
-            this.isFQR = '是';
-          }
-          if (this.ywData.zh.xzh) {
-            this.ywData.zh.f.sort((a, b) => {
-              if (!a.uuid) {
-                a.uuid = this.$bit.uuid();
-              }
-              if (!b.uuid) {
-                b.uuid = this.$bit.uuid();
-              }
-              if (!a.f) {
-                a.f = { ...a.xf };
-              }
-              if (!b.f) {
-                b.f = { ...b.xf };
-              }
-              if (!a.isMatched) {
-                if (a.qf && a.qf.length > 0) {
-                  a.isMatched = '是';
-                } else {
-                  a.isMatched = '否';
+       analysisQzxExcelData(wjxh,callback) {
+        this.$message.success('上传成功!正在匹配...请等待!');
+        this.$http.post('/v2/business/analysisXfExcelData',{ wjxh, ywbh: this.ywbh }).then(async res => {
+          let data =  JSON.parse(JSON.stringify(this.ywData))
+          data.jsxm = res.zh.jsxm
+          data.kfqy = res.zh.kfqy
+          data.zh.xf = res.zh.xf
+          data.zh.xzh = res.zh.xzh
+          
+          data.zh.xf.forEach(xf=>{
+            xf.qffbm  = []
+            data.zh.qf.forEach(qf=>{
+                if(xf.zl == qf.zl){
+                  xf.qffbm .push(qf.fbm)
                 }
-              }
-              if (!b.isMatched) {
-                if (b.qf && b.qf.length > 0) {
-                  b.isMatched = '是';
-                } else {
-                  b.isMatched = '否';
-                }
-              }
-              let szA = +(a.xf.fh + '').replace(/[^0-9]/gi, '');
-              let szB = +(b.xf.fh + '').replace(/[^0-9]/gi, '');
-              return szA - szB;
-            });
-            this.ywData.zh.qf.sort((a, b) => {
-              if (!a.uuid) {
-                a.uuid = this.$bit.uuid();
-              }
-              if (!b.uuid) {
-                b.uuid = this.$bit.uuid();
-              }
-              let szA = +(a.fh + '').replace(/[^0-9]/gi, '');
-              let szB = +(b.fh + '').replace(/[^0-9]/gi, '');
-              return szA - szB;
             })
-            this.ywData.zh.xzh.lpb = this.$bit.housesGroupFn(this.ywData.zh.xf.map(item => item.xf), this.ywdy.hddy);
-          }
-          //按钮更新
-          if (!this.ywData.zh.xzh && this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
-            this.btnType = {
-              tip: `请先上传excel!`,
-              btns: [
-                {
-                  str: `去上传`,
-                  fn: async () => {
-                    if (this.tab != 'tab_zh_0') {
-                      this.tab = 'tab_zh_0';
-                    }
-                  }
-                }
-              ],
-            }
-          } else if (this.ywdy.hddy.hdwzh === '首活动' && this.isFQR == '是') {
-            this.btnType = {
-              tip: `请确认以上信息,如实无误!`,
-              btns: [
-                {
-                  str: `保存`,
-                  color: '#FF9652',
-                  fn: async () => {
-                    if (this.formValidateFn()) {
-                      //保存
-                      await this.$loading.show();
-                      await this.saveFn(this.ywData, async res => {
-                        await this.$loading.hide();
-                        await this.$message.success('保存成功!');
-                      });
-                    }
-                  }
-                },
-                {
-                  str: `提交管理部门审核`,
-                  color: '#FF9652',
-                  fn: async () => {
-                    if (this.formValidateFn()) {
-                      //保存
-                      if(this.versionType.indexOf('北海')>=0){
-                        let obj = this.ValidateHouseInfO()
-                        let str = obj.str
-                        let submit = obj.submit
-                        if(!submit){
-                          this.$confirm(str, [
-                            {
-                              text: '取消',
-                              onPress: async () => {
-                              }
-                            },
-                            {
-                              text: '继续提交',
-                              onPress: async () => {
-                                this.submitfn()
-                              }
-                            }
-                          ]);
-                          return false
-                        }else{
-                          this.submitfn()
-                        }
-                      }else{
-                        this.submitfn()
-                      }
-                    }
-                  }
-                }
-              ]
-            };
-          }
-          await this.$message.success('匹配完成,请仔细核对数据!');
-          await this.$loading.hide();
-          if(callback){
-            callback()
-          }
+          })
+
+          this.$http.post('/v2/business/saveXfData',{...data}).then(res=>{
+            this.getDetailDataFn()
+          })
+    
         }).catch(async err => {
           await this.$loading.hide();
         })
+    
       },
       //switchExpandFn
       async switchExpandFn(item) {
