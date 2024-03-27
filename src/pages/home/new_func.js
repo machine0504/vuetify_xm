@@ -497,7 +497,10 @@ function customMenuAddGroup(menu){
         objArr.push({children:[],fzmc:'商品房业务办理',zssxh:0})
     }
     if(arr.indexOf('存量房业务办理')==-1){
-        objArr.push({children:[],fzmc:'存量房业务办理',zssxh:99998})
+        objArr.push({children:[],fzmc:'存量房业务办理',zssxh:9998})
+    }
+    if(arr.indexOf('其他业务办理')==-1){
+        objArr.push({children:[],fzmc:'其他业务办理',zssxh:99998})
     }
     if(arr.indexOf('综合事项查询')==-1){
         objArr.push({children:[],fzmc:'综合事项查询',zssxh:99999})
