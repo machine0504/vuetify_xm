@@ -592,7 +592,8 @@ export default {
         zrfcsfbz ='1'
       }
       this.$loading.show()
-      this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz}).then(res=>{
+      let deviceType=this.$bit.deviceType=='PC'?'pc':'phone'
+      this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz,deviceType:deviceType}).then(res=>{
         this.isShowOnce = true
         if(res.payUrl){
           console.log(res.payUrl)
