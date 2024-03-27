@@ -4,6 +4,7 @@
              <div class='search'  ref='search'>
                 <div class="r">
 					<template>
+						<bit-input class="search-input" v-model="searchData.kfdwmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
@@ -79,6 +80,7 @@
 			pageFrom: 0,
 			pageEnd:0,
 			searchData:{
+				kfdwmc:'',
 				grqch:'',
 				zjhm:'',
 				zl:'',
@@ -243,6 +245,11 @@
 						}else{
 							this.listData = [...this.listData,...res.rows]
 						}
+						for(let i = 0; this.listData.length > i; i++){
+							if(this.listData[i].kfdwmc && this.listData[i].kfdwmc.indexOf("有房家庭")>0){
+								this.listData[i].kfdwmc=this.listData[i].kfdwmc.replace("有房家庭",'')
+							}
+						}
 						this.pageEnd = res.pageEnd
 						this.xhPos = res.xhPos
 					})
@@ -255,6 +262,11 @@
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					if(res.rows&&res.rows.length&&res.rows.length>0){
                         this.listData = res.rows
+						for(let i = 0; this.listData.length > i; i++){
+							if(this.listData[i].kfdwmc && this.listData[i].kfdwmc.indexOf("有房家庭")>0){
+								this.listData[i].kfdwmc=this.listData[i].kfdwmc.replace("有房家庭",'')
+							}
+						}
 					}
 					this.pageEnd = res.pageEnd
 					this.xhPos = res.xhPos
@@ -285,21 +297,10 @@
 			},
 			//输出备案证明
 			async goBacxzmFn(item) {
-				let url = `${window.baseConfig.baseUrl}/export/file/download?id=1804&ywbh=${item.ywbh}`;
-				await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh}).then(async res => {
-					if (res && res.length > 0) {
-					  for (let i = 0; res.length > i; i++) {
-						for (let j = 0; res[i].wj.length > j; j++) {
-						  if (res[i].wj[j].mc && res[i].wj[j].mc.indexOf('备案证明') != -1 ) {
-							 url = res[i].wj[j].lj;
-						  }
-						}
-					  }
-					}
-				  });
-				this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url)});
+				await this.$http.post("/export/bhmmQueryBazm", { ywbh: item.ywbh}).then( res => {
+					this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) });
+				}) 
 			},
- 
     }
 }
 </script>
