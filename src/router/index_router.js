@@ -227,6 +227,12 @@ export default [{
         name:'bdckshcx',
         component:()=>import('@/pages/thirdPage/tl/bdckshcx')
     },
+    //铜陵-首次变更
+    {
+        path:'/third_page/scbg',
+        name:'scbg',
+        component:()=>import('@/pages/thirdPage/tl/scbg')
+    },
     //铜陵-出证步骤不动产电子证照查询
     {
         path:'/third_page/tldzqzh',

@@ -423,6 +423,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'tlfypj'
     }
+    //铜陵其他登记
+    let tlqtdj={
+        hdzsmc:'其他登记',
+        sjywmc:'其他登记',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/third_page/scbg')
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'tlqtdj'
+    }
     //API测试
     let apitest={
         hdzsmc:'API测试',
@@ -569,6 +581,11 @@ function customMenuAddGroup(menu){
                 }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
+                }
+            }
+            else if(v.fzmc=='其他业务办理'){
+                if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+                    menu[i].children.push(tlqtdj)
                 }
             }
         })
