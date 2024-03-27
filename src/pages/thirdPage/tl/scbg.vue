@@ -24,8 +24,12 @@ export default {
         // this.$bit.router.push('/iframe_page', { iframeUrl: url })
         if(localStorage.getItem("_wstToken")){
             let wstToken = localStorage.getItem("_wstToken");
-            this.thirdPage = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
-            this.$refs.myLink.click()
+            let payUrl= `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
+            var a=document.createElement('a')
+            a.setAttribute('href',payUrl)
+            document.body.appendChild(a)
+            a.click()
+            // this.$refs.myLink.click()
         }else{
             this.$confirm('皖事通token不存在!',[{
                 text:'知道了'
