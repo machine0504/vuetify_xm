@@ -475,6 +475,8 @@ export default {
           this.$bit.router.push('/detail_qf_tk', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("资金监管冲正") != -1) {
           this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案楼盘") != -1) {
+          this.$bit.router.push('/detail_bhxsba', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管') != -1) {
           this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管退款') != -1) {
