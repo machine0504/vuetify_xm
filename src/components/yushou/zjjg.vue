@@ -187,11 +187,9 @@ export default {
 		await this.getZjjgxxListByDwqchFn(async ()=>{
 			await this.getYsxkdyxxFn(async ()=>{
 				this.show = true;
-				if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('合浦')>=0){
-					console.log('资金监管信息获取值',this.data.businessinfo.zjjgxxData);
-					if(this.data.businessinfo.zjjgxxData && this.data.businessinfo.zjjgxxData.length==0){
-						this.zjjgAddFn();
-					}
+				console.log('资金监管信息获取值',this.data.businessinfo.zjjgxxData);
+				if(this.data.businessinfo.zjjgxxData && this.data.businessinfo.zjjgxxData.length==0){
+					this.zjjgAddFn();
 				}
 			});
 		})
@@ -278,15 +276,12 @@ export default {
 			}
 			await this.$http.post('/v2/business/ysxk/queryYsxkdyxx',{ywbh:zjywbh},{bitload:false}).then(async res=>{
 				this.data.businessinfo.zjjgxxData = res.ysxkzjjgxx;
-				if(this.versionType.indexOf('北海')>=0 || this.versionType.indexOf('合浦')>=0){
-					console.log('北海资金监管资金监管信息获取值',this.zjjgxxList);
 					for(let l = 0; this.zjjgxxList.length > l; l++){
 						if(this.jgxybh && this.jgxybh==this.zjjgxxList[l].jgxybh){
 							console.log('循环中的协议下拉列表',this.zjjgxxList);
 							this.data.businessinfo.zjjgxxData[0] = this.zjjgxxList[l];
 						}
 					}
-				}
 				if(callback){
 					callback();
 				}
