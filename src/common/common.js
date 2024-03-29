@@ -2728,6 +2728,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 || hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0 )) {
 									resolve( '1' )
+									return false
 								}
 								else {
 									if(bjspxwupload){
@@ -2829,6 +2830,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
 									if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 || hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0 )) {
 										resolve( '1' )
+										return false
 									}
 									Vue.prototype.$signature( {
 										ywbh: ywbh,
