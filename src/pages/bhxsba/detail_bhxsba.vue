@@ -1112,8 +1112,11 @@
           
           data.zh.xf.forEach(xf=>{
             xf.qffbm  = []
-            data.zh.qf.forEach(qf=>{
-                if(xf.zl == qf.zl){
+            this.ywData.zh.qf.forEach(qf=>{
+              console.log(qf.fbm)
+              let qfstr = this.ywData.zh.qzh.xqyh + this.ywData.zh.qzh.lh + qf.dy + qf.fh
+              let xfstr = data.zh.xzh.xqyh + data.zh.xzh.lh + xf.dy + xf.fh
+                if(xfstr == qfstr){
                   xf.qffbm .push(qf.fbm)
                 }
             })

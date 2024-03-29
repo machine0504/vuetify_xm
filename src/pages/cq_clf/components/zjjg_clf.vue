@@ -247,7 +247,7 @@
 											color="success"
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2"  @click="showbankdialogFn('seller')" v-else-if="versionType.indexOf('北海')>=0"  cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2"  @click="showbankdialogFn('seller')" v-else-if="versionType.indexOf('北海')>=0||versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit('变更')"
 											:required="required"
@@ -321,7 +321,7 @@
 										>
 										</bit-input>
 									</v-col>
-									<v-col v-else-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-else-if="versionType.indexOf('北海')>=0||versionType.indexOf('邢台')>=0" @click="showbankdialogFn('buy')"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!canEdit('变更')"
 											:required="required"
