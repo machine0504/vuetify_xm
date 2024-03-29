@@ -888,7 +888,7 @@ const returnCanSelectFn = (h,hddy)=>{
 			if ((h.ywxl.indexOf('可售') != -1) && (h.xzq != "true")) {
 			  return false;
 			}
-			if (dqCity.indexOf('铜陵') != -1 || dqCity.indexOf('连云港') != -1 || dqCity.indexOf('宝鸡') != -1 || dqCity.indexOf('盐城') != -1) {
+			if (dqCity.indexOf('邢台') != -1||dqCity.indexOf('铜陵') != -1 || dqCity.indexOf('连云港') != -1 || dqCity.indexOf('宝鸡') != -1 || dqCity.indexOf('盐城') != -1) {
 			  if (h.ywxl.indexOf('已备案') != -1 || h.ywxl.indexOf('已网签') != -1) {
 			    return true;
 			  }
