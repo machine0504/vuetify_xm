@@ -1028,7 +1028,7 @@ export default [
 	{
 		path: '/ownershipSearch',
 		name: 'ownershipSearch',
-		component: () => import('@/pages/ownershipSearch/index')
+		component: () =>window.baseConfig.versionType.indexOf( '济源' ) != -1?import('@/pages/ownershipSearch/indexjy'): import('@/pages/ownershipSearch/index')
 	},
 	{
 		path: '/ownershipSearchbj',
