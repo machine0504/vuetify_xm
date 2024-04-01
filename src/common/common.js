@@ -128,7 +128,12 @@ const geolocation = async ( ) => {
 //返回证件图片url
 const returnImgUrl = ( img ) => {
 	let url = img.zjlj;
-	if ( url ) {
+	if (!window.baseConfig.isapp) {
+		//根据文件夹名 images截取
+		let a = window.baseConfig.baseUrl.split('ii-ui')[0] + 'images' + url.split('/images')[1];
+		return a
+	}
+	else if ( url ) {
 		if ( url.indexOf( 'http' ) == 0 ) {
 			return url;
 		} else {
