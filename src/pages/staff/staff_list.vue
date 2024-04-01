@@ -1099,7 +1099,14 @@ export default {
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
       let url;
-      url = "/businesslpb/getLpbZh1";
+			if (
+			  this.ywdy.hddy.hdczqllb == "抵押权" &&
+			  this.ywdy.hddy.llywmc.indexOf("注销") != -1
+			) {
+			  url = "/zxyw/business/dyzx/list";
+			} else {
+			  url = "/businesslpb/getLpbZh1";
+			}
       await this.$http
         .post(
           url, {
@@ -1146,6 +1153,14 @@ export default {
       if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
         url = "/businesslpb/getLpbZh1";
       }
+			if (
+			  this.ywdy.hddy.hdczqllb == "抵押权" &&
+			  this.ywdy.hddy.llywmc.indexOf("注销") != -1
+			) {
+			  url = "/zxyw/business/dyzx/list";
+			} else {
+			  url = "/spxf/business/house/list";
+			}
       await this.$http
         .post(
           url, {

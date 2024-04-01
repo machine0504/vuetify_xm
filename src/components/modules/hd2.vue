@@ -224,15 +224,11 @@
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
-              <v-col v-if="versionType.indexOf('邢台')>=0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房买卖' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <div style="display: flex; align-items: center">
-                  <v-checkbox class="mx-2"></v-checkbox>
-                  <span style="font-size: 16px">
-                    是否为老年人买房?
-                  </span>
-                </div>
+              <v-col v-if="versionType.indexOf('邢台')>=0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="京津老年人本人购房" value="1"></v-checkbox>
+                  <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="子女（亲属）购房供京津老年人居住" value="2"></v-checkbox>
+                  <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="非来冀康养京津老年人购房情况" value="3" ></v-checkbox>
               </v-col>
-          
             </v-row>
           </v-card-text>
         </v-card>

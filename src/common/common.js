@@ -128,7 +128,12 @@ const geolocation = async ( ) => {
 //返回证件图片url
 const returnImgUrl = ( img ) => {
 	let url = img.zjlj;
-	if ( url ) {
+	if (!window.baseConfig.isapp) {
+		//根据文件夹名 images截取
+		let a = window.baseConfig.baseUrl.split('ii-ui')[0] + 'images' + url.split('/images')[1];
+		return a
+	}
+	else if ( url ) {
 		if ( url.indexOf( 'http' ) == 0 ) {
 			return url;
 		} else {
@@ -888,7 +893,7 @@ const returnCanSelectFn = (h,hddy)=>{
 			if ((h.ywxl.indexOf('可售') != -1) && (h.xzq != "true")) {
 			  return false;
 			}
-			if (dqCity.indexOf('铜陵') != -1 || dqCity.indexOf('连云港') != -1 || dqCity.indexOf('宝鸡') != -1 || dqCity.indexOf('盐城') != -1) {
+			if (dqCity.indexOf('邢台') != -1||dqCity.indexOf('铜陵') != -1 || dqCity.indexOf('连云港') != -1 || dqCity.indexOf('宝鸡') != -1 || dqCity.indexOf('盐城') != -1) {
 			  if (h.ywxl.indexOf('已备案') != -1 || h.ywxl.indexOf('已网签') != -1) {
 			    return true;
 			  }
@@ -2728,6 +2733,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								}
 								else if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 || hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0 )) {
 									resolve( '1' )
+									return false
 								}
 								else {
 									if(bjspxwupload){
@@ -2829,6 +2835,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
 									if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1  &&( hddy.sjywmc.indexOf( '存量房' ) >= 0 || hddy.sjywmc.indexOf( '期房买卖' ) >= 0 || hddy.sjywmc.indexOf( '期房开发企业更内容' ) >= 0 )) {
 										resolve( '1' )
+										return false
 									}
 									Vue.prototype.$signature( {
 										ywbh: ywbh,

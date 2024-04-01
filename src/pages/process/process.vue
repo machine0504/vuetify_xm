@@ -514,7 +514,7 @@
                             <div class="sj" v-if="isBeihai">
                               操作者：
                               <span v-if="!rz.wcsj&&(rz.hdmc=='受理'||rz.hdmc=='办结'||rz.hdmc=='审核')"></span>
-                              <span v-if="rz.wcsj&&rz.hdmc=='申请'">{{cjr}}</span>
+                              <span v-if="rz.hdmc=='申请'">{{cjr}}</span>
                               <span v-if="rz.hdmc!='申请'">{{(rz.wcrmc? rz.wcrmc + '-':'') + (rz.wcrdwmc?rz.wcrdwmc:'')}}</span>
                             </div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
