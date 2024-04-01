@@ -656,7 +656,7 @@
                                         config22: item.ywbh,
                                         config3: `请买卖双方使用APP应用扫描此二维码`,
                                     }
-                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&zhuxiao=zhuxiao`)
                                 }},
                             ])
                             return false
