@@ -166,16 +166,30 @@
                         :rules="formRules.NOEmpty"
                       ></bit-select>
                     </v-col>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input
-                        required
-                        auto-grow
-                        label="证件号码"
-                        v-model="gr.zjhm"
-                        :disabled="disabled || gr.zjhm == grInfo.zjhm"
-                        :rules="formRules.NOEmpty"
-                      ></bit-input>
-                    </v-col>
+                    <template v-if="gr.zjlb=='居民身份证'">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input
+                            required
+                            auto-grow
+                            label="证件号码"
+                            v-model="gr.zjhm"
+                            :disabled="disabled || gr.zjhm == grInfo.zjhm"
+                            :rules="zjhmRules"
+                        ></bit-input>
+                        </v-col>
+                    </template>
+                    <template v-else>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input
+                            required
+                            auto-grow
+                            label="证件号码"
+                            v-model="gr.zjhm"
+                            :disabled="disabled || gr.zjhm == grInfo.zjhm"
+                            :rules="formRules.NOEmpty"
+                        ></bit-input>
+                        </v-col>
+                    </template>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select
                         required
@@ -368,11 +382,20 @@ export default {
         { text: "公积金", value: "公积金" },
         { text: "其他", value: "其他" },
       ],
-
-      relationshipArr: ["配偶", "子女", "本人"],
+       relationshipArr: [{
+        dickey:"配偶",
+        dicvalue:"配偶"
+       },{
+        dickey:"子女",
+        dicvalue:"子女"
+       },{
+        dickey:"本人",
+        dicvalue:"本人"
+       }],
       zjlbData: [],
       rangeArr: [],
       cxfw: "宝鸡市",
+      zjhmRules: [...[v => !!v || "身份证不能为空"],...formRules.IDRules],
     };
   },
   created() {
@@ -445,7 +468,7 @@ export default {
           } else if (res.hd.hdmc == "审核") {
             this.canShenhe = false;
             this.disabled = true;
-            if (this.grInfo.dwinfo.dwlb.indexOf("资规局") != -1) {
+            if (this.grInfo.dwinfo.dwlb.indexOf("资规") != -1||this.grInfo.dwinfo.dwlb.indexOf("住建") != -1) {
               this.isappear = true;
               this.isApFresh = true;
             }
@@ -455,7 +478,7 @@ export default {
               this.isappear = true;
               this.isApFresh = false;
             } else if (res.hd.zt == 0) {
-              if (this.grInfo.dwinfo.dwlb.indexOf("资规局") != -1) {
+              if (this.grInfo.dwinfo.dwlb.indexOf("资规") != -1||this.grInfo.dwinfo.dwlb.indexOf("住建") != -1) {
                 this.isappear = true;
                 this.isApFresh = true;
               } else {
@@ -531,17 +554,24 @@ export default {
     },
     async btnTypeFn() {
       this.btnType = {};
-      if (this.canShenhe && !this.disabled) {
+      if ((this.canShenhe && !this.disabled) || !this.$route.query.ywbh) {
         this.btnType = {
           tip: `请确认以上信息,如实无误!`,
           btns: [
             {
+              str: `保存`,
+              color: '#FF9652',
+              fn: async () => {
+                this.submit()
+              }
+            },
+            {
               str: `提交管理部门审核`,
               color: "#FF9652",
               fn: async () => {
-                this.submit();
+                this.shenhe();
               },
-            }
+            },
           ],
         };
       } else if (!this.canShenhe && !this.disabled) {
@@ -552,7 +582,7 @@ export default {
               str: `提交管理部门审核`,
               color: "#FF9652",
               fn: async () => {
-                this.submit();
+                this.shenhe();
               },
             }
           ],
@@ -597,63 +627,53 @@ export default {
       );
       await this.$loading.hide();
     },
-    shenhe() {
+    submit() {
       if (!this.formValidateFn()) {
-        this.$message.warning("请完善被查询人信息!");
-        this.tab = "tab_yd_gr_1";
-        return;
+        this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
+        return
       }
       if (!this.$refs.uploads.validate()) {
-        this.tab = "tab_zjlb_0";
-        return;
+        this.tab = 'tab_zjlb_0'
+        return
       }
-      this.$confirm("提交后不可修改，是否继续?", [
-        {
-          text: "取消",
-          onPress: () => {},
+      this.$loading.show()
+      this.$http.post('fwqsCxzm/apply', {
+        jd_gr: this.jd_gr,
+        businessinfo: {},
+        glywbh: null,
+        hd: {
+          sjly: this.versionType.indexOf('宝鸡') != -1 ? this.cxfw : this.cxyt,
         },
-        {
-          text: "确认",
-          onPress: () => {
-            this.$loading.show();
-            if (this.versionType.indexOf("宝鸡") >= 0) {
-              this.$http
-                .post("/export/bjJtfwxxQuerymxfile", {
-                  ywbh: this.ywbh,
-                  qx: this.cxfw,
-                })
-                .then(async (res) => {
-                  this.$api
-                    .submitData({
-                      hdxh: this.hdxh,
-                      ywbh: this.ywbh,
-                      yijian: "同意",
-                    })
-                    .then((res) => {
-                      this.$message.success("提交成功");
-                      this.$loading.hide();
-                      this.$router.push("/list_history");
-                    });
-                });
-            } else {
-              this.$api
-                .submitData({
-                  hdxh: this.hdxh,
-                  ywbh: this.ywbh,
-                  yijian: "同意",
-                })
-                .then((res) => {
-                  if (this.versionType.indexOf("铜陵") >= 0) {
-                    this.ywPdfPushTrigger();
-                  }
-                  this.$message.success("提交成功");
-                  this.$loading.hide();
-                  this.$router.push("/list_history");
-                });
-            }
-          },
-        },
-      ]);
+        jd_f: null,
+        jd_jbr: null,
+        jd_ql: {},
+        kdxx: [],
+        ldgh: [],
+        optUserID: null,
+        sfcjdyyw: "",
+        ssywbh: null,
+        tdcrj: [],
+        xgr: {},
+        yd_f: {},
+        yd_gr: [],
+        yd_jbr: null,
+        yd_ql: {},
+        ywbh: this.ywbh,
+        ywxh: null,
+        zjjg: {},
+        zjr: []
+      }).then(async res => {
+		  this.$loading.hide()
+		  this.$message.success('保存成功')
+		  await this.$router.push('/list_history')
+
+        // if (this.versionType.indexOf('铜陵') != -1) {
+        //   await this.isSpouse()
+        // } else {
+        
+        // }
+      })
     },
     //202211.01增加房屋权属证明预览
     async printHt() {
@@ -740,7 +760,7 @@ export default {
           this.getZjlbFn();
         });
     },
-    async submit() {
+    async shenhe() {
       if (!this.formValidateFn()) {
         this.$message.warning("请完善被查询人信息!");
         this.tab = "tab_yd_gr_1";
