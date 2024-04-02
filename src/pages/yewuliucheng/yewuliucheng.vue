@@ -891,7 +891,7 @@ export default {
           })
 
         }
-      } else if (this.ywxh == '83007' && this.versionType.indexOf('邢台') != -1) {//邢台房屋权属查询
+      } else if (this.ywxh == '83007' && (this.versionType.indexOf('邢台') != -1 || this.versionType.indexOf('济源') != -1)) {//邢台济源房屋权属查询
 		  if (this.yjnr != '' && this.yjnr != null) {
 		    this.$loading.show()
 			let zlbzBoolean = await this.validateXtfwqszmCando(item.ywbh);
