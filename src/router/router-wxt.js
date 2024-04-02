@@ -1258,4 +1258,10 @@ export default [
 		name: 'upload_excel',
 		component: ( ) => import( '@/pages/bhxsba/upload_excel.vue' ),
 	},
+	//多人多房抵押
+	{
+		path: '/list_drdfdy',
+		name: 'list_drdfdy',
+		component: ( ) => import( '@/pages/list/list_drdfdy.vue' ),
+	},
 ]
