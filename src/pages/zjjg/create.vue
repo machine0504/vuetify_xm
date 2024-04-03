@@ -477,7 +477,7 @@
 														<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
 													</template>
 												</v-col>
-												<v-col v-if="ywData.hd&&ywData.hd.sjly&&ywData.hd.sjly.indexOf('第三方')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<!-- <v-col v-if="ywData.hd&&ywData.hd.sjly&&ywData.hd.sjly.indexOf('第三方')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
 															:disabled="!canEditFn()"
 															:required="canEditFn()"
@@ -488,7 +488,7 @@
 															@input="jy_jgzijin"
 															:rules="canEditFn()?formRules.NOEmpty:[]"
 														></bit-input>
-												</v-col>
+												</v-col> -->
 												<template v-if="versionType.indexOf('北海')==-1">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-input
@@ -1629,10 +1629,10 @@ export default {
 			if(this.ywData.hd.sjly == null|| this.ywData.hd.sjly == undefined){
 				this.ywData.hd.sjly = ''
 			}
-			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('第三方')>=0){
-				this.jy_jgzijin()
-				return false
-			}
+			// if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('第三方')>=0){
+			// 	this.jy_jgzijin()
+			// 	return false
+			// }
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;
