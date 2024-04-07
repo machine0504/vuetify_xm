@@ -335,6 +335,17 @@ export default {
           return false
         }
       }
+      if((item.sjywmc == '期房买卖' ) && this.versionType.indexOf('北海') >= 0){
+        let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
+        if (sfty && !sfty.isPass) {
+          if (sfty.sfczzzh) {
+            this.$confirm('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“期房买卖注销”业务申请解除买卖合同!', [{ text: '确定' }])
+            return false
+          }
+          this.cancelYwFn(item)
+          return false
+        }
+      }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
@@ -369,6 +380,22 @@ export default {
         {
           text: '确定',
           onPress: async () => {
+            if(item.sjywmc == '期房买卖'){
+              if (this.grInfo.dwinfo.dwlb == '开发企业' ) {
+                if (this.$bit.deviceType == 'PC') {
+                  this.$message.error('请使用手机确认删除业务')
+                } else {
+                  this.ywdy = await this.$api.getYwdy({ ywmcxh: item.hddyxh })
+                  this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res => {
+                    await this.$bit.ywConfirm(item.ywbh, { sfty: '撤件同意', sfyd: '已登', qllb: '所有权', grlb: '出让方' })
+                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
+                  })
+                }
+              }else{
+                this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
+              }
+              return false
+            }
             if (this.grInfo.dwinfo.dwlb == '有房家庭' || this.grInfo.dwinfo.dwlb == '有房单位') {
               if (this.$bit.deviceType == 'PC') {
                 this.$message.error('请使用手机确认删除业务')
