@@ -382,16 +382,11 @@ export default {
         { text: "公积金", value: "公积金" },
         { text: "其他", value: "其他" },
       ],
-       relationshipArr: [{
-        dickey:"配偶",
-        dicvalue:"配偶"
-       },{
-        dickey:"子女",
-        dicvalue:"子女"
-       },{
-        dickey:"本人",
-        dicvalue:"本人"
-       }],
+       relationshipArr: [
+"配偶",
+"子女",
+"本人"
+],
       zjlbData: [],
       rangeArr: [],
       cxfw: "宝鸡市",
@@ -555,25 +550,61 @@ export default {
     async btnTypeFn() {
       this.btnType = {};
       if ((this.canShenhe && !this.disabled) || !this.$route.query.ywbh) {
-        this.btnType = {
-          tip: `请确认以上信息,如实无误!`,
-          btns: [
-            {
-              str: `保存`,
-              color: '#FF9652',
-              fn: async () => {
-                this.submit()
-              }
-            },
-            {
-              str: `提交管理部门审核`,
-              color: "#FF9652",
-              fn: async () => {
-                this.shenhe();
-              },
-            },
-          ],
-        };
+        if(this.$bit.deviceType=='PC'){
+            this.btnType = {
+            tip: `请确认以上信息,如实无误!`,
+            btns: [
+                {
+                str: `保存`,
+                color: '#FF9652',
+                fn: async () => {
+                    this.submit()
+                }
+                },
+                {
+                str: `查看房屋权属证明`,
+                color: '#FF9652',
+                fn: async () => {
+                    this.seezm()
+                }
+                },
+                {
+                str: `提交管理部门审核`,
+                color: "#FF9652",
+                fn: async () => {
+                    this.shenhe();
+                },
+                },
+            ],
+            };
+        }else{
+            this.btnType = {
+            tip: `请确认以上信息,如实无误!`,
+            btns: [
+                {
+                str: `保存`,
+                color: '#FF9652',
+                fn: async () => {
+                    this.submit()
+                }
+                },
+                {
+                str: `查看`,
+                color: '#FF9652',
+                fn: async () => {
+                    this.seezm()
+                }
+                },
+                {
+                str: `提交`,
+                color: "#FF9652",
+                fn: async () => {
+                    this.shenhe();
+                },
+                },
+            ],
+            };
+        }
       } else if (!this.canShenhe && !this.disabled) {
         this.btnType = {
           tip: `请确认以上信息,如实无误!`,
@@ -626,6 +657,55 @@ export default {
         1
       );
       await this.$loading.hide();
+    },
+    seezm(){
+      if (!this.formValidateFn()) {
+        this.$message.warning('请完善被查询人信息!')
+        this.tab = 'tab_yd_gr_1'
+        return
+      }
+      if (!this.$refs.uploads.validate()) {
+        this.tab = 'tab_zjlb_0'
+        return
+      }
+      this.$loading.show()
+      this.$http.post('fwqsCxzm/apply', {
+        jd_gr: this.jd_gr,
+        businessinfo: {},
+        glywbh: null,
+        hd: {
+          sjly: this.versionType.indexOf('宝鸡') != -1 ? this.cxfw : this.cxyt,
+        },
+        jd_f: null,
+        jd_jbr: null,
+        jd_ql: {},
+        kdxx: [],
+        ldgh: [],
+        optUserID: null,
+        sfcjdyyw: "",
+        ssywbh: null,
+        tdcrj: [],
+        xgr: {},
+        yd_f: {},
+        yd_gr: [],
+        yd_jbr: null,
+        yd_ql: {},
+        ywbh: this.ywbh,
+        ywxh: null,
+        zjjg: {},
+        zjr: []
+      }).then(async res => {
+        	await this.$http.post("/v1/business/judgeXtfwqszmCando", {ywbh:this.ywbh},{ bitload: false }).then(async res => {
+				if(res && res.doNextOP && res.doNextOP=="YES"){
+					console.log('可提交');
+                    await this.$loading.hide();
+                    await this.printHt()
+				}
+			}).catch(async err => {
+				await this.$message.error(err);
+				await this.$loading.hide();
+			});
+      })
     },
     submit() {
       if (!this.formValidateFn()) {
