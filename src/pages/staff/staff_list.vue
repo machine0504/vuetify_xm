@@ -1150,10 +1150,8 @@ export default {
       if (this.versionType.indexOf("延安") != -1 && this.jfjfz) {
         url = "/v1/business/getJfjfzList";
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
-        url = "/businesslpb/getLpbZh1";
-      }
-			if (
+      
+      if (
 			  this.ywdy.hddy.hdczqllb == "抵押权" &&
 			  this.ywdy.hddy.llywmc.indexOf("注销") != -1
 			) {
@@ -1161,6 +1159,12 @@ export default {
 			} else {
 			  url = "/spxf/business/house/list";
 			}
+
+      if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
+        console.log('1111')
+        url = "/businesslpb/getLpbZh1";
+      }
+	
       await this.$http
         .post(
           url, {
