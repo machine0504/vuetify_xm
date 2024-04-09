@@ -659,7 +659,7 @@ export default {
       await this.$loading.hide();
     },
     seezm(){
-      if (!this.formValidateFn()) {
+      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
         this.$message.warning('请完善被查询人信息!')
         this.tab = 'tab_yd_gr_1'
         return
@@ -695,7 +695,7 @@ export default {
         zjjg: {},
         zjr: []
       }).then(async res => {
-        	await this.$http.post("/v1/business/judgeXtfwqszmCando", {ywbh:this.ywbh},{ bitload: false }).then(async res => {
+        	await this.$http.post("/v1/business/judgeXtfwqszmCando", {ywbh:this.ywbh}).then(async res => {
 				if(res && res.doNextOP && res.doNextOP=="YES"){
 					console.log('可提交');
                     await this.$loading.hide();
@@ -708,7 +708,7 @@ export default {
       })
     },
     submit() {
-      if (!this.formValidateFn()) {
+      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
         this.$message.warning('请完善被查询人信息!')
         this.tab = 'tab_yd_gr_1'
         return
@@ -841,7 +841,7 @@ export default {
         });
     },
     async shenhe() {
-      if (!this.formValidateFn()) {
+      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
         this.$message.warning("请完善被查询人信息!");
         this.tab = "tab_yd_gr_1";
         return;
@@ -994,11 +994,7 @@ export default {
                 returnValidate = false;
               }
             }
-            if (
-              this.$refs[val] &&
-              this.$refs[val][0] &&
-              this.$refs[val][0].validate
-            ) {
+            if (this.$refs[val] && this.$refs[val][0] && this.$refs[val][0].validate) {
               if (!this.$refs[val][0].validate()) {
                 falseTab = falseTab ? falseTab : val;
                 returnValidate = false;
