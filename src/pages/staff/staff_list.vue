@@ -226,6 +226,12 @@
             </template>
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
               <v-btn v-if="
+                  ywdy.hddy.sjywmc == '期房按揭注销' " 
+                  class="ml-1 l0" color="primary" @click="ydyzx(item)">
+                  申请
+                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn v-else-if="
                   ywdy.hddy.sjywmc == '期房限制备案新建' &&
                   versionType.indexOf('北海') >= 0
                 " class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
@@ -976,6 +982,18 @@ export default {
             ];
         this.showSelect = true;
       }
+      if( this.ywdy.hddy.hdczqllb == "抵押权" &&
+          this.ywdy.hddy.llywmc.indexOf("注销") != -1){
+              this.headers = [
+              {text: "权利人",align: "center",sortable: false,class: "bit-table-header",value: "grqch",},
+              {text: "坐落",align: "center",sortable: false,class: "bit-table-header",value: "zl",},
+              {text: "是否已查封",align: "center",sortable: false,class: "bit-table-header",value: "sfcf",},
+              {text: "是否已抵押",align: "center",sortable: false,class: "bit-table-header",value: "sfdy",},
+              {text: "是否已落宗",align: "center",sortable: false,class: "bit-table-header",value: "hdjdydm",},
+              {text: "规划用途",align: "center",sortable: false,class: "bit-table-header",value: "ghyt",},
+              {text: "操作",align: "center",sortable: false,class: "bit-table-header",width: "20%",value: "btns",},
+            ];
+      }
       // }
       if (
         this.ywdy.hddy.sjywmc == "期房限制备案新建" &&
@@ -1124,7 +1142,16 @@ export default {
         }
         )
         .then(async (res) => {
-          if (connect == true) {
+          if (
+            this.ywdy.hddy.hdczqllb == "抵押权" &&
+            this.ywdy.hddy.llywmc.indexOf("注销") != -1
+          ){
+            this.listData = res.filter((val) => {
+              val.uuid = this.$bit.uuid();
+              return val;
+            });
+          }
+          else if (connect == true) {
             this.listData = [
               ...this.listData,
               ...res.zh1.filter((val) => {
@@ -1476,6 +1503,9 @@ export default {
 			await this.$loading.show();
 		  await this.getListDataCLFFn(this.searchData);
 		},
+    ydyzx(item){
+     this.createDYZXYWFn(item)
+    },
     //申请业务
     async goApplyFn(item) {
       console.log(item)
@@ -1491,6 +1521,7 @@ export default {
       yzData.fwxx = [{
         ...item,
       },];
+     
       if (this.versionType.indexOf("连云港") != -1) {
         if (!item.hdjdydm || item.hdjdydm.length != 28) {
           await this.$confirm(`该房产尚未落宗,请先点击在线匹配前去落宗!`, [{
@@ -1553,6 +1584,7 @@ export default {
           },
         ])
       } else {
+        console.log('1111')
         //判断能否做业务
         if (item.infoComplete && item.infoComplete == true) {
           if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
