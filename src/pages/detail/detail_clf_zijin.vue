@@ -282,6 +282,18 @@
                     </v-tab-item>
                 </template>
 
+                <template  v-for="(ht, index) in zxmm">
+                    <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <span>{{ht.mc}}</span>
+                        <!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
+                    </v-tab>
+                    <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <template >
+                            <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                        </template>
+                    </v-tab-item>
+                </template>
+
                 <v-tab v-if="(sfdlr||!mmface||!faceStatus)&&isChongQing&&(grInfo.dwinfo.dwlb=='保证企业'||grInfo.dwinfo.dwlb=='银行')" href="#tab_fujian"  key="tab_fujian" title="附件">
                     <span>附件</span>
                 </v-tab>
@@ -535,6 +547,9 @@ export default {
 
             //查询买卖业务的贷款金额
             clfdkje:0,
+
+            //查询买卖注销的合同
+            zxmm:[],
         }
     },
     methods:{
@@ -603,6 +618,7 @@ export default {
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管注销'){
                     if(res.hd.mmzxywbh){
                         this.maimaidata = await this.$api.queryDetailData({ywbh:res.hd.mmzxywbh})
+                        this.initmmzxHT(res.hd.mmzxywbh)
                     }
                 }
                 if(this.ywdy.hddy.sjywmc=='存量房资金监管变更'){
@@ -718,6 +734,14 @@ export default {
 			    })
 			})
 			
+		},
+
+        initmmzxHT(zxmmywbh){
+			this.$loading.show()
+            this.$api.queryhtpage({ywbh:zxmmywbh}).then(res=>{
+                this.zxmm = res.htyl.filter(item=>{return item.mc == '解除买卖合同协议书'})
+                this.$loading.hide()
+            })
 		},
         //获取资金银行下拉列表
         getDwSelect(){

@@ -35,7 +35,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
                                 }
-                                else if (m.sjywmc == '存量房买卖合同注销'&&dwlb.indexOf('有房家庭')!=-1) {
+                                else if ((m.sjywmc == '存量房买卖合同注销'||m.sjywmc == '存量房买卖注销')&&dwlb.indexOf('有房家庭')!=-1) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
@@ -56,7 +56,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
 
                                     if(m.hdmc=='申请'&&m.sjywmc=='存量房买卖合同注销'){
-                                        if(window.baseConfig.versionType.indexOf('北海')>=0){
+                                        if(window.baseConfig.versionType.indexOf('北海')>=0||window.baseConfig.versionType.indexOf('邢台')>=0){
                                             m.hddyymxh = m.hddyymxh.replace('list_clf_zjwq', 'list_staff');
                                         }else{
                                             m.hddyymxh = m.hddyymxh.replace('list_zjwq', 'list_staff');

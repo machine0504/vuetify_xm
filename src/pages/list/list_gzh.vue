@@ -319,7 +319,7 @@ export default {
       let getListData = {};
       url = '/bms/search/pageQueryBaywSimple';
       getListData = { ...this.tablePageData }
-      await this.$http.post(url, { ...getListData, ...this.searchData }, { bitload: false }).then(async res => {
+      await this.$http.post(url, { ...getListData, ...this.searchData,ywxh:this.ywxh }, { bitload: false }).then(async res => {
         if (this.tablePageData.currPageNo == 1) {
           this.listData = res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val });
         } else {
