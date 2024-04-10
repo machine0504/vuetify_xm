@@ -694,7 +694,7 @@
                                             config22: item.ywbh,
                                             config3: `请买卖双方使用APP应用扫描此二维码`,
                                         }
-                                        this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&zhuxiao=zhuxiao`)
+                                        this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&zhuxiao=zhuxiao`)
                                     }},
                                 ])
                                 return false
@@ -759,6 +759,13 @@
                     data.yd_gr = data.yd_gr.filter(item=>{
                         return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
                     })
+                    if(this.versionType.indexOf('北海')>=0){
+                        maimai.zjr.forEach(item=>{
+                            if(item.zjhm ==  this.grInfo.zjhm&&this.grInfo.dwinfo.dwlb=='有房家庭'){
+                                data.zjr.push(item)
+                            }
+                        })
+                    }
                     if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                         data.zjr.push(
                             {

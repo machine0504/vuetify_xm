@@ -829,7 +829,7 @@ export default {
                     }
                   ]
                 }
-              } else if (this.confirmData.isYD == '是') {
+              } else if (this.confirmData.isYD == '是'||this.confirmData.jddlr == '是') {
                 if (this.confirmData.yd_qlrsfty == '同意') {
                   console.log('0-1-0')
                   this.btnType = {
@@ -949,7 +949,7 @@ export default {
                     }
                   }
                 }
-              } else if (this.confirmData.isJD == '是') {
+              } else if (this.confirmData.isJD == '是'||this.confirmData.yddlr == '是') {
                 if (this.confirmData.jd_qlrsfty == '同意') {
                   console.log('0-2-0')
                   this.btnType = {
