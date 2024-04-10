@@ -36,9 +36,9 @@
             disable-sort
             >
 			<!-- 业务编号跳转 -->
-			<!-- <template v-slot:item.ywbh="{ item }">
-			  <span style="cursor: pointer;color: #1976d2;" @click="goDetailFn(item)">{{item.ywbh}}</span>
-			</template> -->		
+			<template v-slot:item.jyywzmzshm="{ item }">
+			  <span style="cursor: pointer;color: #1976d2;" @click="goLdbFn(item)">{{item.jyywzmzshm}}</span>
+			</template>		
 			<!-- 操作 -->
 			<template v-slot:item.btns="{ item }">
 			  <span style="width: 0 !important;"></span>
@@ -186,6 +186,26 @@
 				this.pageFrom
                 this.searchFn()
             },
+			//楼栋表
+			async goLdbFn(item) {
+				if(item.llywmc.indexOf("存量房")!=-1){
+					this.$confirm('该【存量房】业务暂不支持查看楼盘表。', [{ text: '知道了' }])
+				}else{
+					let postPram={
+							"currPageNo": 1,
+							"pageSize": 19,
+							"pageTotal": 0,
+							"total": 0,
+							"ywxh": "18125",
+							"xmmc": item.xmmc,
+							"grqch": item.kfdwmc,
+							"cxsj": "spfhtcx",
+							"lh":item.lh,
+							"dqdwlb": "住建/房管"
+						}
+					this.$bit.router.push('view_lpb', postPram, true)	
+				}
+			},
 	
             //搜索时点击的方法
             searchDataFn(){

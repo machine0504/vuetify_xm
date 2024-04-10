@@ -790,6 +790,13 @@ export default {
         } else {
           this.listData = [...this.listData, ...res.zh1.filter(val => { val.uuid = this.$bit.uuid(); return val })];
         }
+		//商品房合同管理查询需要匹配幢，显示对应幢
+		if (this.urlObj && this.urlObj.cxsj == 'spfhtcx') {  
+		  const foundItem = this.listData.find(item => item.lh == this.urlObj.lh);  
+		  if (foundItem) {  
+			 this.listData = [foundItem]; 
+		  }  
+		}
         this.listLoad = false;
         this.isLoad = false;
         console.log(51, this.listData)
