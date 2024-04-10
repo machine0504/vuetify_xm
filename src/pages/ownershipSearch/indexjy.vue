@@ -143,13 +143,26 @@
                     </template>
                   </bit-title>
                   <v-row class="pa-0 ma-0 mb-2">
+                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select
+                        required
+                        auto-grow
+                        label="查询类型"
+                        v-model="cxtype"
+                        :items="typeArr"
+                        :disabled="disabled || gr.zjhm == grInfo.zjhm"
+                        itemValue="dickey"
+                        itemText="dicvalue"
+                        :rules="formRules.NOEmpty"
+                      ></bit-select>
+                    </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
                         required
                         auto-grow
-                        label="姓名"
+                        label="名称"
                         v-model="gr.grqch"
-                        :rules="formRules.NOEmpty"
+                        :rules="cxtype=='单位'?formRules.NOEmpty:[]"
                         :disabled="disabled || gr.zjhm == grInfo.zjhm"
                       ></bit-input>
                     </v-col>
@@ -174,7 +187,7 @@
                             label="证件号码"
                             v-model="gr.zjhm"
                             :disabled="disabled || gr.zjhm == grInfo.zjhm"
-                            :rules="zjhmRules"
+                            :rules="cxtype=='个人'?zjhmRules:[]"
                         ></bit-input>
                         </v-col>
                     </template>
@@ -186,7 +199,7 @@
                             label="证件号码"
                             v-model="gr.zjhm"
                             :disabled="disabled || gr.zjhm == grInfo.zjhm"
-                            :rules="formRules.NOEmpty"
+                            :rules="cxtype=='个人'?formRules.NOEmpty:[]"
                         ></bit-input>
                         </v-col>
                     </template>
@@ -387,6 +400,8 @@ export default {
 "子女",
 "本人"
 ],
+cxtype:'',
+typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}],
       zjlbData: [],
       rangeArr: [],
       cxfw: "宝鸡市",
