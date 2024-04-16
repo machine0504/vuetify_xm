@@ -198,22 +198,22 @@
                                 label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+                              <bit-input disabled auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="小区院号" v-model="ywData.zh.xzh.xqyh"></bit-input>
+                              <bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.xzh.xqyh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="总层数" v-model="ywData.zh.xzh.zcs"></bit-input>
+                              <bit-input disabled auto-grow label="总层数" v-model="ywData.zh.xzh.zcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="建筑面积" v-model="ywData.zh.xzh.jzmj"></bit-input>
+                              <bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.xzh.jzmj"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="地上层数" v-model="ywData.zh.xzh.dscs"></bit-input>
+                              <bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.xzh.dscs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="地下层数" v-model="ywData.zh.xzh.dxcs"></bit-input>
+                              <bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.xzh.dxcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input :disabled="!canEditFn()" auto-grow label="地上面积" v-model="ywData.zh.xzh.dsmj"></bit-input>
