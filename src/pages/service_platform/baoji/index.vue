@@ -50,7 +50,7 @@
   </v-container>
 </template>
 <script>
-import { BaoJi, Currency, Beihai, Yanan, YanCheng, TongLing, JiYuan } from '../common.js'
+import { BaoJi, Currency, Beihai, Yanan, YanCheng, TongLing, JiYuan,HePu } from '../common.js'
 export default {
   data() {
     return {
@@ -62,6 +62,8 @@ export default {
   created() {
     if (this.city.indexOf('宝鸡') != -1) {
       this.data = BaoJi
+    } else if (this.city.indexOf('合浦') != -1) {
+      this.data = HePu
     } else if (this.city.indexOf('北海') != -1) {
       this.data = Beihai
     } else if (this.city.indexOf('延安') != -1) {
