@@ -226,7 +226,7 @@
             </template>
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
               <v-btn v-if="
-                  ywdy.hddy.sjywmc == '期房按揭注销' " 
+                  ywdy.hddy.sjywmc == '期房预抵押注销' " 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
