@@ -69,7 +69,13 @@
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">
             <!-- 注销业务 房 -->
-            <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1||grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1">
+            <v-btn v-if="
+                  ywdy.hddy.sjywmc == '期房预抵押注销' " 
+                  class="ml-1 l0" color="primary" @click="createDYZXYWFn(item)">
+                  申请
+                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+            </v-btn>
+            <template v-else-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1||grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1">
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
                 申请
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
@@ -480,7 +486,98 @@ export default {
           callback();
         }
       }
-    }
+    },
+    async createDYZXYWFn(item) {
+      await this.$loading.show();
+      let houseArr = [item];
+      for (var index = 0; index < houseArr.length; index++) {
+        let url = "/zxyw/business/dyzx/info"
+        let val = houseArr[index]
+        let data = {
+          ...this.paramData,
+          ywxh: this.ywxh,
+          ...val,
+          ...{
+            dqdwlb: this.grInfo.dqdwlb,
+            llywmc: this.ywdy.hddy.llywmc
+          },
+        }
+        await this.$http
+          .post(url, data, {
+            bitload: false
+          })
+          .then(async (res) => {
+            let indexModulesData = await this.$bit.modulesDataFn(res);
+            //注销
+            if (this.ywdy.hddy.sjywmc.indexOf("注销") != -1) {
+              if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == "是") {
+                indexModulesData = await this.$bit.addDLRFn(
+                  indexModulesData,
+                  this.ywdy.hddy,
+                  "jd"
+                );
+              }
+              if (this.$bit.isYDFn(indexModulesData, this.ywdy.hddy) == "是") {
+                indexModulesData = await this.$bit.addDLRFn(
+                  indexModulesData,
+                  this.ywdy.hddy,
+                  "yd"
+                );
+              }
+              if (
+                indexModulesData.jd_ql &&
+                indexModulesData.jd_ql.dyq &&
+                indexModulesData.jd_ql.dyq.length > 0
+              ) { }
+            }
+            indexModulesData.ywxh = this.ywxh;
+            if (this.sjly) {
+              indexModulesData.hd.sjly = this.sjly;
+            }
+            if (this.$route.query.ywxlxh) {
+              indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+              indexModulesData.hd.ywxlxhAbled = false;
+            } else {
+              indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            }
+            indexModulesData.sfcjdyyw = val.sfcjdyyw;
+            //获取联系信息
+            console.log(111231323, indexModulesData);
+            await this.$bit
+              .getLxxxFn(indexModulesData, this.ywdy.hddy)
+              .then(async (resModulesData) => {
+                indexModulesData = resModulesData;
+                //初始化快递信息
+                indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+                //获取房屋信息之后先保存一次,即先生成业务编号
+                if (index == 0) {
+                  this.modulesData = indexModulesData;
+                } else {
+                  indexModulesData.glywbh = this.ywbh;
+                }
+                console.log("初次保存的数据:", indexModulesData);
+                await this.$bit
+                  .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
+                  .then(async (res1) => {
+                    if (index == 0) {
+                      this.ywbh = res1;
+                    }
+                    if (index == houseArr.length - 1) {
+                      await this.$loading.hide();
+                      await this.$message.success("业务生成成功!");
+                      await this.$bit.router.push("/detail_qf", {
+                        ywbh: this.ywbh,
+                        ywxh: this.ywxh,
+                      });
+                    }
+                  });
+              });
+          })
+          .catch(async (err) => {
+            await this.$loading.hide();
+          });
+      }
+    },
 
   }
 };

@@ -1504,6 +1504,7 @@ export default {
 		  await this.getListDataCLFFn(this.searchData);
 		},
     ydyzx(item){
+      console.log('1111')
      this.createDYZXYWFn(item)
     },
     //申请业务

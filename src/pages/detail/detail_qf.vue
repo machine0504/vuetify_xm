@@ -2238,6 +2238,31 @@ export default {
 					}
 				}
 			}
+
+			
+			if(this.confirmData.isFQR=='是'&&this.ywdy.hddy.sjywmc == '期房预抵押注销'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动' ){
+				this.btnType = {
+					tip: `请确认以上信息,如实无误!`,
+					btns:[
+						{
+							str: `提交管理部门审核`,
+							color: '#FF9652',
+							fn: async () => {
+								await this.$loading.show();
+								if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
+									await updateWdTb(this.ywbh); //更新輸出
+								}
+								await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+									await this.$loading.hide();
+									await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+										await this.$bit.router.replace('/list_history');
+									}}])
+								})
+							}
+						}
+					]
+				}
+			}
 			
 			
 			//20221014 抵押直连
