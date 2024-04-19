@@ -335,6 +335,13 @@ export default {
           return false
         }
       }
+      if(item.sjywmc=='存量房买卖合同注销'&& this.versionType.indexOf('北海') >= 0){
+        let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
+        if (sfty && !sfty.isPass) {
+          this.cancelYwFn(item)
+          return false
+        }
+      }
       if((item.sjywmc == '期房买卖' ) && this.versionType.indexOf('北海') >= 0){
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
         if (sfty && !sfty.isPass) {

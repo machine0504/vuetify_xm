@@ -187,6 +187,16 @@ export default {
     if (this.versionType.indexOf('宝鸡') != -1) {
       this.xzqhdmArr = this.$bit.returnQXArrFn('610300');
     }
+    if(this.versionType.indexOf('盐城')!=-1){
+      this.xzqhdmArr = this.$bit.returnQXArrFn('320900');
+      this.xzqhdmArr = this.xzqhdmArr.filter(item=>{
+        return item.dickey.indexOf('大丰')>=0||item.dickey.indexOf('响水')>=0||item.dickey.indexOf('滨海')>=0||item.dickey.indexOf('阜宁')>=0||item.dickey.indexOf('射阳')>=0||item.dickey.indexOf('建湖')>=0||item.dickey.indexOf('东台')>=0
+      })
+      this.xzqhdmArr.unshift({
+        dickey:'市本级',
+        dicvalue:320900
+      })
+    }
     console.log(this.isMiddleman)
     await this.init();
 
@@ -247,7 +257,7 @@ export default {
     },
     //初始化
     async init() {
-      if (this.versionType.indexOf('宝鸡') != -1) {
+      if (this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('盐城') != -1) {
         await this.inputDataPopFn(async inputRes => {
 					console.log(inputRes)
           await this.$loading.show();
@@ -294,7 +304,7 @@ export default {
     },
     //inputDataPopFn
     async inputDataPopFn(callback) {
-      if (this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('宝鸡') != -1) {
+      if (this.versionType.indexOf('延安') != -1 || this.versionType.indexOf('宝鸡') != -1|| this.versionType.indexOf('盐城') != -1) {
         if (this.searchData.xzqhdm) {
           if (callback) { callback() }
         } else {
