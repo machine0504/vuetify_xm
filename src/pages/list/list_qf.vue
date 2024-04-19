@@ -565,7 +565,7 @@ export default {
                     if (index == houseArr.length - 1) {
                       await this.$loading.hide();
                       await this.$message.success("业务生成成功!");
-                      await this.$bit.router.push("/detail_qf", {
+                      await this.$bit.router.push("/detail_staff", {
                         ywbh: this.ywbh,
                         ywxh: this.ywxh,
                       });
