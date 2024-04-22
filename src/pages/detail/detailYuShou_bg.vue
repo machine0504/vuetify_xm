@@ -1159,7 +1159,7 @@ import scanSubmit from '../qzsign/scanSubmit'
 // import ysjn from '@/components/yushou/ysjn.vue';
 // import yszldb from '@/components/yushou/yszldb.vue';
 import upLoad from '@/components/uploads/zjdata';
-import axios from 'axios';
+
 export default {
   watch:{
     Step:function(){

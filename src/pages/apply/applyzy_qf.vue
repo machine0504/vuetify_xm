@@ -254,7 +254,6 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
-import axios from 'axios';
 import scan from '@/components/modules/scan.vue';
 
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';

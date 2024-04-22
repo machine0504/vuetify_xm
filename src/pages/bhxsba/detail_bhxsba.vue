@@ -44,64 +44,52 @@
                       <v-card-text class="pa-1 pb-3 pt-1">
                         <v-row class="pa-0 ma-0">
                           <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
-                              label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="楼号" v-model="ywData.zh.qzh.lh"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.qzh.xqyh"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="总层数" v-model="ywData.zh.qzh.zcs"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.qzh.jzmj"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.qzh.dscs"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.qzh.dxcs"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.qzh.dsmj"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.qzh.dxmj"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="路街巷" v-model="ywData.zh.qzh.ljx"></bit-input>
-                          </v-col>
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="坐落" v-model="ywData.zh.qzh.zl"></bit-input>
-                          </v-col>
-  
-                          <!-- 北海添加字段 -->
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.qzh.jzwjbyt"></bit-input>
-                          </v-col>
-                          <v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input label="总套数" v-model='ywData.zh.qzh.zts' auto-grow disabled></bit-input>
-                          </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="建筑结构" v-model="ywData.zh.qzh.jzjg1"></bit-input>
-                          </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-select label="建筑物状态" v-model="ywData.zh.qzh.jzhwzht" :items="$selectList.jzwzt" item-text="dickey"
-                              item-value="dicvalue" disabled></bit-select>
-                          </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-select label="是否有电梯" v-model="ywData.zh.qzh.sfydt" :items="$selectList.boolean" item-text="dickey"
-                              item-value="dicvalue" disabled></bit-select>
-                          </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-input disabled auto-grow label="测绘单位全称" v-model="ywData.zh.qzh.chdwmc"></bit-input>
-                          </v-col>
-                          <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                            <bit-date label="竣工日期" disabled v-model='ywData.zh.qzh.jgrq' :today="false"></bit-date>
-                          </v-col>
+                              <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
+                                label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="路/街/巷" v-model="ywData.zh.qzh.ljx"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.qzh.xqyh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="幢号" v-model="ywData.zh.qzh.lh"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.qzh.jzwjbyt"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="总层数" v-model="ywData.zh.qzh.zcs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.qzh.dscs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.qzh.dxcs"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.qzh.jzmj"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.qzh.dsmj"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.qzh.dxmj"></bit-input>
+                            </v-col>
+                            <v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input label="总套数" v-model='ywData.zh.qzh.zts' auto-grow disabled></bit-input>
+                            </v-col>
+                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-select label="是否有电梯" v-model="ywData.zh.qzh.sfydt" :items="$selectList.boolean" item-text="dickey"
+                                item-value="dicvalue" disabled></bit-select>
+                            </v-col>
+                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="测绘单位全称" v-model="ywData.zh.qzh.chdwmc"></bit-input>
+                            </v-col>
+                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-date label="竣工日期" disabled v-model='ywData.zh.qzh.jgrq' :today="false"></bit-date>
+                            </v-col>
                          
                         </v-row>
                         <div class="bit-title">
@@ -195,19 +183,22 @@
                           <v-row class="pa-0 ma-0">
                             <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
-                                label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
+                                label="区县" v-model="ywData.zh.xzh.qhxh"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="楼号" v-model="ywData.zh.xzh.lh"></bit-input>
+                              <bit-input disabled auto-grow label="路/街/巷" v-model="ywData.zh.xzh.ljx"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="小区院号" v-model="ywData.zh.xzh.xqyh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="总层数" v-model="ywData.zh.xzh.zcs"></bit-input>
+                              <bit-input disabled auto-grow label="幢号" v-model="ywData.zh.xzh.lh"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.xzh.jzmj"></bit-input>
+                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.xzh.jzwjbyt"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                              <bit-input disabled auto-grow label="总层数" v-model="ywData.zh.xzh.zcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="地上层数" v-model="ywData.zh.xzh.dscs"></bit-input>
@@ -216,30 +207,16 @@
                               <bit-input disabled auto-grow label="地下层数" v-model="ywData.zh.xzh.dxcs"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="地上面积" v-model="ywData.zh.xzh.dsmj"></bit-input>
+                              <bit-input disabled auto-grow label="建筑面积" v-model="ywData.zh.xzh.jzmj"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="地下面积" v-model="ywData.zh.xzh.dxmj"></bit-input>
+                              <bit-input disabled auto-grow label="地上面积" v-model="ywData.zh.xzh.dsmj"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="路街巷" v-model="ywData.zh.xzh.ljx"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="ywData.zh.xzh.zl"></bit-input>
-                            </v-col>
-  
-                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑物基本用途" v-model="ywData.zh.xzh.jzwjbyt"></bit-input>
+                              <bit-input disabled auto-grow label="地下面积" v-model="ywData.zh.xzh.dxmj"></bit-input>
                             </v-col>
                             <v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input label="总套数" v-model='ywData.zh.xzh.zts' auto-grow disabled></bit-input>
-                            </v-col>
-                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-input disabled auto-grow label="建筑结构" v-model="ywData.zh.xzh.jzjg1"></bit-input>
-                            </v-col>
-                            <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                              <bit-select label="建筑物状态" v-model="ywData.zh.xzh.jzhwzht" :items="$selectList.jzwzt" item-text="dickey"
-                                item-value="dicvalue" disabled></bit-select>
                             </v-col>
                             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-select label="是否有电梯" v-model="ywData.zh.xzh.sfydt" :items="$selectList.boolean" item-text="dickey"
@@ -251,7 +228,6 @@
                             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-date label="竣工日期" disabled v-model='ywData.zh.xzh.jgrq' :today="false"></bit-date>
                             </v-col>
-                        
                           </v-row>
                           <div class="bit-title">
                           <bit-title title="国有土地使用权证"></bit-title>

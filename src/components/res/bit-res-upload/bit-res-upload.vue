@@ -58,7 +58,6 @@
 </template>
 <script>
 /*eslint-disable*/
-// import axios from "axios";
 	import { zy_save_photo,zy_del_photo,zy_get_photo } from '@/apis/ctt-yw/zy.js'
 	export default {
 		data() {

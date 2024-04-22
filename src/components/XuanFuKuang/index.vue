@@ -109,7 +109,7 @@
 
 
 <script>
-import axios from 'axios';
+
 //import pdf from 'vue-pdf'
 import left from '../../assets/leftdown.png'
 import right from '../../assets/rightdown.png'
