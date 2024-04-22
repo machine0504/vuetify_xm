@@ -203,7 +203,7 @@
                         ></bit-input>
                         </v-col>
                     </template>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select
                         required
                         auto-grow
@@ -215,7 +215,7 @@
                         itemText="dicvalue"
                         :rules="formRules.NOEmpty"
                       ></bit-select>
-                    </v-col>
+                    </v-col> -->
                   </v-row>
                 </v-col>
               </template>
@@ -396,10 +396,10 @@ export default {
         { text: "其他", value: "其他" },
       ],
        relationshipArr: [
-"配偶",
-"子女",
-"本人"
-],
+          "配偶",
+          "子女",
+          "本人"
+        ],
 cxtype:'',
 typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}],
       zjlbData: [],
@@ -674,10 +674,20 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       await this.$loading.hide();
     },
     seezm(){
-      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
-        this.$message.warning('请完善被查询人信息!')
-        this.tab = 'tab_yd_gr_1'
-        return
+      if (!this.formValidateFn()) {
+        if(this.cxtype=='个人'){
+          if(!this.jd_gr[0].zjhm){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }else{
+          if(!this.jd_gr[0].grqch){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }
       }
       if (!this.$refs.uploads.validate()) {
         this.tab = 'tab_zjlb_0'
@@ -723,10 +733,20 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       })
     },
     submit() {
-      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
-        this.$message.warning('请完善被查询人信息!')
-        this.tab = 'tab_yd_gr_1'
-        return
+      if (!this.formValidateFn()) {
+        if(this.cxtype=='个人'){
+          if(!this.jd_gr[0].zjhm){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }else{
+          if(!this.jd_gr[0].grqch){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }
       }
       if (!this.$refs.uploads.validate()) {
         this.tab = 'tab_zjlb_0'
@@ -856,10 +876,20 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
         });
     },
     async shenhe() {
-      if (!this.formValidateFn()||!this.jd_gr[0].grqch||!this.jd_gr[0].zjhm) {
-        this.$message.warning("请完善被查询人信息!");
-        this.tab = "tab_yd_gr_1";
-        return;
+      if (!this.formValidateFn()) {
+        if(this.cxtype=='个人'){
+          if(!this.jd_gr[0].zjhm){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }else{
+          if(!this.jd_gr[0].grqch){
+            this.$message.warning('请完善被查询人信息!')
+            this.tab = 'tab_yd_gr_1'
+            return
+          }
+        }
       }
       if (!this.$refs.uploads.validate()) {
         this.tab = "tab_zjlb_0";
