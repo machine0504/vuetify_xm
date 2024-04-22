@@ -544,7 +544,7 @@ import Vue from 'vue'
 import { formRules,NOEmpty,mjRulesCanNull } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
 import upLoad from '@/components/uploads/zjdata';
-import axios from 'axios';
+
 export default {
 	components: { upLoad },
 	data() {

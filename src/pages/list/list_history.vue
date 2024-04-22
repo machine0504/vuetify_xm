@@ -177,7 +177,7 @@
               <span>{{item.zzl}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
             </template>
-            <template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1">
+            <template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1||item.sjywmc.indexOf('商品房资金监管子账户冲正')!=-1">
               <span>{{item.zl}}</span>
             </template>
 

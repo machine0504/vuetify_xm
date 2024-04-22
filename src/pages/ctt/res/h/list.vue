@@ -145,7 +145,7 @@ import {
   zy_querybycjrdwmc_all,
   zyChange
 } from '@/apis/ctt-yw/zy.js'
-import axios from 'axios'
+
 
 export default {
   data: () => ({

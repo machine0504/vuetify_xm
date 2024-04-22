@@ -424,7 +424,7 @@ import zjjg from '@/components/yushou/zjjg.vue';
 import ysxklpb from '@/components/yushou/ysxklpb.vue'
 import scanSubmit from '../qzsign/scanSubmit'
 import upLoad from '@/components/uploads/zjdata';
-import axios from 'axios';
+
 export default {
   watch: {
     Step: function () {
