@@ -497,6 +497,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
               }
             }
           }
+          console.log(551122,res.jd_gr)
           res.jd_gr.forEach((item) => {
             this.jd_gr.push({
               grqch: item.grqch,
@@ -525,6 +526,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
           this.getZjlbFn();
           this.btnTypeFn();
         });
+        console.log(89555,this.jd_gr)
       } else {
         if (!this.ywbh) {
           await this.getYwbh();
@@ -674,21 +676,17 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       await this.$loading.hide();
     },
     seezm(){
-      if (!this.formValidateFn()) {
-        if(this.cxtype=='个人'){
-          if(!this.jd_gr[0].zjhm){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
-          }
+        if (!this.formValidateFn()) {
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
         }else{
-          if(!this.jd_gr[0].grqch){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
+          if(!this.cxtype){
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
           }
         }
-      }
       if (!this.$refs.uploads.validate()) {
         this.tab = 'tab_zjlb_0'
         return
@@ -733,21 +731,30 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       })
     },
     submit() {
-      if (!this.formValidateFn()) {
-        if(this.cxtype=='个人'){
-          if(!this.jd_gr[0].zjhm){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
-          }
+        if (!this.formValidateFn()) {
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
         }else{
-          if(!this.jd_gr[0].grqch){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
+          if(!this.cxtype){
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
           }
         }
-      }
+        // if(this.cxtype=='个人'){
+        //   if(!this.jd_gr[0].zjhm){
+        //       this.$message.warning('请完善被查询人信息!')
+        //       this.tab = 'tab_yd_gr_1'
+        //       return
+        //   }
+        // }else{
+        //   if(!this.jd_gr[0].grqch){
+        //       this.$message.warning('请完善被查询人信息!')
+        //       this.tab = 'tab_yd_gr_1'
+        //       return
+        //   }
+        // }
       if (!this.$refs.uploads.validate()) {
         this.tab = 'tab_zjlb_0'
         return
@@ -781,7 +788,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       }).then(async res => {
 		  this.$loading.hide()
 		  this.$message.success('保存成功')
-		  await this.$router.push('/list_history')
+		  // await this.$router.push('/list_history')
 
         // if (this.versionType.indexOf('铜陵') != -1) {
         //   await this.isSpouse()
@@ -876,21 +883,17 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
         });
     },
     async shenhe() {
-      if (!this.formValidateFn()) {
-        if(this.cxtype=='个人'){
-          if(!this.jd_gr[0].zjhm){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
-          }
+        if (!this.formValidateFn()) {
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
         }else{
-          if(!this.jd_gr[0].grqch){
-            this.$message.warning('请完善被查询人信息!')
-            this.tab = 'tab_yd_gr_1'
-            return
+          if(!this.cxtype){
+              this.$message.warning('请完善被查询人信息!')
+              this.tab = 'tab_yd_gr_1'
+              return
           }
         }
-      }
       if (!this.$refs.uploads.validate()) {
         this.tab = "tab_zjlb_0";
         return;
