@@ -282,7 +282,6 @@ export default {
           { text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
           { text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
           { text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-          { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' },
           { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
           { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
           { text: '操作', align: 'center', sortable: false, class: 'bit-table-header', width: '10%', value: 'btns' }
