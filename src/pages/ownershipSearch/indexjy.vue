@@ -158,7 +158,7 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        required
+                        :required="cxtype=='单位'?true:false"
                         auto-grow
                         label="名称"
                         v-model="gr.grqch"
@@ -182,7 +182,7 @@
                     <template v-if="gr.zjlb=='居民身份证'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
-                            required
+                            :required="cxtype=='个人'?true:false"
                             auto-grow
                             label="证件号码"
                             v-model="gr.zjhm"
@@ -194,7 +194,7 @@
                     <template v-else>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
-                            required
+                            :required="cxtype=='个人'?true:false"
                             auto-grow
                             label="证件号码"
                             v-model="gr.zjhm"
