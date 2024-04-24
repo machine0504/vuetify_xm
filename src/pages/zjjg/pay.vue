@@ -453,13 +453,13 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.bz" label="备注"   :disabled="!canEditFn()" ></bit-input></v-col>
 											</v-row>
-											<div v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="select-title">
+											<div v-if="zh.zjlb=='重点'" class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
 													付款节点信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 ma-0">
+											<v-row v-if="zh.zjlb=='重点'" class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
 													<bit-select
 													    :disabled="!canEditFn()"
