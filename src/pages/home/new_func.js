@@ -411,7 +411,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'拆迁安置房办证',
         sjywmc:'拆迁安置房办证',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/list_xf?ywxh=15951&ywxlxh=18297');
+            Vue.prototype.$bit.router.push('/list_cqaz?ywxh=15951&ywxlxh=18297');
         },
         hdtb:'通用.png',
         xtmc:'一体化',

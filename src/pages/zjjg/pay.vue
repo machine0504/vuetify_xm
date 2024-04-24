@@ -155,6 +155,9 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="项目名称" disabled v-model="ywData.yd_f.xmmc"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="项目坐落" disabled v-model="ywData.yd_f.xmzl"></bit-input></v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-input auto-grow label="幢坐落" v-model="ywData.yd_f.zzl" disabled></bit-input>
+											</v-col>
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管协议编号" v-model="ywData.yd_f.jgxybh" disabled></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -437,7 +440,7 @@
                                                     <bit-select :disabled="!canEditFn()" label="资金类别" required :items="zjlbARR" itemText="dickey" itemValue="id" @change='selectchange($event,indext)' returnItem noDefault :rules="formRules.NOEmpty" v-model='zh.zjlb'></bit-select>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input v-if="zh.zjlb.indexOf('调账')>=0" :disabled="!canEditFn()" label="付款用途" :rules="formRules.NOEmpty" auto-grow v-model='zh.fkyt'></bit-input>
+													<bit-input v-if="zh.zjlb.indexOf('调款')>=0" :disabled="!canEditFn()" label="付款用途" :rules="formRules.NOEmpty" auto-grow v-model='zh.fkyt'></bit-input>
                                                     <bit-select
 													    v-else 
                                                         :disabled="!canEditFn()"
@@ -507,9 +510,9 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input   uppercase auto-grow label="监管资金余额-非重点" v-model="zh.fzdyszjye" disabled suffix="万元"></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ythYbahtTkzje"  suffix="元" label="退款总金额"  disabled :rules="formRules.NOEmpty"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lxtYbahtTkzje" @input='watchAllMoney(index)' required  suffix="元" label="退款金额(老系统)"  :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ybahtTkzje"  suffix="元" label="退款金额(一体化)"  disabled ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ythYbahtTkzje"  suffix="万元" label="退款总金额"  disabled :rules="formRules.NOEmpty"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lxtYbahtTkzje" @input='watchAllMoney(index)' required  suffix="万元" label="退款金额(老系统)"  :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ybahtTkzje"  suffix="万元" label="退款金额(一体化)"  disabled ></bit-input></v-col>
 											</v-row>
 											<div class="select-title">
 												<div class="select-icon"></div>
