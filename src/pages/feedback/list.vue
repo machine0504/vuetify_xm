@@ -97,7 +97,7 @@ export default {
       showCode: true,
       codeShow: false,
       timer: null,
-      // codeUrl: window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent('微信群')}`,
+
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       headers: [],
