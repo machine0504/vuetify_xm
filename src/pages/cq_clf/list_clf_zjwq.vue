@@ -765,6 +765,15 @@
                                 data.zjr.push(item)
                             }
                         })
+                        if(this.grInfo.dwinfo.dwlb=='经纪企业'){
+                            data.jd_gr = data.jd_gr.filter(item=>{
+                                return item.grlb.indexOf('代理')<0
+                            })
+                            data.yd_gr = data.yd_gr.filter(item=>{
+                                return item.grlb.indexOf('代理')<0
+                            })
+                        }
+                       
                     }
                     if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                         data.zjr.push(
@@ -779,7 +788,7 @@
                                 grxh:this.grInfo.grxh,
                                 js:'代理人',
                                 zjrlb:'经纪企业',
-                                sfyd:'将登',
+                                sfyd:'',
                                 dwxx:{
                                     dwqch: this.grInfo.dwinfo.dwqch,
                                     zjlb:this.grInfo.dwinfo.zjlb,
