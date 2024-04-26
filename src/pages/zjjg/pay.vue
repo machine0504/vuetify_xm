@@ -182,7 +182,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-if="versionType.indexOf('济源')<0||hjlb.indexOf('测试')>=0">
+							<template v-if="versionType.indexOf('济源')<0||hjlb.indexOf('测试')<0">
 							<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -417,7 +417,7 @@
 								</div>
 							</template>
 						    </template>
-							<template v-if="versionType.indexOf('济源')>=0&&hjlb.indexOf('测试')<0">
+							<template v-if="versionType.indexOf('济源')>=0&&hjlb.indexOf('测试')>=0">
 								<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
