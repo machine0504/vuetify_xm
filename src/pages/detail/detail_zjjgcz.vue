@@ -259,6 +259,7 @@ export default {
                         str: `提交冲正`,
                         color: '#FF9652',
                         fn: async () => {
+                          await this.fileCheck()
                           await this.$loading.show();
                           this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async res4 => {
                             await this.$loading.hide();
@@ -276,6 +277,27 @@ export default {
            
             this.ifShow = false
             this.$loading.hide()
+        },
+        fileCheck(){
+            return new Promise(res=>{
+                let fileCheck = {
+                    isPass:true,
+                    fileName:[]
+                }
+                this.zjlbData.total.forEach(item=>{
+                    if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
+                        fileCheck.isPass = false
+                        fileCheck.fileName.push(item.wjmc)
+                    }
+                })
+                if(fileCheck.isPass){
+                    res()
+                }else{
+                    this.$confirm( `附件未上传完成，请先上传${fileCheck.fileName.toString()}`, [ {
+                        text: '知道了'
+                    } ] );
+                }
+            })
         },
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{

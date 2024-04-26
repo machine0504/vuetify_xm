@@ -759,6 +759,7 @@
                     data.yd_gr = data.yd_gr.filter(item=>{
                         return item.js.indexOf('代理')<0&&item.grlb.indexOf('代理')<0
                     })
+                    
                     if(this.versionType.indexOf('北海')>=0){
                         maimai.zjr.forEach(item=>{
                             if(item.zjhm ==  this.grInfo.zjhm&&this.grInfo.dwinfo.dwlb=='有房家庭'){
@@ -774,6 +775,45 @@
                             })
                         }
                        
+                    }
+                    if(this.versionType.indexOf('北海')>=0&&this.grInfo.dwinfo.dwlb=='有房单位'){
+                        data.jd_gr = data.jd_gr.filter(item=>{
+                            return item.grlb.indexOf('代理')<0
+                        })
+                        data.yd_gr = data.yd_gr.filter(item=>{
+                            return item.grlb.indexOf('代理')<0
+                        })
+                        let isType = ''
+                        data.jd_gr.forEach(jd=>{
+                            if(jd.zjhm == this.grInfo.dwinfo.zjhm){
+                                isType = 'jd'
+                            }
+                        })
+                        data.yd_gr.forEach(yd=>{
+                            if(yd.zjhm == this.grInfo.dwinfo.zjhm){
+                                isType = 'yd'
+                            }
+                        })
+                        let dlr = {
+                            grlb:'',
+                            grqch: this.grInfo.grqch,
+                            zjhm: this.grInfo.zjhm,
+                            js:'',
+                            zjlb:this.grInfo.zjlb,
+                            lxdh:this.grInfo.lxdh
+
+                        }
+                        if(isType == 'jd'){
+                            dlr.js = '受让方受托代理'
+                            dlr.grlb = '受让方受托代理'
+                            data.jd_gr.push(dlr)
+                            
+                        }
+                        if(isType == 'yd'){
+                            dlr.js = '出让方受托代理'
+                            dlr.grlb = '出让方受托代理'
+                            data.yd_gr.push(dlr)
+                        }
                     }
                     if(this.grInfo.dwinfo.dwlb=='经纪企业'){
                         data.zjr.push(
