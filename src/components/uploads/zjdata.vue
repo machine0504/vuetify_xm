@@ -752,6 +752,7 @@ export default {
       }
       this.TLDzzzListData = this.zjlistData.filter(item => this.zjSet(item.wjmc))
       this.TLDzzzListData.forEach(item => {
+        console.log(item)
         if (item.wjmc == '不动产权证') {
           this.TLDzzzListData.push({
             ...item,
