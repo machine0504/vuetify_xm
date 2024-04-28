@@ -284,7 +284,7 @@ export default {
                     isPass:true,
                     fileName:[]
                 }
-                this.zjlbData.total.forEach(item=>{
+                this.zjlbData.forEach(item=>{
                     if(item.sfbc&&item.sfbc==1&&item.uploadList.length<=0){
                         fileCheck.isPass = false
                         fileCheck.fileName.push(item.wjmc)
