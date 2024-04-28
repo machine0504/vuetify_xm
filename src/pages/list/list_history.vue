@@ -369,9 +369,13 @@ export default {
       ]);
     },
     cancelYwFn(item) {
+      let config2 = '买卖业务申请删除'
+      if(item.sjywmc=='存量房买卖合同注销'){
+        config2 = '合同注销申请删除'
+      }
       let shareConfig1 = {
         config1: '业务类型:',
-        config2: '买卖业务申请删除',
+        config2: config2,
         config11: '业务编号:',
         config22: item.ywbh,
         config3: `请买卖双方使用APP应用扫描此二维码`,

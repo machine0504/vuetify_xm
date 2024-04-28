@@ -338,7 +338,14 @@ export default [
 		meta: {
 			auth: true
 		}
-	}, {
+	},  {
+		path: '/list_cqaz',
+		name: 'list_xf',
+		component: () => import('@/pages/list/list_xf'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/list_xf_lpb',
 		name: 'list_xf_lpb',
 		component: () => import('@/pages/list/list_xf_lpb'),

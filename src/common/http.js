@@ -100,23 +100,27 @@ service.interceptors.request.use(async config => {
 	if (config['bitload']) {
 		Vue.prototype.$loading.show();
 	}
-	if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
-		if(config.method&&config.method==='post'){
-			//请求加密
-			if(config.url&&config.data){
-				config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
-			}
-		}else if(config.method&&config.method==='get'){
-			//请求加密
-			let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
-			let paramsObj = {...(config.params?config.params:{}),...urlObj};
-			config.url = config.url.split( '?' )[ 0 ];
-			config.params = {};
-			let urlParamsStr = Vue.prototype.$bit.transformObjToUrl(paramsObj);
-			if(urlParamsStr.indexOf('?')!=-1){
-				config.url += '?encrypt='+Vue.prototype.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+	try {
+		if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+			if(config.method&&config.method==='post'){
+				//请求加密
+				if(config.url&&config.data){
+					config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
+				}
+			}else if(config.method&&config.method==='get'){
+				//请求加密
+				let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
+				let paramsObj = {...(config.params?config.params:{}),...urlObj};
+				config.url = config.url.split( '?' )[ 0 ];
+				config.params = {};
+				let urlParamsStr = Vue.prototype.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					config.url += '?encrypt='+Vue.prototype.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+				}
 			}
 		}
+	} catch (error) {
+		
 	}
 	
 	
@@ -288,24 +292,29 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...config.headers,
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
-	if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
-		if(config.method&&config.method==='post'){
-			//请求加密
-			if(config.url&&config.data){
-				config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
-			}
-		}else if(config.method&&config.method==='get'){
-			//请求加密
-			let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
-			let paramsObj = {...(config.params?config.params:{}),...urlObj};
-			config.url = config.url.split( '?' )[ 0 ];
-			config.params = {};
-			let urlParamsStr = Vue.prototype.$bit.transformObjToUrl(paramsObj);
-			if(urlParamsStr.indexOf('?')!=-1){
-				config.url += '?encrypt='+Vue.prototype.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+	try {
+		if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+			if(config.method&&config.method==='post'){
+				//请求加密
+				if(config.url&&config.data){
+					config.data = {encrypt:Vue.prototype.$bit.sm2EncryptionFn(JSON.stringify(config.data))};	
+				}
+			}else if(config.method&&config.method==='get'){
+				//请求加密
+				let urlObj = Vue.prototype.$bit.transformUrlToObj(config.url);
+				let paramsObj = {...(config.params?config.params:{}),...urlObj};
+				config.url = config.url.split( '?' )[ 0 ];
+				config.params = {};
+				let urlParamsStr = Vue.prototype.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					config.url += '?encrypt='+Vue.prototype.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+				}
 			}
 		}
+	} catch (error) {
+		
 	}
+	
     return config;
 }, error => Promise.reject(error));
 
