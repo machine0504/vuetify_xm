@@ -1192,7 +1192,7 @@ const retrunGRLBFn = ( hddy ) => {
 		obj.jd = '抵押权人';
 		obj.yd = '抵押人';
 	} else if ( hddy.hdczqllb == '用益权' ) {
-		obj.jd = '承租人';
+		obj.jd = '承租方';
 		obj.yd = '出租人';
 	} else if ( hddy.hdczqllb == '限制权' ) {
 		obj.jd = '限制方';

@@ -441,6 +441,7 @@ export default {
     };
   },
   async created() {
+    console.log(884554,this.data)
     if (this.changeInfo) {
       this.isAgent = '是'
     }
@@ -656,6 +657,7 @@ export default {
         this.allOpts.push({ dicValue: "申请执行人", dicKey: "申请执行人" });
         this.allOpts.push({ dicValue: "送达人员", dicKey: "送达人员" });
         this.grlbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') == -1 });
+        console.log(551145,this.grlbOpts )
         this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
         if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
           this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
