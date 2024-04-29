@@ -20,6 +20,15 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh ? '' : '保存后回显业务编号'"></bit-input>
                         </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="开发企业" v-model="ywData.kfqy.dwqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件类别" v-model="ywData.kfqy.zjlb"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件号码" v-model="ywData.kfqy.zjhm"></bit-input>
+                        </v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -318,7 +327,7 @@
         </template>
         <!-- 房屋 -->
         <template>
-          <v-tab href="#tab_f_0">
+          <v-tab v-if="ywData.zh.qf.length>0" href="#tab_f_0">
             <span>房屋</span>
             <span class="bit-hidden">{{ initTabFn(`tab_f_0`) }}</span>
           </v-tab>
@@ -881,10 +890,9 @@
                   if(this.versionType.indexOf('北海')>=0){
                     
                     let obj = this.ValidateHouseInfO()
-                    console.log(obj)
                     let str = obj.str
                     let submit = obj.submit
-                    if(!submit){
+                    if(!submit&&this.ywData.zh.qf.length>0){
                       this.$confirm(str, [
                         {
                           text: '取消',
