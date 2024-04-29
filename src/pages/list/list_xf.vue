@@ -335,6 +335,7 @@ export default {
 					await this.getZJRDataFn(async ()=>{
 						if(this.$route.query.ywxlxh&&+this.$route.query.ywxlxh==18297){
 							this.btnTypeFn();
+							return false
 						}
 						if(this.jfjfz){
 							if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1&&this.versionType.indexOf('延安')==-1){

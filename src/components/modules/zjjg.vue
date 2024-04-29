@@ -199,7 +199,16 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-
+                                    <v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											disabled
+											:required="required"
+											auto-grow 
+											readonly
+											label="出卖人开户银行联行号"  
+											v-model="data.hd.clfzjjgYhkhYdLianHangHao"
+										></bit-input>
+									</v-col>
 								</template>
 								<template v-if="jd_gr_data.length>0&&(confirm.isJD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -267,6 +276,16 @@
 											:hint="'此结算账户用于买方向监管账户划付监管资金,以及监管中止或撤销时接收回退的监管资金'"
 										>
 										</bit-input>
+									</v-col>
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
+										<bit-input
+											disabled
+											:required="required"
+											auto-grow 
+											readonly
+											label="买受人开户银行联行号"  
+											v-model="data.hd.clfzjjgYhkhJdLianHangHao"
+										></bit-input>
 									</v-col>
 								</template>	
 							</v-row>
