@@ -48,21 +48,7 @@
 			<!-- 切换区域 -->
 			<div class="switch-area" ref="switchRef">
 				<div class="switch-div" v-if="pageSetData.switchArea.show">
-					<v-card
-						class="mx-auto"
-						prepend-icon="mdi-home"
-						width="400"
-						@click="applyXf"
-					>    <v-card-title>
-						 <span class="click-color">发起无期房备案楼盘申请</span>
-						   
-                        </v-card-title>
-				
-
-						<v-card-text>
-							现售备案楼盘申请无关联期房备案请点击这里!
-						</v-card-text>
-					</v-card>
+			
 				</div>
 			</div>
 			<!-- 结果区域 -->
