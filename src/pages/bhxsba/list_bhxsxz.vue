@@ -5,7 +5,7 @@
         <div class="icon">
             <img src='../../assets/zzjs01.png' />
         </div>
-        <div class="select-box-title">无期房备案楼盘申请</div>
+        <div class="select-box-title">现售备案--无期房</div>
         <div class="select-box-text">现房备案无期房数据申请流程为:1上传楼盘数据2上传附件并提交业务至审核</div>
         <div  style="background:#017DFA" @click="applyXf" class="button-content">下一步</div>
     </div>
@@ -13,7 +13,7 @@
         <div class="icon">
             <img class="img2" src='../../assets/zzjs05.png' />
         </div>
-        <div class="select-box-title">有期房备案楼盘申请</div>
+        <div class="select-box-title">现售备案--有期房</div>
         <div class="select-box-text">现房备案有期房数据申请流程为:1选择对应期房楼栋发起业务2上传现房数据并完善期现对应关系3上传附件并提交业务至审核</div>
         <div class="button-content" @click="selectqf">下一步</div>
     </div>

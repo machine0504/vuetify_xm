@@ -212,7 +212,8 @@ export default {
       this.$router.push({
         path: '/user/myhouses',
         query: {
-          isSuxiaodeng: true
+          isSuxiaodeng: true,
+          xzqhdm:this.searchData.xzqhdm
         }
       })
     },
@@ -257,7 +258,12 @@ export default {
     },
     //初始化
     async init() {
-      if (this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('盐城') != -1) {
+      this.searchData.xzqhdm = this.$route.query.xzqhdm
+      let isSelectxzqhdm = true
+      if( this.searchData.xzqhdm!=''&& this.searchData.xzqhdm!=null&& this.searchData.xzqhdm!=undefined){
+        isSelectxzqhdm = false
+      }
+      if (isSelectxzqhdm&&this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('盐城') != -1) {
         await this.inputDataPopFn(async inputRes => {
 					console.log(inputRes)
           await this.$loading.show();

@@ -166,7 +166,7 @@
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-select label="建筑物状态" v-model="zh.jzhwzht" :items="$selectList.jzwzt" item-text="dicvalue"
-                item-value="dickey" disabled></bit-select>
+                item-value="dickey" disabled :noDefault='true'></bit-select>
             </v-col>
           </v-row>
           <div class="bit-title">
