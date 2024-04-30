@@ -1436,7 +1436,7 @@ export default {
           if (res.dataList) {
             res.dataList.forEach((getedFile, getFileIndex) => {
               if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明' || getedFile.certificateType == '中华人民共和国离婚证') {
-                let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
+                let str = getedFile.certificateType == getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
                 let zj = this.zjlistData.filter(item => item.wjmc == str)[0]
                 let index = this.zjlistData.findIndex(item => item.wjmc == str)
                 if (getedFile.format == 'pdf') {
@@ -1668,7 +1668,7 @@ export default {
         if (res.dataList) {
           res.dataList.forEach(getedFile => {
             if (getedFile.certificateType == '不动产登记证明' || getedFile.certificateType == '出生医学证明' || getedFile.certificateType == '中华人民共和国离婚证') {
-              let str = getedFile.certificateType == '不动产登记证明' ? '不动产权证' : getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
+              let str = getedFile.certificateType == getedFile.certificateType == '出生医学证明' ? "其他涉税资料" : '婚姻证明'
               let zj = this.zjlistData.filter(item => item.wjmc == str)[0]
               let index = this.zjlistData.findIndex(item => item.wjmc == str)
               if (getedFile.format == 'pdf') {
