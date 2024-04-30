@@ -1256,6 +1256,11 @@ export default [
 	},	//北海现售备案
 	{
 		path: '/bhxsba_list',
+		name: 'list_bhxsxz',
+		component: ( ) => import( '@/pages/bhxsba/list_bhxsxz.vue' ),
+	},
+	{
+		path: '/bhxsba_qflist',
 		name: 'list_bhxsba',
 		component: ( ) => import( '@/pages/bhxsba/list_bhxsba.vue' ),
 	},

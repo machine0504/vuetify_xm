@@ -426,6 +426,11 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
+				}else if(item.llywmc.indexOf("存量房租赁") > -1){
+					this.$bit.router.push('/detail_clf', {
+						ywxh: this.ywxh,
+						ywbh: item.ywbh
+					})
 				}else if(this.llywmc.indexOf("期房转移") > -1 || this.llywmc.indexOf("期房抵押") > -1){
 					this.$bit.router.push('/detail_qf', {
 						ywxh: item.ywxh,
