@@ -182,7 +182,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-if="versionType.indexOf('济源')<0||hjlb.indexOf('测试')<0">
+							<template v-if="versionType.indexOf('济源')<0">
 							<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -417,7 +417,7 @@
 								</div>
 							</template>
 						    </template>
-							<template v-if="versionType.indexOf('济源')>=0&&hjlb.indexOf('测试')>=0">
+							<template v-if="versionType.indexOf('济源')>=0">
 								<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -783,9 +783,9 @@ export default {
 		if(this.versionType.indexOf('北海')>=0){
 			this.zjlbARR = [{dickey: "监管",id: '重点'},{dickey: "非监管",id: '非重点'}]
 		}
-		// if(this.versionType.indexOf('济源')>=0){
-		// 	this.zjlbARR = [{dickey: "重点",id: '重点'},{dickey: "非重点",id: '非重点'},{dickey: "调款-重点",id: '调款-重点'},{dickey: "调款-非重点",id: '调款-非重点'}]
-		// }
+		if(this.versionType.indexOf('济源')>=0){
+			this.zjlbARR = [{dickey: "重点",id: '重点'},{dickey: "非重点",id: '非重点'},{dickey: "调款-重点",id: '调款-重点'},{dickey: "调款-非重点",id: '调款-非重点'}]
+		}
 		if (this.$route.query.ywbh) {
 			this.ywbh = this.$route.query.ywbh;
 			if (this.$route.query.type) {
@@ -1065,14 +1065,14 @@ export default {
 							if(ismoney=='幢上付款金额全未空'){
 								 this.showzhuang =  this.ywData.yd_f.zhlist[0].lh
 							}
-							// if(this.versionType.indexOf('济源')>=0){
-							// 	this.ywData.yd_f.zhlist.forEach((item,index)=>{
-							// 		if(item.zjlb!=''&&item.zjlb!=null&&item.zjlb.indexOf('重点')>=0&&item.fkjdbl!=''&&item.fkjdbl!=null){
-							// 			this.watchjidian(item.fkjdbl,index)
-							// 		}
-							// 		this.watchAllMoney(index)
-							// 	})
-							// }
+							if(this.versionType.indexOf('济源')>=0){
+								this.ywData.yd_f.zhlist.forEach((item,index)=>{
+									if(item.zjlb!=''&&item.zjlb!=null&&item.zjlb.indexOf('重点')>=0&&item.fkjdbl!=''&&item.fkjdbl!=null){
+										this.watchjidian(item.fkjdbl,index)
+									}
+									this.watchAllMoney(index)
+								})
+							}
 							reslove();
 						} catch (e) {
                             this.$confirm('数据获取格式失败',[{text:'知道了'}])
