@@ -575,12 +575,15 @@ const numUppercase = ( num ) => {
 }
 
 //房屋分组
-const housesGroupFn = ( data,hddy ) => {
+const housesGroupFn = ( data,hddy,addObj ) => {
 	if ( !data ) {
 		data = [ ]
 	}
 	if ( hddy == void 0 ) {
 		hddy = {}
+	};
+	if ( addObj == void 0 ) {
+		addObj = {}
 	};
 	let reg = /\d/;
 	//去重
@@ -609,6 +612,7 @@ const housesGroupFn = ( data,hddy ) => {
 		xzqCount = 0,
 		wqlCount = 0;
 	for ( let i = 0; i < data.length; i++ ) {
+		data[ i ] = {...data[ i ],...addObj};
 		dyMask.push( data[ i ].dy );
 		if(!data[ i ].zhzhc){
 			data[ i ].zhzhc = data[ i ].qsc;
