@@ -521,7 +521,7 @@
 												</div>
 											</div>
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhsjzdz"  required label="监管账户实际到账金额"  :disabled="!canEditFn()" ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhsjzdz"  required label="监管账户实际到账金额"  suffix="万元" :disabled="!canEditFn()" ></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh. zhssye " label="监管账户实时余额"  disabled suffix="万元" ></bit-input></v-col>
 											</v-row>
 											<div class="select-title">
@@ -927,10 +927,10 @@ export default {
 		watchjidian(v, index){
 		    this.$nextTick(()=>{
 				try{
-					if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].yszjye)){
-						this.ywData.yd_f.zhlist[index].zdSqzcjy = parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100 - parseFloat(this.ywData.yd_f.zhlist[index].zdybfje)
+					if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
+						this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
 					}else{
-						this.ywData.yd_f.zhlist[index].zdSqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].yszjye) - parseFloat(this.ywData.yd_f.zhlist[index].zdybfje)
+						this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
 					}
 				}catch(e){
 					console.log(e)

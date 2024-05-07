@@ -67,7 +67,7 @@ export default {
 .select-box{
     width: 305px;
     height:330px;
-    background: #FFFFFF;
+    background: #f8f8f8;
     padding-left: 15px;
     padding-right: 15px;
     box-shadow: 0 2px 15px 0 rgba(153, 153, 153, 0.20);
@@ -84,6 +84,7 @@ export default {
         img{
             height: 73px;
             width: 86px;
+            margin-left: 10px;
         }
         .img2{
             height: 66px;
