@@ -26,7 +26,7 @@
                   <template>
                     <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                   </template>
-                  <template v-if="gr.grlb.indexOf('代理') != -1">
+                  <template v-if="gr.grlb.indexOf('代理') != -1||ydCanEdit">
                     <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                       <v-icon size="36">mdi-minus-circle</v-icon>
                     </v-btn>
@@ -413,7 +413,8 @@ export default {
       //新增
       scanShow: false,
       grInfo: null,
-      externalDevices: null
+      externalDevices: null,
+			ydCanEdit:false,
     };
   },
   async created() {
@@ -442,7 +443,10 @@ export default {
 			if(zwrCunt<1){
 				this.addZwrFn()
 			}
-		}	
+		}
+		if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+			this.ydCanEdit = true
+		}
   },
   watch: {},
   //   mounted: function () {
@@ -526,7 +530,7 @@ export default {
     //已登 只能添加代理人
     addGrFn(dlr) {
       console.log(this.confirm, this.dllbOpts[0]);
-			if(dlr!='是'&&this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+			if(dlr!='是'&&this.ydCanEdit){
 				this.$confirm('请选择您要添加的类型',[{text:'抵押人',onPress:()=>{
 					this.data.yd_gr.push({
 					  qllb: '抵押权',
@@ -597,7 +601,17 @@ export default {
         this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         await this.$loading.hide();
-      } else {
+      } else if(this.ydCanEdit){
+				if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).ydLen > 1 || gr.grlb.indexOf('代理') != -1) {
+				  gr.sfyx = '0';
+				  this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+				  this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+				  await this.$loading.hide();
+				} else {
+				  await this.$loading.hide();
+				  await this.$message.warning('至少需要一个权利人!');
+				}
+			} else {
         await this.$loading.hide();
         await this.$message.warning('不能删除该权利人!');
       }
@@ -945,7 +959,7 @@ export default {
       })
     },
     canEdit(gr, zd) {
-			if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+			if(this.ydCanEdit){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  return true;
 				} else {
