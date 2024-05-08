@@ -1552,7 +1552,7 @@ export default {
                       await this.$loading.show();
                       this.selected = [item];
                       await this.jfjfzCreateYWBBHFn();
-                    } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销") {
+                    } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
                       await this.createDYZXYWFn(item);
                     } else if (this.$route.query.ywxlxh) {
                       this.$bit.router.push(
@@ -1598,7 +1598,7 @@ export default {
                 await this.$loading.show();
                 this.selected = [item];
                 await this.jfjfzCreateYWBBHFn();
-              } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销") {
+              } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
                 await this.createDYZXYWFn(item);
               } else if (this.$route.query.ywxlxh) {
                 this.$bit.router.push(
@@ -1978,12 +1978,16 @@ export default {
         };
         if (this.ywdy.hddy.llywmc.indexOf("注销") != -1) {
           if (this.ywdy.hddy.hdczqllb == "抵押权") {
+            //存量房抵押更正和抵押注销都调用不动产接口来查询数据
             url = "/zxyw/business/dyzx/info";
           } else {
             url = "/zxyw/business/house/info";
           }
         } else {
           url = "/businesslpb/getHouseDetail";
+        }
+        if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
+          url = "/zxyw/business/dyzx/info";
         }
         await this.$http
           .post(url, data, {

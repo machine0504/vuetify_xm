@@ -587,7 +587,10 @@ export default {
           if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200')) {
             //判决
             await this.createPJYWFn(item)
-          } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
+          }else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
+            await this.createDYZXYWFn(item)
+          } 
+          else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
             //抵押注销
             await this.createDYZXYWFn(item)
           } else if (callback) {
@@ -949,6 +952,9 @@ export default {
           }
         } else {
           url = '/businesslpb/getHouseDetail';
+        }
+        if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
+          url = "/zxyw/business/dyzx/info";
         }
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           let indexModulesData = await this.$bit.modulesDataFn(res);

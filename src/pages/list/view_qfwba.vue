@@ -7,7 +7,7 @@
 						<bit-input class="search-input" v-model="searchData.kfdwmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
 						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
 						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
