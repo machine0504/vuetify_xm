@@ -2690,17 +2690,17 @@ const modulesConfig = [
 			"qllb": "限制权"
 		},
 		{
-			"module": "jd_gr",
+			"module": "yd_gr",
 			"showName": "被限制人",
 			"qllb": "限制权"
 		},
 		{
-			"module": "jd_ql",
+			"module": "yd_ql",
 			"showName": "限制权",
 			"qllb": "限制权"
 		},
 		{
-			"module": "yd_gr",
+			"module": "jd_gr",
 			"showName": "限制人",
 			"qllb": "限制权"
 		},
