@@ -11,6 +11,7 @@
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'PDF'
             " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100" class="content" @click="priviewImg(item1)" />
+          <img v-else-if="$bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) != 'dwg'" src="../../assets/cad.png" width="100" height="100" class="content" />
           <img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
           <img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm)||!xtdelete" style="
               cursor: pointer;
@@ -39,7 +40,7 @@
           <v-list>
             <v-list-item-group color="primary">
               <v-list-item style="relative">
-                <input type="file" @change="uploadFile1($event)" accept="image/*,application/pdf" title class="upload-file" ref="inputer" multiple />
+                <input type="file" @change="uploadFile1($event)" title class="upload-file" ref="inputer" multiple />
                 <v-list-item-icon>
                   <v-icon>mdi-folder-image</v-icon>
                 </v-list-item-icon>
@@ -49,13 +50,13 @@
                   </v-list-item-title>
                 </v-list-item-content>
               </v-list-item>
-              <v-list-item style="relative" v-if="ifTLXX">
+              <!-- <v-list-item style="relative" v-if="ifTLXX">
                 <v-list-item-content>
                   <v-list-item-title>
                     <v-list-item-title @click="goCameraPage">拍照</v-list-item-title>
                   </v-list-item-title>
                 </v-list-item-content>
-              </v-list-item>
+              </v-list-item> -->
               <v-list-item @click="carmerFold" v-if="cordovash">
                 <v-list-item-icon>
                   <v-icon>mdi-smoke-detector</v-icon>
@@ -841,13 +842,14 @@ export default {
           type == 'jpeg' ||
           type == 'gif' ||
           type == 'bmp' ||
-          type == 'pdf'
+          type == 'pdf' ||
+          v.name.indexOf('dwg')!=-1
         ) {
           if (v.size > 1024 * 1024 * 80) {
             //大文件分片上传
             this.segmentedUpload(v)
           } else {
-            if (type != 'pdf') {
+            if (type != 'pdf'&&v.name.indexOf('dwg')==-1) {
               let reader = new FileReader()
               reader.readAsDataURL(v)
               const that = this
@@ -866,30 +868,57 @@ export default {
                 //   that.uploadImg(that.valueUrl.split(',')[1]);
                 // };
               }
-            } else {
-              let herader = {}
-              if(this.zjchange == 'change'){
-                herader = {headers:{change_data:this.grInfo.zjhm}}
-              }
-              let reader = new FileReader()
-              reader.readAsDataURL(v)
-              const that = this
-              reader.onload = async function () {
-                that.valueUrl = this.result
-                await that.$http
-                  .post('/file/upload', {
-                    zjxh: that.wjxh,
-                    ywbh: that.ywbh,
-                    zjmc: that.wjmc,
-                    imgdata: that.valueUrl.split(',')[1],
-                    suffix: 'pdf',
-                    sjly: '现场拍摄',
-                  },herader)
-                  .then((res) => {
-                    that.uoloadList.push(res)
-                    that.$refs.inputer.value = ''
-                    that.$previewRefresh()
-                  })
+            }else  {
+              if(v.name.indexOf('dwg')!=-1){
+                let herader = {}
+                if(this.zjchange == 'change'){
+                  herader = {headers:{change_data:this.grInfo.zjhm}}
+                }
+                let reader = new FileReader()
+                reader.readAsDataURL(v)
+                const that = this
+                reader.onload = async function () {
+                  that.valueUrl = this.result
+                  await that.$http
+                    .post('/file/upload', {
+                      zjxh: that.wjxh,
+                      ywbh: that.ywbh,
+                      zjmc: that.wjmc,
+                      imgdata: that.valueUrl.split(',')[1],
+                      suffix: 'dwg',
+                      sjly: '现场拍摄',
+                    },herader)
+                    .then((res) => {
+                      that.uoloadList.push(res)
+                      that.$refs.inputer.value = ''
+                      that.$previewRefresh()
+                    })
+                }
+              }else{
+                let herader = {}
+                if(this.zjchange == 'change'){
+                  herader = {headers:{change_data:this.grInfo.zjhm}}
+                }
+                let reader = new FileReader()
+                reader.readAsDataURL(v)
+                const that = this
+                reader.onload = async function () {
+                  that.valueUrl = this.result
+                  await that.$http
+                    .post('/file/upload', {
+                      zjxh: that.wjxh,
+                      ywbh: that.ywbh,
+                      zjmc: that.wjmc,
+                      imgdata: that.valueUrl.split(',')[1],
+                      suffix: 'pdf',
+                      sjly: '现场拍摄',
+                    },herader)
+                    .then((res) => {
+                      that.uoloadList.push(res)
+                      that.$refs.inputer.value = ''
+                      that.$previewRefresh()
+                    })
+                }
               }
             }
           }
