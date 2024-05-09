@@ -174,6 +174,43 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "92140",
+		"llywmc": "存量房抵押：网签资管备案|收款|登记更正",
+		"sjywmc": "存量房抵押更正",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老抵押权",
+			"qllb": "抵押权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "16076",
 		"llywmc": "存量房抵押：网签资管备案|收款|登记注销",
 		"sjywmc": "存量房抵押注销",
