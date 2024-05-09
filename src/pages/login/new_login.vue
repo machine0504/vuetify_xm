@@ -1,10 +1,10 @@
 <template>
   <div class="final_wrap">
-    <div class="final_topimg">
+    <div @click="testClick" class="final_topimg">
       <img :src="topBannerImg" alt="" class="topimg" @load="resize_img">
     </div>
     <div class="final_select">
-      <v-tabs v-model="tab" fixed-tabs centered color="#2699FF" height="48px" @change="register">
+      <v-tabs v-model="tab"  fixed-tabs centered color="#2699FF" height="48px" @change="register">
         <v-tab :value="0">登录</v-tab>
         <v-tab :value="1">注册</v-tab>
       </v-tabs>
@@ -186,6 +186,9 @@ export default {
     },
   },
   methods: {
+    testClick(){
+      console.log('1111')
+    },
     //获取图片加载完成事件
     resize_img(){
         let img=document.querySelector('.topimg')
