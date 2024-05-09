@@ -575,12 +575,15 @@ const numUppercase = ( num ) => {
 }
 
 //房屋分组
-const housesGroupFn = ( data,hddy ) => {
+const housesGroupFn = ( data,hddy,addObj ) => {
 	if ( !data ) {
 		data = [ ]
 	}
 	if ( hddy == void 0 ) {
 		hddy = {}
+	};
+	if ( addObj == void 0 ) {
+		addObj = {}
 	};
 	let reg = /\d/;
 	//去重
@@ -609,6 +612,7 @@ const housesGroupFn = ( data,hddy ) => {
 		xzqCount = 0,
 		wqlCount = 0;
 	for ( let i = 0; i < data.length; i++ ) {
+		data[ i ] = {...data[ i ],...addObj};
 		dyMask.push( data[ i ].dy );
 		if(!data[ i ].zhzhc){
 			data[ i ].zhzhc = data[ i ].qsc;
@@ -3255,6 +3259,21 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//组装数据
 			modulesData.ywxh = ywxh;
 			modulesData.ywbh = ywbh;
+			//20240508 铜陵 期房按揭 已登权利人可添加修改 补权利 
+			if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&hddy.sjywmc==='期房按揭'&&modulesData.hd.hdwzh == '首活动' && hddy.hdwzh == '首活动'){
+				let lsDyqArr = [];
+				let lsDyqObj = {...modulesData.yd_ql.dyq[0]};
+				delete lsDyqObj.xgrmc;
+				delete lsDyqObj.xgrxh;
+				delete lsDyqObj.xgrzjhm;
+				delete lsDyqObj.xgrzjlb;
+				modulesData.yd_gr.forEach(val=>{
+					if(val.grlb==='抵押人'||val.js==='抵押人'){
+						lsDyqArr.push({...lsDyqObj,...val})
+					}
+				})
+				modulesData.yd_ql.dyq = lsDyqArr;
+			}
 			//目前 价格存在2个地方 单套跟多套存的地方不一样 单套要给房子赋值
 			if (hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1&&modulesData.yd_f&&modulesData.yd_f.zhlist&&modulesData.yd_f.zhlist.length>0) {
 				if(modulesData.yd_f.zhlist.length==1&&(modulesData.yd_f.zhlist[0].hlist&&modulesData.yd_f.zhlist[0].hlist.length==1)){

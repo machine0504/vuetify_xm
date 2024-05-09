@@ -26,7 +26,7 @@
                   <template>
                     <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                   </template>
-                  <template v-if="gr.grlb.indexOf('代理') != -1">
+                  <template v-if="gr.grlb.indexOf('代理') != -1||ydCanEdit">
                     <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                       <v-icon size="36">mdi-minus-circle</v-icon>
                     </v-btn>
@@ -40,16 +40,16 @@
                     <!-- 权利人 -->
                     <template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
-                        <bit-select disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
                       </v-col>
                       <template v-if="isStaff=='是'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -413,7 +413,8 @@ export default {
       //新增
       scanShow: false,
       grInfo: null,
-      externalDevices: null
+      externalDevices: null,
+			ydCanEdit:false,
     };
   },
   async created() {
@@ -442,7 +443,10 @@ export default {
 			if(zwrCunt<1){
 				this.addZwrFn()
 			}
-		}	
+		}
+		if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+			this.ydCanEdit = true
+		}
   },
   watch: {},
   //   mounted: function () {
@@ -524,9 +528,33 @@ export default {
       });
     },
     //已登 只能添加代理人
-    addGrFn() {
-      console.log(this.confirm, this.dllbOpts[0])
-      if (this.confirm.isStaff === '是') {
+    addGrFn(dlr) {
+      console.log(this.confirm, this.dllbOpts[0]);
+			if(dlr!='是'&&this.ydCanEdit){
+				this.$confirm('请选择您要添加的类型',[{text:'抵押人',onPress:()=>{
+					this.data.yd_gr.push({
+					  qllb: '抵押权',
+					  grlb: '抵押人',
+					  js: '抵押人',
+					  grqch: '',
+					  zjlb: '居民身份证',
+					  zjhm: '',
+					  lxdh: '',
+					  hj: '',
+					  wxno: '',
+					  dz: '',
+					  mz: '',
+					  gj: '',
+					  sshy: '',
+					  fzjg: '',
+					  sfyx: '1'
+					});
+				}},{text:'代理人',onPress:()=>{
+					this.addGrFn('是');
+				}}])
+				return false;
+			}
+      if (this.confirm.isStaff == '是') {
         //代理人要放到zjr分组
         this.data.zjr.push({
           dwlb: '',
@@ -573,7 +601,17 @@ export default {
         this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         await this.$loading.hide();
-      } else {
+      } else if(this.ydCanEdit){
+				if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).ydLen > 1 || gr.grlb.indexOf('代理') != -1) {
+				  gr.sfyx = '0';
+				  this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+				  this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+				  await this.$loading.hide();
+				} else {
+				  await this.$loading.hide();
+				  await this.$message.warning('至少需要一个权利人!');
+				}
+			} else {
         await this.$loading.hide();
         await this.$message.warning('不能删除该权利人!');
       }
@@ -921,6 +959,13 @@ export default {
       })
     },
     canEdit(gr, zd) {
+			if(this.ydCanEdit){
+				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
+				  return true;
+				} else {
+				  return false;
+				}
+			}
       if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1) {
         return false
       }

@@ -269,7 +269,7 @@ export default {
 			let index = this.expanded.findIndex(val=>val.uuid===item.uuid);
 			if(item.hList&&item.hList.length>0){
 				if(!item.lpb){
-					item.lpb = this.$bit.housesGroupFn(item.hList);
+					item.lpb = this.$bit.housesGroupFn(item.hList,{},{zhuuid:item.uuid});
 				}
 				if(index!=-1){
 					this.expanded.splice(index,index>-1?1:0);
@@ -605,7 +605,7 @@ export default {
 						dy.c.forEach(c=>{
 							c.h.forEach(h=>{
 								let ysH = Object.assign({},h);
-								let zhIndex = returnData.findIndex(val=>{return val.zxh==zh.zxh});
+								let zhIndex = returnData.findIndex(val=>{return (val.zxh&&(val.zxh===h.zxh))||(val.uuid&&(val.uuid===h.zhuuid))});
 								let hObj = {
 									...ysH
 								}
