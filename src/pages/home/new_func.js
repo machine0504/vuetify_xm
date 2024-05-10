@@ -39,6 +39,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
+                                }else if (m.sjywmc == '在建工程抵押') {
+                                    m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
                                 }else if (m.llywmc.indexOf('现房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
                                 } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1&&m.llywmc.indexOf('更人名') == -1&&m.llywmc.indexOf('更物') == -1) {

@@ -16,7 +16,9 @@
 				</div>
 			</div>
 			<!-- 搜索区域 -->
+			
 			<div class="search-area" ref="searchRef">
+				<v-form ref="search" lazy-validation>
 				<div class="search-div">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template v-if="pageSetData.searchArea.keywordArr.length==1">
@@ -35,7 +37,7 @@
 						</template>	
 						<template v-if="pageSetData.searchArea.keywordArr.length>1">
 							<template  v-for="(search,index) in pageSetData.searchArea.keywordArr" >
-								<bit-input v-if="!search.hide" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
+								<bit-input v-if="!search.hide" :required="search.required"  :rules="(search.rules!=null&&search.rules!=undefined&&search.rules!='') ? formRules[search.rules] : []"  :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
 							</template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -44,7 +46,9 @@
 						</template>
 					</div>
 				</div>
+			    </v-form>
 			</div>
+		
 			<!-- 切换区域 -->
 			<div class="switch-area" ref="switchRef">
 				<div class="switch-div" v-if="pageSetData.switchArea.show">
@@ -118,14 +122,17 @@
 import notice from '@/components/notice/notice.vue';
 import lpb from '@/components/modules/lpb.vue';
 import { nameExit } from '@/pages/apply/name';
+import { formRules } from "@/common/validate-rules.js";
 export default {
 	name: 'list_f',
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
+	
 	components: {notice,lpb},
 	data() {
 		return {
 			nameExit,
 			paramId:null,
+			formRules,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			isLoad:true,
@@ -187,7 +194,8 @@ export default {
 					this.searchData.grqch = '';
 					this.searchData.zjhm = '';
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-				}else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
+				}
+				else if(this.grInfo.dwinfo.dwlb.indexOf('有房家庭')!=-1){
 					this.searchData.grqch = this.grInfo.grqch;
 					this.searchData.zjhm = this.grInfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -196,7 +204,11 @@ export default {
 					this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
 					this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
 				}
+
 				if(this.$bit.isStaffFn({},this.ywdy.hddy)==='是'){
+					this.listLoad = false;
+					this.isLoad = false;
+				}else if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
 				}else{
@@ -258,6 +270,15 @@ export default {
 						}
 					]
 				}
+			}
+			if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
+				this.pageSetData.searchArea.keywordArr.unshift({
+					label:'宗地代码',
+					value:'zddm',
+					type:'input',
+					required:true,
+					rules:'NOEmpty'
+				})
 			}
 		},
 		//页面区域高度设置
@@ -344,6 +365,10 @@ export default {
 		},
 		//搜索
 		async searchFn(){
+			if(!this.$refs.search.validate()){
+                this.$message.error('请填写必要信息!')
+                return false
+            }
 			await document.activeElement.blur();
 			console.log(this.searchData)
 			await this.$loading.show()
@@ -366,7 +391,7 @@ export default {
 		async getListDataFn(btnFn){
 			let url = '';
 			let getListData = {};
-			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
+			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,sjywmc:this.ywdy.hddy.sjywmc,llywmc:this.ywdy.hddy.llywmc}
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 				url = '/businesslpb/getLpbZh1';
 			}else{
@@ -544,7 +569,7 @@ export default {
 				}else{
 					url = '/businesslpb/getHouseDetail';
 				}
-				let data = {...this.searchData, jzhwzht:2,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,llywmc:this.ywdy.hddy.llywmc,sjywmc:this.ywdy.hddy.sjywmc}};
+				let data = {...this.searchData, jzhwzht:2,ywxh: this.ywxh,...h,...{dqdwlb:this.grInfo.dqdwlb,sjywmc:this.ywdy.hddy.sjywmc,llywmc:this.ywdy.hddy.llywmc}};
 				postArr.push(this.$http.post(url,data,{bitload:false}));	
 			})
 			return postArr;
