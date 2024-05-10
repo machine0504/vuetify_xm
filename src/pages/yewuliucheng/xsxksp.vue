@@ -8,7 +8,7 @@
                     <bit-date
                         label="竣工备案日期"
                         v-model="jgrq"
-                        :rules="validateRules.NOEmpty"
+                      
                         :today="false"
                     ></bit-date>
                 </v-form>

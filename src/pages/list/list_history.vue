@@ -62,6 +62,12 @@
             <span style="width: 0 !important;"></span>
             <!-- 撤件 -->
             <template v-if="item.zt!=1">
+              <template v-if="item.sjywmc.indexOf('现售备案新建')>=0&&item.isFQR=='是'&&item.ywbh.length==13&&item.hdmc == '受理、初审'">
+                  <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+                    撤回
+                    <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                  </v-btn>
+              </template>
               <template v-if="item.sjywmc.indexOf('期转现')!=-1&&item.ywbh.length==13">
                 <template v-if="item.hdmc=='新建'&&item.isFQR=='是'">
                   <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
