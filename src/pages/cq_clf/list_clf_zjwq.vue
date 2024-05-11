@@ -762,7 +762,7 @@
                     
                     if(this.versionType.indexOf('北海')>=0){
                         maimai.zjr.forEach(item=>{
-                            if(item.zjhm ==  this.grInfo.zjhm&&this.grInfo.dwinfo.dwlb=='有房家庭'){
+                            if(item.dwxx.dwlb == '有房家庭' ){
                                 data.zjr.push(item)
                             }
                         })
