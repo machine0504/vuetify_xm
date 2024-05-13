@@ -122,7 +122,7 @@ service.interceptors.request.use(async config => {
 			}
 		}
 	} catch (error) {
-		
+		console.log(error)
 	}
 	
 	
@@ -315,7 +315,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
 			}
 		}
 	} catch (error) {
-		
+		console.log(error)
 	}
 	
     return config;
