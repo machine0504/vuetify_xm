@@ -55,6 +55,9 @@ const xzqhVersion = '20230122-001';
 //路由拦截 跳转之前
 router.beforeEach(async (to, from, next) => {
 	console.log(to)
+	try{
+		console.log(window.baseConfig)
+	}catch(e){}
 	document.title = setPageTitle()
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
 	if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('/ii/?') != -1 && window.baseConfig.versionType.indexOf('延安') != -1) {
