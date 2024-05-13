@@ -102,7 +102,8 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
-		if(versionType.indexOf('盐城')!=-1&&hjlb.indexOf('测试')!=-1){
+		//&&hjlb.indexOf('测试')!=-1
+		if(versionType.indexOf('盐城')!=-1){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
@@ -294,7 +295,8 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
 	try {
-		if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+		//&&window.baseConfig.lb.indexOf('测试')!=-1
+		if(versionType.indexOf('盐城')!=-1){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
