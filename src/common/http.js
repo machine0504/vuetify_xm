@@ -104,7 +104,8 @@ service.interceptors.request.use(async config => {
 	try {
 		//&&hjlb.indexOf('测试')!=-1
 		console.log('测试1')
-		console.log(versionType.indexOf('盐城')!=-1)
+		console.log( window.baseConfig.versionType)
+		console.log( window.baseConfig.versionType.indexOf('盐城')>=0)
 		if(versionType.indexOf('盐城')!=-1){
 			if(config.method&&config.method==='post'){
 				//请求加密
