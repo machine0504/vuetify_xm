@@ -664,26 +664,26 @@
                             let grArr = []
                             let shouquangr = JSON.parse(shouquan.sqinfo.ycsjz) 
                             let shouquanzjhm = []
-                            let sfsqwc = true
+                            let sfjdty = false
+                            let sfydty = false
                             shouquangr.forEach(item=>{
                                 if(shouquanzjhm.indexOf(item.zjhm)<0){shouquanzjhm.push(item.zjhm)}
                             })
                             maimai.jd_gr.forEach(item=>{
                                 if(item.qllb=='所有权'){
-                                    grArr.push(item.zjhm)
+                                    if(shouquanzjhm.indexOf(item.zjhm)>=0){
+                                        sfjdty = true
+                                    }
                                 }
                             })
                             maimai.yd_gr.forEach(item=>{
                                 if(item.qllb=='所有权'){
-                                    grArr.push(item.zjhm)
+                                    if(shouquanzjhm.indexOf(item.zjhm)>=0){
+                                        sfydty = true
+                                    }
                                 }
                             })
-                            grArr.forEach(item=>{
-                                if(shouquanzjhm.indexOf(item)<0){
-                                    sfsqwc = false
-                                }
-                            })
-                            if(!sfsqwc){
+                            if(!sfjdty||!sfydty){
                                 this.$confirm(`需要买卖双方授权同意,是否分享二维码？`,[
                                     {text:'取消',onPress:async ()=>{}},
                                     {text:'确定',onPress:async ()=>{

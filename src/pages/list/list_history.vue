@@ -178,7 +178,9 @@
               <span style="margin-right:5px">{{item.zdzl}}</span>
               <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
             </template>
-
+            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1 ">
+              <span>{{item.zzl}}</span>
+            </template>
             <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
@@ -421,11 +423,11 @@ export default {
                 this.ywdy = await this.$api.getYwdy({ ywmcxh: item.hddyxh })
                 this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res => {
                   await this.$bit.ywConfirm(item.ywbh, { sfty: '撤件同意', sfyd: '已登', qllb: '所有权', grlb: '出让方' })
-                  this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+                  this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
                 })
               }
             } else {
-              this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+              this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
             }
 
           }
