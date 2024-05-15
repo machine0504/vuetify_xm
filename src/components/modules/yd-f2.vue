@@ -4,7 +4,7 @@
     <v-form ref="form_yd_f2" lazy-validation>
       <div class="bit-title">
         <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }} 
-          <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'"
+          <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'&&versionType.indexOf('邢台')>=0"
             color="primary" @click="houseDrawer = true">修改房屋</v-btn> 
           <v-btn color="primary" @click="selectFwHistory" v-if="grInfo.dqdwlb.indexOf('住建')!=-1&&versionType.indexOf('邢台')!=-1">
             交易历史
