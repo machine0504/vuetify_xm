@@ -223,6 +223,7 @@
 														:rules="formRules.NOEmpty"
                                                         noDefault
                                                         v-model='zh.fkjd'
+														suffix="%"
                                                     ></bit-select>
 													<bit-select
                                                         disabled
@@ -234,6 +235,7 @@
                                                         returnItem
                                                         noDefault
                                                         v-model='zh.fkjd'
+														suffix="%"
                                                     ></bit-select>
 												</v-col>
                                                 <v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -477,8 +479,8 @@
                                                         v-model='zh.fkjd'
                                                     ></bit-select>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow v-model='zh.ssfkjdbl' label="上次付款节点比例"  disabled :rules="formRules.NOEmpty"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='zh.fkjdbl' required label="本次付款节点比例" @input="watchjidian($event, indext)" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow v-model='zh.ssfkjdbl' label="上次付款节点比例"  suffix="%" disabled :rules="formRules.NOEmpty"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='zh.fkjdbl' required label="本次付款节点比例"  suffix="%" @input="watchjidian($event, indext)" :disabled="!canEditFn()" :rules="formRules.NUMRules"></bit-input></v-col>
 											</v-row>
 											<div class="select-title">
 												<div class="select-icon"></div>
