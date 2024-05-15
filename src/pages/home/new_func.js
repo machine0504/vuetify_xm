@@ -24,6 +24,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                         if (shzt === '已审核') {
                             if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('担保企业')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
                                 console.log('2222')
+
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                         
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
@@ -296,7 +297,7 @@ function customMenuAddGroup(menu){
                 if (Vue.prototype.$bit.isStaffFn() === '是') {
                     Vue.prototype.$bit.router.push(`/list_staff?ywxh=15951&jfjfz=1`);
                 } else {
-                    Vue.prototype.$bit.router.push(`/list_xf?ywxh=15951&jfjfz=1&type=agent`);
+                    Vue.prototype.$bit.router.push(`/list_cqaz?ywxh=15951&jfjfz=1&type=agent`);
                 }
             }
         },
@@ -316,7 +317,7 @@ function customMenuAddGroup(menu){
                 if (Vue.prototype.$bit.isStaffFn() === '是') {
                     Vue.prototype.$bit.router.push(`/list_staff?ywxh=17709&jfjfz=1`);
                 } else {
-                    Vue.prototype.$bit.router.push(`/list_xf?ywxh=17709&jfjfz=1&type=agent`);
+                    Vue.prototype.$bit.router.push(`/list_cqaz?ywxh=17709&jfjfz=1&type=agent`);
                 }
             }
         },
