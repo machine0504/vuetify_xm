@@ -201,10 +201,9 @@
 									</v-col>
                                     <v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											disabled
 											:required="required"
 											auto-grow 
-											readonly
+											:disabled="!canEdit()"
 											label="出卖人开户银行联行号"  
 											v-model="data.hd.clfzjjgYhkhYdLianHangHao"
 										></bit-input>
@@ -279,10 +278,9 @@
 									</v-col>
 									<v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
-											disabled
+										    :disabled="!(canEditJD()||canEdit())"
 											:required="required"
 											auto-grow 
-											readonly
 											label="买受人开户银行联行号"  
 											v-model="data.hd.clfzjjgYhkhJdLianHangHao"
 										></bit-input>
