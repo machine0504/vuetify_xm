@@ -4,11 +4,11 @@
             <v-card>
             <v-card-text  style='padding-top:20px'>
                 <v-form ref="submit_form" >
-                    <v-textarea rows="1" auto-grow  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></v-textarea>
+                    <v-textarea rows="1" auto-grow  label="请输入意见内容" v-model="yjnr"></v-textarea>
                     <bit-date
                         label="竣工备案日期"
                         v-model="jgrq"
-                      
+                        :rules="validateRules.NOEmpty"
                         :today="false"
                     ></bit-date>
                 </v-form>
