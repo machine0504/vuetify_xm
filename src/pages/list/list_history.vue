@@ -379,8 +379,10 @@ export default {
     },
     cancelYwFn(item) {
       let config2 = '买卖业务申请删除'
+      let str = '买卖双方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除此业务?'
       if(item.sjywmc=='存量房买卖合同注销'){
         config2 = '合同注销申请删除'
+        str = '买卖双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给买卖双方确认删除此业务?'
       }
       let shareConfig1 = {
         config1: '业务类型:',
@@ -390,7 +392,7 @@ export default {
         config3: `请买卖双方使用APP应用扫描此二维码`,
         config4: `坐落:${item.zl}`
       }
-      this.$confirm(`买卖双方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`, [
+      this.$confirm(str, [
         {
           text: '取消',
           onPress: async () => {
