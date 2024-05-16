@@ -1856,15 +1856,12 @@ export default {
 		})
 	},
     async validateXmxx() {
-      console.log("进入验证==========")
       let xmvalidate = false;
       if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
 		  xmvalidate = true;
-		   console.log("进入验证==========this.zhlist",this.zhlist)
 		  for (let i = 0; this.zhlist.length > i; i++) {
 			  console.log("进入验证==========this.zhlist[i]",this.zhlist[i].jfsj)
 		  	if(this.zhlist[i].jfsj==null || this.zhlist[i].jfsj=='' ){
-				console.log("进入验证==========3231",232132132)
 		  		xmvalidate = false;
 		  	}
 		  }
