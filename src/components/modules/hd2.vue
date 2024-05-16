@@ -473,7 +473,9 @@ export default {
       } else {
         if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
           //北海曾彦宁20220921-003  需求清单
-          if (this.versionType.indexOf('北海') != -1) {
+		  if(this.versionType.indexOf('合浦') != -1){
+			  return [...this.formRules.moneyRules];
+		  }else if (this.versionType.indexOf('北海') != -1) {
             return [...this.formRules.moneyRules, ...this.formRules.nsdjBHJYbn(this.data.yd_ql.syq[0].cjjg,
               this.data.yd_f.zhlist[0].hlist[0].nsdj,
               this.data.yd_f.zhlist[0].hlist[0].jzmj)];
