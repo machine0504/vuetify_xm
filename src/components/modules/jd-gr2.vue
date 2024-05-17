@@ -254,7 +254,7 @@
 
           </template>
           <!-- 代理人 -->
-          <template v-if="data.zjr.length>0">
+          <template v-if="data.zjr.length>0&&!changedlr">
             <template v-for="(gr,index) in data.zjr">
               <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&(!gr.grlb||gr.grlb&&gr.grlb.indexOf('解除限制')==-1)" :key="'index_jd_dlr' + index">
                 <v-card outlined>
@@ -272,7 +272,7 @@
                     </template>
                   </div>
                   <v-card-text class="pa-1 pb-3 pt-1">
-                    <v-row class="pa-0 ma-0">
+                    <v-row class="pa-0 ma-0" v-if="!changedlr">
                       <template>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
                           <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色" v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
@@ -301,6 +301,59 @@
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
                             <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          </v-col>
+                        </template>
+
+                      </template>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
+              </div>
+            </template>
+          </template>
+
+          <template v-if="changedlr">
+            <template v-for="(gr,index) in data.zjr">
+              <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&(!gr.grlb||gr.grlb&&gr.grlb.indexOf('解除限制')==-1)" :key="'index_jd_dlr' + index">
+                <v-card outlined>
+                  <div class="tool-btn-div">
+                    <template>
+                      <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addzjr">
+                        <v-icon size="36">mdi-plus-circle</v-icon>
+                      </v-btn>
+                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                        <v-icon size="36">mdi-minus-circle</v-icon>
+                      </v-btn>
+                    </template>
+                  </div>
+                  <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0" >
+                      <template>
+
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input  required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select  noDefault required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input  required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                        <template v-if="isStaff=='是'">
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input  v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'"  auto-grow label="电话号码" v-model="gr.lxdh" ></bit-input>
+                            <bit-input v-else  required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
+                            <bit-input  auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          </v-col>
+                        </template>
+                        <template v-else>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input  required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
+                            <bit-input  auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                           </v-col>
                         </template>
 
@@ -437,7 +490,9 @@ export default {
       externalDevices: null,
       jd_length: 0,
       showadd: true,
-
+      
+      //北海提供一个能够添加和删除代理人的按钮
+      changedlr:false,
     };
   },
   async created() {
@@ -451,6 +506,19 @@ export default {
     await this.getGrlbDicFn(this.ywdy.hddy);
     await this.getZfgjjDwxx();
     await this.dkfsFn();
+    if(this.versionType.indexOf('北海')>=0){
+      this.data.jd_gr.forEach(item=>{
+        if(item.zjhm == this.grInfo.zjhm){
+          this.changedlr = true
+        }
+      })
+      this.data.zjr.forEach(zjr=>{
+        if(zjr.zjrlb == '将登代理人'&&zjr.zjhm == this.grInfo.zjhm){
+          this.changedlr = true
+        }
+      })
+    }
+   
   },
   watch: {
     data: {
@@ -803,6 +871,25 @@ export default {
 
 
     },
+    //添加代理人
+    addzjr(){
+      let zjrObj = {
+        dwlb: this.grInfo.dwinfo.dwlb,
+        dwqch: '',
+        dwxh: '',
+        grqch:'',
+        grxh: '',
+        zjhm: '',
+        zjlb:'',
+        zjrlb: '将登代理人',
+        grlb: '受让方受托代理',
+        js: '',
+        lxdh: '',
+        wxno: ''
+      }
+      this.data.zjr.push( zjrObj );
+      this.$forceUpdate()
+    },
     //将登个人类别改变
     async grlbChangeFn(gr) {
       if (this.confirm.isStaff == '是') {
@@ -1104,6 +1191,7 @@ export default {
       if (this.versionType.indexOf('北海') >= 0 && this.data && this.data.zjjg && this.data.zjjg.jgzhmc && this.data.hd.sjywmc == '存量房转移（买卖）') {
         return false
       }
+     
       //期房买卖更人 可修改
       if (this.isGR) {
         return true;

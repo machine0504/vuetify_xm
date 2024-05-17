@@ -86,6 +86,9 @@ export default {
                 this.$message.error('请填写日期!')
                 return false
             }
+            if(this.yjnr == ''||this.yjnr==undefined||this.yjnr == null){
+                this.yjnr = ' '
+            }
             this.$loading.show()
             await  this.$http.post('/businesszy/zh/saveJgrq',{ywbh:this.ywbh,jgrq:this.jgrq})
             this.$loading.show()
