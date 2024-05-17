@@ -506,7 +506,7 @@ export default {
     await this.getGrlbDicFn(this.ywdy.hddy);
     await this.getZfgjjDwxx();
     await this.dkfsFn();
-    if(this.versionType.indexOf('北海')>=0){
+    if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||this.ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)){
       this.data.jd_gr.forEach(item=>{
         if(item.zjhm == this.grInfo.zjhm){
           this.changedlr = true
