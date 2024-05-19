@@ -331,7 +331,11 @@ export default {
     },
 	exportExcel(zxh) {
 	  console.log('zxh', zxh)
-	  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbht}_zxh:${zxh}`
+	  let mbid='1203';
+	  if((this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
+		  mbid='1204';
+	  }
+	  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=${mbid}_ywbh:${this.ywbht}_zxh:${zxh}`;
 	  console.log('allurl', this.allurl)
 	  this.systemJudge();
 	},
