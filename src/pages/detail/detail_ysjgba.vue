@@ -278,6 +278,10 @@ export default {
 		  }else{
 		      fileType='xlsx'
 		  }
+		  let mbid='1203'
+		  if((this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
+		  		  mbid='1204';
+		  }
 	      let reader = new FileReader();
 	      reader.readAsDataURL(v);
 	      const that = this;
@@ -291,7 +295,8 @@ export default {
 	            fileData: that.valueUrl.split(",")[1],
 				zxh:zxh,
 				zhdjdydm:zhdjdydm,
-				istemplate:"template"
+				istemplate:"template",
+				mbid:mbid
 	          }).then((res) => {
 				  console.log("res", res);
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
