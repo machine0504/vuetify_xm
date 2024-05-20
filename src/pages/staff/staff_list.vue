@@ -42,7 +42,8 @@
             <template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.jyywzmzshm" required auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
             </template>
             <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn4">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -1485,8 +1486,8 @@ export default {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
-      if (!this.searchData.jyywzmzshm) {
-        await this.$message.warning("请输入合同号");
+      if (!this.searchData.jyywzmzshm||!this.searchData.hdjdydm) {
+        await this.$message.warning("备案号与不动产单元号请至少输入一个!");
         return false;
       }
       await this.searchFn(this.searchData);

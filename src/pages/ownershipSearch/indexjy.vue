@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div  class="page-detail" ref="pageDetail" >
     <v-row class="pa-0 ma-0" v-if="showSearch == 1">
       <v-tabs
         ref="bitTabs"
@@ -322,19 +322,6 @@
       </div>
       <btn ref="btn" :btnType="btnType"></btn>
     </v-row>
-    <!-- <div v-show='showSearch==0' class='tabBox'>
-      <div @click='showSearch=1,isSelf=true,init()' class='cqr box-size'>
-        <div class='first-title'>本人查询</div>
-        <div class='secnod-title'>默认使用本人信息进行查询</div>
-        <div style="background:#017DFA" class='button-content'>下一步</div>
-      </div>
-
-      <div v-if="this.versionType.indexOf('宝鸡') == -1" @click='showSearch=1,isSelf=false,init()' class='dlr box-size'>
-        <div class='first-title'>非本人查询</div>
-        <div class='secnod-title'>需录入产权人姓名、身份证号、关系进行查询</div>
-        <div class='button-content'>下一步</div>
-      </div>
-    </div> -->
   </div>
 </template>
 <script>
@@ -343,6 +330,7 @@ import upLoad from "@/components/uploads/zjdata";
 import btn from "@/components/modules/btn";
 import { http_no_response } from "@/common/http.js";
 export default {
+  inject: ['hiddenLoadFn'],
   name: "",
   components: {
     upLoad,
@@ -648,7 +636,38 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
           ],
         };
       }
+      			//动态设置高度
+			let timer = setTimeout(()=>{
+				clearTimeout(timer);
+				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
+				let noticeHeight = this.$refs.notice&&this.$refs.notice.$el.scrollHeight?this.$refs.notice.$el.scrollHeight:0;
+				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60+noticeHeight}px)`;
+				this.loadOnceFn();
+			},0)
     },
+    		//初始化先加载一次
+		async loadOnceFn(){
+			if(this.tabArr.length>0){
+				await this.$loading.show();
+				let count = 1;
+				this.hiddenLoadFn(true);
+				let timer = setInterval(async ()=>{
+					await this.$loading.show();
+					count++;
+					this.tab = `${this.tabArr[count-1]}`;
+					if(count==this.tabArr.length){
+						this.tab = `${this.tabArr[0]}`;
+					}
+					if(count>this.tabArr.length+2){
+						clearInterval(timer);
+						this.hiddenLoadFn(false);
+						await this.$loading.hide();
+					}
+				},150)
+			}else{
+				this.hiddenLoadFn(false);
+			}
+		},
     //添加
     addFn() {
       this.jd_gr.unshift({
@@ -1297,6 +1316,14 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
 };
 </script>
 <style scoped >
+.page-detail{
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+}
 .tab-up-item{
     z-index: 9999;
 }
@@ -1342,34 +1369,6 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
   height: 40px;
   line-height: 40px;
   outline: none;
-}
-.closegpy {
-  background: #f44336;
-  color: #ffffff;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  font-size: 14px;
-  text-align: center;
-  height: 24px;
-  width: 100px;
-  line-height: 24px;
-  outline: none;
-  border-radius: 5px;
-  margin-left: 50px;
-}
-.opengpy {
-  background: #2196f3;
-  color: #ffffff;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  font-size: 14px;
-  text-align: center;
-  height: 24px;
-  width: 100px;
-  line-height: 24px;
-  outline: none;
-  border-radius: 5px;
-  margin-left: 50px;
 }
 .upload {
   margin: 10px 0;
@@ -1431,330 +1430,5 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
   top: 0;
   opacity: 0;
   cursor: pointer;
-}
-.submit {
-  display: flex;
-  width: 100%;
-  height: 60px;
-  justify-content: center;
-  align-items: center;
-}
-.submit .btn {
-  background: #2196f3;
-  color: #ffffff;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
-  font-size: 16px;
-  text-align: center;
-  height: 30px;
-  width: 80px;
-  line-height: 30px;
-  outline: none;
-  border-radius: 5px;
-}
-.yewu-box {
-  display: flex;
-  padding: 10px 10px;
-  flex-direction: column;
-  height: 100%;
-  box-sizing: border-box;
-}
-.info-box {
-  overflow: hidden;
-  overflow-y: scroll;
-}
-.table-div {
-  width: 100%;
-  overflow: hidden;
-  overflow-y: scroll;
-  padding-bottom: 40px;
-}
-.table-div::-webkit-scrollbar {
-  display: none;
-}
-
-@media screen and (min-width: 960px) {
-  .search-div {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    flex-direction: column;
-    .r {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: nowrap;
-      padding: 0 8px;
-      margin-bottom: 10px;
-      .search-input {
-        flex: 2;
-        margin-right: 20px;
-      }
-    }
-  }
-}
-@media screen and (max-width: 959px) {
-  .search-div {
-    .r {
-      text-align: right;
-    }
-  }
-}
-.tabBox {
-  height: 100%;
-  width: 100%;
-  display: flex;
-
-  justify-content: space-evenly;
-  flex-wrap: wrap;
-}
-.cqr {
-  background: url("../../assets/cq/list/wtcnr.png");
-  background-size: 100% 100%;
-}
-.dlr {
-  background: url("../../assets/cq/list/wt_wcn.png");
-  background-size: 100% 100%;
-}
-
-.box-size {
-  cursor: pointer;
-}
-@media screen and (max-width: 819px) {
-  .box-size {
-    width: 330px;
-    height: 120px;
-    margin: auto;
-    position: relative;
-  }
-  .tabBox {
-    height: 100%;
-    width: 100%;
-    display: inline-block;
-    margin: auto;
-  }
-  .first-title {
-    position: absolute;
-    top: 12px;
-    left: 22px;
-    font-size: 20px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
-  }
-  .secnod-title {
-    position: absolute;
-    top: 42px;
-    left: 22px;
-    font-size: 12px;
-    width: 144px;
-    height: 26px;
-    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
-    font-weight: 400;
-    color: #999999;
-    line-height: 14px;
-  }
-  .button-content {
-    width: 54px;
-    height: 22px;
-    background: #ff5c5c;
-    border-radius: 20px;
-    opacity: 1;
-    position: absolute;
-    top: 80px;
-    left: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 12px;
-  }
-}
-@media screen and (min-width: 820px) {
-  .box-size {
-    width: 358px;
-    height: 131px;
-    position: relative;
-  }
-  .first-title {
-    position: absolute;
-    top: 25px;
-    left: 27px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
-  }
-  .secnod-title {
-    position: absolute;
-    top: 55px;
-    left: 27px;
-    font-size: 6px;
-    width: 170px;
-    height: 20px;
-    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
-    font-weight: 200;
-    color: #999999;
-    line-height: 12px;
-  }
-  .button-content {
-    width: 46px;
-    height: 16px;
-    background: #ff5c5c;
-    border-radius: 8.5px 8.5px 8.5px 8.5px;
-    opacity: 1;
-    position: absolute;
-    top: 96px;
-    left: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 6px;
-  }
-}
-@media screen and (min-width: 1200px) {
-  .box-size {
-    width: 525px;
-    height: 192px;
-  }
-  .first-title {
-    position: absolute;
-    top: 36px;
-    left: 40px;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
-  }
-  .secnod-title {
-    position: absolute;
-    top: 80px;
-    left: 40px;
-    font-size: 10px;
-    width: 250px;
-    height: 30px;
-    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
-    font-weight: 250;
-    color: #999999;
-    line-height: 17.5px;
-  }
-  .button-content {
-    width: 50px;
-    height: 20px;
-    background: #ff5c5c;
-    border-radius: 12.5px 12.5px 12.5px 12.5px;
-    opacity: 1;
-    position: absolute;
-    top: 131px;
-    left: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 10px;
-  }
-}
-
-@media screen and (min-width: 1440px) {
-  .box-size {
-    width: 630px;
-    height: 231px;
-  }
-  .first-title {
-    position: absolute;
-    top: 44px;
-    left: 47px;
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
-  }
-  .secnod-title {
-    position: absolute;
-    top: 96px;
-    left: 47px;
-    font-size: 14px;
-    width: 300px;
-    height: 48px;
-    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
-    font-weight: 400;
-    color: #999999;
-    line-height: 21px;
-  }
-  .button-content {
-    width: 60px;
-    height: 24px;
-    background: #ff5c5c;
-    border-radius: 15px 15px 15px 15px;
-    opacity: 1;
-    position: absolute;
-    top: 157px;
-    left: 47px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 12px;
-  }
-}
-@media screen and (min-width: 1700px) {
-  .box-size {
-    width: 840px;
-    height: 308px;
-    position: relative;
-  }
-  .first-title {
-    position: absolute;
-    top: 59px;
-    left: 64px;
-    font-size: 36px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    font-family: Source Han Sans CN-Bold, Source Han Sans CN;
-  }
-  .secnod-title {
-    position: absolute;
-    top: 129px;
-    left: 64px;
-    font-size: 16px;
-    width: 400px;
-    height: 48px;
-    font-family: Source Han Sans CN-Regular, Source Han Sans CN;
-    font-weight: 400;
-    color: #999999;
-    line-height: 28px;
-  }
-  .button-content {
-    width: 80px;
-    height: 32px;
-    background: #ff5c5c;
-    border-radius: 20px 20px 20px 20px;
-    opacity: 1;
-    position: absolute;
-    top: 210px;
-    left: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-  }
-}
-.bottom-button {
-  height: 60px;
-  width: 100%;
-  display: flex;
-  position: fixed;
-  bottom: 0px;
-  left: 0px;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-}
-::v-deep .v-data-table {
-  padding-bottom: 80px;
 }
 </style>
