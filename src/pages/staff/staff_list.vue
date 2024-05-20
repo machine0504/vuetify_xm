@@ -579,13 +579,6 @@ export default {
               value: "hdjdydm",
             },
             {
-              text: "是否已居住",
-              align: "center",
-              sortable: false,
-              class: "bit-table-header",
-              value: "sfjz",
-            },
-            {
               text: "规划用途",
               align: "center",
               sortable: false,
@@ -607,6 +600,9 @@ export default {
               value: "sfcjdyyw",
             },
             ];
+            if(this.versionType.indexOf('铜陵')>=0){
+              this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+            }
           } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1) {
             if (this.versionType.indexOf("延安") != -1) {
               this.headers = [{
@@ -711,13 +707,6 @@ export default {
               value: "hdjdydm",
             },
             {
-              text: "是否已居住",
-              align: "center",
-              sortable: false,
-              class: "bit-table-header",
-              value: "sfjz",
-            },
-            {
               text: "规划用途",
               align: "center",
               sortable: false,
@@ -732,6 +721,9 @@ export default {
               value: "bz",
             },
             ];
+            if(this.versionType.indexOf('铜陵')>=0){
+              this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+            }
           } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1) {
             if (this.versionType.indexOf("延安") != -1) {
               this.headers = [{
@@ -888,13 +880,6 @@ export default {
             value: "hdjdydm",
           },
           {
-              text: "是否已居住",
-              align: "center",
-              sortable: false,
-              class: "bit-table-header",
-              value: "sfjz",
-            },
-          {
             text: "规划用途",
             align: "center",
             sortable: false,
@@ -917,6 +902,9 @@ export default {
             value: "btns",
           },
           ];
+          if(this.versionType.indexOf('铜陵')>=0){
+            this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+          }
         } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1) {
           if (this.versionType.indexOf("延安") != -1) {
             this.headers = [{
@@ -1022,10 +1010,12 @@ export default {
               {text: "是否已查封",align: "center",sortable: false,class: "bit-table-header",value: "sfcf",},
               {text: "是否已抵押",align: "center",sortable: false,class: "bit-table-header",value: "sfdy",},
               {text: "是否已落宗",align: "center",sortable: false,class: "bit-table-header",value: "hdjdydm",},
-              {text: "是否已居住",align: "center",sortable: false,class: "bit-table-header",value: "sfjz",},
               {text: "规划用途",align: "center",sortable: false,class: "bit-table-header",value: "ghyt",},
               {text: "操作",align: "center",sortable: false,class: "bit-table-header",width: "20%",value: "btns",},
             ];
+            if(this.versionType.indexOf('铜陵')>=0){
+              this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+            }
       }
       // }
       if (
