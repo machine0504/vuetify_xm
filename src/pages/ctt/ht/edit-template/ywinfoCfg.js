@@ -1315,6 +1315,9 @@ let translateBaseData = (data,htlx) => {
     ydrResult.frlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
     ydrResult.dlrmc = joinArrayObjPropNoRepeat(sourceData, 'dlrmc')
     ydrResult.dlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdh')
+	if(window.baseConfig.versionType.indexOf('北海') !== -1&&(hdResult.llywmc&&hdResult.llywmc.indexOf('现房')!==-1 || hdResult.llywmc&&hdResult.llywmc.indexOf('期房')!==-1)) {
+	    ydrResult.dlrlxdh = joinArrayObjPropNoRepeat(sourceData, 'frlxdh')
+	}
     ydrResult.dlrlxdz = joinArrayObjPropNoRepeat(sourceData, 'dlrlxdz')
     ydrResult.dlrzjlb = joinArrayObjPropNoRepeat(sourceData, 'dlrzjlb')
     ydrResult.dlrzjhm = joinArrayObjPropNoRepeat(sourceData, 'dlrzjhm')
