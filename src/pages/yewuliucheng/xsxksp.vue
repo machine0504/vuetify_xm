@@ -4,7 +4,7 @@
             <v-card>
             <v-card-text  style='padding-top:20px'>
                 <v-form ref="submit_form" >
-                    <v-textarea rows="1" auto-grow  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></v-textarea>
+                    <v-textarea rows="1" auto-grow  label="请输入意见内容" v-model="yjnr"></v-textarea>
                     <bit-date
                         label="竣工备案日期"
                         v-model="jgrq"
@@ -85,6 +85,9 @@ export default {
             if(!this.$refs.submit_form.validate()){
                 this.$message.error('请填写日期!')
                 return false
+            }
+            if(this.yjnr == ''||this.yjnr==undefined||this.yjnr == null){
+                this.yjnr = ' '
             }
             this.$loading.show()
             await  this.$http.post('/businesszy/zh/saveJgrq',{ywbh:this.ywbh,jgrq:this.jgrq})

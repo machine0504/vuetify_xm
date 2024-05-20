@@ -4,7 +4,7 @@
     <v-form ref="form_yd_f2" lazy-validation>
       <div class="bit-title">
         <bit-title :title="title">{{ hCountNo > 1 ? `(总套数:${hCountNo})` : '' }} 
-          <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'"
+          <v-btn v-if="ywdy.hddy.sjywmc == '在建工程抵押'&&versionType.indexOf('邢台')>=0"
             color="primary" @click="houseDrawer = true">修改房屋</v-btn> 
           <v-btn color="primary" @click="selectFwHistory" v-if="grInfo.dqdwlb.indexOf('住建')!=-1&&versionType.indexOf('邢台')!=-1">
             交易历史
@@ -65,7 +65,7 @@
                           v-model="f.hdjdydm"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'" :rules=" formRules.NOEmpty " :disabled="canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'" :rules=" formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
                         <bit-input v-else disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -81,11 +81,11 @@
                         <bit-input disabled auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'" :rules=" formRules.NOEmpty " auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
                         <bit-input v-else disabled auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'" :rules=" formRules.NOEmpty " auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
                         <bit-input  v-else  disabled auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
@@ -348,6 +348,9 @@ export default {
       return this.$refs.form_yd_f2.validate();
     },
     canEdit() {
+      if(this.ywdy.hddy.sjywmc == '存量房抵押更正'&& this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动'){
+        return true
+      }
       if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1) {
         return false
       }

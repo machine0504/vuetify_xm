@@ -278,6 +278,10 @@ export default {
 		  }else{
 		      fileType='xlsx'
 		  }
+		  let mbid='1203'
+		  if((this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
+		  		  mbid='1204';
+		  }
 	      let reader = new FileReader();
 	      reader.readAsDataURL(v);
 	      const that = this;
@@ -291,7 +295,8 @@ export default {
 	            fileData: that.valueUrl.split(",")[1],
 				zxh:zxh,
 				zhdjdydm:zhdjdydm,
-				istemplate:"template"
+				istemplate:"template",
+				mbid:mbid
 	          }).then((res) => {
 				  console.log("res", res);
 				  that.uploadFile2(that.valueUrl.split(",")[1],v.name,that.ywbht,fileType,res.zxh,res.lh);
@@ -331,7 +336,11 @@ export default {
     },
 	exportExcel(zxh) {
 	  console.log('zxh', zxh)
-	  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=1203_ywbh:${this.ywbht}_zxh:${zxh}`
+	  let mbid='1203';
+	  if((this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
+		  mbid='1204';
+	  }
+	  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=${mbid}_ywbh:${this.ywbht}_zxh:${zxh}`;
 	  console.log('allurl', this.allurl)
 	  this.systemJudge();
 	},
@@ -385,7 +394,7 @@ export default {
 										this.bcysts++;
 										this.bcysmj += this.spfzhlist[i].hList[l].jzmj;
 										//拟售单价以及总价等显示处理
-										if(this.ywdy.hddy.llywmc.indexOf("现售") == -1 && (this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 ))){
+										if(this.ywdy.hddy.llywmc.indexOf("现售") == -1 && (this.saveInfo.hd.hdmc=='申请' || this.saveInfo.hd.hdmc=='审核' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 ))){
 											console.log('未办结状态00000')
 											this.saveInfo.jd_ql.syq.forEach((syq) => {
 												if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
@@ -394,7 +403,7 @@ export default {
 													this.spfzhlist[i].hList[l].nszj=this.roundFun(syq.cjjg*this.saveInfo.jd_f.zhlist[c].hlist[e].jzmj,2);
 												}
 											});
-										}else if(this.ywdy.hddy.llywmc.indexOf("现售") != -1 && (this.saveInfo.hd.hdmc=='申请' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )) ){
+										}else if(this.ywdy.hddy.llywmc.indexOf("现售") != -1 && (this.saveInfo.hd.hdmc=='申请' || this.saveInfo.hd.hdmc=='审核' || (this.saveInfo.hd.hdmc=='办结' && this.saveInfo.hd.zt==0 )) ){
 											if(this.saveInfo.jd_f.zhlist[c].hlist[e].nsdj == null){
 												console.log('现售未办结拟售单价为空')
 												this.saveInfo.jd_ql.syq.forEach((syq) => {

@@ -665,7 +665,7 @@ export default {
 			// 商品期房
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
 				//所有权转移
-				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更名')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更物')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更名')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更物')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						console.log('注销 已登');

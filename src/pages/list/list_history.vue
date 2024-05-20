@@ -62,6 +62,12 @@
             <span style="width: 0 !important;"></span>
             <!-- 撤件 -->
             <template v-if="item.zt!=1">
+              <template v-if="item.sjywmc.indexOf('现售备案新建')>=0&&item.isFQR=='是'&&item.ywbh.length==13&&item.hdmc == '受理、初审'">
+                  <v-btn class="ml-1 l0" color="error" @click="revokeFn(item)">
+                    撤回
+                    <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
+                  </v-btn>
+              </template>
               <template v-if="item.sjywmc.indexOf('期转现')!=-1&&item.ywbh.length==13">
                 <template v-if="item.hdmc=='新建'&&item.isFQR=='是'">
                   <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
@@ -172,7 +178,9 @@
               <span style="margin-right:5px">{{item.zdzl}}</span>
               <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
             </template>
-
+            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1 ">
+              <span>{{item.zzl}}</span>
+            </template>
             <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
@@ -371,8 +379,10 @@ export default {
     },
     cancelYwFn(item) {
       let config2 = '买卖业务申请删除'
+      let str = '买卖双方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除此业务?'
       if(item.sjywmc=='存量房买卖合同注销'){
         config2 = '合同注销申请删除'
+        str = '买卖双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给买卖双方确认删除此业务?'
       }
       let shareConfig1 = {
         config1: '业务类型:',
@@ -382,7 +392,7 @@ export default {
         config3: `请买卖双方使用APP应用扫描此二维码`,
         config4: `坐落:${item.zl}`
       }
-      this.$confirm(`买卖双方已签字确认,无法直接删除买卖业务,是否需要分享二维码给买卖双方确认删除业务?`, [
+      this.$confirm(str, [
         {
           text: '取消',
           onPress: async () => {
@@ -415,11 +425,11 @@ export default {
                 this.ywdy = await this.$api.getYwdy({ ywmcxh: item.hddyxh })
                 this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res => {
                   await this.$bit.ywConfirm(item.ywbh, { sfty: '撤件同意', sfyd: '已登', qllb: '所有权', grlb: '出让方' })
-                  this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+                  this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
                 })
               }
             } else {
-              this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&autofill=jd_syq&cancel=cancel`)
+              this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&cancel=cancel`)
             }
 
           }

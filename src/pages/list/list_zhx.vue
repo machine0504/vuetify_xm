@@ -517,6 +517,11 @@ export default {
 				if(this.$bit.isJDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){
 					postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
 				}
+				if(this.versionType.indexOf('北海')>=0){
+					postData.zjr = res.zjr.filter(item=>{
+						return item.zjrlb == '将登代理人' || item.zjrlb == '已登代理人'
+					})
+				}
 				this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(res1=>{
 					this.$loading.hide();
 					this.$message.success('业务生成成功!');

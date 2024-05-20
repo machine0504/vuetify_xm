@@ -709,9 +709,10 @@ export default {
 								grlb = fillGR=='jd'?'限制方':fillGR=='yd'?'被限制方':'';
 							}
 						}
+					
 						if(canValidateCode){
 							console.log(fillGR,this.confirmData.isYD)
-							if(fillGR=='yd'&&this.confirmData.isYD=='是'){
+							if(fillGR=='yd'&&(this.confirmData.isYD=='是'||this.confirmData.yddlr == '是')){
 								this.btnType = {
 									tip: '请确认以上信息,如实无误!',
 									btns: [
@@ -763,7 +764,7 @@ export default {
 									]
 								}; 
 							}
-							if(fillGR=='jd'&&this.confirmData.isJD=='是'){
+							if(fillGR=='jd'&&(this.confirmData.isJD=='是'||this.confirmData.jddlr == '是')){
 								if(fillQL=='dyq'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
 									if(this.confirmData.isJDXgr=='是'){
 										this.btnType = {

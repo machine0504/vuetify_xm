@@ -360,11 +360,13 @@ export default {
           { text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
           { text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
           { text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-          { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' },
           { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
           { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' },
           { text: '是否抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcjdyyw' }
         ];
+        if(this.versionType.indexOf('铜陵')>=0){
+          this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+        }
       } else {
         this.headers = [
           { text: '权利人', align: 'center', sortable: false, class: 'bit-table-header', value: 'grqch' },
@@ -372,10 +374,12 @@ export default {
           { text: '是否已查封', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfcf' },
           { text: '是否已抵押', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfdy' },
           { text: '是否已落宗', align: 'center', sortable: false, class: 'bit-table-header', value: 'hdjdydm' },
-          { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' },
           { text: '规划用途', align: 'center', sortable: false, class: 'bit-table-header', value: 'ghyt' },
           { text: '备注', align: 'center', sortable: false, class: 'bit-table-header', value: 'bz' }
         ];
+        if(this.versionType.indexOf('铜陵')>=0){
+          this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
+        }
       }
       console.log(8888, this.showSelect)
       if (!this.isMiddleman && !this.showSelect) {

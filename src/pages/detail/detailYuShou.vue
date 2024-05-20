@@ -433,6 +433,9 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input label="建筑物状态" disabled v-model="zmx.jzhwzht" auto-grow clearable></bit-input>
                         </v-col>
+						<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						  <bit-date label="交付日期" :disabled="!canEdit" required v-model="zmx.jfsj" auto-grow clearable :today="false"></bit-date>
+						</v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
@@ -1855,7 +1858,13 @@ export default {
     async validateXmxx() {
       let xmvalidate = false;
       if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
-        xmvalidate = true;
+		  xmvalidate = true;
+		  for (let i = 0; this.zhlist.length > i; i++) {
+			  console.log("进入验证==========this.zhlist[i]",this.zhlist[i].jfsj)
+		  	if(this.zhlist[i].jfsj==null || this.zhlist[i].jfsj=='' ){
+		  		xmvalidate = false;
+		  	}
+		  }
       } else {
         if (this.jsxmData.xmmc) {
           xmvalidate = true;
@@ -1994,8 +2003,13 @@ export default {
         });
         //this.baocunInfo(callback,1) 
       } else {
-        this.Step = 2;
-        this.$message.error("请先维护项目名称及项目相关信息!");
+		  if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
+		  		  this.Step = 3;
+		  		  this.$message.error("请先维护交付日期信息!");
+		  }else{
+		  		  this.Step = 2;
+		  		  this.$message.error("请先维护项目名称及项目相关信息!");
+		  }
       }
     },
     //提交业务
@@ -2239,8 +2253,13 @@ export default {
               }
             }
           } else {
-            this.Step = 2;
-            this.$message.error("请先维护项目名称及项目相关信息!");
+            if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('合浦') != -1) {
+            		  this.Step = 3;
+            		  this.$message.error("请先维护交付日期信息!");
+            }else{
+            		  this.Step = 2;
+            		  this.$message.error("请先维护项目名称及项目相关信息!");
+            }
           }
         } else {
           await this.$bit.scrollToErr();

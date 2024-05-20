@@ -102,7 +102,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
-		if(versionType.indexOf('盐城')!=-1&&hjlb.indexOf('测试')!=-1){
+		if(window.baseConfig.versionType.indexOf('盐城')>=0&&window.baseConfig.lb.indexOf('测试')>=0){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
@@ -121,7 +121,7 @@ service.interceptors.request.use(async config => {
 			}
 		}
 	} catch (error) {
-		
+		console.log(error)
 	}
 	
 	
@@ -294,7 +294,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
 	try {
-		if(versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
+		if(window.baseConfig.versionType.indexOf('盐城')>=0&&window.baseConfig.lb.indexOf('测试')>=0){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
@@ -313,7 +313,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
 			}
 		}
 	} catch (error) {
-		
+		console.log(error)
 	}
 	
     return config;

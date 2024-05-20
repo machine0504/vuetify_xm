@@ -335,7 +335,7 @@ export default {
 				}
 			}else{
 				await this.$loading.show();
-				await this.$http.post("/businesslpb/getlpb", {...this.searchData,ywxh:this.ywxh,...item},{bitload:false}).then(async res=>{
+				await this.$http.post("/businesslpb/getlpb", {...this.searchData,ywxh:this.ywxh,...item,sjywmc:this.ywdy.hddy.sjywmc,llywmc:this.ywdy.hddy.llywmc},{bitload:false}).then(async res=>{
 					if(res.lpb){
 						item.lpb = this.$bit.housesGroupFn(res.lpb,this.ywdy.hddy);
 						if(index!=-1){
@@ -450,6 +450,7 @@ export default {
 		async applyFn(){
 			await this.$loading.show();
 			let postZhArr = this.dealSelectHFn();
+			console.log(postZhArr)
 			if(postZhArr.length<1){
 				await this.$loading.hide();
 				await this.$message.warning('请先选择不动产!');
