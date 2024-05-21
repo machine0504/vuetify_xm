@@ -447,6 +447,10 @@ export default {
 		if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
 			this.ydCanEdit = true
 		}
+
+    if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='存量房抵押更正'){
+			this.ydCanEdit = true
+		}
   },
   watch: {},
   //   mounted: function () {

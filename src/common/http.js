@@ -81,8 +81,6 @@ service.all = (arr)=>{
 		}))
 }
 
-let versionType = window.baseConfig.versionType;
-let hjlb = window.baseConfig.lb;
 
 //请求之前
 service.interceptors.request.use(async config => {
@@ -102,6 +100,9 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
+		console.log(window.baseConfig)
+		console.log(window.baseConfig.versionType)
+		console.log(window.baseConfig.versionType.indexOf('盐城'))
 		if(window.baseConfig.versionType.indexOf('盐城')>=0){
 			if(config.method&&config.method==='post'){
 				//请求加密
@@ -294,6 +295,9 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
 	try {
+		console.log(window.baseConfig)
+		console.log(window.baseConfig.versionType)
+		console.log(window.baseConfig.versionType.indexOf('盐城'))
 		if(window.baseConfig.versionType.indexOf('盐城')>=0){
 			if(config.method&&config.method==='post'){
 				//请求加密
