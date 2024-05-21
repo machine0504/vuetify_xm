@@ -27,7 +27,6 @@ if(baseObj){
 	window.baseConfig = baseConfig;
 	window.bitPlugins = {};
 	console.log('当前配置:',JSON.stringify(window.baseConfig));
-	storage.setItem(('baseConfig', JSON.stringify(window.baseConfig)))
 }else{
 	console.error('配置文件不存在或错误!');
 	alert('配置文件不存在或错误!');

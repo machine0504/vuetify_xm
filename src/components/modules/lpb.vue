@@ -90,6 +90,7 @@
                     <span class="yyq" v-if="h.yyq=='false'"></span>
                     <span class="xzq" v-if="h.xzq=='false'"></span>
                     <span class="fh">{{h.fh}}</span>
+
                     <span class="zd" v-for="(zd,index) in showZD" :key="'zd_'+index">
                       <span class="zd-zd">
                         <span class="zd-zd-l">
@@ -100,6 +101,17 @@
                       </span>
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
                     </span>
+
+                    <span class="zd" v-if="versionType.indexOf('济源')>=0&&hddy.llywmc.indexOf('商品房资金监管协议备案') != -1&&jgfs == 'ah'">
+                      <span class="zd-zd">
+                        <span class="zd-zd-l">
+                          <span class="zd-zd-l-zd">监管资金</span><span class="zd-zd-l-fh">:</span>
+                        </span>
+                        <span class="zd-zd-r" style="white-space: nowrap;" >{{h.jgzjzje}}</span>
+                      </span>
+                      <span class="dw" > 元</span>
+                    </span>
+
                   </span>
                 </td>
                 <td v-else-if="h!==''" class="zw_td" :key="'h_zw'+index"></td>
@@ -491,6 +503,10 @@ export default {
       type: Boolean,
       default: true
     },
+    jgfs:{
+      type:String,
+      default:''
+    }
   },
   async mounted() {
     //20220616 北海需求 资金监管协议备案 只能整幢选择

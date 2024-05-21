@@ -340,6 +340,7 @@
 											<v-col v-if="versionType.indexOf('济源')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
+														:required="canEditFn()"
                                                         label="监管方式"
                                                         :items="jgfsArr"
                                                         itemText="text"
@@ -347,7 +348,7 @@
                                                         returnItem
                                                         noDefault
 														:rules="formRules.NOEmpty"
-														v-model='ywData.hd.jgf'
+														v-model='ywData.hd.jgfs'
                                                     ></bit-select>
 												</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -548,7 +549,7 @@
 															<v-card outlined>
 																<v-card-text class="pa-1 pb-3 pt-1">
 																	<v-row class="pa-0 ma-0">
-																		<lpb :multipleChoice="false" :zl="zh.zl" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
+																		<lpb :multipleChoice="false" :zl="zh.zl" :jgfs="ywData.hd.jgfs" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
 																	</v-row>
 																</v-card-text>
 															</v-card>
