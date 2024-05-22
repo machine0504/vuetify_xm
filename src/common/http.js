@@ -84,6 +84,7 @@ service.all = (arr)=>{
 
 //请求之前
 service.interceptors.request.use(async config => {
+	console.log(config)
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,
@@ -292,7 +293,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
 	try {
-		if(window.baseConfig.versionType.indexOf('盐城')>=0&&config.url!='/file/upload'){
+		if(window.baseConfig.versionType.indexOf('盐城')>=0){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
