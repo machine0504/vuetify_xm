@@ -495,19 +495,20 @@ export default {
 		 } 
 	  }
     },
+	//提交校验价格
 	async validateZlxx() {
 		let  Zlvalidate = true;
 		if(this.ywdy.ywdy.llywmc.indexOf("注销") == -1){
 			for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
-					  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
-						  this.saveInfo.jd_ql.syq.forEach((syq) => {
-						  	if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
-						  		if(syq.cjjg == null || syq.cjjg==''){
-									Zlvalidate = false;
-						  		}
-						  	}
-						  });
-					  }
+				  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
+					  this.saveInfo.jd_ql.syq.forEach((syq) => {
+						if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+							if(syq.cjjg == null || syq.cjjg==''){
+								Zlvalidate = false;
+							}
+						}
+					  });
+				  }
 			}
 		}
 		return  Zlvalidate;
