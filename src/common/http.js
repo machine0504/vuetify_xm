@@ -81,6 +81,7 @@ service.all = (arr)=>{
 		}))
 }
 
+var noSm2Url = ['/saveContractData','/file/upload']
 
 //请求之前
 service.interceptors.request.use(async config => {
@@ -101,7 +102,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
-		if(window.baseConfig.versionType.indexOf('盐城')>=0&&config.url!='/file/upload'){
+		if(window.baseConfig.versionType.indexOf('盐城')>=0&&noSm2Url.indexOf(config.url)<0){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
@@ -293,7 +294,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
         ...{'AITTUSERTOKEN': storage.getItem('isToken') ? storage.getItem('isToken') : ''}
     }
 	try {
-		if(window.baseConfig.versionType.indexOf('盐城')>=0){
+		if(window.baseConfig.versionType.indexOf('盐城')>=0&&noSm2Url.indexOf(config.url)<0){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
