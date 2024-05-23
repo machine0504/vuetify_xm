@@ -751,21 +751,22 @@ export default {
         }
       }
       this.TLDzzzListData = this.zjlistData.filter(item => this.zjSet(item.wjmc))
-      this.TLDzzzListData.forEach(item => {
-        console.log(item)
-        if (item.wjmc == '不动产权证') {
-          this.TLDzzzListData.push({
-            ...item,
-            wjmc: '不动产登记证明'
-          })
-        }
-      })
+      // this.TLDzzzListData.forEach(item => {
+      //   console.log(item)
+      //   if (item.wjmc == '不动产权证') {
+      //     this.TLDzzzListData.push({
+      //       ...item,
+      //       wjmc: '不动产登记证明'
+      //     })
+      //   }
+      // })
       this.TLDzzzListData.push(
         { "uploadList": [], "sfbc": null, "wjzssxh": 1, "wjxh": 1316, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "出生医学证明", "wjlb": null }
       )
       this.TLDzzzListData.push(
         { "uploadList": [], "sfbc": null, "wjzssxh": 2, "wjxh": 1315, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "中华人民共和国离婚证", "wjlb": null }
       )
+      console.log(256,this.TLDzzzListData)
     },
   },
   directives: {

@@ -1,4 +1,4 @@
-<template>
+getListDataQFFn<template>
   <div class="page-list px-4 py-3" v-if="!isLoad">
     <!-- 提示信息 -->
     <template>
@@ -35,15 +35,16 @@
         <!-- 20230802 铜陵 面对面修改查询条件 全称 证件号码 合同号 -->
         <template v-else-if="
             versionType.indexOf('铜陵') != -1 &&
-            ywdy.hddy.llywmc === '商品期房转移：网签资管备案|收款|预告登记新建'
+            (ywdy.hddy.llywmc === '商品期房转移：网签资管备案|收款|预告登记新建'||ywdy.hddy.sjywmc ==='在建工程抵押')
           ">
           <div class="r">
             <!-- 面对面 -->
             <template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zddm" required auto-grow label="宗地代码" placeholder="请输入宗地代码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
             </template>
             <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn4">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -238,7 +239,7 @@
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
-              <v-btn  v-else-if="ywdy.hddy.sjywmc.indexOf('在建工程抵押') != -1" class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
+              <v-btn  v-else-if="ywdy.hddy.sjywmc.indexOf('在建工程抵押') != -1|| (versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
                 楼盘表
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
@@ -257,7 +258,7 @@
           </template>
           <template v-slot:expanded-item="{ headers, item }">
             <td :colspan="headers.length" class="py-3 px-3 pt-2">
-              <lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH - 150" ref="lpb"></lpb>
+              <lpb :hddy="ywdy.hddy" :zl="item.zl" :data="item.lpb" :height="+resultRefH - 150" ref="lpb" :showSelectMs="showSelectMs"></lpb>
             </td>
           </template>
           <!-- 是否已查封 -->
@@ -328,7 +329,7 @@
     <div class="create-btn-div" v-if="showSelect">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasq">申请</span>
       <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
-      <span v-else-if="ywdy.hddy.sjywmc  == '在建工程抵押'" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
+      <span v-else-if="ywdy.hddy.sjywmc  == '在建工程抵押'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
     </div>
     <!-- 单位列表 -->
@@ -403,9 +404,13 @@ export default {
       ydgr_dz: "",
       multipleModel: false,
       expanded: [],
+      //是否默认开启选择模式 不展示
+      showSelectMs:true,
     };
   },
-  created() { },
+  created() { 
+
+  },
   watch: {},
   async mounted() {
     this.searchData = this.$getSearch("list_staff");
@@ -1025,10 +1030,12 @@ export default {
       ) {
         this.showSelect = true;
       }
-      if (this.ywdy.hddy.sjywmc == "在建工程抵押") {
+      if (this.ywdy.hddy.sjywmc == "在建工程抵押"||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)) {
         this.showSelect = true;
       }
-      
+      if(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1){
+        this.showSelectMs=false
+      }
     },
     //根据ywxh获取业务定义
     async getYwdyFn(callback) {
@@ -1515,9 +1522,13 @@ export default {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
-      if (!this.searchData.jyywzmzshm||!this.searchData.hdjdydm) {
-        await this.$message.warning("备案号与不动产单元号请至少输入一个!");
+      if (!this.searchData.zddm) {
+        await this.$message.warning("宗地代码不能为空!");
         return false;
+      }
+      //数据来源
+      if(this.versionType.indexOf('铜陵') != -1){
+        this.searchData.sjly='bdclp'
       }
       await this.searchFn(this.searchData);
     },
@@ -2366,9 +2377,7 @@ export default {
     async dyCreateYWBBHFn() {
       console.log(this.selected);
     },
-
-    async switchExpandFn(item) {
-      this.$loading.show()
+    async switchExpandFn(item) {this.$loading.show()
       let index = this.expanded.findIndex((val) => val.uuid === item.uuid);
       if (item.lpb) {
         await this.$loading.show();
@@ -2400,7 +2409,7 @@ export default {
           llywmc: this.ywdy.hddy.llywmc,
           sjywmc: this.ywdy.hddy.sjywmc,
         }
-        if(this.ywdy.hddy.sjywmc == '在建工程抵押'){
+        if(this.ywdy.hddy.sjywmc == '在建工程抵押'||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)){
           obj = {...obj,...this.searchData}
         }
         this.$http.post(
@@ -2596,6 +2605,11 @@ export default {
         });
     },
     async zjgcdy() {
+      if(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1){
+        await this.inputDialogFn(async inputRes => {
+          console.log(inputRes)
+          this.searchData.jyywzmhm=inputRes.jyywzmhm?inputRes.jyywzmhm:''
+          this.searchData.bahtmfzjhm=inputRes.bahtmfzjhm?inputRes.bahtmfzjhm:''
       this.$loading.show();
       let zhlist = this.dealSelectHFn();
       console.log(zhlist);
@@ -2652,6 +2666,74 @@ export default {
               });
             });
         });
+        })
+      }else{
+      this.$loading.show();
+      let zhlist = this.dealSelectHFn();
+      console.log(zhlist);
+      if (zhlist.length < 1) {
+        this.$loading.hide();
+        this.$message.warning("请先选择不动产!");
+        return false;
+      }
+      let data = {
+        ywxh: this.ywxh,
+        ...zhlist[0].hlist[0],
+        ...{
+          dqdwlb: this.grInfo.dqdwlb,
+          llywmc: this.ywdy.hddy.llywmc,
+          sjywmc: this.ywdy.hddy.sjywmc,
+          ...this.searchData,
+        },
+        jzhwzht:2
+      };
+      this.$http
+        .post("/businesslpb/getHouseDetail", data, {
+          bitload: false
+        })
+        .then(async (res) => {
+          let indexModulesData = await this.$bit.modulesDataFn(res);
+          indexModulesData.ywxh = this.ywxh;
+          indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
+            zhlist[0].hlist[0].ywxl :
+            "";
+          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+          indexModulesData = this.$bit.addJDGRFn(
+            indexModulesData,
+            this.ywdy.hddy
+          );
+          indexModulesData = this.$bit.addJDQLFn(
+            indexModulesData,
+            this.ywdy.hddy,
+            this.grInfo
+          );
+          
+          //加入多个房子
+          indexModulesData.yd_f.zhlist = zhlist;
+          //初始化快递信息
+          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+          //生成业务
+          await this.$bit
+            .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
+            .then(async (res) => {
+              await this.$loading.hide();
+              await this.$message.success("业务创建成功!");
+              await this.$bit.router.replace("/detail_staff", {
+                ywbh: res,
+                ywxh: this.ywxh,
+              });
+            });
+        });
+      }
+    },
+    //输入合同号 买方证件号码
+    inputDialogFn(callback) {
+        let inputConfig = [{ text: '备案号', value: 'jyywzmhm', type: 'input',placeholder: '请输入备案号' }, { text: '证件号码', value: 'bahtmfzjhm', type: 'input', placeholder: '请输入任意一位买方证件号码', ocr: true }];
+        this.$inputDialog(inputConfig, async res => {
+          callback(res);
+        }, async colse => {
+          return false;
+        })
     },
   },
 };

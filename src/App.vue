@@ -130,7 +130,7 @@
         <!-- 路由 -->
         <v-content v-if="routerShow" style="width: 100%;height:100%" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
           <keep-alive :exclude="nokeep" >
-            <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath">
+            <router-view  v-if="$route.meta.keepAlive" :key="$route.fullPath"   @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" @newpage="newPageFn" @scanType="scanTypeFn">
             </router-view>
           </keep-alive>
           <router-view v-if="!$route.meta.keepAlive"  @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" :key="$route.fullPath" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
@@ -276,7 +276,7 @@
           <div class="hz-content">
             <div class='hz-secondarya'>
               <keep-alive>
-                <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"></router-view>
+                <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"    @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
               </keep-alive>
               <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" @dqcityselect="cityselect" :key="$route.fullPath" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
             </div>
@@ -361,7 +361,7 @@ export default {
   },
   data() {
     return {
-      is_new_page: false,
+      is_new_page: true,
       bot_val: 0,
       indexImg: require('./assets/cq/index_c.svg'),
       scanImg: require('./assets/cq/scan.svg'),

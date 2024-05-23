@@ -287,7 +287,7 @@ noLoadingAndErrorMsg_instance.interceptors.request.use(config => {
     config = Object.assign({
         bitload: true,
         baseURL: window.baseConfig.baseUrl,
-        timeout: 1800000
+        timeout: 1800000,
     }, config);
     config.headers = {
         ...config.headers,

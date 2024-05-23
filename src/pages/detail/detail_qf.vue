@@ -330,6 +330,7 @@ export default {
 		};
 	},
 	async activated() {
+		console.log(8995566)
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		this.qianZiScan=false

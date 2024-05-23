@@ -148,7 +148,7 @@
                         required
                         auto-grow
                         label="查询类型"
-                        v-model="cxtype"
+                        v-model="gr.cxtype"
                         :items="typeArr"
                         :disabled="disabled || gr.zjhm == grInfo.zjhm"
                         itemValue="dickey"
@@ -158,11 +158,11 @@
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input
-                        :required="cxtype=='单位'?true:false"
+                        :required="gr.cxtype=='单位'?true:false"
                         auto-grow
                         label="名称"
                         v-model="gr.grqch"
-                        :rules="cxtype=='单位'?formRules.NOEmpty:[]"
+                        :rules="gr.cxtype=='单位'?formRules.NOEmpty:[]"
                         :disabled="disabled || gr.zjhm == grInfo.zjhm"
                       ></bit-input>
                     </v-col>
@@ -182,24 +182,24 @@
                     <template v-if="gr.zjlb=='居民身份证'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
-                            :required="cxtype=='个人'?true:false"
+                            :required="gr.cxtype=='个人'?true:false"
                             auto-grow
                             label="证件号码"
                             v-model="gr.zjhm"
                             :disabled="disabled || gr.zjhm == grInfo.zjhm"
-                            :rules="cxtype=='个人'?zjhmRules:[]"
+                            :rules="gr.cxtype=='个人'?zjhmRules:[]"
                         ></bit-input>
                         </v-col>
                     </template>
                     <template v-else>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input
-                            :required="cxtype=='个人'?true:false"
+                            :required="gr.cxtype=='个人'?true:false"
                             auto-grow
                             label="证件号码"
                             v-model="gr.zjhm"
                             :disabled="disabled || gr.zjhm == grInfo.zjhm"
-                            :rules="cxtype=='个人'?formRules.NOEmpty:[]"
+                            :rules="gr.cxtype=='个人'?formRules.NOEmpty:[]"
                         ></bit-input>
                         </v-col>
                     </template>
@@ -388,7 +388,6 @@ export default {
           "子女",
           "本人"
         ],
-cxtype:'',
 typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}],
       zjlbData: [],
       rangeArr: [],
@@ -636,38 +635,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
           ],
         };
       }
-      			//动态设置高度
-			let timer = setTimeout(()=>{
-				clearTimeout(timer);
-				let btnHeight = this.$refs.btn.$el.offsetHeight?this.$refs.btn.$el.offsetHeight:0;
-				let noticeHeight = this.$refs.notice&&this.$refs.notice.$el.scrollHeight?this.$refs.notice.$el.scrollHeight:0;
-				this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight+60+noticeHeight}px)`;
-				this.loadOnceFn();
-			},0)
     },
-    		//初始化先加载一次
-		async loadOnceFn(){
-			if(this.tabArr.length>0){
-				await this.$loading.show();
-				let count = 1;
-				this.hiddenLoadFn(true);
-				let timer = setInterval(async ()=>{
-					await this.$loading.show();
-					count++;
-					this.tab = `${this.tabArr[count-1]}`;
-					if(count==this.tabArr.length){
-						this.tab = `${this.tabArr[0]}`;
-					}
-					if(count>this.tabArr.length+2){
-						clearInterval(timer);
-						this.hiddenLoadFn(false);
-						await this.$loading.hide();
-					}
-				},150)
-			}else{
-				this.hiddenLoadFn(false);
-			}
-		},
     //添加
     addFn() {
       this.jd_gr.unshift({
@@ -677,6 +645,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
         zjhm: "",
         sfyx: "1",
         grlb: "",
+        cxtype:"个人"
       });
     },
     //删除
@@ -700,7 +669,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
               this.tab = 'tab_yd_gr_1'
               return
         }else{
-          if(!this.cxtype){
+          if(!this.jd_gr[0].cxtype){
               this.$message.warning('请完善被查询人信息!')
               this.tab = 'tab_yd_gr_1'
               return
@@ -755,25 +724,12 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
               this.tab = 'tab_yd_gr_1'
               return
         }else{
-          if(!this.cxtype){
+          if(!this.jd_gr[0].cxtype){
               this.$message.warning('请完善被查询人信息!')
               this.tab = 'tab_yd_gr_1'
               return
           }
         }
-        // if(this.cxtype=='个人'){
-        //   if(!this.jd_gr[0].zjhm){
-        //       this.$message.warning('请完善被查询人信息!')
-        //       this.tab = 'tab_yd_gr_1'
-        //       return
-        //   }
-        // }else{
-        //   if(!this.jd_gr[0].grqch){
-        //       this.$message.warning('请完善被查询人信息!')
-        //       this.tab = 'tab_yd_gr_1'
-        //       return
-        //   }
-        // }
       if (!this.$refs.uploads.validate()) {
         this.tab = 'tab_zjlb_0'
         return
@@ -907,7 +863,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
               this.tab = 'tab_yd_gr_1'
               return
         }else{
-          if(!this.cxtype){
+          if(!this.jd_gr[0].cxtype){
               this.$message.warning('请完善被查询人信息!')
               this.tab = 'tab_yd_gr_1'
               return

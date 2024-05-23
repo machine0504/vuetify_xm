@@ -2,9 +2,10 @@ export default [{
     path: '/index',
     name: 'index',
     component: () =>window.baseConfig.versionType.indexOf( '连云港' ) != -1?import('../pages/home/home_lyg'):import('../pages/home/new_index'),
-    // meta: {
-    //     keepAlive: true
-    // }
+    meta: {
+        keepAlive: true,
+        auth: true
+    }
 },
 //最新版首页
 {
@@ -12,7 +13,8 @@ export default [{
     name: 'new_index',
     component: () => import('../pages/home/new_index'), 
     // meta: {
-    //     keepAlive: true
+    //     keepAlive: true,
+    //     isNeedRefresh: true
     // }
 },
 {

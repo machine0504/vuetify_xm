@@ -41,10 +41,10 @@
         <div class="bit-lpb2-tool-2">
           <template v-if="!viewOnly">
             <template v-if="multipleChoice">
-              <template v-if="isCheckMore">
+              <template v-if="isCheckMore&&showSelectMs">
                 <bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
               </template>
-              <template>
+              <template v-if="showSelectMs">
                 <v-switch class="bit-list-switch" :ripple="false" v-model="isCheckMore" :label="isCheckMore?'选择模式':'查看模式'" style="margin:0 0 5px 15px;height: 26px;line-height: 26px;"></v-switch>
               </template>
             </template>
@@ -491,6 +491,11 @@ export default {
       type: Boolean,
       default: true
     },
+    //是否默认开启选择模式 不展示
+    showSelectMs:{
+      type:Boolean,
+      default: true
+    }
   },
   async mounted() {
     //20220616 北海需求 资金监管协议备案 只能整幢选择
@@ -635,6 +640,9 @@ export default {
     };
   },
   created() {
+    if(!this.showSelectMs){
+      this.isCheckMore=true
+    }
     this.allzd = [...this.allzdProp, ...this.allzd];
     if(!this.showinfo){
       this.allzd = [{ zdmc: '规划用途', zd: 'ghyt' }, { zdmc: '套内面积', zd: 'tnjzmj', dw: '㎡' }, { zdmc: '建筑面积', zd: 'jzmj', dw: '㎡' }, { zdmc: '分摊面积', zd: 'ftjzmj', dw: '㎡' }, { zdmc: '建筑结构', zd: 'jzjg' }, { zdmc: '房屋性质', zd: 'fwxz' },]

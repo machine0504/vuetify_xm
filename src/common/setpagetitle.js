@@ -14,6 +14,6 @@ export default function setPageTitle(pageTitle) {
         return '不动产服务一体化平台'
     }
     else{
-        return ''
+        return '合浦县商品房交易管理系统'
     }
 }

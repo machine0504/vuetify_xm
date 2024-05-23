@@ -182,158 +182,171 @@ export default {
         }
       ],
       textArray:[],
-
-      requestInfo:true
+      requestInfo:true,
+      isFirstEnter:false,
+      scrollTop:''
     }
   },
   destroyed(){
     this.requestInfo = false
   },
   async created() {
-    
-    // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
-    //   console.log(512,res)
-    // })
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //!!!created 不要添加任何代码!!!
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //判断屏幕大小 向下兼容5s等小屏设备
-    // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
-    // console.log(str)
-   
-    this.requestInfo = true
-    //重新加载以后清除掉  vuex中不需要加载的参数
-    await this.$store.commit("appBar/clearNokeepdata", 'home')
-    if (document.body.clientWidth <= 320) {
-      this.cols = 6
-    } else {
-      this.cols = 6
-    }
-    //苏服办
-		let ua = navigator.userAgent
-		if(ua.indexOf('hanweb')!=-1){
-      this.jszw_show=true
-      //进入应用以后 需要刷新一次才能正常调用api功能 原因暂未知
-      if(!sessionStorage.getItem('jszw_refresh')){
-        window.location.reload()
-        sessionStorage.setItem('jszw_refresh','first_refresh')
-      }
-    }
-    if(this.versionType.indexOf('重庆')!=-1){
-      if(this.$bit.deviceType == 'Mobile'){
-        this.topBannerImg=require('../../assets/cq/home_mobile.svg')
-      }else{
-        this.topBannerImg=require('../../assets/cq/home_pc.svg')
-      }
-    }
-    else if(this.versionType.indexOf('盐城')!=-1){
-      if(this.$bit.deviceType == 'Mobile'){
-        this.topBannerImg=require('../../assets/cq/yc_home_mobile_old.svg')
-      }else{
-        this.topBannerImg=require('../../assets/cq/yc_home_pc_old.svg')
-      }
-    }else if(this.versionType.indexOf('宝鸡')!=-1){
-      if(this.$bit.deviceType == 'Mobile'){
-        this.topBannerImg=require('../../assets/cq/bj_home_mobile.svg')
-      }else{
-        this.topBannerImg=require('../../assets/cq/bj_home_pc.svg')
-      }
-    }else{
-      if(this.$bit.deviceType == 'Mobile'){
-        this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
-      }else{
-        this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
-      }
-    }
-    this.$emit('dqbotval',0)
-    //给app.vue传递值表示是新版界面 
-    this.$emit('newpage',true)
-    //判断是否登录没有登录跳往登录页
-    if (
-      this.$bit.storage.getItem('isToken') &&
-      this.$bit.storage.getItem('isLogin')
-    ) {
-      await this.$loading.show()
-      await this.$api.getGrInfo().then(async (res) => {
-          this.roles = res.roles
-          res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-					if(this.versionType.indexOf('铜陵')!=-1){
-						await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
-							res.userinfo.im_SDKAppID = re.SDKAppID;
-							res.userinfo.im_UserID = re.UserID;
-							res.userinfo.im_UserSig = re.UserSig;
-							//存到vuex
-							await this.$store.commit('userInfo/set', res);
-							await this.$bit.chatIm.init();
-							let _topath_ = this.topathFn()
-							if (_topath_) {
-							  await this.$bit.router.push(decodeURIComponent(_topath_))
-							} else {
-							  await this.useInitFn()
-							}
-						})
-					}else{
-						//存到vuex
-						await this.$store.commit('userInfo/set', res);
-						let _topath_ = this.topathFn()
-						if (_topath_) {
-						  await this.$bit.router.push(decodeURIComponent(_topath_))
-						} else {
-						  await this.useInitFn()
-						}
-					}	
-        })
-        .catch((err) => {})
-    } else {
-      this.$bit.storage.clear()
-      this.$bit.session.clear()
-      if (this.$bit.storage.getItem('_fromLogin')) {
-        this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`)
-      }
-    }
-    if (localStorage.getItem('_userinfo')) {
-      this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-      let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
-        ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-            '有房家庭'
-          ) !== -1
-          ? '个人'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '有房单位'
-            ) !== -1
-          ? '购房企业和有房企业'
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '住建/房管'
-            ) !== -1
-          ? '住建/房管局-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
-              '权籍调查企业'
-            ) !== -1
-          ? '权调企业-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
-          : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb +
-            '-' +
-            JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
-        : '游客'
-      let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
-      let dq_dw_data={
-        dqjs:dqjs,
-        dqgr:dqgr
-      }
-      sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
-      this.$emit('dqdata', dqjs, dqgr)
-    }
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //!!!created 不要添加任何代码!!!
-    //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    await this.init()
   },
-  activated() {
-    //激活时重新请求一下显示数据
-    // this.$emit('newpage',true)
-    // this.getInfoNum()
+  beforeRouteEnter (to, from, next) {
+    next(vm => {
+    document.body.scrollTop = vm.scrollTop
+    })
+  },
+  //在页面离开时记录滚动位置
+  beforeRouteLeave (to, from, next) {
+    this.scrollTop = document.documentElement.scrollTop || document.body.scrollTop
+    next()
+ },
+  async activated() {
+    console.log(123)
+    await this.init()
   },
   methods: {
+    async init(){
+      // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
+        //   console.log(512,res)
+        // })
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        //!!!created 不要添加任何代码!!!
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        //判断屏幕大小 向下兼容5s等小屏设备
+        // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
+        // console.log(str)
+      
+        this.requestInfo = true
+        //重新加载以后清除掉  vuex中不需要加载的参数
+        await this.$store.commit("appBar/clearNokeepdata", 'home')
+        if (document.body.clientWidth <= 320) {
+          this.cols = 6
+        } else {
+          this.cols = 6
+        }
+        //苏服办
+        let ua = navigator.userAgent
+        if(ua.indexOf('hanweb')!=-1){
+          this.jszw_show=true
+          //进入应用以后 需要刷新一次才能正常调用api功能 原因暂未知
+          if(!sessionStorage.getItem('jszw_refresh')){
+            window.location.reload()
+            sessionStorage.setItem('jszw_refresh','first_refresh')
+          }
+        }
+        if(this.versionType.indexOf('重庆')!=-1){
+          if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/home_mobile.svg')
+          }else{
+            this.topBannerImg=require('../../assets/cq/home_pc.svg')
+          }
+        }
+        else if(this.versionType.indexOf('盐城')!=-1){
+          if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/yc_home_mobile_old.svg')
+          }else{
+            this.topBannerImg=require('../../assets/cq/yc_home_pc_old.svg')
+          }
+        }else if(this.versionType.indexOf('宝鸡')!=-1){
+          if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/bj_home_mobile.svg')
+          }else{
+            this.topBannerImg=require('../../assets/cq/bj_home_pc.svg')
+          }
+        }else{
+          if(this.$bit.deviceType == 'Mobile'){
+            this.topBannerImg=require('../../assets/cq/ty_home_mobile.svg')
+          }else{
+            this.topBannerImg=require('../../assets/cq/ty_home_pc.svg')
+          }
+        }
+        this.$emit('dqbotval',0)
+        //给app.vue传递值表示是新版界面 
+        this.$emit('newpage',true)
+        //判断是否登录没有登录跳往登录页
+        if (
+          this.$bit.storage.getItem('isToken') &&
+          this.$bit.storage.getItem('isLogin')
+        ) {
+          await this.$loading.show()
+          await this.$api.getGrInfo().then(async (res) => {
+              this.roles = res.roles
+              res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+              if(this.versionType.indexOf('铜陵')!=-1){
+                await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
+                  res.userinfo.im_SDKAppID = re.SDKAppID;
+                  res.userinfo.im_UserID = re.UserID;
+                  res.userinfo.im_UserSig = re.UserSig;
+                  //存到vuex
+                  await this.$store.commit('userInfo/set', res);
+                  await this.$bit.chatIm.init();
+                  let _topath_ = this.topathFn()
+                  if (_topath_) {
+                    await this.$bit.router.push(decodeURIComponent(_topath_))
+                  } else {
+                    console.log(456)
+                    await this.useInitFn()
+                  }
+                })
+              }else{
+                //存到vuex
+                await this.$store.commit('userInfo/set', res);
+                let _topath_ = this.topathFn()
+                if (_topath_) {
+                  await this.$bit.router.push(decodeURIComponent(_topath_))
+                } else {
+                  await this.useInitFn()
+                }
+              }	
+            })
+            .catch((err) => {})
+        } else {
+          this.$bit.storage.clear()
+          this.$bit.session.clear()
+          if (this.$bit.storage.getItem('_fromLogin')) {
+            this.$bit.router.replace(`${this.$bit.storage.getItem('_fromLogin')}`)
+          }
+        }
+        if (localStorage.getItem('_userinfo')) {
+          this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+          let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
+            ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
+                '有房家庭'
+              ) !== -1
+              ? '个人'
+              : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
+                  '有房单位'
+                ) !== -1
+              ? '购房企业和有房企业'
+              : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
+                  '住建/房管'
+                ) !== -1
+              ? '住建/房管局-' +
+                JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+              : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
+                  '权籍调查企业'
+                ) !== -1
+              ? '权调企业-' +
+                JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+              : JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb +
+                '-' +
+                JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
+            : '游客'
+          let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
+          let dq_dw_data={
+            dqjs:dqjs,
+            dqgr:dqgr
+          }
+          sessionStorage.setItem('dq_dw_data',JSON.stringify(dq_dw_data))
+          this.$emit('dqdata', dqjs, dqgr)
+        }
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        //!!!created 不要添加任何代码!!!
+        //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    },
     // 方法
     getSliderTitle (title) { // 获取点击的标题
       this.$confirm(title,[{
