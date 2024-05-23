@@ -163,6 +163,20 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" disabled></bit-input>
 											</v-col>
+											<v-col v-if="versionType.indexOf('济源')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+												<bit-select
+													:disabled="!canEditFn()"
+													:required="canEditFn()"
+													label="监管方式"
+													:items="jgfsArr"
+													itemText="text"
+													itemValue="value"
+													returnItem
+													noDefault
+													:rules="formRules.NOEmpty"
+													v-model='ywData.hd.jgfs'
+												></bit-select>
+											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
@@ -778,7 +792,12 @@ export default {
 			skqyxx:{},
 
 			//资金监管名录联动展示
-			htsz:[]
+			htsz:[],
+
+			jgfsArr:[
+				{text:'按幢',value:'azh'},
+				{text:'按户',value:'ah'},
+			]
 		};
 	},
 	async mounted() {

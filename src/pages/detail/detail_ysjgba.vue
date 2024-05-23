@@ -48,6 +48,17 @@
                   >
                   </bit-input>
                 </v-col>
+				<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销') >= 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				  <bit-input
+				    required
+				    :disabled="ywdy.hddy.hdwzh != '首活动'"
+				    auto-grow
+				    label="注销原因"
+				    v-model="saveInfo.hd.zxyy"
+				    :rules="formRules.NOEmpty"
+				  >
+				  </bit-input>
+				</v-col>
               </v-row>
             </v-card-text>
           </v-card>
@@ -484,18 +495,21 @@ export default {
 		 } 
 	  }
     },
+	//提交校验价格
 	async validateZlxx() {
 		let  Zlvalidate = true;
-		for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
+		if(this.ywdy.ywdy.llywmc.indexOf("注销") == -1){
+			for(let c = 0; this.saveInfo.jd_f.zhlist.length > c; c++){
 				  for(let e = 0; this.saveInfo.jd_f.zhlist[c].hlist.length > e; e++){
 					  this.saveInfo.jd_ql.syq.forEach((syq) => {
-					  	if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
-					  		if(syq.cjjg == null || syq.cjjg==''){
+						if(syq.fwdm == this.saveInfo.jd_f.zhlist[c].hlist[e].hxh){
+							if(syq.cjjg == null || syq.cjjg==''){
 								Zlvalidate = false;
-					  		}
-					  	}
+							}
+						}
 					  });
 				  }
+			}
 		}
 		return  Zlvalidate;
 	},

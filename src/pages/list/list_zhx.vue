@@ -722,7 +722,7 @@ export default {
 				}else if (item.llywmc.indexOf('预售方案') != -1) {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detailXiaoShou', { ywbh: item.ywbh, ywxh: this.ywxh });
-				}else if (item.llywmc.indexOf('价格备案变更') != -1) {
+				}else if (item.llywmc.indexOf('价格备案') != -1) {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detail_ysjgba', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {

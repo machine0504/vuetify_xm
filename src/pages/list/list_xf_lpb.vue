@@ -514,6 +514,9 @@ export default {
             break;
           }
         }
+        if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.sjywmc == '现房抵押'){
+          canNext = true
+        }
         if (canNext) {
           let zjrObj = null;
           //判断登录人是否是将登权利人

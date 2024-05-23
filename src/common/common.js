@@ -72,7 +72,8 @@ const storage = {
 
 
 const sm2EncryptionFn = ( str ) => {
-
+    var currentDate = new Date();
+    console.log(currentDate);
 	/*eslint-disable*/
 	try {
 		//let sm2Pubkey = session.getItem('sm2Pubkey');
