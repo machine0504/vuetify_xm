@@ -442,18 +442,10 @@ export default {
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-		  if (this.versionType.indexOf('盐城') != -1) {
-			  if (dw == '元') {
-			    return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
-			  } else if (dw == '万元') {
-			    return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.15, '成交价格')];
-			  }
-		  }else{
-			 if (dw == '元') {
-			   return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.2, '成交价格')];
-			 } else if (dw == '万元') {
-			   return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.2, '成交价格')];
-			 } 
+		  if (dw == '元') {
+			return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
+		  } else if (dw == '万元') {
+			return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.15, '成交价格')];
 		  }
       }
     },
