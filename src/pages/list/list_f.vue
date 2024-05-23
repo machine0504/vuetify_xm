@@ -455,6 +455,22 @@ export default {
 				await this.$loading.hide();
 				await this.$message.warning('请先选择不动产!');
 			}else{
+				if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0){
+					let sendData = {};
+					sendData.ywxh = this.ywxh;
+					sendData.fwxx = [];
+					postZhArr.forEach(val=>{
+						for(let i = 0; val.hlist.length > i; i++){
+							let bbb = {};
+							bbb.fbm = val.hlist[i].fbm;
+							bbb.fh = val.hlist[i].fh;
+							sendData.fwxx.push(bbb);
+						}	
+					})
+					await this.lzjy(sendData)
+					this.$loading.show()
+				}
+
 				let validateArr = [];
 				postZhArr.forEach(val=>{
 					validateArr = [...validateArr,...val.hlist];
@@ -556,6 +572,30 @@ export default {
 				}
 			}
 			
+		},
+		lzjy(sendData){
+			return new Promise((reslove,reject)=>{
+				this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then( res => {//校验房屋状态
+					if(res && res.indexOf('请确认是否继续提交业务') != -1){
+						this.$confirm(res, [
+							{
+								text: '取消',
+								onPress:()=>{
+									this.$loading.hide()
+								}
+							},
+							{
+								text: '确认',
+								onPress: async () => {
+									reslove()
+								}
+							}
+						])
+					}else{
+						reslove()
+					}
+				})
+			})
 		},
 		//生成请求
 		postArrFn(validateArr){
