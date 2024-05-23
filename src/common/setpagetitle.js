@@ -12,8 +12,10 @@ export default function setPageTitle(pageTitle) {
         return '不动产登记交易纳税'
     }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
         return '不动产服务一体化平台'
+    }else if(window.baseConfig.versionType.indexOf('合浦')!=-1){
+        return '合浦县商品房交易管理系统'
     }
     else{
-        return '合浦县商品房交易管理系统'
+        return ''
     }
 }
