@@ -407,12 +407,46 @@ export default {
         await this.$loading.hide();
       });
     },
+    lzjy(sendData){
+			return new Promise((reslove,reject)=>{
+				this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then( res => {//校验房屋状态
+					if(res && res.indexOf('请确认是否继续提交业务') != -1){
+						this.$confirm(res, [
+							{
+								text: '取消',
+								onPress:()=>{
+									this.$loading.hide()
+								}
+							},
+							{
+								text: '确认',
+								onPress: async () => {
+									reslove()
+								}
+							}
+						])
+					}else{
+						reslove()
+					}
+				})
+			})
+		},
     async chooseFangHao2(item) {
       this.dialogFWXX = false;
       if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         this.checkedArr = [item];
         await this.createZXYWFn();
       } else {
+        if(this.dqCity.indexOf('北海')>=0&&(item.llywmc == '商品现房转移：网签资管备案|收款新建'||item.llywmc == '商品期房转移：网签资管备案|收款新建'  )){
+            let sendData = {};
+            sendData.ywxh = this.ywxh;
+            sendData.fwxx = [{
+              fbm:item.fbm,
+              fh:item.fh,
+            }];
+            await this.lzjy(sendData)
+            this.$loading.show()
+          }
         if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
           item.sfcjdyyw = '是';
         }
