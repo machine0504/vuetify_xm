@@ -40,8 +40,8 @@ getListDataQFFn<template>
           <div class="r">
             <!-- 面对面 -->
             <template>
-              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入开发企业证件号码"></bit-input>
               <bit-input class="search-input" v-model="searchData.zddm" required auto-grow label="宗地代码" placeholder="请输入宗地代码"></bit-input>
               <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
               <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
@@ -1518,10 +1518,10 @@ export default {
     //搜索4
     async searchFn4() {
       this.$setSearch("list_staff", this.searchData);
-      if (!this.searchData.grqch || !this.searchData.zjhm) {
-        await this.$message.warning("请输入要查询的全称和证件号码!");
-        return false;
-      }
+      // if (!this.searchData.grqch || !this.searchData.zjhm) {
+      //   await this.$message.warning("请输入要查询的全称和证件号码!");
+      //   return false;
+      // }
       if (!this.searchData.zddm) {
         await this.$message.warning("宗地代码不能为空!");
         return false;
