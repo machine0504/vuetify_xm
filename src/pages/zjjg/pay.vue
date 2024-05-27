@@ -165,7 +165,7 @@
 											</v-col>
 											<v-col v-if="versionType.indexOf('济源')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-select
-													:disabled="!canEditFn()"
+													disabled
 													:required="canEditFn()"
 													label="监管方式"
 													:items="jgfsArr"
