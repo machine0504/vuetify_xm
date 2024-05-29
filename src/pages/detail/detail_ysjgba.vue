@@ -348,8 +348,20 @@ export default {
 	exportExcel(zxh) {
 	  console.log('zxh', zxh)
 	  let mbid='1203';
-	  if((this.isHepu || this.isBeiHai) && window.baseConfig.lb.indexOf('测试')!=-1 && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1 ){//走变更导出模板
-		  mbid='1204';
+	  if((this.isHepu || this.isBeiHai) && window.baseConfig.lb.indexOf('测试')!=-1){
+		  if(this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){
+			 if(this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
+			 	mbid='1206';	  
+			 }else{
+			 	mbid='1204';		  
+			 } 
+		  }else{
+			  if(this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
+			  	mbid='1205';	  
+			  }else{
+			  	mbid='1203';		  
+			  } 
+		  }
 	  }
 	  this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=${mbid}_ywbh:${this.ywbht}_zxh:${zxh}`;
 	  console.log('allurl', this.allurl)
