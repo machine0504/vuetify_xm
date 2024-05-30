@@ -337,7 +337,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
-											<v-col v-if="versionType.indexOf('济源')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+											<v-col v-if="versionType.indexOf('济源')!=-1&&hjlb.indexOf('测试')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select
                                                         :disabled="!canEditFn()"
 														:required="canEditFn()"
@@ -650,6 +650,7 @@ export default {
 			tab: '',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			hjlb:window.baseConfig.lb,
 			btnType: {},
 			ywxh: '',
 			hddy: {},
