@@ -29,6 +29,17 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="证件号码" v-model="ywData.kfqy.zjhm"></bit-input>
                         </v-col>
+						<v-col v-if="ywdy.hddy.sjywmc.indexOf('注销') >= 0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						  <bit-input
+						    required
+						    :disabled="ywdy.hddy.hdwzh != '首活动'"
+						    auto-grow
+						    label="注销原因"
+						    v-model="ywData.hd.zxyy"
+						    :rules="formRules.NOEmpty"
+						  >
+						  </bit-input>
+						</v-col>
                       </v-row>
                     </v-card-text>
                   </v-card>
