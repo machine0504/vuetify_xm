@@ -197,6 +197,27 @@
                       <bit-input :disabled="!canEdit()" required uppercase auto-grow label="出租价格" v-model="data.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
                     </template>
                   </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input :disabled="!canEdit()" required auto-grow label="租赁面积" v-model="data.hd.zlmj" :rules="formRules.NOEmpty" suffix="㎡"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                     <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :max="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租终止日期" v-model="data.yd_ql.yyq[0].qljsrq" :min="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input :disabled="!canEdit()" required uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input>
+                  </v-col>
                 </template>
                 <!-- 限制权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">

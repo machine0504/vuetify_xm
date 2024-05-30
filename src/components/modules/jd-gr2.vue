@@ -497,6 +497,12 @@ export default {
   },
   async created() {
     console.log(884554,this.data)
+    //铜陵 期房业务 删除 买方那里删除资规局的数据 20240530
+    if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1&&this.grInfo.dqdwlb.indexOf('资规')!=-1){
+      this.data.jd_gr=this.data.jd_gr.filter(item=>item.zjlb!=='统一社会信用代码')
+      console.log(7895555,this.data.jd_gr,this.grInfo.zjhm)
+      this.data.jd_gr=this.data.jd_gr.filter(item=>item.zjhm!==this.grInfo.zjhm)
+    }
     if (this.changeInfo) {
       this.isAgent = '是'
     }
