@@ -1255,7 +1255,11 @@ export default {
         if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else {
+          if(this.versionType.indexOf('府谷')>=0&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' ){
+            return true
+          }
           return false;
+          
         }
       } else {
         if (this.isMiddleman == '是') {
