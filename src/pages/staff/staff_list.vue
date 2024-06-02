@@ -40,9 +40,10 @@ getListDataQFFn<template>
           <div class="r">
             <!-- 面对面 -->
             <template>
-              <bit-input class="search-input" v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入开发企业全称"></bit-input>
-              <bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入开发企业证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.zddm" required auto-grow label="宗地代码" placeholder="请输入宗地代码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.jyywzmhm" auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
               <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
               <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
             </template>
@@ -1518,17 +1519,23 @@ export default {
     //搜索4
     async searchFn4() {
       this.$setSearch("list_staff", this.searchData);
-      // if (!this.searchData.grqch || !this.searchData.zjhm) {
-      //   await this.$message.warning("请输入要查询的全称和证件号码!");
-      //   return false;
-      // }
-      if (!this.searchData.zddm) {
-        await this.$message.warning("宗地代码不能为空!");
+      if (!this.searchData.grqch || !this.searchData.zjhm) {
+        await this.$message.warning("请输入要查询的全称和证件号码!");
+        return false;
+      }
+      if (!this.searchData.hdjdydm && !this.searchData.jyywzmhm) {
+        await this.$message.warning("不动产单元号或备案号必填一项!");
         return false;
       }
       //数据来源
       if(this.versionType.indexOf('铜陵') != -1){
         this.searchData.sjly='bdclp'
+        if(!this.searchData.hdjdydm){
+          this.searchData.hdjdydm=''
+        }
+        if(!this.searchData.jyywzmhm){
+          this.searchData.jyywzmhm=''
+        }
       }
       await this.searchFn(this.searchData);
     },
@@ -2605,11 +2612,6 @@ export default {
         });
     },
     async zjgcdy() {
-      if(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1){
-        await this.inputDialogFn(async inputRes => {
-          console.log(inputRes)
-          this.searchData.jyywzmhm=inputRes.jyywzmhm?inputRes.jyywzmhm:''
-          this.searchData.bahtmfzjhm=inputRes.bahtmfzjhm?inputRes.bahtmfzjhm:''
       this.$loading.show();
       let zhlist = this.dealSelectHFn();
       console.log(zhlist);
@@ -2666,74 +2668,6 @@ export default {
               });
             });
         });
-        })
-      }else{
-      this.$loading.show();
-      let zhlist = this.dealSelectHFn();
-      console.log(zhlist);
-      if (zhlist.length < 1) {
-        this.$loading.hide();
-        this.$message.warning("请先选择不动产!");
-        return false;
-      }
-      let data = {
-        ywxh: this.ywxh,
-        ...zhlist[0].hlist[0],
-        ...{
-          dqdwlb: this.grInfo.dqdwlb,
-          llywmc: this.ywdy.hddy.llywmc,
-          sjywmc: this.ywdy.hddy.sjywmc,
-          ...this.searchData,
-        },
-        jzhwzht:2
-      };
-      this.$http
-        .post("/businesslpb/getHouseDetail", data, {
-          bitload: false
-        })
-        .then(async (res) => {
-          let indexModulesData = await this.$bit.modulesDataFn(res);
-          indexModulesData.ywxh = this.ywxh;
-          indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
-            zhlist[0].hlist[0].ywxl :
-            "";
-          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-          indexModulesData = this.$bit.addJDGRFn(
-            indexModulesData,
-            this.ywdy.hddy
-          );
-          indexModulesData = this.$bit.addJDQLFn(
-            indexModulesData,
-            this.ywdy.hddy,
-            this.grInfo
-          );
-          
-          //加入多个房子
-          indexModulesData.yd_f.zhlist = zhlist;
-          //初始化快递信息
-          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-          //生成业务
-          await this.$bit
-            .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
-            .then(async (res) => {
-              await this.$loading.hide();
-              await this.$message.success("业务创建成功!");
-              await this.$bit.router.replace("/detail_staff", {
-                ywbh: res,
-                ywxh: this.ywxh,
-              });
-            });
-        });
-      }
-    },
-    //输入合同号 买方证件号码
-    inputDialogFn(callback) {
-        let inputConfig = [{ text: '备案号', value: 'jyywzmhm', type: 'input',placeholder: '请输入备案号' }, { text: '证件号码', value: 'bahtmfzjhm', type: 'input', placeholder: '请输入任意一位买方证件号码', ocr: true }];
-        this.$inputDialog(inputConfig, async res => {
-          callback(res);
-        }, async colse => {
-          return false;
-        })
     },
   },
 };

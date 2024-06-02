@@ -234,7 +234,11 @@ export default {
           //开发企业
           if (this.company) {
             if (this.grInfo.grqch == this.$refs.company.person) {
-              await this.$bit.bitKycFn(this.ywdy.hddy).then(async (res1) => {
+            await window.bitPlugins.bitKyc({
+                grqch: this.grInfo.grqch,//姓名
+                zjhm: this.grInfo.zjhm//身份证号
+            }).then(async res=>{
+              if(res.msg == "活体核验成功"){
                 //人脸识别
                 await this.$http
                   .post("/organization/updateFddbrFromDwxh", {
@@ -252,7 +256,10 @@ export default {
                       },
                     ]);
                   });
-              });
+              }
+              }).catch(err=>{
+                this.$message.error(err);
+            })
             } else {
               this.$confirm("您不是该单位下的法定代表人!", [
                 {
