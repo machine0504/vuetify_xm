@@ -85,7 +85,6 @@ var noSm2Url = ['/saveContractData','/file/upload']
 
 //请求之前
 service.interceptors.request.use(async config => {
-	console.log(config)
 	config = Object.assign({
 		bitload: true,
 		baseURL: window.baseConfig.baseUrl,

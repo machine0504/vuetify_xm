@@ -196,7 +196,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-if="versionType.indexOf('济源')<0">
+							<template v-if="versionType.indexOf('济源')<0||hjlb.indexOf('测试')<0">
 							<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -433,7 +433,7 @@
 								</div>
 							</template>
 						    </template>
-							<template v-if="versionType.indexOf('济源')>=0">
+							<template v-if="versionType.indexOf('济源')>=0&&hjlb.indexOf('测试')>=0">
 								<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -538,7 +538,7 @@
 											</div>
 											<v-row  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhsjzdz"  required label="监管账户实际到账金额"  suffix="万元" :disabled="!canEditFn()" ></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh. zhssye " label="监管账户实时余额"  disabled suffix="万元" ></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhssye " label="监管账户实时余额"  disabled suffix="万元" ></bit-input></v-col>
 											</v-row>
 											<div class="select-title">
 												<div class="select-icon"></div>
@@ -946,18 +946,31 @@ export default {
 		},
 		//济源监听节点比例 确定可支付金额
 		watchjidian(v, index){
-		    this.$nextTick(()=>{
-				try{
-					if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
-						this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
-					}else{
-						this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+			if(this.ywData.hd.jgfs=='ah'){
+				this.$nextTick(()=>{
+					try{
+						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje)){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+						}else{
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+						}
+					}catch(e){
+						console.log(e)
 					}
-				}catch(e){
-					console.log(e)
-				}
-			})
-			
+				})
+			}else{
+				this.$nextTick(()=>{
+					try{
+						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+						}else{
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+						}
+					}catch(e){
+						console.log(e)
+					}
+				})
+			}
 		},
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
@@ -1086,7 +1099,7 @@ export default {
 							if(ismoney=='幢上付款金额全未空'){
 								 this.showzhuang =  this.ywData.yd_f.zhlist[0].lh
 							}
-							if(this.versionType.indexOf('济源')>=0){
+							if(this.versionType.indexOf('济源')>=0||this.hjlb.indexOf('测试')>=0){
 								this.ywData.yd_f.zhlist.forEach((item,index)=>{
 									if(item.zjlb!=''&&item.zjlb!=null&&item.zjlb.indexOf('重点')>=0&&item.fkjdbl!=''&&item.fkjdbl!=null){
 										this.watchjidian(item.fkjdbl,index)
