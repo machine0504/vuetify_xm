@@ -334,7 +334,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () => import('@/pages/list/list_xf_lpb'),
+		component: () => window.baseConfig.versionType.indexOf( '铜陵' ) != -1?import('@/pages/list/list_xf'):import('@/pages/list/list_xf_lpb'),
 		meta: {
 			auth: true
 		}
