@@ -53,6 +53,22 @@ getListDataQFFn<template>
             </v-btn>
           </div>
         </template>
+        <template v-else-if="versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851'">
+          <div class="r">
+            <!-- 铜陵期房预抵押 -->
+            <template>
+              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
+            </template>
+            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn6">
+              <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+          </div>
+        </template>
         <template v-else-if="
             ywdy.hddy.llywmc.indexOf('期房限制') != -1 &&
             $bit.isStaffFn() === '是'
@@ -226,7 +242,7 @@ getListDataQFFn<template>
             <!-- 业务办理 房 -->
             <template v-if="
                 (ywdy.hddy.llywmc.indexOf('存量房') != -1 ||
-                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1
+                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1||(versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851')
               ">
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
                 申请
@@ -251,10 +267,12 @@ getListDataQFFn<template>
                 楼盘表
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
-              <v-btn v-else class="ml-1 l0" color="primary" @click="goLPBFn(item)">
-                楼盘表
-                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
-              </v-btn>
+              <template v-else>
+                <v-btn v-if="!(versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851')" class="ml-1 l0" color="primary" @click="goLPBFn(item)">
+                  楼盘表
+                  <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+                </v-btn>
+              </template>
             </template>
           </template>
           <template v-slot:expanded-item="{ headers, item }">
@@ -849,7 +867,7 @@ export default {
 					];
 				}else if (
           this.ywdy.hddy.llywmc.indexOf("存量房") != -1 ||
-          this.ywdy.hddy.llywmc.indexOf("现房") != -1
+          this.ywdy.hddy.llywmc.indexOf("现房") != -1||(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='15851')
         ) {
           this.headers = [{
             text: "权利人",
@@ -1152,8 +1170,43 @@ export default {
     },
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
-      let url;
-			if (
+      if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='15851'){
+        //铜陵期房预抵押
+        await this.$http.post('/spqf/business/house/list',{
+          ...searchObj,
+          zl: searchObj.fwzl,
+          ywxh: this.ywxh,
+          ...this.pageData,
+          houseType: "期房",
+          ...{
+            dqdwlb: this.grInfo.dqdwlb,
+            llywmc: this.ywdy.hddy.llywmc
+          },
+        },{
+          bitload: false
+        }).then(async res=>{
+          console.log(res)
+          if (connect === true) {
+            this.listData = [
+              ...this.listData,
+              ...res.filter((val) => {
+                val.uuid = this.$bit.uuid();
+                return val;
+              }),
+            ];
+          } else {
+            this.listData = res.filter((val) => {
+              val.uuid = this.$bit.uuid();
+              return val;
+            });
+          }
+          this.isLoad = false;
+          this.listLoad = false;
+          await this.$loading.hide();
+        })
+      }else{
+        let url;
+        if (
 			  this.ywdy.hddy.hdczqllb == "抵押权" &&
 			  this.ywdy.hddy.llywmc.indexOf("注销") != -1
 			) {
@@ -1206,6 +1259,7 @@ export default {
           await this.$loading.hide();
           this.listLoad = false;
         });
+      }
     },
     //现房获取数据
     async getListDataXFFn(searchObj, connect) {
@@ -1551,6 +1605,14 @@ export default {
 			await this.$loading.show();
 		  await this.getListDataCLFFn(this.searchData);
 		},
+    async searchFn6(){
+      this.$setSearch("list_staff", this.searchData);
+      if (!this.searchData.grqch || !this.searchData.zjhm) {
+        await this.$message.warning("请输入要查询的全称和证件号码!");
+        return false;
+      }
+      await this.getDwListByZjhmFn(this.searchData);
+    },
     ydyzx(item){
       console.log('1111')
      this.createDYZXYWFn(item)
@@ -2637,6 +2699,7 @@ export default {
         })
         .then(async (res) => {
           let indexModulesData = await this.$bit.modulesDataFn(res);
+          console.log(123545552,indexModulesData)
           indexModulesData.ywxh = this.ywxh;
           indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
             zhlist[0].hlist[0].ywxl :

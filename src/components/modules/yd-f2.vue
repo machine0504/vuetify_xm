@@ -81,11 +81,11 @@
                         <bit-input disabled auto-grow label="户型结构" v-model="f.hxjg"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||(versionType.indexOf('铜陵') != -1&&(ywdy.hddy.sjywmc.indexOf('期房买卖') != -1||ywdy.hddy.sjywmc.indexOf('期房按揭') != -1))"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
                         <bit-input v-else disabled auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||(versionType.indexOf('铜陵') != -1&&(ywdy.hddy.sjywmc.indexOf('期房买卖') != -1||ywdy.hddy.sjywmc.indexOf('期房按揭') != -1))"  :disabled="!canEdit()" :rules=" formRules.NOEmpty " auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
                         <bit-input  v-else  disabled auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">

@@ -649,7 +649,12 @@
 						} else if (this.ywdy.hddy.llywmc.indexOf('更内容') != -1) {
 							url = '/businesswqba/getwqba';
 						} else {
-							url = '/businesslpb/getHouseDetail';
+							if(this.versionType.indexOf('铜陵')!=-1&&this.ywxh&&this.ywxh=='15851'){
+								//铜陵期房预抵押
+								url = '/spqf/business/house/info';
+							}else{
+								url = '/businesslpb/getHouseDetail';
+							}
 						}
 					} else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1) {
 						if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
