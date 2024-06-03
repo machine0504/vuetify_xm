@@ -381,7 +381,7 @@ export default {
 				            } else {
 				                this.htTemplateList = data
 								//张健彬20220429-002,买卖合同模板只能选择本开发企业建立的
-								if((this.versionType.indexOf("邢台")!=-1 || this.versionType.indexOf("府谷")!=-1)  && this.grInfo.dwinfo.dwlb=='开发企业' && this.wdlb.indexOf("HTMB-MMHT-QFFW-ZX")!=-1){
+								if((this.versionType.indexOf("邢台")!=-1 || this.versionType.indexOf("府谷")!=-1)  && this.grInfo.dwinfo.dwlb=='开发企业' && (this.wdlb.indexOf("-MMHT-QFFW-")!=-1 ||this.wdlb.indexOf("-MMHT-XFFW-")!=-1 )){
 								//if(this.versionType.indexOf("邢台")!=-1 && this.grInfo.dwinfo.dwlb=='开发企业' && this.wdlb.indexOf("HTMB-MMHT-QFFW-ZX")!=-1){
 									this.htTemplateList=[];
 									if(data.length> 0){
@@ -602,7 +602,7 @@ export default {
 					}
 				} */
 				//张健彬20220512-004，邢台环境期房买卖合同输入框为读取历史数据的不允许再次编辑
-				if(window.baseConfig.versionType.indexOf('邢台') != -1 && this.htlx.indexOf("HTMB-MMHT-QFFW-ZX")!=-1) {
+				if(window.baseConfig.versionType.indexOf('邢台') != -1 && (this.htlx.indexOf("MMHT-QFFW")!=-1 || this.htlx.indexOf("MMHT-XFFW")!=-1)) {
 					if(this.tmpIsUseHistory){
 						this.editInputValueDialog = false
 					}else{
@@ -1065,7 +1065,7 @@ export default {
             if (htnrHtml) {
                 htInputIds = htnrHtml.match(/ht-input-\d+/g);
 				//对于合同中多套房屋第三条到第四条的逻辑特殊处理
-				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && (this.htlx.indexOf('MMHT-QFFW') != -1 || this.htlx.indexOf('MMHT-XFFW') != -1)){
 					let baseStr = htnrHtml.substring(htnrHtml.indexOf("商品房基本情况")+7,htnrHtml.indexOf("第四条"));
 					let basearr1 = baseStr.match(/\((.+?)\)/g);
 					for (let i=0;basearr1.length > i;i++){
@@ -1976,7 +1976,7 @@ export default {
 				let replaceStr =''
 				let replacehtnr =''
 				let sfMorehome = false
-				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && (this.htlx.indexOf('MMHT-QFFW') != -1 || this.htlx.indexOf('MMHT-XFFW') != -1)){
 					sfMorehome = true;
 					for (let k=0;resp.keyvalue.length >k;k++){
 						if(resp.keyvalue[k].keymc === WD_KEY_MC_CONTENT && resp.keyvalue[k].keylb=== WD_KEY_LB_CONTENT){
