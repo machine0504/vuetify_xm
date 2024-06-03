@@ -145,6 +145,9 @@
                                 <bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
                               </v-col>
                               <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房编码" v-model="fwxx.fbm"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="单元" v-model="fwxx.dy"></bit-input>
                               </v-col>
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
