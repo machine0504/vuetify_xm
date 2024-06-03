@@ -1280,4 +1280,10 @@ export default [
 		name: 'list_drdfdy',
 		component: ( ) => import( '@/pages/list/list_drdfdy.vue' ),
 	},
+	// 20240531 新增管理部门手动刷新ES数据界面
+	{
+		path: '/refresh_es',
+		name: 'refresh_es',
+		component: () => import('@/pages/log/refresh_es')
+	},
 ]
