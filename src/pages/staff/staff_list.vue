@@ -34,8 +34,7 @@ getListDataQFFn<template>
 				</template>
         <!-- 20230802 铜陵 面对面修改查询条件 全称 证件号码 合同号 -->
         <template v-else-if="
-            versionType.indexOf('铜陵') != -1 &&
-            (ywdy.hddy.llywmc === '商品期房转移：网签资管备案|收款|预告登记新建'||ywdy.hddy.sjywmc ==='在建工程抵押')
+            versionType.indexOf('铜陵') != -1 && ywdy.hddy.llywmc === '商品期房转移：网签资管备案|收款|预告登记新建'
           ">
           <div class="r">
             <!-- 面对面 -->
