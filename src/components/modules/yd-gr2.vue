@@ -1,5 +1,6 @@
 <template>
   <div>
+    2
     <!-- 已登人 -->
     <div class="modules-div" v-show="!scanShow">
       <v-form ref="form_yd_gr2" lazy-validation>

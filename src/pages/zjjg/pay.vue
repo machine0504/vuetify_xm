@@ -1107,6 +1107,9 @@ export default {
 									}
 									this.watchAllMoney(index)
 								})
+								if(this.ywData.hd.jgfs==''||this.ywData.hd.jgfs == undefined||this.ywData.hd.jgfs == null){
+									this.ywData.hd.jgfs = 'azh'
+								}
 							}
 							reslove();
 						} catch (e) {
