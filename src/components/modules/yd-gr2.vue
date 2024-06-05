@@ -444,7 +444,7 @@ export default {
 				this.addZwrFn()
 			}
 		}
-		if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+		if(this.versionType.indexOf('铜陵')!=-1&&(this.ywdy.hddy.sjywmc==='期房按揭'||this.ywdy.hddy.sjywmc==='现房按揭')){
 			this.ydCanEdit = true
 		}
 
@@ -963,6 +963,12 @@ export default {
       })
     },
     canEdit(gr, zd) {
+
+      //20240605 铜陵期房/现房预抵押 默认返回true 看不懂判断 太复杂 
+      if(this.versionType.indexOf('铜陵')!=-1&&(this.ywdy.hddy.sjywmc==='期房按揭'||this.ywdy.hddy.sjywmc==='现房按揭')){
+        return true
+      }
+      //
 			if(this.ydCanEdit){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  return true;

@@ -650,7 +650,7 @@
 							url = '/businesswqba/getwqba';
 						} else {
 							if(this.versionType.indexOf('铜陵')!=-1&&this.ywxh&&this.ywxh=='15851'){
-								//铜陵期房预抵押
+								//铜陵期/现房预抵押
 								url = '/spqf/business/house/info';
 							}else{
 								url = '/businesslpb/getHouseDetail';
@@ -660,7 +660,12 @@
 						if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
 							url = '/zxyw/business/dyzx/info';
 						} else {
-							url = '/spxf/business/house/info';
+							if(this.versionType.indexOf('铜陵')!=-1&&this.ywxh&&this.ywxh=='17011'){
+								//铜陵期/现房预抵押
+								url = '/spqf/business/house/info';
+							}else{
+								url = '/spxf/business/house/info';
+							}
 						}
 					}
 					await this.$loading.hide();

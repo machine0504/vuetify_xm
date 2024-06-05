@@ -52,7 +52,7 @@ getListDataQFFn<template>
             </v-btn>
           </div>
         </template>
-        <template v-else-if="versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851'">
+        <template v-else-if="versionType.indexOf('铜陵') != -1 &&ywxh&&(ywxh=='15851'||ywxh=='17011')">
           <div class="r">
             <!-- 铜陵期房预抵押 -->
             <template>
@@ -241,7 +241,7 @@ getListDataQFFn<template>
             <!-- 业务办理 房 -->
             <template v-if="
                 (ywdy.hddy.llywmc.indexOf('存量房') != -1 ||
-                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1||(versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851')
+                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1||(versionType.indexOf('铜陵') != -1 &&ywxh&&(ywxh=='15851'||ywxh=='17011'))
               ">
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
                 申请
@@ -267,7 +267,7 @@ getListDataQFFn<template>
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
               <template v-else>
-                <v-btn v-if="!(versionType.indexOf('铜陵') != -1 &&ywxh&&ywxh=='15851')" class="ml-1 l0" color="primary" @click="goLPBFn(item)">
+                <v-btn v-if="!(versionType.indexOf('铜陵') != -1 &&ywxh&&(ywxh=='15851'||ywxh=='17011'))" class="ml-1 l0" color="primary" @click="goLPBFn(item)">
                   楼盘表
                   <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
                 </v-btn>
@@ -866,7 +866,7 @@ export default {
 					];
 				}else if (
           this.ywdy.hddy.llywmc.indexOf("存量房") != -1 ||
-          this.ywdy.hddy.llywmc.indexOf("现房") != -1||(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='15851')
+          this.ywdy.hddy.llywmc.indexOf("现房") != -1||(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&(this.ywxh=='15851'||this.ywxh=='17011'))
         ) {
           this.headers = [{
             text: "权利人",
@@ -1176,7 +1176,7 @@ export default {
           zl: searchObj.fwzl,
           ywxh: this.ywxh,
           ...this.pageData,
-          houseType: "期房",
+          houseType: "",
           ...{
             dqdwlb: this.grInfo.dqdwlb,
             llywmc: this.ywdy.hddy.llywmc
@@ -1262,6 +1262,41 @@ export default {
     },
     //现房获取数据
     async getListDataXFFn(searchObj, connect) {
+      if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='17011'){
+        //铜陵现房预抵押
+        await this.$http.post('/spqf/business/house/list',{
+          ...searchObj,
+          zl: searchObj.fwzl,
+          ywxh: this.ywxh,
+          ...this.pageData,
+          houseType: "",
+          ...{
+            dqdwlb: this.grInfo.dqdwlb,
+            llywmc: this.ywdy.hddy.llywmc
+          },
+        },{
+          bitload: false
+        }).then(async res=>{
+          console.log(res)
+          if (connect === true) {
+            this.listData = [
+              ...this.listData,
+              ...res.filter((val) => {
+                val.uuid = this.$bit.uuid();
+                return val;
+              }),
+            ];
+          } else {
+            this.listData = res.filter((val) => {
+              val.uuid = this.$bit.uuid();
+              return val;
+            });
+          }
+          this.isLoad = false;
+          this.listLoad = false;
+          await this.$loading.hide();
+        })
+      }else{
       let url, dqdwlb;
       url = "/spxf/business/house/list";
       if (this.versionType.indexOf("延安") != -1 && this.jfjfz) {
@@ -1327,6 +1362,7 @@ export default {
           await this.$loading.hide();
           this.listLoad = false;
         });
+      }
     },
     //搜索
     async searchFn(item) {
@@ -1609,6 +1645,9 @@ export default {
       if (!this.searchData.grqch || !this.searchData.zjhm) {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
+      }
+      if(!this.searchData.sjywmc){
+          this.searchData.sjywmc=this.ywdy.hddy.sjywmc
       }
       await this.getDwListByZjhmFn(this.searchData);
     },
