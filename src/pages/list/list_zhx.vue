@@ -615,6 +615,15 @@ export default {
 							postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
 						}
 					}
+					//价格变更业务需要置空jd_ql带过来的上手价格(第一次导出的价格变更excel变更后价格需要为空)
+					if(this.ywdy.hddy.sjywmc.indexOf('价格备案变更') != -1){
+						postData.jd_ql.syq.forEach(item=>{
+							item.cjjg=null;
+							item.pgjg=null;
+							item.sfkje=null;
+							item.sm=null;
+						})
+					}
 					//生成业务
 					console.log('申请数据：',postData)	
 					if(this.ywxh==820445 || this.ywxh==820485){//价格备案变更校验房屋是否有在办理
