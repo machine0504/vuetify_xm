@@ -719,23 +719,7 @@ export default {
                                     )   
                                 }
                             }else if(this.qianZhangObj.status=='1'){
-                                //this.btnType.btns.push({str: `请等待签章完毕`,color: '#808080',fn:async()=>{}})
-                                this.btnType.btns.push(
-                                    {
-                                        str: '提交',
-                                        color: '#1976d2',
-                                        fn: async () =>{
-                                            this.$loading.show()
-                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
-                                                this.$loading.show()
-                                                let yw = await  this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''})
-                                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: yw.ywxh})
-                                                this.$message.success('提交业务成功')
-                                                this.$router.push({path:"/index",query:{ywbh:this.ywbh}})
-                                            })
-                                        }
-                                    }
-                                )
+                                this.btnType.btns.push({str: `请等待签章完毕`,color: '#808080',fn:async()=>{}})
                             }else if(this.qianZhangObj.status=='2'){
                                 this.btnType.btns.push(
                                     {
