@@ -546,7 +546,7 @@
 															</bit-title>
 														</div>
 														<div :style="{height:zh.lpbShow?'':'0 !important',overflow:zh.lpbShow?'':'hidden',opacity:zh.lpbShow?'1':'0'}">
-															<v-card outlined>
+															<v-card v-if="zh.lpbShow" outlined>
 																<v-card-text class="pa-1 pb-3 pt-1">
 																	<v-row class="pa-0 ma-0">
 																		<lpb :multipleChoice="false" :zl="zh.zl" :jgfs="ywData.hd.jgfs" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
@@ -1185,6 +1185,28 @@ export default {
 									fn: async () => {
 										console.log(this.ywData);
 										await this.$loading.show();
+										if(this.versionType.indexOf('盐城')>=0){
+											this.$api
+												.ywConfirm({
+													ywbh: this.ywbh,
+													sfty: '同意',
+													sfyd: '将登',
+													qllb: '准所有权',
+													grlb: ''
+												})
+												.then(async res1 => {
+													await this.$loading.hide();
+													await this.$confirm('意见提交成功', [
+														{
+															text: '知道了',
+															onPress: async () => {
+																await this.$bit.router.replace('/list_history');
+															}
+														}
+													]);
+												});
+												return false
+										}
 										await this.$api.saveData(this.ywData).then(async res => {
 											this.$api
 												.ywConfirm({

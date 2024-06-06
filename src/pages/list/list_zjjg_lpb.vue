@@ -343,6 +343,7 @@ export default {
 			if(zhlist.length>0&&zhlist[0].hlist.length>0){
 				//20220924 取第一个房子校验validateCanDone
 				await this.$http.post('/v2/business/validateCanDone', {ywxh:this.$route.query.ywxh,fwxx:[{...zhlist[0].hlist[0]}]}).then(async r=>{
+					this.$loading.show()
 					applyData = {
 						businessinfo:{},
 						hd:{
