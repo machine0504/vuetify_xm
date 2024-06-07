@@ -1,16 +1,7 @@
 <template>
-    <div class="page" v-if='!isLoad'>
-        <div   class='page-content page-content-two' >
-            <v-tabs
-                ref="bitTabs"
-                v-model="tab"
-                class="bit-tabs"
-                dark
-                center-active
-                :centered="false"
-                :grow="false"
-                :prev-icon="undefined"
-            >
+    <div class="page-detail" v-if='!isLoad'>
+       
+        <v-tabs v-model="tab"  class="bit-tabs1" :class="{ vertical: $bit.deviceType == 'PC' }" dark center-active :centered="false" :vertical="$bit.deviceType == 'PC' ? true : false" :grow="$bit.deviceType == 'PC' ? false : true" :prev-icon="undefined" :next-icon="undefined">
                 <v-tab href="#tab_user" key="tab_user">
                     <span>业务信息</span>
                 </v-tab>
@@ -23,6 +14,15 @@
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="业务名称"  v-model="datainfo.hd.llywmc" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="业务细类"  v-model="datainfo.hd.sjywmc" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="创建时间"  v-model="datainfo.hd.cjsj" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="是否电子签章"  v-model="fou" ></bit-input>
                                 </v-col>
                                
                             </v-row>
@@ -117,7 +117,7 @@
                     <!-- <up-load :ywbh="ywbh"    :sfzupload='false' :zjlbData="fileList"></up-load> -->
                 </v-tab-item>
             </v-tabs>
-        </div>
+        
 
         
     </div>
@@ -169,7 +169,9 @@ export default {
            
             jd_gr:[],
             yd_gr:[],
-            skfmc:[]
+            skfmc:[],
+
+            fou:'否'
          
         }
     },
@@ -216,34 +218,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.page{
-	box-sizing: border-box;
-	width: 100%;
-	position: fixed;
-	z-index: 4;
-	top: 60px;
-	left: 0;
-   
-    height: 100%;
-}
-.page-content{
-    box-sizing: border-box;
-    padding: 10px;
-    height: calc(100% - 120px);
-    overflow-y: scroll;
-    overflow-x: hidden;
-}
-.page-content-two{
-    box-sizing: border-box;
-    padding: 0px;
-    height: calc(100% - 100px);
-    overflow-y: scroll;
-    overflow-x: hidden;
-}
-::v-deep .v-window-item{
-    height: 100%;
-}
-::v-deep .v-window__container{
-   
+.page-detail {
+  box-sizing: border-box;
+  width: 100%;
+  height: calc(100% - 60px);
+  position: fixed;
+  z-index: 4;
+  top: 60px;
+  left: 0;
 }
 </style>

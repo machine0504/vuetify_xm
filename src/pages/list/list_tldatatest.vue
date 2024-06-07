@@ -6,6 +6,7 @@
             <el-table
                 :data="listData"
                 style="width: 100%">
+                <el-table-column prop="cjsj" align='center' label="创建时间" ></el-table-column>
                 <el-table-column prop="ywbh" align='center' label="业务编号" ></el-table-column>
                 <el-table-column prop="llywmc" align='center' label="业务名称" ></el-table-column>
                
@@ -14,7 +15,8 @@
 
                 <el-table-column  align='center' label="操作" >
                     <template slot-scope="scope">
-                        <v-btn @click='detail(scope.row)' color="primary" >详情</v-btn>
+                        <v-btn style="margin-right: 5px;" @click='detail(scope.row)' color="primary" >详情</v-btn>
+                        <v-btn  color="primary" >进度</v-btn>
                     </template>
                 </el-table-column>
             </el-table>
