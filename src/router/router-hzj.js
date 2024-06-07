@@ -369,6 +369,18 @@ export default [
 	
 	},
 	{
+		path: '/tl_datatest',
+		name: 'list_tldatatest',
+		component: ( ) => import( '@/pages/list/list_tldatatest.vue' ),
+	
+	},
+	{
+		path: '/detail_tldtatest',
+		name: 'detail_tldtatest',
+		component: ( ) => import( '@/pages/detail/detail_tldtatest.vue' ),
+	
+	},
+	{
 		path: '/qf_dz',
 		name: 'list_qf_dz',
 		component: ( ) => import( '@/pages/list/list_qf_dz.vue' ),
