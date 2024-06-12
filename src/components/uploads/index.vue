@@ -33,6 +33,16 @@
             " width="25" height="25" @click="download(item1)">
             <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
+          <div v-if="!uploadAble && $bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" style="
+              cursor: pointer;
+              position: absolute;
+              top: 15px;
+              left: 85px;
+              z-index: 2;
+              background: #fff;
+            " width="25" height="25" @click="downloadDwg(item1)">
+            <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
+          </div>
         </v-col>
         <v-col cols="4" lg="2" xl="1" v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !xtadd">
           <div class="upload" @click="takePhoto">
@@ -472,6 +482,12 @@ export default {
       let url = this.$bit.returnImgUrl(item)
       let index = imglist.indexOf(url)
       this.$hevueImgPreview({multiple: true, nowImgIndex: index, imgList:imglist})
+    },
+    downloadDwg(item){
+      var a=document.createElement('a')
+      a.setAttribute('href',item.zjlj)
+      document.body.appendChild(a)
+      a.click()
     },
     download(item) {
       console.log(item)

@@ -20,6 +20,13 @@
             搜索
           </v-btn>
         </div>
+        <div class="r" v-if="versionType.indexOf('北海')!=-1&&grInfo.dqdwlb.indexOf('开发企业')!=-1&&ywxh&&ywxh=='16141'&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
+          <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+          <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+            <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+            搜索
+          </v-btn>
+        </div>
         <div class="r" v-if="versionType.indexOf('重庆')<0&&this.ywdy.hddy.llywmc.indexOf('注销')>=0">
           <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
           <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
@@ -319,13 +326,19 @@ export default {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
-                  if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1) {
-                    await this.getListDataFn(true);
-                  } else {
-                    this.listLoad = false;
-                    this.btnTypeFn();
+                  if(this.versionType.indexOf('北海')!=-1&&this.grInfo.dqdwlb.indexOf('开发企业')!=-1){
+                    if(this.ywxh&&this.ywxh=='16141'){
+                      this.listLoad = false;
+                      this.btnTypeFn();
+                    }
+                  }else{
+                    if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1 || this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1) {
+                      await this.getListDataFn(true);
+                    } else {
+                      this.listLoad = false;
+                      this.btnTypeFn();
+                    }
                   }
-
                 }
 
               } else {
@@ -501,10 +514,16 @@ export default {
           return false;
         }
       }
+      if(this.versionType.indexOf('北海') != -1){
+        if(!this.searchData.hdjdydm){
+          await this.$message.warning('请输入不动产单元号');
+          return false;
+        }
+      }
       await this.$loading.show()
       this.pageData.currPageNo = 1;
       this.$setSearch('list_clf', this.searchData)
-      if (this.versionType.indexOf('重庆') != -1) {
+      if (this.versionType.indexOf('重庆') != -1||this.versionType.indexOf('北海') != -1) {
         await this.getListDataFn(true)
       } else {
         await this.getListDataFn()
