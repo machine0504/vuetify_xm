@@ -81,7 +81,13 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<template v-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
+					<template v-if="item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1 &&versionType.indexOf('北海')>=0">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
+							楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					<template v-else-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -407,6 +413,9 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
+					this.pageSetData.btnArea.show = true;
+				}
 			  if (callback) {
 			    callback();
 			  }
@@ -571,7 +580,9 @@ export default {
 						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
-					if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
+					if(this.versionType.indexOf('北海'>=0&&this.ywdy.hddy.sjywmc.indexOf('测绘成果备案注销')>=0)){
+                        postData.yd_f = res.yd_f
+					}else if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
 						postData.yd_f = {...res.yd_f,zhlist:postZhlist};
 					}
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
