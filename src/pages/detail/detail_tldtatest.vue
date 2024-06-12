@@ -64,12 +64,12 @@
                 </v-tab-item>
 
                 <v-tab href="#seller" key="seller">
-                    <span>抵押双方信息</span>
+                    <span>义务人/权利人信息</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="seller" key="seller">
                     <div class="modules-div">
                         <div>
-                            <div class="bit-title"><bit-title title="抵押人"></bit-title></div>
+                            <div class="bit-title"><bit-title title="义务人"></bit-title></div>
                             <div  v-for="(gr, index) in datainfo.yd_gr"  :key="'index1_'+index" class="modules-content">
                                 <v-card outlined>
                                  <v-card-text class="pa-1 pb-3 pt-1">
@@ -90,7 +90,7 @@
                         </div>
 					</div>
                     <div  class="modules-div" v-for="(gr, index) in datainfo.jd_gr"  :key="'index1_'+index">
-                        <div class="bit-title"><bit-title title="抵押权人"></bit-title></div>
+                        <div class="bit-title"><bit-title title="权利人"></bit-title></div>
                             <div class="modules-content">
                                 <v-card outlined>
                                     <v-card-text class="pa-1 pb-3 pt-1">

@@ -15,15 +15,16 @@
 
                 <el-table-column  align='center' label="操作" >
                     <template slot-scope="scope">
-                        <v-btn style="margin-right: 5px;" @click='detail(scope.row)' color="primary" >详情</v-btn>
                         <v-btn  color="primary" >进度</v-btn>
+                        <v-btn style="margin-right: 5px;" @click='detail(scope.row)' color="primary" >详情</v-btn>
+                    
                     </template>
                 </el-table-column>
             </el-table>
         </div>
         
         <div  class="text-center pt-2" >
-            <v-pagination  @input='paginationFn' v-model="pageInfo.pageNo" :length="pageCount"></v-pagination>
+            <v-pagination  @input='paginationFn'  v-model="pageInfo.pageNo" :length="15"></v-pagination>
         </div>
        
 	</div>
