@@ -1036,10 +1036,10 @@ export default [
 		path: '/ownershipSearch',
 		name: 'ownershipSearch',
 		component: () =>window.baseConfig.versionType.indexOf( '济源' ) != -1?import('@/pages/ownershipSearch/indexjy'): import('@/pages/ownershipSearch/index'),
-		// meta: {
-		// 	keepAlive: true,
-		// 	auth: true
-		// }
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/ownershipSearchbj',

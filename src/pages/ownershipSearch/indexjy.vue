@@ -638,7 +638,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
     },
     //添加
     addFn() {
-      this.jd_gr.unshift({
+      this.jd_gr.push({
         grqch: "",
         grxh: "",
         zjlb: "居民身份证",

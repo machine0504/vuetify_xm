@@ -1128,6 +1128,7 @@ const cancellationmodulesDataFn = async ( data, hddy ) => {
 
 //返回modulesConfig 
 const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
+	console.log(99955566,ywdy,ywxl)
 	return new Promise( ( resolve, reject ) => {
 		if ( ywdy.hddy.xtmc == '一体化' ) {
 			let returnConfig;
@@ -1145,6 +1146,7 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 				}
 
 			}
+			console.log(88457512,returnConfig)
 			if ( returnConfig ) {
 				resolve( returnConfig )
 			} else {
@@ -2189,6 +2191,7 @@ const shareCodeFn = ( config, path, param, isReplace ) => {
 
 //根据pageconfig,ywdy返回配置的将登已登别名
 const returnConfigNameFn = ( pageConfig, hddy ) => {
+	console.log(8845554,pageConfig,hddy)
 	let returnObj = {
 		jdStr: '',
 		ydStr: '',
