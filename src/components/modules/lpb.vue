@@ -102,7 +102,7 @@
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
                     </span>
 
-                    <span class="zd" v-if="versionType.indexOf('济源')>=0&&hddy.llywmc.indexOf('商品房资金监管协议备案') != -1&&jgfs == 'ah'">
+                    <span class="zd" v-if="versionType.indexOf('济源')>=0&&hddy&&hddy.llywmc&&hddy.llywmc.indexOf('商品房资金监管协议备案') != -1&&jgfs == 'ah'">
                       <span class="zd-zd">
                         <span class="zd-zd-l">
                           <span class="zd-zd-l-zd">监管资金</span><span class="zd-zd-l-fh">:</span>
