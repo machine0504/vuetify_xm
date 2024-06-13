@@ -29,5 +29,11 @@ export default [
     path:'/agreement',
     name:'agreement',
     component:()=>import('../pages/register/components/agreement'),
+},
+//非居民身份证注册审核
+{
+    path:'/gr/sh_register',
+    name:'sh_register',
+    component:()=>import('../pages/register/gr/shlist'),
 }
 ]
