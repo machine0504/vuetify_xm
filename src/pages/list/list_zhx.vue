@@ -746,7 +746,7 @@ export default {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detail_ysjgba', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf("现售备案注销") != -1) {
-				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.ywxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
