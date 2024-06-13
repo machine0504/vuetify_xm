@@ -580,11 +580,12 @@ export default {
 						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
-					if(this.versionType.indexOf('北海'>=0&&this.ywdy.hddy.sjywmc.indexOf('测绘成果备案注销')>=0)){
+					if( this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc.indexOf('测绘成果备案注销')>=0){
                         postData.yd_f = res.yd_f
 					}else if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
 						postData.yd_f = {...res.yd_f,zhlist:postZhlist};
 					}
+
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 						postData.jd_f = {...res.jd_f,zhlist:postZhlist};
 					}
@@ -635,6 +636,7 @@ export default {
 							item.sm=null;
 						})
 					}
+					
 					//生成业务
 					console.log('申请数据：',postData)	
 					if(this.ywxh==820445 || this.ywxh==820485){//价格备案变更校验房屋是否有在办理
@@ -746,7 +748,7 @@ export default {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detail_ysjgba', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf("现售备案注销") != -1) {
-				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.ywxh });
+				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {
