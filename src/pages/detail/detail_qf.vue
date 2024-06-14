@@ -2205,40 +2205,40 @@ export default {
 			}
 			
 			//20220908 未获取到监管子账号的 显示“保存”“重新获取”只有开发企业
-			// if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)&&this.modulesData.zjjg&&this.modulesData.zjjg.needXnzzh==1){
-			// 	if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
-			// 		this.btnType = {
-			// 			tip: `请先同步监管信息`,
-			// 			btns:[
-			// 				{
-			// 					str: `保存`,
-			// 					color: '#FF9652',
-			// 					fn: async () => {
-			// 						await this.$loading.show();
-			// 						await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
-			// 							await this.$loading.hide();
-			// 							await this.$confirm('保存成功!',[{text:'知道了'}]);
-			// 						}).catch(async err=>{
-			// 							await this.$loading.hide();
-			// 							await this.$confirm('保存失败!',[{text:'知道了'}])
-			// 						})
-			// 					}
-			// 				},
-			// 				{
-			// 					str: `同步监管信息`,
-			// 					color: '#FF9652',
-			// 					fn: async () => {
-			// 						await this.$loading.show();
-			// 						await this.getzjjgzzhData(this.ywbh,this.ywxh,true,async()=>{
-			// 							this.firstLoad = true;
-			// 							await this.refreshFn();
-			// 						})
-			// 					}
-			// 				}
-			// 			]
-			// 		}
-			// 	}
-			// }
+			if(this.ywbh && this.ywxh && (this.ywxh==15791 || this.ywxh==17554)&&this.modulesData.zjjg&&this.modulesData.zjjg.needXnzzh==1){
+				if(this.confirmData.isFQR=='是'&&this.confirmData.isYD=='是'){
+					this.btnType = {
+						tip: `请先同步监管信息`,
+						btns:[
+							{
+								str: `保存`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+										await this.$loading.hide();
+										await this.$confirm('保存成功!',[{text:'知道了'}]);
+									}).catch(async err=>{
+										await this.$loading.hide();
+										await this.$confirm('保存失败!',[{text:'知道了'}])
+									})
+								}
+							},
+							{
+								str: `同步监管信息`,
+								color: '#FF9652',
+								fn: async () => {
+									await this.$loading.show();
+									await this.getzjjgzzhData(this.ywbh,this.ywxh,true,async()=>{
+										this.firstLoad = true;
+										await this.refreshFn();
+									})
+								}
+							}
+						]
+					}
+				}
+			}
 
 			
 			if(this.confirmData.isFQR=='是'&&this.ywdy.hddy.sjywmc == '期房预抵押注销'&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动' ){
