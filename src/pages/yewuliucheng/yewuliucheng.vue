@@ -653,7 +653,7 @@ export default {
       }
       this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
-        this.yewuItems = []
+        this.c = []
         this.selected = []
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
@@ -661,6 +661,7 @@ export default {
         if (res.rows.length > 0) {
           this.pageInfoIndex = 1
         }
+        this.watchzzl()
 
       })
     },
@@ -690,6 +691,7 @@ export default {
           if (res.rows.length < 1) {
             this.showLIstMore = true
           }
+          this.watchzzl()
         })
       }
     },
@@ -748,6 +750,7 @@ export default {
         if(this.ywxh=='80161'){
           this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落',hdmc:'审核'})
         }
+        this.watchzzl()
       })
     },
     //预售许可提交
@@ -1391,7 +1394,20 @@ export default {
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
-    }
+    },
+
+    watchzzl(){
+      if(this.versionType.indexOf('北海')>=0){
+        this.yewuItems.forEach(item=>{
+          try{
+            item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
+          }catch(e){}
+         
+          
+        })
+      }
+      
+    },
   }
 }
 </script>
