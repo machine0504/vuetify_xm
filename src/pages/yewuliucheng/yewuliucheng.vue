@@ -965,7 +965,7 @@ export default {
         }
         if (this.yjnr != '' && this.yjnr != null) {
           this.$loading.show()
-          this.$api.submitData({ hdxh: 18606, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+          this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
             this.$loading.show()
             this.dialog = false
             //这里等待0.5秒  让后台流程代码走完再刷新列表
