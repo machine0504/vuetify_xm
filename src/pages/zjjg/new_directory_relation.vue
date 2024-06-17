@@ -171,6 +171,9 @@
 	    <v-card-title>
 	    </v-card-title>
 	    <v-container>
+		  <div class="bit-title">
+			  <bit-title title="资金名录信息"></bit-title>
+		  </div>
 	      <v-form ref="form" lazy-validation v-model="valid">
 	        <v-row>
 	          <v-col cols="12" sm="12" md="12" lg="12">
