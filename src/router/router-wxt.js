@@ -1168,7 +1168,7 @@ export default [
 	{
 		path: '/zjjg_directory_relation',
 		name: 'zjjg_directory_relation',
-		component: () => import('@/pages/zjjg/directory_relation')
+		component: () => import('@/pages/zjjg/new_directory_relation')
 	},
 	//20230222   盐城预售分析
 	{
