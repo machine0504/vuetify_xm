@@ -2461,7 +2461,7 @@ const modulesConfig = [
 	{
 		"ywxh": "16141",
 		"llywmc": "存量房租赁：网签资管备案|收款|登记新建",
-		"sjywmc": "存量房租赁",
+		"sjywmc": "房屋租赁备案",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
@@ -4487,7 +4487,7 @@ const modulesConfig_jy = [{
 {
 	"xtmc": "交易",
 	"llywmc": "存量房租赁：网签资管备案|收款新建",
-	"sjywmc": "存量房租赁",
+	"sjywmc": "房屋租赁备案",
 	"sort": [{
 		"module": "hd",
 		"showName": "业务",

@@ -39,18 +39,34 @@
                   <v-row class="pa-0 ma-0">
                     <!-- 权利人 -->
                     <template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
-                        <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-                      </v-col>
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('房屋租赁备案')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                          <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue" disabled></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                      </template>
+                      <template v-else>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                            <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          </v-col>
+                      </template>
                       <template v-if="isStaff=='是'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房限制备案注销'||ywdy.hddy.sjywmc=='期房限制备案新建')" :disabled="!canEdit(gr,'lxdh') && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>

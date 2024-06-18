@@ -353,7 +353,7 @@ const pluginsFn = (versionType) => {
 							} else {
 								// alert('sm:' + error)
 								// reject('扫描调取失败,请重试!')
-								reject(`识别出错,请重试或从相册选取二维码识别!`)
+								reject(`二维码不清晰,识别失败,请重试或从相册选取二维码识别!`)
 							}
 						}
 						);

@@ -204,10 +204,13 @@
                      <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :max="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                    <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租终止日期" v-model="data.yd_ql.yyq[0].qljsrq" :min="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租结束日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
