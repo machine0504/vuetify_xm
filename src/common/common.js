@@ -2259,33 +2259,31 @@ const returnConfigNameFn = ( pageConfig, hddy ) => {
 //初始化 申请执行人信息
 const initSQZXRFn = ( modulesData, hddy ) => {
 	//邢台 限制  申请执行人
-	if ( window.baseConfig.versionType.indexOf( '邢台' ) != -1 ) {
-		if ( hddy.hdczqllb == '限制权' && hddy.llywmc.indexOf( '注销' ) == -1 && hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && modulesData.hd.ywxlxh == '18345' ) {
-			let hasSqzxr = false;
-			for ( let item of modulesData.jd_gr ) {
-				if ( ( item.grlb && item.grlb == '申请执行人' ) || ( item.js && item.js == '申请执行人' ) ) {
-					hasSqzxr = true;
-					break;
-				}
+	if ( hddy.hdczqllb == '限制权' && hddy.llywmc.indexOf( '注销' ) == -1 && hddy.hdwzh == '首活动' && modulesData.hd.hdwzh == '首活动' && modulesData.hd.ywxlxh == '18345' ) {
+		let hasSqzxr = false;
+		for ( let item of modulesData.jd_gr ) {
+			if ( ( item.grlb && item.grlb == '申请执行人' ) || ( item.js && item.js == '申请执行人' ) ) {
+				hasSqzxr = true;
+				break;
 			}
-			if ( !hasSqzxr ) {
-				modulesData.jd_gr.push( {
-					qllb: hddy.hdczqllb,
-					grlb: '申请执行人',
-					grqch: '',
-					zjlb: '居民身份证',
-					zjhm: '',
-					lxdh: '',
-					hj: '',
-					wxno: '',
-					dz: '',
-					mz: '',
-					gj: '',
-					sshy: '',
-					fzjg: '',
-					sfyx: '1'
-				} )
-			}
+		}
+		if ( !hasSqzxr ) {
+			modulesData.jd_gr.push( {
+				qllb: hddy.hdczqllb,
+				grlb: '申请执行人',
+				grqch: '',
+				zjlb: '居民身份证',
+				zjhm: '',
+				lxdh: '',
+				hj: '',
+				wxno: '',
+				dz: '',
+				mz: '',
+				gj: '',
+				sshy: '',
+				fzjg: '',
+				sfyx: '1'
+			} )
 		}
 	}
 	return modulesData;
