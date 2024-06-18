@@ -179,28 +179,24 @@
               <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
             </template>
            
-            <template v-else-if="versionType.indexOf('北海')>=0&&(item.sjywmc.indexOf('现售备案新建')!=-1||item.sjywmc.indexOf('资金监管协议备案')!=-1||item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1)">
-              <span>{{item.ssxzqhmc}}{{item.ljx}}{{item.xqyh}}{{item.lh}}</span>
+            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('资金监管协议备案')!=-1||item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
+              <span>{{item.ssxzqhmc}}{{item.zljx}}{{item.zxqyh}}{{item.lh}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
             </template>
-            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1 ">
-              <span>{{item.zzl}}</span>
-            </template>
-            <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
+            <!-- <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
-            </template>
+            </template> -->
             <template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1||item.sjywmc.indexOf('商品房资金监管子账户冲正')!=-1">
               <span>{{item.zl}}</span>
             </template>
 
-            <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
+            <!-- <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
               <span>{{item.xmmc}}{{item.xmzl}}{{item.lh}}</span>
-
-            </template>
-            <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
+            </template> -->
+            <!-- <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
               <span>{{item.xmzl}}</span>
-            </template>
+            </template> -->
             <template v-else-if="item.sjywmc.indexOf('期房限制')!=-1">
               <span>{{item.zl}}</span>
               <span v-if="item.hcount>1">共{{item.hcount}}套</span>
@@ -390,6 +386,10 @@ export default {
       if(item.sjywmc=='存量房买卖合同注销'){
         config2 = '合同注销申请删除'
         str = '买卖双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给买卖双方确认删除此业务?'
+      }
+      if(item.sjywmc.indexOf('租赁')>=0){
+        config2 = '租赁合同申请删除'
+        str = '租赁双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给租赁双方确认删除此业务?'
       }
       let shareConfig1 = {
         config1: '业务类型:',

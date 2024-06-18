@@ -480,9 +480,9 @@ export default {
 								indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;					
 							}
 							//不动产单元号为空或不为28位可修改
-							if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
-								indexModulesData.hd.hdjdydmAbled = true;
-							}
+							// if(!indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm||indexModulesData.yd_f.zhlist[0].hlist[0].hdjdydm.length!=28){
+							// 	indexModulesData.hd.hdjdydmAbled = true;
+							// }
 							//户列表增加拟售单价nsdj
 							if(data.nsdj){
 								indexModulesData.yd_f.zhlist[0].hlist[0].nsdj = data.nsdj;
