@@ -387,6 +387,10 @@ export default {
         config2 = '合同注销申请删除'
         str = '买卖双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给买卖双方确认删除此业务?'
       }
+      if(item.sjywmc.indexOf('租赁')>=0){
+        config2 = '租赁合同申请删除'
+        str = '租赁双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给租赁双方确认删除此业务?'
+      }
       let shareConfig1 = {
         config1: '业务类型:',
         config2: config2,
