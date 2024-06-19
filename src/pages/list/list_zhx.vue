@@ -442,6 +442,16 @@ export default {
 				}
 				this.listLoad = false;
 				this.isLoad = false;
+				console.log(50,this.listData)
+				//去除有房家庭字样
+				this.listData.forEach(v=>{
+					if(v.dwqch){
+						v.dwqch=v.dwqch.replace(/有房家庭/g,'')
+					}
+					if(v.bzxrdwqch){
+						v.bzxrdwqch=v.bzxrdwqch.replace(/有房家庭/g,'')
+					}
+				})
 				console.log(51,this.listData)
 				await this.$loading.hide();
 			})	

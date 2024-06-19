@@ -745,6 +745,8 @@ export default {
         this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
         if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
           this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+          //20240619
+          this.allOpts=this.allOpts.concat(this.grlbOpts)
         }
         await this.$loading.hide();
       });
