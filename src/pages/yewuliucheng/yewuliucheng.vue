@@ -1401,11 +1401,11 @@ export default {
     },
 
     watchzzl(){
-        this.yewuItems.forEach(item=>{
-          try{
-            item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
-          }catch(e){}
-        })
+        // this.yewuItems.forEach(item=>{
+        //   try{
+        //     item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
+        //   }catch(e){}
+        // })
 
       
     },
