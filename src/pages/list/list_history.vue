@@ -180,7 +180,8 @@
             </template>
            
             <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('资金监管协议备案')!=-1||item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
-              <span>{{item.ssxzqhmc}}{{item.zljx}}{{item.zxqyh}}{{item.lh}}</span>
+              <span>{{item.zzl}}</span>
+              <!-- <span>{{item.ssxzqhmc}}{{item.zljx}}{{item.zxqyh}}{{item.lh}}</span> -->
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
             </template>
             <!-- <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
@@ -499,7 +500,11 @@ export default {
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
-        this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh })
+		  if(window.baseConfig.lb.indexOf('测试')!=-1){
+		  	this.$bit.router.push('/newzjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  }else{
+		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  } 
       } else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {

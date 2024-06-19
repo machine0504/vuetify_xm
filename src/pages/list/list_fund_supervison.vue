@@ -277,7 +277,11 @@ export default {
             res.ywxh = this.ywxh
             res.ywbh = ''
             await this.$api.saveData(res).then(async res => {
-              this.$bit.router.push('/zjjg_directory_relation', { ywbh: res, ywxh: this.ywxh });
+				if(window.baseConfig.lb.indexOf('测试')!=-1){
+					this.$bit.router.push('/newzjjg_directory_relation', { ywbh: res, ywxh: this.ywxh });
+				}else{
+					this.$bit.router.push('/zjjg_directory_relation', { ywbh: res, ywxh: this.ywxh });
+				}
             })
           })
       }

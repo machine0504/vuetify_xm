@@ -82,7 +82,7 @@
             <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('商品房资金监管子账户冲正')>=0||item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('商品房资金监管子账户冲正')>=0||item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1 || item.sjywmc.indexOf('租赁') > -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zlcount" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
@@ -1209,7 +1209,11 @@ export default {
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }  else if (item.llywmc.indexOf('资金名录关联') != -1) {
-        this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  if(window.baseConfig.lb.indexOf('测试')!=-1){
+		  	this.$bit.router.push('/newzjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  }else{
+		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  } 
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
@@ -1397,11 +1401,11 @@ export default {
     },
 
     watchzzl(){
-        this.yewuItems.forEach(item=>{
-          try{
-            item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
-          }catch(e){}
-        })
+        // this.yewuItems.forEach(item=>{
+        //   try{
+        //     item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
+        //   }catch(e){}
+        // })
 
       
     },
