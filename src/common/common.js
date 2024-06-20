@@ -3698,7 +3698,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
         
 		// }
 		if(grInfo.dqdwlb.indexOf('住建/房管')>=0){}
-		else if ( hddy.sjywmc.indexOf( '期房买卖注销' ) < 0&&(hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0) ) {
+		else if ( hddy.sjywmc.indexOf( '期房买卖注销' ) < 0&&(hddy.sjywmc.indexOf( '期房开发企业更内容' ) != -1|| hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) >= 0) ) {
 			let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: ywbh} )
 			if(shifoubaocun&&shifoubaocun.ywsfxyqz!='否'){
 				await Vue.prototype.$http.post( '/jgdzqz/bcywsfxyqz', {ywbh: ywbh,ywsfxyqz: '是'} )

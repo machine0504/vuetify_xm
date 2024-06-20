@@ -89,7 +89,7 @@
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
             </v-col>
             <v-col v-if="nozzl.indexOf(item.sjywmc)<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
+              <bit-input auto-grow label="幢坐落" v-model="item.zzzl" disabled></bit-input>
             </v-col>
 
             <!-- //这里添加存量房资金监管展示 -->
@@ -111,7 +111,7 @@
 
             <!-- //测绘成果备案新建展示 -->
             <v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
+              <bit-input auto-grow label="坐落" v-model="item.zzzl" disabled></bit-input>
             </v-col>
 
             <!-- 添加北海预售许可新建的展示 -->
@@ -1401,11 +1401,11 @@ export default {
     },
 
     watchzzl(){
-        // this.yewuItems.forEach(item=>{
-        //   try{
-        //     item.zzl = item.ssxzqhmc + item.zljx  + item.zxqyh  + item.lh + '共' +item.ldhTmp.length+'幢'
-        //   }catch(e){}
-        // })
+        this.yewuItems.forEach(item=>{
+          try{
+            item.zzzl = item.zzl + + '共' +item.ldhTmp.length+'幢'
+          }catch(e){}
+        })
 
       
     },
