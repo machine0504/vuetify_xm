@@ -1438,6 +1438,7 @@ export default {
         //抵起押权转移
         if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意
+          console.log(8995556665,this.confirmData)
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是') {
               if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {
@@ -1745,7 +1746,7 @@ export default {
           } else if (this.confirmData.isJD == '是') {
             if (this.confirmData.yd_qlrsfty == '同意') {
               if (this.confirmData.jd_qlrsfty == '同意') {
-                if (this.confirmData.isJDXgr == '是') {
+                if (this.confirmData.isJDXgr == '是'||(this.ywxh&&this.ywxh=='92140'&&this.versionType.indexOf('铜陵')!=-1)) {
                   console.log('14')
                   this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
@@ -1852,32 +1853,6 @@ export default {
                 }
               } else {
                 console.log('17')
-                //20240620 铜陵抵押变更 扫码后直接由抵押权人 提交管理部门审核
-                if(this.ywxh&&this.ywxh=='92140'&&this.versionType.indexOf('铜陵')!=-1){
-										this.btnType = {
-												tip: `请确认以上信息,如实无误!`,
-												btns: [
-												{
-													str: `提交管理部门审核`,
-													color: '#FF9652',
-													fn: async () => {
-														await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
-															await this.$loading.hide();
-															await this.$confirm('提交成功!', [{
-																text: '知道了', onPress: async () => {
-																await this.$bit.router.replace('/list_history');
-																}
-															}
-															]);
-															})
-														})
-													}
-												}
-												]
-											}
-                }else{
                   this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
@@ -1897,7 +1872,6 @@ export default {
                       }
                     ]
                   }
-                }
                 if (this.confirmData.isJDXgr == '是') {
                   this.btnType.btns.push({
                     str: `分享二维码给${this.configName.ydStr}`,

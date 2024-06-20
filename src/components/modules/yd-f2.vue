@@ -65,7 +65,7 @@
                           v-model="f.hdjdydm"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'" :rules=" formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||ywdy.hddy.sjywmc == '存量房抵押变更'" :rules=" formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
                         <bit-input v-else disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -89,7 +89,7 @@
                         <bit-input  v-else  disabled auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showSZC()">
-                        <bit-input v-if="isStaff == '是'" :disabled="!canEdit()" :required="canEdit()" auto-grow label="所在层"
+                        <bit-input v-if="isStaff == '是'||ywdy.hddy.sjywmc == '存量房抵押变更'" :disabled="!canEdit()" :required="canEdit()" auto-grow label="所在层"
                           v-model="f.qsc" :rules="formRules.NOEmpty"></bit-input>
                         <bit-input v-else disabled auto-grow label="所在层" v-model="f.qsc"></bit-input>
                       </v-col>

@@ -766,7 +766,7 @@ export default {
 							}
 							if(fillGR=='jd'&&(this.confirmData.isJD=='是'||this.confirmData.jddlr == '是')){
 								if(fillQL=='dyq'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
-									if(this.confirmData.isJDXgr=='是'){
+									if(this.confirmData.isJDXgr=='是'||(this.ywxh&&this.ywxh=='92140'&&this.versionType.indexOf('铜陵')!=-1)){
 										this.btnType = {
 											tip: '请确认以上信息,如实无误!',
 											btns: [
@@ -823,51 +823,24 @@ export default {
 											]
 										}; 
 									}else{
-										//20240620 铜陵抵押变更 扫码后直接由抵押权人 提交管理部门审核
-										if(this.ywxh&&this.ywxh=='92140'&&this.versionType.indexOf('铜陵')!=-1){
-											this.btnType = {
-												tip: `请确认以上信息,如实无误!`,
-												btns: [
+										this.btnType = {
+											tip: '请确认以上信息,如实无误!',
+											btns: [
 												{
-													str: `提交管理部门审核`,
+													str: '保存',
 													color: '#FF9652',
 													fn: async () => {
-														await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
-															await this.$loading.show();
-															await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 															await this.$loading.hide();
-															await this.$confirm('提交成功!', [{
-																text: '知道了', onPress: async () => {
+															await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
 																await this.$bit.router.replace('/list_history');
-																}
-															}
-															]);
-															})
+															}}])
 														})
 													}
 												}
-												]
-											}
-										}else{
-											this.btnType = {
-												tip: '请确认以上信息,如实无误!',
-												btns: [
-													{
-														str: '保存',
-														color: '#FF9652',
-														fn: async () => {
-															await this.$loading.show();
-															await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$loading.hide();
-																await this.$confirm('保存成功!',[{text:'知道了',onPress:async ()=>{
-																	await this.$bit.router.replace('/list_history');
-																}}])
-															})
-														}
-													}
-												]
-											}; 
-										}
+											]
+										}; 
 									} 
 								}else{
 									this.btnType = {

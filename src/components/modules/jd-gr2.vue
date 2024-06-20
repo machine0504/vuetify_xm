@@ -51,6 +51,13 @@
                       </v-btn>
                     </template>
                   </div>
+                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更'&&grInfo.dqdwlb.indexOf('有房家庭')!=-1" class="tool-btn-div">
+                      <template>
+                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                          <v-icon size="36">mdi-minus-circle</v-icon>
+                        </v-btn>
+                      </template>
+                    </div>
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
                     <v-row class="pa-0 ma-0">
@@ -876,14 +883,21 @@ export default {
         this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         await this.$loading.hide();
       } else {
-        if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdLen > 1 || gr.grlb.indexOf('代理') != -1) {
-          gr.sfyx = '0';
-          this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-          this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-          await this.$loading.hide();
-        } else {
-          await this.$loading.hide();
-          await this.$message.warning('至少需要一个权利人!');
+        if(this.ywdy.hddy.sjywmc == '存量房抵押变更'&&this.grInfo.dqdwlb.indexOf('有房家庭')!=-1){
+            gr.sfyx = '0';
+            this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            await this.$loading.hide();
+        }else{
+          if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdLen > 1 || gr.grlb.indexOf('代理') != -1) {
+            gr.sfyx = '0';
+            this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            await this.$loading.hide();
+          } else {
+            await this.$loading.hide();
+            await this.$message.warning('至少需要一个权利人!');
+          }
         }
       }
 
