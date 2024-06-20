@@ -247,10 +247,10 @@
                     <bit-date disabled :required="canEdit(ql)" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租起始日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qlqsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租起始日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租结束日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qljsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租结束日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">

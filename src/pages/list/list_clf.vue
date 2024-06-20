@@ -20,7 +20,7 @@
             搜索
           </v-btn>
         </div>
-        <div class="r" v-if="versionType.indexOf('北海')!=-1&&grInfo.dqdwlb.indexOf('开发企业')!=-1&&ywxh&&ywxh=='16141'&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
+        <div class="r" v-if="(grInfo.dqdwlb.indexOf('开发企业')!=-1||grInfo.dqdwlb.indexOf('有房单位')!=-1)&&ywxh&&ywxh=='16141'&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
           <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
@@ -282,7 +282,7 @@ export default {
                 this.searchData.grqch = this.grInfo.grqch;
                 this.searchData.zjhm = this.grInfo.zjhm;
                 this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
-              } else if (this.grInfo.dwinfo.dwlb.indexOf('开发企业') != -1) {
+              } else if (this.grInfo.dwinfo.dwlb.indexOf('开发企业') != -1||this.grInfo.dwinfo.dwlb.indexOf('有房单位') != -1) {
                 this.searchData.grqch = this.grInfo.dwinfo.dwqch;
                 this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
                 this.searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
@@ -326,7 +326,7 @@ export default {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
-                  if(this.versionType.indexOf('北海')!=-1&&this.grInfo.dqdwlb.indexOf('开发企业')!=-1){
+                  if(this.versionType.indexOf('北海')!=-1&&(this.grInfo.dqdwlb.indexOf('开发企业')!=-1||this.grInfo.dqdwlb.indexOf('有房单位')!=-1)){
                     if(this.ywxh&&this.ywxh=='16141'){
                       this.listLoad = false;
                       this.btnTypeFn();

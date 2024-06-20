@@ -436,7 +436,17 @@ export default {
           }) : [] */
           this.fundDirectory = res.rows
         })
-      }
+      }else {
+	    this.$http.post(`/v2/business/query/fundSupervision/directory2`, {
+	      "currPageNo": 1,
+	      "pageSize": 99999,
+	    }).then(async res => {
+	      /* const listData = res.rows ? res.rows.filter(item => {
+	        return item.businessStatus[0].ywmcxh == 802040 && item.businessStatus[0].zt == 1
+	      }) : [] */
+	      this.fundDirectory = res.rows
+	    })
+	  }
     },
     //添加收款企业
     addSkqyFn(index) {

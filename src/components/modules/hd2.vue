@@ -204,7 +204,7 @@
                      <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="formRules.NOEmpty"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
@@ -337,9 +337,27 @@ export default {
 
       sfqzqzvalue: '',
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      //租赁业务 租赁月月
+      zl_month:0
     };
   },
   async created() {
+    if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
+      if(this.data.yd_ql.yyq[0].qlqsrq&&this.data.yd_ql.yyq[0].qljsrq){
+        const startDate = new Date(this.data.yd_ql.yyq[0].qlqsrq)
+        const endDate = new Date(this.data.yd_ql.yyq[0].qljsrq)
+        console.log(895545,startDate,endDate)
+        this.zl_month=this.getMonthDifference(startDate,endDate)
+        console.log(545522,this.zl_month)
+        //时间大于360个月说明是权利的起终时间
+        if(this.zl_month>359){
+          console.log(899556)
+          this.data.yd_ql.yyq[0].qlqsrq=''
+          this.data.yd_ql.yyq[0].qljsrq=''
+          this.zl_month=0
+        }
+      }
+    }
     if((this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')&&this.versionType.indexOf('北海')!=-1){
       if(this.data.businessinfo.gjjtqje == null ||this.data.businessinfo.gjjtqje == undefined || this.data.businessinfo.gjjtqje == ''){
         this.data.businessinfo.gjjtqje = 0
@@ -365,6 +383,17 @@ export default {
   watch: {},
   mounted() { },
   methods: {
+    //计算月数
+    getMonthDifference(startDate, endDate) {
+      const startYear = startDate.getFullYear();
+      const startMonth = startDate.getMonth();
+      const endYear = endDate.getFullYear();
+      const endMonth = endDate.getMonth();
+    
+      let months = (endYear - startYear) * 12;
+      months += endMonth - startMonth;
+      return months;
+    },
     reset() {
       this.$refs.form_hd2.reset();
     },
