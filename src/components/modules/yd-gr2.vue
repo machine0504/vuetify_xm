@@ -90,7 +90,7 @@
                           <bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
                       </template>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc=='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销'))&&$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc!='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销'))&&$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
                         <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault :rules="formRules.NOEmpty"></bit-select>
                       </v-col>
                       <!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->

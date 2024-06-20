@@ -428,7 +428,7 @@
                       <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="限制注销文号" v-model="data.hd.zxjflwzh" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
                     </v-col>
                     <v-col v-if="ywdy.hddy.sjywmc == '期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="发文日期" v-model="data.hd.xzxjfwrq" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
+                      <bit-date :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1"  :today="canEdit(ql)" date :required="canEdit(ql,'zxjflwzh')" auto-grow label="发文日期" v-model="data.hd.xzxjfwrq" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
                   </template>
                   <template v-else>
