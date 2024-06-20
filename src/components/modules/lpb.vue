@@ -85,7 +85,7 @@
               </td>
               <template v-for="(h,index) in item.h">
                 <td v-if="h" style="min-width: 155px;" :key="'h_'+index" colspan="1" :rowspan="rowspanFn(h)">
-                  <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
+                  <span class="fh-span" :class="{'syq':h.ywxl=='可售','wql':h.ywxl!='可售','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
                     <span class="dyq" v-if="h.dyq=='false'"></span>
                     <span class="yyq" v-if="h.yyq=='false'"></span>
                     <span class="xzq" v-if="h.xzq=='false'"></span>
