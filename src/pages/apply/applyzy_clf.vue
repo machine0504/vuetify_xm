@@ -1208,12 +1208,14 @@ export default {
                     color: '#FF9652',
                     fn: async () => {
                       if (this.formValidateFn()) {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
-                        }).catch(async err => {
-                          await this.$loading.hide();
+                        await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                          })
                         })
                       }
                     }

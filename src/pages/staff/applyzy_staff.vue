@@ -207,6 +207,10 @@
 								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
 							<img src="../../assets/new_staff/买卖合同.svg"
 								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+							<img src="../../assets/new_staff/买卖合同选中.svg"
+								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
+							<img src="../../assets/new_staff/买卖合同.svg"
+								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
 							<img src="../../assets/new_staff/询问笔录（转入方）选中.svg"
 								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
 							<img src="../../assets/new_staff/询问笔录（转入方）.svg"
