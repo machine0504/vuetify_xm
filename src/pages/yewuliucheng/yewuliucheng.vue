@@ -1403,7 +1403,7 @@ export default {
     watchzzl(){
         this.yewuItems.forEach(item=>{
           try{
-            item.zzzl = item.zzl + + '共' +item.ldhTmp.length+'幢'
+            item.zzzl = item.zzl + '共' +item.ldhTmp.length+'幢'
           }catch(e){}
         })
 
