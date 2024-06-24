@@ -1280,7 +1280,7 @@ export default {
                     await this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
-                      //await this.reloadHtFn();
+                      await this.reloadHtFn();
                       //更新合同
                       this.tabArr.forEach(val => {
                         if (val.indexOf('tab_htwh') != -1) {
