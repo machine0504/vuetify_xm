@@ -486,7 +486,9 @@ export default {
               await this.getRightHolderConfirmData(async () => {
                 await this.getHtFn(async () => {
                   await this.getZjlbFn(async () => {
-                    await this.getDyHouse()
+                      if(this.versionType.indexOf('北海')!=-1){
+                        await this.getDyHouse()
+                      }
                     await this.btnTypeFn();
                   });
                 })

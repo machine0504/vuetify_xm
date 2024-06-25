@@ -507,7 +507,9 @@ export default {
                         ]);
                         return false;
                       }
-                      await this.getDyHouse()
+                      if(this.versionType.indexOf('北海')!=-1){
+                        await this.getDyHouse()
+                      }
                       await this.btnTypeFn();
                     });
                   });
@@ -601,22 +603,24 @@ export default {
         } else {
           url = '/businesslpb/getHouseDetail';
         }
-        await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
-          fwxx:[{
-            fbm:this.paramData.houseArr[index].fbm,
-            fh:this.paramData.houseArr[index].fh
-          }],
-          ywxh:this.ywxh
-        }).then(res=>{
-          if(res.hasDy){
-            this.hasDy=res.hasDy
-            this.$confirm(`房号${this.paramData.houseArr[index].fh}存在抵押`,[{
-              text:'知道了'
-            }])
-          }else{
-            this.hasDy=false
-          }
-        })
+        if(this.versionType.indexOf('北海')!=-1){
+          await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+            fwxx:[{
+              fbm:this.paramData.houseArr[index].fbm,
+              fh:this.paramData.houseArr[index].fh
+            }],
+            ywxh:this.ywxh
+          }).then(res=>{
+            if(res.hasDy){
+              this.hasDy=res.hasDy
+              this.$confirm(`房屋不动产做过抵押!请知晓`,[{
+                text:'知道了'
+              }])
+            }else{
+              this.hasDy=false
+            }
+          })
+        }
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           console.log(res)
           let indexModulesData = await this.$bit.modulesDataFn(res);
