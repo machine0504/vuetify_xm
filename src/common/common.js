@@ -1139,6 +1139,9 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 						break;
 					}
 				} else {
+					if(modulesConfig.modulesConfig[ i ].llywmc=='存量房租赁：网签资管备案|收款|登记新建'){
+						console.log(128976,modulesConfig.modulesConfig[ i ].sjywmc)
+					}
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ];
 						break;

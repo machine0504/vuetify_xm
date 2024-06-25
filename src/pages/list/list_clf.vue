@@ -21,7 +21,8 @@
           </v-btn>
         </div>
         <div class="r" v-if="(grInfo.dqdwlb.indexOf('开发企业')!=-1||grInfo.dqdwlb.indexOf('有房单位')!=-1)&&ywxh&&ywxh=='16141'&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
-          <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
+          <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
             搜索
@@ -515,8 +516,8 @@ export default {
         }
       }
       if(this.versionType.indexOf('北海') != -1){
-        if(!this.searchData.hdjdydm){
-          await this.$message.warning('请输入不动产单元号');
+        if(!this.searchData.fwzl){
+          await this.$message.warning('请输入坐落');
           return false;
         }
       }

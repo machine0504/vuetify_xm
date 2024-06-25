@@ -330,6 +330,8 @@ export default {
       isHouseInfo: false,
 
       fileInfo: [],
+      //房屋是否抵押 
+      hasDy:false
     };
   },
   async activated() {
@@ -505,7 +507,8 @@ export default {
                         ]);
                         return false;
                       }
-                      this.btnTypeFn();
+                      await this.getDyHouse()
+                      await this.btnTypeFn();
                     });
                   });
                 })
@@ -523,6 +526,27 @@ export default {
           }
         ]);
       }
+    },
+    //查询房屋是否抵押
+    async getDyHouse(){
+      await this.paramData.houseArr.forEach(async v=>{
+        await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+          fwxx:[{
+            fbm:v.fbm,
+            fh:v.fh
+          }],
+          ywxh:this.ywxh
+        }).then(res=>{
+          if(res.hasDy){
+            this.hasDy=res.hasDy
+            this.$confirm(`房屋不动产做过抵押!请知晓`,[{
+              text:'知道了'
+            }])
+          }else{
+            this.hasDy=false
+          }
+        })
+      })
     },
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
@@ -563,6 +587,7 @@ export default {
     },
     //获取房屋信息
     async getHouseDetail() {
+      console.log(99555,this.paramData)
       for (var index = 0; index < this.paramData.houseArr.length; index++) {
         let url;
         let val = this.paramData.houseArr[index];
@@ -576,6 +601,22 @@ export default {
         } else {
           url = '/businesslpb/getHouseDetail';
         }
+        await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+          fwxx:[{
+            fbm:this.paramData.houseArr[index].fbm,
+            fh:this.paramData.houseArr[index].fh
+          }],
+          ywxh:this.ywxh
+        }).then(res=>{
+          if(res.hasDy){
+            this.hasDy=res.hasDy
+            this.$confirm(`房号${this.paramData.houseArr[index].fh}存在抵押`,[{
+              text:'知道了'
+            }])
+          }else{
+            this.hasDy=false
+          }
+        })
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           console.log(res)
           let indexModulesData = await this.$bit.modulesDataFn(res);
@@ -624,7 +665,10 @@ export default {
               indexModulesData.glywbh = this.ywbh;
             }
             console.log('初次保存的数据:', indexModulesData)
-
+            //北海房屋有抵押 不传ywxlxh
+            if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+              delete indexModulesData.hd.ywxlxh
+            }
             await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
 
               if (index == 0) {

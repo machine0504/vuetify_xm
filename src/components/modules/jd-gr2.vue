@@ -51,7 +51,7 @@
                       </v-btn>
                     </template>
                   </div>
-                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更'&&grInfo.dqdwlb.indexOf('有房家庭')!=-1" class="tool-btn-div">
+                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更'&&grInfo.dqdwlb.indexOf('有房家庭')!=-1&&canEdit()" class="tool-btn-div">
                       <template>
                         <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                           <v-icon size="36">mdi-minus-circle</v-icon>
@@ -101,19 +101,19 @@
                         <!-- 20221101 住建 审批局 非首活动隐藏是否持证  PS：应保持数据的一致性-->
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.sjywmc!='商品房交易备案确认'">
                           <template v-if="ywdy.hddy.hdwzh=='首活动'">
-                            <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                           </template>
                           <template v-if="ywdy.hddy.hdwzh!='首活动'&&(grInfo.dwinfo.dwlb.indexOf('住建')==-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1)">
-                            <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1">
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                           </template>
 
