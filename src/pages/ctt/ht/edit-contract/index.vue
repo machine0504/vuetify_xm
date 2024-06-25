@@ -1037,6 +1037,40 @@ export default {
                         }
                     }
                 }
+				
+				//20240624租赁合同中抵押情况复选框勾选判断
+				if (checkbokDom) {
+					if(this.wdlb.indexOf("HTMB-ZLHT-QBFW-ZF")==-1 && ywInfo.zlbaxx.zlqyqk && window.baseConfig.versionType.indexOf('北海') !== -1){
+						if('ht-checkbox-30'== checkboxId || 'ht-checkbox-1'== checkboxId){
+							let checkbokDom = document.getElementById(checkboxId)
+							if(ywInfo.zlbaxx.zlqyqk=='已设立抵押'){
+								checkbokDom.classList.remove('icon-checkbox')
+								checkbokDom.classList.add('icon-checkbox-fill')
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
+							}else{
+								checkbokDom.classList.remove('icon-checkbox-fill')
+								checkbokDom.classList.add('icon-checkbox')
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+							}
+						}else if('ht-checkbox-31'== checkboxId || 'ht-checkbox-2'== checkboxId){
+							let checkbokDom = document.getElementById(checkboxId)
+							if(ywInfo.zlbaxx.zlqyqk=='未设立抵押'){
+								checkbokDom.classList.remove('icon-checkbox')
+								checkbokDom.classList.add('icon-checkbox-fill')
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
+							}else{
+								checkbokDom.classList.remove('icon-checkbox-fill')
+								checkbokDom.classList.add('icon-checkbox')
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+							}
+						}
+					}
+				}
+				
                 if (checkbokDom) {
                     let temcheckbokVlue=false
                     if(checkbokDom.classList.contains('icon-checkbox-fill')){

@@ -366,6 +366,18 @@ let swgzcnsItems = [
 	{name: '配偶证件号码', id: 'swgzcns#pozjhm'},
 ]
 
+let zlbaxxItems = [
+    {name: '租赁部位', id: 'zlbaxx#zlbw'},
+    {name: '租赁用途', id: 'zlbaxx#zlyt'},
+    {name: '租赁面积', id: 'zlbaxx#zlmj'},
+    {name: '月租金', id: 'zlbaxx#yzj'},
+    {name: '年租金', id: 'zlbaxx#nzj'},
+    {name: '租赁开始日期', id: 'zlbaxx#zlqsrq'},
+    {name: '租赁结束日期', id: 'zlbaxx#zljsrq'},
+    {name: '租赁期限', id: 'zlbaxx#zlqx'},
+    {name: '租赁抵押情况', id: 'zlbaxx#zlqyqk'},
+]
+
 let fjxxItems = [
     {name: '分层分户图', id: 'fjxx#fj-fcfht'},
 ]
@@ -684,6 +696,11 @@ let all = [
 	    id: 'swgzcns',
 	    children: swgzcnsItems,
 	},
+	{
+	    name: '租赁备案信息',
+	    id: 'zlbaxx',
+	    children: zlbaxxItems,
+	},
     {
         name: '合同附件',
         id: 'fjxx',
@@ -851,6 +868,11 @@ let yyq = [
         id: 'jjjg',
         children: jjjgItems,
     },
+	{
+	    name: '租赁备案信息',
+	    id: 'zlbaxx',
+	    children: zlbaxxItems,
+	},
 ]
 
 let htcol_lygclf = [
@@ -1483,6 +1505,10 @@ let translateBaseData = (data,htlx) => {
 	let swgzcnsResult = data.swgzcns || []
 	swgzcnsResult = swgzcnsResult[0] || {}
 	
+	//租赁备案信息
+	let zlbaxxResult = data.zlbaxx || []
+	zlbaxxResult = zlbaxxResult[0] || {}
+	
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
@@ -2003,6 +2029,7 @@ let translateBaseData = (data,htlx) => {
 		spfzjjgxy:spfzjjgxyResult,
         jjjg: jjjgResult,
 		swgzcns:swgzcnsResult,
+		zlbaxx: zlbaxxResult,
         xsxx: xsxxResult,
 		ysxx: ysxxResult,
         fjxx: fjxxResult,

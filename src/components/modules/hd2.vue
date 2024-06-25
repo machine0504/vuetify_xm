@@ -246,10 +246,10 @@
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].zxyy" :rules="formRules.NOEmpty"></bit-input>
+                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='现房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].zxyy" :rules="formRules.NOEmpty"></bit-input>
+                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('宝鸡')>=0&&ywdy.hddy.sjywmc=='存量房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>

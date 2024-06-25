@@ -1011,7 +1011,7 @@ export default {
       let ydjd = '已登将登';
       let sfkbj = this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.$route.query.type !== 'revoke' ? 1 : 0;
       //莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
-      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "") {
+      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "" && this.ywdy.hddy.sjywmc.indexOf('租赁备案') ==-1) {
         sfkbj = 0;
       }
       await this.$api
@@ -1280,7 +1280,7 @@ export default {
                     await this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
-                      //await this.reloadHtFn();
+                      await this.reloadHtFn();
                       //更新合同
                       this.tabArr.forEach(val => {
                         if (val.indexOf('tab_htwh') != -1) {
