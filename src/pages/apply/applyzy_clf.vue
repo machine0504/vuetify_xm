@@ -507,7 +507,8 @@ export default {
                         ]);
                         return false;
                       }
-                      if(this.versionType.indexOf('北海')!=-1){
+                      //北海-存量房买卖
+                      if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
                         await this.getDyHouse()
                       }
                       await this.btnTypeFn();
@@ -603,7 +604,8 @@ export default {
         } else {
           url = '/businesslpb/getHouseDetail';
         }
-        if(this.versionType.indexOf('北海')!=-1){
+        //北海-存量房买卖
+        if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
           await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
             fwxx:[{
               fbm:this.paramData.houseArr[index].fbm,

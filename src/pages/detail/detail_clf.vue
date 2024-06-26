@@ -486,7 +486,8 @@ export default {
               await this.getRightHolderConfirmData(async () => {
                 await this.getHtFn(async () => {
                   await this.getZjlbFn(async () => {
-                      if(this.versionType.indexOf('北海')!=-1){
+                    //北海-存量房买卖
+                      if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
                         await this.getDyHouse()
                       }
                     await this.btnTypeFn();

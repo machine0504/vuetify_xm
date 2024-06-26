@@ -70,13 +70,13 @@
                       <template v-if="isStaff=='是'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房限制备案注销'||ywdy.hddy.sjywmc=='期房限制备案新建')" :disabled="!canEdit(gr,'lxdh') && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
-                          <bit-input v-else :disabled="(!canEdit(gr,'lxdh') && +gr.sfyx != 1)||canEdit2()" :required="canEdit(gr,'lxdh')" auto-grow label="电话号码" v-model="gr.lxdh" :rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-else :disabled="!canEdit(gr,'lxdh') && +gr.sfyx != 1" :required="canEdit(gr,'lxdh')" auto-grow label="电话号码" v-model="gr.lxdh" :rules="(canEdit(gr,'lxdh'))?formRules.NOEmpty:[]"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
-                          <bit-input :disabled="(!canEdit() && +gr.sfyx != 1)||canEdit2()" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input :disabled="(!canEdit() && +gr.sfyx != 1)||canEdit2()" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
                       </template>
                       <template v-else>
