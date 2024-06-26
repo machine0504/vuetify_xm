@@ -861,7 +861,6 @@ export default {
 						]
 					}
 				})
-				console.log(this.skqyxx)
 			})
 		},
 		enterJIndu(){

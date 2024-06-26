@@ -504,6 +504,7 @@ const transformUrlToObj = ( urlStr ) => {
 
 //金额转大写
 const digitUppercase = ( num ) => {
+	console.log(num)
 	if ( !num || num == null || num == undefined ) {
 		return ''
 	}
@@ -539,6 +540,9 @@ const digitUppercase = ( num ) => {
 		.replace( /(零.)+/g, '零' )
 		.replace( /^整$/, '零元整' );
 	}
+	console.log(head + s.replace( /(零.)*零元/, '元' )
+	.replace( /(零.)+/g, '零' )
+	.replace( /^整$/, '零元整' ))
 }
 
 //数字转大写（非金额的。还在开发中）

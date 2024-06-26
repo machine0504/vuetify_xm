@@ -17,6 +17,7 @@
 		"caniuse-lite": "^1.0.30001566",
 		"clipboard": "^2.0.6",
 		"core-js": "^3.6.5",
+		"decimal.js": "^10.4.3",
 		"echarts": "^4.8.0",
 		"element-ui": "^2.15.6",
 		"hevue-img-preview": "^6.0.1",

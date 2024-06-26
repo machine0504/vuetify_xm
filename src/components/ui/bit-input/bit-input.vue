@@ -83,6 +83,7 @@
 	</div>
 </template>
 <script>
+import Decimal from 'decimal.js';
 export default {
 	name: 'bitInput',
 	props: {
@@ -221,7 +222,7 @@ export default {
 		if(this.uppercase){
 			if(this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+					this.tip = this.$bit.digitUppercase(new Decimal(this.inputVal).mul(new Decimal(10000)).toNumber()+'');
 				}else{
 					this.tip = this.$bit.digitUppercase(this.inputVal+'');
 				}
@@ -232,7 +233,7 @@ export default {
 		if(this.uppercasenum){
 			if(this.inputVal){
 				if(this.suffix.indexOf('万元')!=-1){
-					this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+					this.tip = this.$bit.digitUppercase(new Decimal(this.inputVal).mul(new Decimal(10000)).toNumber()+'');
 				}else{
 					this.tip = this.$bit.numUppercase(this.inputVal+'');
 				}
@@ -251,7 +252,7 @@ export default {
 			if(this.uppercase){
 				if(this.inputVal){
 					if(this.suffix.indexOf('万元')!=-1){
-						this.tip = this.$bit.digitUppercase((+this.inputVal*10000)+'');
+						this.tip = this.$bit.digitUppercase(new Decimal(this.inputVal).mul(new Decimal(10000)).toNumber()+'');
 					}else{
 						this.tip = this.$bit.digitUppercase(this.inputVal+'');
 					}
@@ -263,7 +264,7 @@ export default {
 			if(this.uppercasenum){
 				if(this.inputVal){
 					if(this.suffix.indexOf('万元')!=-1){
-						this.tip = this.$bit.numUppercase((+this.inputVal*10000)+'');
+						this.tip = this.$bit.digitUppercase(new Decimal(this.inputVal).mul(new Decimal(10000)).toNumber()+'');
 					}else{
 						this.tip = this.$bit.numUppercase(this.inputVal+'');
 					}
