@@ -835,11 +835,11 @@ export default {
 				res[0].skmlList.forEach(item=>{
 					if(this.skqyxx[item.zhdjdydm]){
 						let add = true
-						this.skqyxx[item.zhdjdydm].forEach(dw=>{
-							if(dw.dwqch== item.zjmlList[0].dwqch){
-								add = false
-							}
-						})
+						// this.skqyxx[item.zhdjdydm].forEach(dw=>{
+						// 	if(dw.dwqch== item.zjmlList[0].dwqch){
+						// 		add = false
+						// 	}
+						// })
 						if(add){
 							this.skqyxx[item.zhdjdydm].push({
 								dwqch: item.zjmlList[0].dwqch,
