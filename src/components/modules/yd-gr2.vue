@@ -715,8 +715,9 @@ export default {
               zjhm: gr.zjhm,
               zjlb: gr.zjlb,
             },
+            sjywmc:this.ywdy.hddy.sjywmc,
             ywbh: this.data.ywbh,
-            name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+            name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
             uuid: this.$bit.uuid(),
           };
           await this.externalDevices.signature(params).then(async (res1) => {
@@ -828,8 +829,9 @@ export default {
                       zjhm: gr.zjhm,
                       zjlb: gr.zjlb,
                     },
+                    sjywmc:this.ywdy.hddy.sjywmc,
                     ywbh: this.data.ywbh,
-                    name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                    name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                     uuid: this.$bit.uuid(),
                   };
                   await this.externalDevices.signature(params).then(async (res1) => {
@@ -873,8 +875,9 @@ export default {
                   zjhm: gr.zjhm,
                   zjlb: gr.zjlb,
                 },
+                sjywmc:this.ywdy.hddy.sjywmc,
                 ywbh: this.data.ywbh,
-                name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                 uuid: this.$bit.uuid(),
               };
               await this.externalDevices.signature(params).then(async (res1) => {

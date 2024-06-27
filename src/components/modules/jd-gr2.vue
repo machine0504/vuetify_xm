@@ -937,35 +937,6 @@ export default {
         }
       }
     },
-    //签名
-    async signatureFn(gr) {
-      //不需要人脸识别
-      if (this.ywdy.hddy.sfsmrz == 0) {
-        if (gr.grqch && gr.zjhm) {
-          await this.$bit.bitKycFn(this.ywdy.hddy, gr).then(async (res1) => {
-            await this.$bit
-              .signature(this.ywbh, gr)
-              .then(async (res2) => {
-                await this.$loading.hide();
-                await this.$confirm("签名成功!", [{ text: "知道了" }]);
-              })
-              .catch(async (err) => {
-                await this.$loading.hide();
-                await this.$confirm("签名失败,请重试!", [{ text: "知道了" }]);
-              });
-          });
-        } else {
-          await this.$message.warning("请先完善信息!");
-        }
-      } else {
-        this.grInfo = {
-          grqch: gr.grqch,
-          zjhm: gr.zjhm,
-        };
-        this.scanShow = true;
-        this.bindQRCode();
-      }
-    },
     //外设读卡
     async cardOCR(gr) {
       let params = {
@@ -992,6 +963,7 @@ export default {
               zjhm: gr.zjhm,
               zjlb: gr.zjlb,
             },
+            sjywmc:this.ywdy.hddy.sjywmc,
             ywbh: this.data.ywbh,
             name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
             uuid: this.$bit.uuid(),
@@ -1107,8 +1079,9 @@ export default {
                       zjhm: gr.zjhm,
                       zjlb: gr.zjlb,
                     },
+                    sjywmc:this.ywdy.hddy.sjywmc,
                     ywbh: this.data.ywbh,
-                    name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                    name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                     uuid: this.$bit.uuid(),
                   };
                   await this.externalDevices.signature(params).then(async (res1) => {
@@ -1153,7 +1126,8 @@ export default {
                   zjlb: gr.zjlb,
                 },
                 ywbh: this.data.ywbh,
-                name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                sjywmc:this.ywdy.hddy.sjywmc,
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                 uuid: this.$bit.uuid(),
               };
               await this.externalDevices.signature(params).then(async (res1) => {

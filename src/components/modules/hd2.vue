@@ -216,7 +216,7 @@
                     <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                    <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input>

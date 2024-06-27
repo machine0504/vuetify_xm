@@ -345,15 +345,24 @@ const cordovaFaceSign = (grInfo,name,ywbh) =>{
 	})
 }
 //北海正式 签字前添加提示
-const bhqzts = () =>{
+const bhqzts = (sjywmc='') =>{
 	return new Promise((resolve,rejct)=>{
 		if(window.baseConfig.versionType.indexOf('北海')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
-			Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
-				text:'知道了',
-				onPress:()=>{
-					resolve(true)
-				}
-			}])
+			if(sjywmc&&sjywmc=='房屋租赁备案'){
+				Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于房屋租赁合同、申请书,并同意向交易管理部门提交备案申请!',[{
+					text:'知道了',
+					onPress:()=>{
+						resolve(true)
+					}
+				}])
+			}else{
+				Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
+					text:'知道了',
+					onPress:()=>{
+						resolve(true)
+					}
+				}])
+			}
 		}else{
 			resolve(false)
 		}
@@ -2518,7 +2527,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						opts = options;
 					}
 					bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-						bhqzts().then(zt=>{
+						bhqzts(hddy.sjywmc).then(zt=>{
 							Vue.prototype.$signature( {
 								ywbh: ywbh,
 								hddy: hddy

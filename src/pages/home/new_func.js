@@ -143,8 +143,15 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         if(window.baseConfig.versionType.indexOf('重庆') !== -1){
                                             Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:m.ywdyxh})
                                         }else{
-                                            let shareConfig = {
-                                                config3: `请分享二维码给卖方授权`
+                                            let shareConfig ={}
+                                            if(m.sjywmc=='房屋租赁备案'){
+                                                shareConfig = {
+                                                    config3: `请分享二维码给出租方授权`
+                                                }
+                                            }else{
+                                                shareConfig = {
+                                                    config3: `请分享二维码给卖方授权`
+                                                }
                                             }
                                             //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}`);
                                              Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`); 
