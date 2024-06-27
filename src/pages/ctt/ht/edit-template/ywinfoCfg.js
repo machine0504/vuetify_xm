@@ -376,6 +376,8 @@ let zlbaxxItems = [
     {name: '租赁结束日期', id: 'zlbaxx#zljsrq'},
     {name: '租赁期限', id: 'zlbaxx#zlqx'},
     {name: '租赁抵押情况', id: 'zlbaxx#zlqyqk'},
+	{name: '租赁月数', id: 'zlbaxx#yfs'},
+	{name: '租赁方式', id: 'zlbaxx#zlfs'},
 ]
 
 let fjxxItems = [
