@@ -372,12 +372,11 @@
                                                         label="收款企业全称"
                                                         :items="skqyxx[zh.zhdjdydm]"
                                                         itemText="dwqch"
-                                                        itemValue="dwqch"
-                                                        returnItem
+                                                        itemValue="yhzh"
 														@change="changesk(indext)"
                                                         noDefault
 														:rules="formRules.NOEmpty"
-														v-model="zh.skdw[0].dwqch"
+														v-model="zh.skdw[0].yhzh"
                                                     ></bit-select>
 												</v-col>
 												<v-col v-if="versionType.indexOf('北海')>=0&&zh.zjlb!='重点'" @click="showbankdialogFn(indext)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -1514,10 +1513,11 @@ export default {
 		},
 		changesk(index){
 			this.skqyxx[this.ywData.yd_f.zhlist[index].zhdjdydm].forEach(item=>{
-				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
+				if(item.yhzh==  this.ywData.yd_f.zhlist[index].skdw[0].yhzh){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
-					this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
+					//this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
+					this.ywData.yd_f.zhlist[index].skdw[0].dwqch = item.dwqch
 				}
 			})
 		},

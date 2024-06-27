@@ -289,6 +289,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_ywbh_bg',
+		name: 'list_ywbh_bg',
+		component: () => import('@/pages/list/list_ywbh_bg.vue'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/bus_tranfer',
 		name: 'bus_tranfer',
 		component: () => import('@/pages/user/tranfer/bus_tranfer.vue'),
