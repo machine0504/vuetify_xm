@@ -412,9 +412,9 @@ export default {
 <style lang="scss" scoped>
 @import './pdfh5.css';
 #pdfView2 {
-  // width: 100%;
-  // height: 100%;
-  // overflow: scroll;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
 }
 .btnDownload{
   position: fixed;
