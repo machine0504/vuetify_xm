@@ -345,7 +345,7 @@ const cordovaFaceSign = (grInfo,name,ywbh) =>{
 	})
 }
 //北海正式 签字前添加提示
-const bhqzts = (sjywmc='') =>{
+const bhqzts = (sjywmc='',ywxlxh='') =>{
 	return new Promise((resolve,rejct)=>{
 		if(window.baseConfig.versionType.indexOf('北海')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
 			if(sjywmc&&sjywmc=='房屋租赁备案'){
@@ -356,12 +356,22 @@ const bhqzts = (sjywmc='') =>{
 					}
 				}])
 			}else{
-				Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
-					text:'知道了',
-					onPress:()=>{
-						resolve(true)
-					}
-				}])
+				//北海-带押交易
+				if(ywxlxh&&ywxlxh=='820586'){
+					Vue.prototype.$confirm('(该不动产存在抵押)请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
+						text:'知道了',
+						onPress:()=>{
+							resolve(true)
+						}
+					}])
+				}else{
+					Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
+						text:'知道了',
+						onPress:()=>{
+							resolve(true)
+						}
+					}])
+				}
 			}
 		}else{
 			resolve(false)

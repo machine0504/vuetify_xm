@@ -450,10 +450,6 @@ export default {
 								await this.getRightHolderConfirmData(async ()=>{
 									await this.getHtFn(async ()=>{
 										await this.getZjlbFn(async ()=>{
-											//北海-存量房买卖
-											if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
-												await this.getDyHouse()
-											}
 											await this.btnTypeFn();
 										});
 									})
@@ -470,29 +466,6 @@ export default {
 					}
 				]);
 			}
-		},
-		//查询房屋是否抵押
-		async getDyHouse(){
-			await this.modulesData.yd_f.zhlist.forEach(async v=>{
-				await v.hlist.forEach(async m=>{
-				await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
-					fwxx:[{
-					fbm:m.fbm,
-					fh:m.fh
-					}],
-					ywxh:this.ywxh
-				}).then(res=>{
-					if(res.hasDy){
-					this.hasDy=res.hasDy
-					this.$confirm(`房屋不动产做过抵押!请知晓`,[{
-						text:'知道了'
-					}])
-					}else{
-					this.hasDy=false
-					}
-				})
-				})
-			})
 		},
 		//根据ywxh获取ywdy
 		async getYwdyFn(callback) {

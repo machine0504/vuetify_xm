@@ -543,7 +543,7 @@ export default {
               await this.getRightHolderConfirmData(async () => {
                 await this.getHtFn(async () => {
                   await this.getZjlbFn(async () => {
-                    this.btnTypeFn();
+                    await this.btnTypeFn();
                   });
                 });
               });

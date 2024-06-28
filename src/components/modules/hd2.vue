@@ -358,6 +358,12 @@ export default {
         }
       }
     }
+    //北海 存量房 带押交易 
+    if(this.data.hd.ywxlxh=='820586'&&this.versionType.indexOf('北海')!=-1){
+      this.$confirm(`该不动产存在抵押!请知晓`,[{
+        text:'知道了'
+      }])
+    }
     if((this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')&&this.versionType.indexOf('北海')!=-1){
       if(this.data.businessinfo.gjjtqje == null ||this.data.businessinfo.gjjtqje == undefined || this.data.businessinfo.gjjtqje == ''){
         this.data.businessinfo.gjjtqje = 0
