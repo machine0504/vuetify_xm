@@ -72,7 +72,7 @@
                 <template v-else>
                   <template>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                      <bit-select :disabled="!canEdit()" label="业务细类名称" required v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh" :rules="formRules.NOEmpty"></bit-select>
                     </v-col>
                   </template>
                 </template>

@@ -723,10 +723,14 @@
 									console.log('indexModulesData', indexModulesData)
 									//北海-存量房买卖
 									if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
-										await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+										await this.$http.post('/v2/business/validate/validateCheckFwDyzt', { bitload: false },{
 											fwxx:[{
-											fbm:this.paramData.houseArr[index].fbm,
-											fh:this.paramData.houseArr[index].fh
+												fbm:this.paramData.houseArr[index].fbm,
+												fh:this.paramData.houseArr[index].fh,
+												zl:this.paramData.houseArr[index].zl,
+												bdcdyh:this.paramData.houseArr[index].bdcdyh,
+												grqch:this.paramData.houseArr[index].grqch,
+												zjhm:this.paramData.houseArr[index].zjhm,
 											}],
 											ywxh:this.ywxh
 										}).then(async res=>{
