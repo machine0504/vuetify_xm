@@ -654,7 +654,7 @@ export default {
             console.log('初次保存的数据:', indexModulesData)
             //北海-存量房买卖
             if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
-              await this.$http.post('/v2/business/validate/validateCheckFwDyzt', { bitload: false },{
+              await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
                 fwxx:[{
                   fbm:this.paramData.houseArr[index].fbm,
                   fh:this.paramData.houseArr[index].fh,
@@ -664,7 +664,7 @@ export default {
                   zjhm:this.paramData.houseArr[index].zjhm,
                 }],
                 ywxh:this.ywxh
-              }).then(async res=>{
+              },{ bitload: false }).then(async res=>{
                 if(res.hasDy){
                   this.hasDy=res.hasDy
                   this.$confirm(`该不动产存在抵押!请知晓`,[{
@@ -893,6 +893,7 @@ export default {
         }).catch(async err => {
           this.isLoad = false;
           await this.$loading.hide();
+          await this.$router.go(-1)
         });
       }
     },
