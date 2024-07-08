@@ -621,7 +621,7 @@ export default {
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
               this.data.hd.tlsfqzsj = '远程签名'
               this.$api.saveData(this.data)
-              this.$http.post( '/jgdzqz/update/data', {ywbh: this.ywbh} )
+              await this.$http.post('/jgdzqz/tlskipqyqz', { ywbh: this.ywbh })
               this.$eventBus.$emit("dzqzqz", '是')
               this.$loading.hide()
             }
