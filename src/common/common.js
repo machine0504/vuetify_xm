@@ -5253,7 +5253,7 @@ const kaiqiDianZi = ( ywbha, ywdy,callback ) => {
 
 
 //参数列表  参数1 业务编号  参数2 该业务是否需要签字  参数3：调用电子签章签字之后的执行方法
-const DianZiQianZi = ( ywbh, callback ) => {
+const DianZiQianZi = ( ywbh ) => {
 	return new Promise( async ( resolve, reject ) => {
 		let qianziywbh = ywbh
 		let shifoubaocun = await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {ywbh: qianziywbh} )
