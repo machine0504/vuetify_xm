@@ -129,7 +129,7 @@ import { formRules } from '@/common/validate-rules.js';
                 this.grqch = this.search.grqch
                 this.zjhm = this.search.zjhm
                 this.listData = []
-                this.$http.post('/businesswqba/getwqbalist',{grqch:this.grqch ,zjhm:this.zjhm}).then(res=>{
+                this.$http.post('/businesswqba/getwqbalist',{grqch:this.grqch ,zjhm:this.zjhm,ywxh:this.ywxh}).then(res=>{
                     this.listData =res
                     console.log(this.listData)
                    
@@ -143,7 +143,7 @@ import { formRules } from '@/common/validate-rules.js';
                         { text: '取消'},
                         { text: '确定' ,onPress:()=>{
                         this.$loading.show()
-                        this.$http.post('/businesswqba/getwqba',{grqch:this.grqch,zjhm:this.zjhm,hdjdydm:item.hdjdydm}).then(res=>{
+                        this.$http.post('/businesswqba/getwqba',{grqch:this.grqch,zjhm:this.zjhm,ywxh:this.ywxh,hdjdydm:item.hdjdydm}).then(res=>{
                            let data = res
                            data.ywxh = this.ywxh
                            data.hd.ywxlxh =  this.ywdy.ywxl[0].ywdyxh
