@@ -330,6 +330,8 @@ export default {
       isHouseInfo: false,
 
       fileInfo: [],
+      //房屋是否抵押 
+      hasDy:false
     };
   },
   async activated() {
@@ -505,7 +507,11 @@ export default {
                         ]);
                         return false;
                       }
-                      this.btnTypeFn();
+                      // //北海-存量房买卖
+                      // if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
+                      //   await this.getDyHouse()
+                      // }
+                      await this.btnTypeFn();
                     });
                   });
                 })
@@ -524,6 +530,27 @@ export default {
         ]);
       }
     },
+    // //查询房屋是否抵押
+    // async getDyHouse(){
+    //   await this.paramData.houseArr.forEach(async v=>{
+    //     await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+    //       fwxx:[{
+    //         fbm:v.fbm,
+    //         fh:v.fh
+    //       }],
+    //       ywxh:this.ywxh
+    //     }).then(res=>{
+    //       if(res.hasDy){
+    //         this.hasDy=res.hasDy
+    //         this.$confirm(`该不动产存在抵押!请知晓`,[{
+    //           text:'知道了'
+    //         }])
+    //       }else{
+    //         this.hasDy=false
+    //       }
+    //     })
+    //   })
+    // },
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -563,6 +590,7 @@ export default {
     },
     //获取房屋信息
     async getHouseDetail() {
+      console.log(99555,this.paramData)
       for (var index = 0; index < this.paramData.houseArr.length; index++) {
         let url;
         let val = this.paramData.houseArr[index];
@@ -624,45 +652,108 @@ export default {
               indexModulesData.glywbh = this.ywbh;
             }
             console.log('初次保存的数据:', indexModulesData)
-
-            await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-
-              if (index == 0) {
-                this.ywbh = res1;
-                //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
-                this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
-              }
-              if (index == this.paramData.houseArr.length - 1) {
-                await this.getDetailDataFn(async () => {
-                  await this.btnShowPass()
-                  await this.getRightHolderConfirmData(async () => {
-                    //获取合同
-                    await this.getHtFn(async () => {
-                      await this.getZjlbFn(async () => {
-                        //判断房屋是否存在
-                        if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-                          await this.$loading.hide();
-                          await this.$confirm('无房屋信息!', [
-                            {
-                              text: '知道了',
-                              onPress: () => {
-                                this.$bit.router.back();
-                              }
+            //北海-存量房买卖
+            if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
+              await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+                fwxx:[{
+                  fbm:this.paramData.houseArr[index].fbm,
+                  fh:this.paramData.houseArr[index].fh,
+                  zl:this.paramData.houseArr[index].zl,
+                  bdcdyh:this.paramData.houseArr[index].bdcdyh,
+                  grqch:this.paramData.houseArr[index].grqch,
+                  zjhm:this.paramData.houseArr[index].zjhm,
+                }],
+                ywxh:this.ywxh
+              },{ bitload: false }).then(async res=>{
+                if(res.hasDy){
+                  this.hasDy=res.hasDy
+                  this.$confirm(`该不动产存在抵押!请知晓`,[{
+                    text:'知道了'
+                  }])
+                }else{
+                  this.hasDy=false
+                }
+                //北海房屋有抵押 不传ywxlxh
+                if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+                  delete indexModulesData.hd.ywxlxh
+                }
+                await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                  if (index == 0) {
+                    this.ywbh = res1;
+                    //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+                    this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
+                  }
+                  if (index == this.paramData.houseArr.length - 1) {
+                    await this.getDetailDataFn(async () => {
+                      await this.btnShowPass()
+                      await this.getRightHolderConfirmData(async () => {
+                        //获取合同
+                        await this.getHtFn(async () => {
+                          await this.getZjlbFn(async () => {
+                            //判断房屋是否存在
+                            if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+                              await this.$loading.hide();
+                              await this.$confirm('无房屋信息!', [
+                                {
+                                  text: '知道了',
+                                  onPress: () => {
+                                    this.$bit.router.back();
+                                  }
+                                }
+                              ]);
+                              return false;
                             }
-                          ]);
-                          return false;
-                        }
-                        if (this.ywxh == 83210) {
-                          this.$bit.router.push('/detail_clf', { ywbh: res1, ywxh: this.ywxh })
-                        } else {
-                          this.btnTypeFn();
-                        }
-                      });
+                            if (this.ywxh == 83210) {
+                              this.$bit.router.push('/detail_clf', { ywbh: res1, ywxh: this.ywxh })
+                            } else {
+                              this.btnTypeFn();
+                            }
+                          });
+                        });
+                      })
                     });
-                  })
-                });
-              }
-            })
+                  }
+                })
+              })
+            }else {
+              await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                  if (index == 0) {
+                    this.ywbh = res1;
+                    //将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+                    this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({ ...this.paramData, ...{ ywbh: this.ywbh } }))
+                  }
+                  if (index == this.paramData.houseArr.length - 1) {
+                    await this.getDetailDataFn(async () => {
+                      await this.btnShowPass()
+                      await this.getRightHolderConfirmData(async () => {
+                        //获取合同
+                        await this.getHtFn(async () => {
+                          await this.getZjlbFn(async () => {
+                            //判断房屋是否存在
+                            if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+                              await this.$loading.hide();
+                              await this.$confirm('无房屋信息!', [
+                                {
+                                  text: '知道了',
+                                  onPress: () => {
+                                    this.$bit.router.back();
+                                  }
+                                }
+                              ]);
+                              return false;
+                            }
+                            if (this.ywxh == 83210) {
+                              this.$bit.router.push('/detail_clf', { ywbh: res1, ywxh: this.ywxh })
+                            } else {
+                              this.btnTypeFn();
+                            }
+                          });
+                        });
+                      })
+                    });
+                  }
+                })
+            }
           });
         })
           .catch(async err => {
@@ -802,6 +893,7 @@ export default {
         }).catch(async err => {
           this.isLoad = false;
           await this.$loading.hide();
+          await this.$router.go(-1)
         });
       }
     },
@@ -934,6 +1026,22 @@ export default {
                   this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
+                     {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
                       {
                         str: `分享二维码给${this.configName.jdStr}`,
                         color: '#FF9652',
@@ -953,6 +1061,22 @@ export default {
                       tip: `请确认以上信息,如实无误!`,
                       btns: [
                         {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
+                        {
                           str: `分享二维码给${this.configName.jdStr}`,
                           color: '#FF9652',
                           fn: async () => {
@@ -966,6 +1090,22 @@ export default {
                     this.btnType = {
                       tip: `请确认以上信息,如实无误!`,
                       btns: [
+                         {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
                         {
                           str: `分享二维码给${this.configName.jdStr}`,
                           color: '#FF9652',
@@ -1013,6 +1153,22 @@ export default {
                     this.btnType = {
                       tip: `请确认以上信息,如实无误!`,
                       btns: [
+                                            {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
                         {
                           str: `分享二维码给共有人`,
                           color: '#FF9652',
@@ -1027,6 +1183,22 @@ export default {
                     this.btnType = {
                       tip: `请确认以上信息,如实无误!`,
                       btns: [
+                                            {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
                         {
                           str: `分享二维码给共有人`,
                           color: '#FF9652',
@@ -1208,12 +1380,14 @@ export default {
                     color: '#FF9652',
                     fn: async () => {
                       if (this.formValidateFn()) {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
-                        }).catch(async err => {
-                          await this.$loading.hide();
+                        await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                          })
                         })
                       }
                     }
@@ -1272,14 +1446,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     }
                   ]
@@ -1344,14 +1520,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     }
                   ]
@@ -1465,6 +1643,22 @@ export default {
                   tip: `请确认以上信息,如实无误!`,
                   btns: [
                     {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
+                    {
                       str: `分享二维码给${this.configName.jdStr}`,
                       color: '#FF9652',
                       fn: async () => {
@@ -1482,6 +1676,22 @@ export default {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
                       {
+                        str: `保存`,
+                        color: '#FF9652',
+                        fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                        }
+                      },
+                      {
                         str: `分享二维码给${this.configName.jdStr}`,
                         color: '#FF9652',
                         fn: async () => {
@@ -1495,6 +1705,22 @@ export default {
                   this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
+                      {
+                        str: `保存`,
+                        color: '#FF9652',
+                        fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                        }
+                      },
                       {
                         str: `分享二维码给${this.configName.jdStr}`,
                         color: '#FF9652',
@@ -1536,6 +1762,22 @@ export default {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
                       {
+                        str: `保存`,
+                        color: '#FF9652',
+                        fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                        }
+                      },
+                      {
                         str: `分享二维码给共有人`,
                         color: '#FF9652',
                         fn: async () => {
@@ -1549,6 +1791,22 @@ export default {
                   this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
+                      {
+                        str: `保存`,
+                        color: '#FF9652',
+                        fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                        }
+                      },
                       {
                         str: `分享二维码给共有人`,
                         color: '#FF9652',

@@ -85,7 +85,7 @@
               </td>
               <template v-for="(h,index) in item.h">
                 <td v-if="h" style="min-width: 155px;" :key="'h_'+index" colspan="1" :rowspan="rowspanFn(h)">
-                  <span class="fh-span" :class="{'syq':h.syq=='true','wql':h.syq!='true','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
+                  <span class="fh-span" :class="{'syq':h.ywxl=='可售','wql':h.ywxl!='可售','lpb-selected':h.sfyx=='1'}" @click="hClickFn(h)">
                     <span class="dyq" v-if="h.dyq=='false'"></span>
                     <span class="yyq" v-if="h.yyq=='false'"></span>
                     <span class="xzq" v-if="h.xzq=='false'"></span>
@@ -102,7 +102,7 @@
                       <span class="dw" v-if="zd.dw"> {{zd.dw}}</span>
                     </span>
 
-                    <span class="zd" v-if="versionType.indexOf('济源')>=0&&hddy.llywmc.indexOf('商品房资金监管协议备案') != -1&&jgfs == 'ah'">
+                    <span class="zd" v-if="versionType.indexOf('济源')>=0&&hddy&&hddy.llywmc&&hddy.llywmc.indexOf('商品房资金监管协议备案') != -1&&jgfs == 'ah'">
                       <span class="zd-zd">
                         <span class="zd-zd-l">
                           <span class="zd-zd-l-zd">监管资金</span><span class="zd-zd-l-fh">:</span>
@@ -143,6 +143,9 @@
                               </v-col>
                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房编码" v-model="fwxx.fbm"></bit-input>
                               </v-col>
                               <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                 <bit-input disabled auto-grow label="单元" v-model="fwxx.dy"></bit-input>
@@ -538,7 +541,7 @@ export default {
         { text: '业务大类名称', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
         { text: '业务细类名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
         { text: '坐落', align: 'center', class: 'bit-table-header font', value: 'zl' },
-        { text: '限制文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
+        { text: '限制/限制注销文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
         { text: '被限制方', align: 'center', class: 'bit-table-header font', value: 'bzxr' },
         { text: '限制方', align: 'center', class: 'bit-table-header font', value: 'zxr' },
         { text: '申请执行人', align: 'center', class: 'bit-table-header font', value: 'sqzxr' },
@@ -627,7 +630,7 @@ export default {
         { text: '限制业务名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
         { text: '限制标的', align: 'center', class: 'bit-table-header font', value: 'xzbd' },
         { text: '限制机关', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
-        { text: '限制文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
+        { text: '限制/限制注销文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
         { text: '申请执行人', align: 'center', class: 'bit-table-header font', value: 'sqzxr' },
         { text: '业务发起者', align: 'center', class: 'bit-table-header font', value: 'czr' },
         { text: '操作时间', align: 'center', class: 'bit-table-header font ', value: 'czsj', width: '117' },

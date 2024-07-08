@@ -1,6 +1,5 @@
 <template>
-  <div  class="page-detail" ref="pageDetail" >
-    <v-row class="pa-0 ma-0" v-if="showSearch == 1">
+  <div  class="page-detail" ref="pageDetail"  v-if="!isLoad">
       <v-tabs
         ref="bitTabs"
         v-model="tab"
@@ -227,7 +226,7 @@
             <span>上传资料</span>
             <span class="bit-hidden">{{ initTabFn(`tab_zjlb_0`) }}</span>
           </v-tab>
-          <v-tab-item :value="`tab_zjlb_0`" class="tab-up-item">
+          <v-tab-item :value="`tab_zjlb_0`">
             <up-load
               ref="uploads"
               class="ml"
@@ -321,7 +320,6 @@
         <!-- <externalDevices ref="externalDevices" v-show="false"></externalDevices> -->
       </div>
       <btn ref="btn" :btnType="btnType"></btn>
-    </v-row>
   </div>
 </template>
 <script>
@@ -338,6 +336,7 @@ export default {
   },
   data() {
     return {
+      isLoad: true,
       showSearch: 1,
       isSelf: true,
       tab: "tab_zjlb_0",
@@ -456,6 +455,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       return "";
     },
     async init() {
+      this.isLoad = true;
       if (this.$route.query.ywbh) {
         this.ywbh = this.$route.query.ywbh;
         this.$api.queryDetailData({ ywbh: this.ywbh }).then((res) => {
@@ -635,10 +635,20 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
           ],
         };
       }
+      this.isLoad = false;
+      //动态设置高度
+      let timer = setTimeout(() => {
+        clearTimeout(timer);
+        let btnHeight = this.$refs.btn.$el.offsetHeight ? this.$refs.btn.$el.offsetHeight : 0;
+        let noticeHeight = this.$refs.notice && this.$refs.notice.$el.scrollHeight ? this.$refs.notice.$el.scrollHeight : 0;
+        this.$refs.pageDetail.style.height = `calc(100% - ${btnHeight + 60 + noticeHeight}px)`;
+        this.loadOnceFn();
+      }, 0)
+      this.$loading.hide();
     },
     //添加
     addFn() {
-      this.jd_gr.unshift({
+      this.jd_gr.push({
         grqch: "",
         grxh: "",
         zjlb: "居民身份证",
@@ -657,10 +667,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
         return;
       }
       gr.sfyx = "0";
-      this.jd_gr.splice(
-        this.jd_gr.findIndex((val) => val.sfyx == "0"),
-        1
-      );
+      this.jd_gr.splice(this.jd_gr.findIndex((val) => val.sfyx == "0"),1);
       await this.$loading.hide();
     },
     seezm(){
@@ -1271,7 +1278,7 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
   },
 };
 </script>
-<style scoped >
+<style scoped lang="scss">
 .page-detail{
 	box-sizing: border-box;
 	width: 100%;

@@ -950,6 +950,43 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "17011",
+		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
+		"sjywmc": "现房按揭",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "17949",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "期房买卖抵(抵押)",
@@ -2424,7 +2461,7 @@ const modulesConfig = [
 	{
 		"ywxh": "16141",
 		"llywmc": "存量房租赁：网签资管备案|收款|登记新建",
-		"sjywmc": "存量房租赁",
+		"sjywmc": "房屋租赁备案",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
@@ -4450,36 +4487,36 @@ const modulesConfig_jy = [{
 {
 	"xtmc": "交易",
 	"llywmc": "存量房租赁：网签资管备案|收款新建",
-	"sjywmc": "存量房租赁",
+	"sjywmc": "房屋租赁备案",
 	"sort": [{
 		"module": "hd",
 		"showName": "业务",
-		"qllb": "抵押权"
+		"qllb": "用益权"
 	},
 	{
 		"module": "jd_gr",
-		"showName": "抵押人",
-		"qllb": "抵押权"
+		"showName": "承租方",
+		"qllb": "用益权"
 	},
 	{
 		"module": "jd_ql",
-		"showName": "老抵押权",
-		"qllb": "抵押权"
+		"showName": "新用益权",
+		"qllb": "用益权"
 	},
 	{
 		"module": "yd_gr",
-		"showName": "抵押权人",
-		"qllb": "抵押权"
+		"showName": "出租方",
+		"qllb": "用益权"
 	},
 	{
 		"module": "yd_f",
 		"showName": "不动产",
-		"qllb": "抵押权"
+		"qllb": "用益权"
 	},
 	{
 		"module": "yd_ql",
-		"showName": "新抵押权",
-		"qllb": "抵押权"
+		"showName": "老用益权",
+		"qllb": "用益权"
 	}
 	],
 	"needShare": "是"

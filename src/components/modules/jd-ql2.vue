@@ -238,19 +238,19 @@
               <v-card-text class="pa-1 pb-3 pt-1">
                 <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input disabled auto-grow label="权证号" v-model="ql.djywzmzshm"></bit-input>
+                    <bit-input disabled auto-grow label="权证号" v-model="data.yd_ql.yyq[0].djywzmzshm"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="全称" v-model="ql.zjhm" @change="qlrChange($event, 'yyq', ql)" :items="yyqrOpts" itemValue="zjhm" itemText="grqch" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="canEdit(ql)" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="ql.htsxrq" :max="ql.htzzrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="canEdit(ql)" auto-grow date label="权利起始日期" placeholder="请选择日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租起始日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="canEdit(ql)" auto-grow date label="权利结束日期" placeholder="请选择日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                    <bit-date disabled :required="canEdit(ql)" auto-grow date label="出租结束日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">
@@ -384,7 +384,7 @@
 										  <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)&&data.hd.ywxlxh=='18345'" :today="false" auto-grow date label="权利结束日期" placeholder="请选择日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="(canEdit(ql)&&data.hd.ywxlxh=='18345')?formRules.NOEmpty:[]"></bit-date>
 										</v-col>
 									</template>
-                  <template v-else-if="versionType.indexOf('邢台')!=-1">
+                  <template v-else-if="versionType.indexOf('邢台')!=-1||versionType.indexOf('济源')!=-1">
                     <template v-if="data.hd.ywxlxh=='18352'||data.hd.ywxlxh=='18366'">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" auto-grow label="限制文案号" v-model="ql.jyywzmzshm" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-input>
@@ -428,7 +428,7 @@
                       <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="限制注销文号" v-model="data.hd.zxjflwzh" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
                     </v-col>
                     <v-col v-if="ywdy.hddy.sjywmc == '期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="发文日期" v-model="data.hd.xzxjfwrq" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
+                      <bit-date :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1"  :today="canEdit(ql)" date :required="canEdit(ql,'zxjflwzh')" auto-grow label="发文日期" v-model="data.hd.xzxjfwrq" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
                   </template>
                   <template v-else>

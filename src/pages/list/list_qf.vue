@@ -36,6 +36,24 @@
             </v-btn>
           </div>
         </template>
+
+        <template v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0">
+          <div class="r" >
+            <template>
+              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.jyywzmhm" auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
+              <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+              <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
+              <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="getListDataFn_tl">
+                <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+                搜索
+            </v-btn>
+            </template>
+          </div>
+    
+        </template>
       </div>
     </template>
     <!-- 多选 暂无多选-->
@@ -313,6 +331,10 @@ export default {
       });
     },
     //期房获取数据
+    getListDataFn_tl(){
+      this.$loading.show()
+      this.getListDataFn()
+    },
     async getListDataFn(btnFn) {
       await this.$http.post('/businesslpb/getLpbZh1', { ...this.searchData, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
         if (this.pageData.currPageNo == 1) {

@@ -426,7 +426,7 @@
 						ywxh: item.ywxh,
 						ywbh: item.ywbh
 					})
-				}else if(item.llywmc.indexOf("存量房租赁") > -1){
+				}else if(item.llywmc.indexOf("房屋租赁备案") > -1){
 					this.$bit.router.push('/detail_clf', {
 						ywxh: this.ywxh,
 						ywbh: item.ywbh

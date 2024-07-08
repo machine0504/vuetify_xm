@@ -289,6 +289,13 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/list_ywbh_bg',
+		name: 'list_ywbh_bg',
+		component: () => import('@/pages/list/list_ywbh_bg.vue'),
+		meta: {
+			auth: true
+		}
+	}, {
 		path: '/bus_tranfer',
 		name: 'bus_tranfer',
 		component: () => import('@/pages/user/tranfer/bus_tranfer.vue'),
@@ -334,7 +341,7 @@ export default [
 	}, {
 		path: '/list_xf',
 		name: 'list_xf',
-		component: () => import('@/pages/list/list_xf_lpb'),
+		component: () => window.baseConfig.versionType.indexOf( '铜陵' ) != -1?import('@/pages/list/list_xf'):import('@/pages/list/list_xf_lpb'),
 		meta: {
 			auth: true
 		}
@@ -1036,10 +1043,10 @@ export default [
 		path: '/ownershipSearch',
 		name: 'ownershipSearch',
 		component: () =>window.baseConfig.versionType.indexOf( '济源' ) != -1?import('@/pages/ownershipSearch/indexjy'): import('@/pages/ownershipSearch/index'),
-		// meta: {
-		// 	keepAlive: true,
-		// 	auth: true
-		// }
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	},
 	{
 		path: '/ownershipSearchbj',
@@ -1169,6 +1176,12 @@ export default [
 		path: '/zjjg_directory_relation',
 		name: 'zjjg_directory_relation',
 		component: () => import('@/pages/zjjg/directory_relation')
+	},
+	//20240618   北海新版资金名录关联
+	{
+		path: '/newzjjg_directory_relation',
+		name: 'newzjjg_directory_relation',
+		component: () => import('@/pages/zjjg/new_directory_relation')
 	},
 	//20230222   盐城预售分析
 	{

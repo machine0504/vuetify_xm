@@ -372,7 +372,9 @@ export default {
                     let name = JSON.parse(msg).name;
                     let uuid = JSON.parse(msg).uuid;
                     let grInfo = JSON.parse(msg).grInfo;
-                    that.signature(name, conn, uuid, grInfo);
+                    let sjywmc = JSON.parse(msg).sjywmc;
+                    let ywxlxh = JSON.parse(msg).ywxlxh;
+                    that.signature(name, conn, uuid, grInfo, sjywmc, ywxlxh);
                   } else if (JSON.parse(msg).name == "bitKycFn") {
                     let hddy = JSON.parse(msg).hddy;
                     let grInfo = JSON.parse(msg).grInfo;
@@ -443,7 +445,9 @@ export default {
               let name = JSON.parse(msg).name;
               let uuid = JSON.parse(msg).uuid;
               let grInfo = JSON.parse(msg).grInfo;
-              that.signature(name, conn, uuid, grInfo);
+              let sjywmc = JSON.parse(msg).sjywmc;
+              let ywxlxh = JSON.parse(msg).ywxlxh;
+              that.signature(name, conn, uuid, grInfo, sjywmc, ywxlxh);
             } else if (JSON.parse(msg).name == "bitKycFn") {
               let hddy = JSON.parse(msg).hddy;
               let grInfo = JSON.parse(msg).grInfo;
@@ -592,7 +596,7 @@ export default {
           window.bitPlugins.bitScan().then(url => {})
         }
     },
-    async signature(name, conn, uuid, grInfo) {
+    async signature(name, conn, uuid, grInfo, sjywmc, ywxlxh) {
       if (window.cordova) {
         if (name == "signature") {
           await this.$signature({ name: name }).then(res => {
@@ -616,7 +620,7 @@ export default {
               options: { sycj: "mdm" },
             }).then(async (res1) => {
               if (res1.msg == "活体核验成功") {
-                await this.$bit.bhqzts().then(async zt=>{
+                await this.$bit.bhqzts(sjywmc,ywxlxh).then(async zt=>{
                   await this.$signature({ name: name }).then(res2 => {
                       try{
                         this.wsserver.send(

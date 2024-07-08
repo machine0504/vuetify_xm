@@ -546,7 +546,7 @@
 															</bit-title>
 														</div>
 														<div :style="{height:zh.lpbShow?'':'0 !important',overflow:zh.lpbShow?'':'hidden',opacity:zh.lpbShow?'1':'0'}">
-															<v-card outlined>
+															<v-card v-if="zh.lpbShow" outlined>
 																<v-card-text class="pa-1 pb-3 pt-1">
 																	<v-row class="pa-0 ma-0">
 																		<lpb :multipleChoice="false" :zl="zh.zl" :jgfs="ywData.hd.jgfs" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>

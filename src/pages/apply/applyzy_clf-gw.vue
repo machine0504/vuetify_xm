@@ -636,6 +636,7 @@ export default {
 				}).catch(async err => {
 					this.isLoad = false;
 					await this.$loading.hide();
+					await this.$router.go(-1)
 				});
 			}
 		},

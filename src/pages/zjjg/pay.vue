@@ -196,7 +196,7 @@
 								</v-card>
 							</div>
 							<!-- 幢数据 -->
-							<template v-if="versionType.indexOf('济源')<0||hjlb.indexOf('测试')<0">
+							<template v-if="versionType.indexOf('济源')<0">
 							<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -372,12 +372,11 @@
                                                         label="收款企业全称"
                                                         :items="skqyxx[zh.zhdjdydm]"
                                                         itemText="dwqch"
-                                                        itemValue="dwqch"
-                                                        returnItem
+                                                        itemValue="yhzh"
 														@change="changesk(indext)"
                                                         noDefault
 														:rules="formRules.NOEmpty"
-														v-model="zh.skdw[0].dwqch"
+														v-model="zh.skdw[0].yhzh"
                                                     ></bit-select>
 												</v-col>
 												<v-col v-if="versionType.indexOf('北海')>=0&&zh.zjlb!='重点'" @click="showbankdialogFn(indext)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -433,7 +432,7 @@
 								</div>
 							</template>
 						    </template>
-							<template v-if="versionType.indexOf('济源')>=0&&hjlb.indexOf('测试')>=0">
+							<template v-if="versionType.indexOf('济源')>=0">
 								<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
 								<div class="select-title" :key="'indext1_'+indext" v-if='zh.lh==showzhuang'>
 									<div class="select-icon"></div>
@@ -487,6 +486,7 @@
                                                         itemText="dickey"
                                                         itemValue="dicvalue"
                                                         returnItem
+														required
 														:rules="formRules.NOEmpty"
                                                         noDefault
 														auto-grow
@@ -834,11 +834,11 @@ export default {
 				res[0].skmlList.forEach(item=>{
 					if(this.skqyxx[item.zhdjdydm]){
 						let add = true
-						this.skqyxx[item.zhdjdydm].forEach(dw=>{
-							if(dw.dwqch== item.zjmlList[0].dwqch){
-								add = false
-							}
-						})
+						// this.skqyxx[item.zhdjdydm].forEach(dw=>{
+						// 	if(dw.dwqch== item.zjmlList[0].dwqch){
+						// 		add = false
+						// 	}
+						// })
 						if(add){
 							this.skqyxx[item.zhdjdydm].push({
 								dwqch: item.zjmlList[0].dwqch,
@@ -1099,13 +1099,21 @@ export default {
 							if(ismoney=='幢上付款金额全未空'){
 								 this.showzhuang =  this.ywData.yd_f.zhlist[0].lh
 							}
-							if(this.versionType.indexOf('济源')>=0||this.hjlb.indexOf('测试')>=0){
+							if(this.versionType.indexOf('济源')>=0){
 								this.ywData.yd_f.zhlist.forEach((item,index)=>{
 									if(item.zjlb!=''&&item.zjlb!=null&&item.zjlb.indexOf('重点')>=0&&item.fkjdbl!=''&&item.fkjdbl!=null){
 										this.watchjidian(item.fkjdbl,index)
 									}
 									this.watchAllMoney(index)
 								})
+								try {
+									if(this.ywData.hd.jgfs==''||this.ywData.hd.jgfs == undefined||this.ywData.hd.jgfs == null){
+										this.ywData.hd.jgfs = 'azh'
+									}
+								} catch (error) {
+									this.ywData.hd.jgfs = 'azh'
+								}
+								
 							}
 							reslove();
 						} catch (e) {
@@ -1505,10 +1513,11 @@ export default {
 		},
 		changesk(index){
 			this.skqyxx[this.ywData.yd_f.zhlist[index].zhdjdydm].forEach(item=>{
-				if(item.dwqch==  this.ywData.yd_f.zhlist[index].skdw[0].dwqch){
+				if(item.yhzh==  this.ywData.yd_f.zhlist[index].skdw[0].yhzh){
 					this.ywData.yd_f.zhlist[index].skdw[0].khh = item.khh
 					this.ywData.yd_f.zhlist[index].skdw[0].zzzjhm = item.lhh
-					this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
+					//this.ywData.yd_f.zhlist[index].skdw[0].yhzh = item.yhzh
+					this.ywData.yd_f.zhlist[index].skdw[0].dwqch = item.dwqch
 				}
 			})
 		},

@@ -7,7 +7,7 @@
           <bit-title :title="title">
             <template slot="btn">
               <!-- 代理人模式 所有权-->
-              <template v-if="isStaff!='是'&&ywdy.hddy.hdczqllb==='所有权'&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
+              <template v-if="isStaff!='是'&&(ywdy.hddy.hdczqllb==='所有权'||ywdy.hddy.hdczqllb==='用益权')&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
                 <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
               </template>
               <template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)&&showadd">
@@ -51,6 +51,13 @@
                       </v-btn>
                     </template>
                   </div>
+                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更'&&grInfo.dqdwlb.indexOf('有房家庭')!=-1&&canEdit()" class="tool-btn-div">
+                      <template>
+                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                          <v-icon size="36">mdi-minus-circle</v-icon>
+                        </v-btn>
+                      </template>
+                    </div>
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
                     <v-row class="pa-0 ma-0">
@@ -94,10 +101,20 @@
                         <!-- 20221101 住建 审批局 非首活动隐藏是否持证  PS：应保持数据的一致性-->
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.sjywmc!='商品房交易备案确认'">
                           <template v-if="ywdy.hddy.hdwzh=='首活动'">
-                            <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" noDefault auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            </template>
+                            <template v-else>
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            </template>
                           </template>
                           <template v-if="ywdy.hddy.hdwzh!='首活动'&&(grInfo.dwinfo.dwlb.indexOf('住建')==-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1)">
-                            <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" noDefault auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            </template>
+                            <template v-else>
+                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            </template>
                           </template>
 
                         </v-col>
@@ -735,6 +752,8 @@ export default {
         this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
         if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
           this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+          //20240619
+          this.allOpts=this.allOpts.concat(this.grlbOpts)
         }
         await this.$loading.hide();
       });
@@ -864,14 +883,21 @@ export default {
         this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         await this.$loading.hide();
       } else {
-        if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdLen > 1 || gr.grlb.indexOf('代理') != -1) {
-          gr.sfyx = '0';
-          this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-          this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-          await this.$loading.hide();
-        } else {
-          await this.$loading.hide();
-          await this.$message.warning('至少需要一个权利人!');
+        if(this.ywdy.hddy.sjywmc == '存量房抵押变更'&&this.grInfo.dqdwlb.indexOf('有房家庭')!=-1){
+            gr.sfyx = '0';
+            this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            await this.$loading.hide();
+        }else{
+          if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdLen > 1 || gr.grlb.indexOf('代理') != -1) {
+            gr.sfyx = '0';
+            this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            await this.$loading.hide();
+          } else {
+            await this.$loading.hide();
+            await this.$message.warning('至少需要一个权利人!');
+          }
         }
       }
 
@@ -911,35 +937,6 @@ export default {
         }
       }
     },
-    //签名
-    async signatureFn(gr) {
-      //不需要人脸识别
-      if (this.ywdy.hddy.sfsmrz == 0) {
-        if (gr.grqch && gr.zjhm) {
-          await this.$bit.bitKycFn(this.ywdy.hddy, gr).then(async (res1) => {
-            await this.$bit
-              .signature(this.ywbh, gr)
-              .then(async (res2) => {
-                await this.$loading.hide();
-                await this.$confirm("签名成功!", [{ text: "知道了" }]);
-              })
-              .catch(async (err) => {
-                await this.$loading.hide();
-                await this.$confirm("签名失败,请重试!", [{ text: "知道了" }]);
-              });
-          });
-        } else {
-          await this.$message.warning("请先完善信息!");
-        }
-      } else {
-        this.grInfo = {
-          grqch: gr.grqch,
-          zjhm: gr.zjhm,
-        };
-        this.scanShow = true;
-        this.bindQRCode();
-      }
-    },
     //外设读卡
     async cardOCR(gr) {
       let params = {
@@ -966,6 +963,8 @@ export default {
               zjhm: gr.zjhm,
               zjlb: gr.zjlb,
             },
+            sjywmc:this.ywdy.hddy.sjywmc,
+            ywxlxh:this.data.hd.ywxlxh,
             ywbh: this.data.ywbh,
             name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
             uuid: this.$bit.uuid(),
@@ -1081,8 +1080,10 @@ export default {
                       zjhm: gr.zjhm,
                       zjlb: gr.zjlb,
                     },
+                    sjywmc:this.ywdy.hddy.sjywmc,
+                    ywxlxh:this.data.hd.ywxlxh,
                     ywbh: this.data.ywbh,
-                    name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                    name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                     uuid: this.$bit.uuid(),
                   };
                   await this.externalDevices.signature(params).then(async (res1) => {
@@ -1127,7 +1128,9 @@ export default {
                   zjlb: gr.zjlb,
                 },
                 ywbh: this.data.ywbh,
-                name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                sjywmc:this.ywdy.hddy.sjywmc,
+                ywxlxh:this.data.hd.ywxlxh,
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                 uuid: this.$bit.uuid(),
               };
               await this.externalDevices.signature(params).then(async (res1) => {

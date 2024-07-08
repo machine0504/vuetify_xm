@@ -82,14 +82,14 @@
             <v-col v-if="isYSShowHtbh" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="合同号" v-model="item.htbh" disabled></bit-input>
             </v-col>
-            <v-col v-if="item.sjywmc.indexOf('商品房资金监管子账户冲正')>=0||item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1" cols="12" sm="12" md="6" lg="4">
+            <v-col v-if="item.sjywmc.indexOf('商品房资金监管子账户冲正')>=0||item.sjywmc.indexOf('解除合同退款')>=0||item.sjywmc.indexOf('房源信息')>=0||item.sjywmc.indexOf('房源委托')>=0||item.sjywmc.indexOf('房源发布')>=0||item.sjywmc.indexOf('现房') >= 0||item.sjywmc.indexOf('期房') >= 0||item.sjywmc.indexOf('存量房资金监管') > -1 ||item.sjywmc.indexOf('更内容') > -1  || item.sjywmc.indexOf('合同注销') > -1 || item.sjywmc.indexOf('买卖注销') > -1 || item.sjywmc.indexOf('租赁') > -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="房屋坐落" v-model="item.zlcount" disabled></bit-input>
             </v-col>
             <v-col v-if="item.llywmc.indexOf('存量房')<0&&((item.llywmc.indexOf('限制') > -1&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目名称" v-model="item.xmmc" disabled></bit-input>
             </v-col>
-            <v-col v-if="nozzl.indexOf(item.sjywmc)<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') > -11&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="幢坐落" v-model="item.zzl" disabled></bit-input>
+            <v-col v-if="nozzl.indexOf(item.sjywmc)<0&&item.llywmc.indexOf('存量房')<0&&((item.sjywmc.indexOf('期房') < 0&&item.llywmc.indexOf('存量房资金监管') < 0&&item.llywmc.indexOf('限制') < 0&&item.llywmc.indexOf('从业主体管理限制') ==-1&& item.llywmc.indexOf('从业主体管理解除限制') ==-1) || (item.sjywmc.indexOf('合同注销') > -1) || (item.sjywmc.indexOf('买卖注销') > -1))" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="幢坐落" v-model="item.zzzl" disabled></bit-input>
             </v-col>
 
             <!-- //这里添加存量房资金监管展示 -->
@@ -111,7 +111,7 @@
 
             <!-- //测绘成果备案新建展示 -->
             <v-col v-if="(item.sjywmc=='测绘成果备案新建')" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="坐落" v-model="item.zzl" disabled></bit-input>
+              <bit-input auto-grow label="坐落" v-model="item.zzzl" disabled></bit-input>
             </v-col>
 
             <!-- 添加北海预售许可新建的展示 -->
@@ -139,7 +139,7 @@
           <!-- 20221128 sg zyj先去掉18629业务序号的判断 -->
           <v-btn v-if="zt == 0&&(versionType.indexOf('济源')<0||ywxh!='18629')" color="primary" @click.stop="shenpi(item)">{{item.hdmc}}</v-btn>
           <!-- 显示进出账流水 -->
-          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==80050||ywxh==18658||ywxh==800211)" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
+          <v-btn v-if="(ywxh==80094||ywxh==800210||ywxh==18656||ywxh==80050||ywxh==18658||ywxh==800211)" color="primary" @click.stop="liushuiinfo(item)">进出账流水</v-btn>
           <v-btn v-if="ywxh==800350&&zt==1" color="primary" @click="js_dialog(item)">解除限制</v-btn>
           <v-btn color="primary" @click="goDetailFn(item)">详细</v-btn>
           <!-- <v-btn color="primary" @click="goYwrz(item)">{{$CT.YWRZ}}</v-btn> -->
@@ -653,7 +653,7 @@ export default {
       }
       this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
-        this.yewuItems = []
+        this.c = []
         this.selected = []
         this.yewuItems = res.rows
         this.$refs.scroll.scrollTop = 0
@@ -661,6 +661,7 @@ export default {
         if (res.rows.length > 0) {
           this.pageInfoIndex = 1
         }
+        this.watchzzl()
 
       })
     },
@@ -690,6 +691,7 @@ export default {
           if (res.rows.length < 1) {
             this.showLIstMore = true
           }
+          this.watchzzl()
         })
       }
     },
@@ -748,6 +750,7 @@ export default {
         if(this.ywxh=='80161'){
           this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落',hdmc:'审核'})
         }
+        this.watchzzl()
       })
     },
     //预售许可提交
@@ -1206,7 +1209,11 @@ export default {
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }  else if (item.llywmc.indexOf('资金名录关联') != -1) {
-        this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  if(window.baseConfig.lb.indexOf('测试')!=-1){
+		  	this.$bit.router.push('/newzjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  }else{
+		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  } 
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
@@ -1391,7 +1398,17 @@ export default {
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
-    }
+    },
+
+    watchzzl(){
+        this.yewuItems.forEach(item=>{
+          try{
+            item.zzzl = item.zzl + '共' +item.ldhTmp.length+'幢'
+          }catch(e){}
+        })
+
+      
+    },
   }
 }
 </script>

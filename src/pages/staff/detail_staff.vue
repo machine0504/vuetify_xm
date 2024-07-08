@@ -543,7 +543,7 @@ export default {
               await this.getRightHolderConfirmData(async () => {
                 await this.getHtFn(async () => {
                   await this.getZjlbFn(async () => {
-                    this.btnTypeFn();
+                    await this.btnTypeFn();
                   });
                 });
               });
@@ -569,7 +569,7 @@ export default {
           if (this.ywdy.ywxl.length == 0) {
             this.ywdy.ywxl.push(this.ywdy.hddy);
           }
-          if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('邢台') == -1 && this.versionType.indexOf('北海') == -1) {
+          if (this.ywdy.hddy.hdczqllb == '限制权' && this.versionType.indexOf('济源') == -1 && this.versionType.indexOf('邢台') == -1 && this.versionType.indexOf('北海') == -1) {
             if (this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
               this.ywdy.ywxl = this.ywdy.ywxl.filter(val => val.hdmc === '司法限制');
             } else if (this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('资规') != -1) {
@@ -1011,7 +1011,7 @@ export default {
       let ydjd = '已登将登';
       let sfkbj = this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动' && this.$route.query.type !== 'revoke' ? 1 : 0;
       //莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
-      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "") {
+      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "" && this.ywdy.hddy.sjywmc.indexOf('租赁备案') ==-1) {
         sfkbj = 0;
       }
       await this.$api
@@ -1097,6 +1097,7 @@ export default {
           .catch(async err => {
             this.isLoad = false;
             await this.$loading.hide();
+            await this.$router.go(-1)
           });
       }
     },
@@ -1280,7 +1281,7 @@ export default {
                     await this.hinfochange()
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       //更新输出
-                      //await this.reloadHtFn();
+                      await this.reloadHtFn();
                       //更新合同
                       this.tabArr.forEach(val => {
                         if (val.indexOf('tab_htwh') != -1) {

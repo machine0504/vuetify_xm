@@ -81,7 +81,13 @@
 				</template>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<template v-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
+					<template v-if="item.llywmc&&item.llywmc.indexOf('测绘成果备案')!=-1 &&versionType.indexOf('北海')>=0">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
+							楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					<template v-else-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -407,6 +413,9 @@ export default {
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
+					this.pageSetData.btnArea.show = true;
+				}
 			  if (callback) {
 			    callback();
 			  }
@@ -433,6 +442,16 @@ export default {
 				}
 				this.listLoad = false;
 				this.isLoad = false;
+				console.log(50,this.listData)
+				//去除有房家庭字样
+				this.listData.forEach(v=>{
+					if(v.dwqch){
+						v.dwqch=v.dwqch.replace(/有房家庭/g,'')
+					}
+					if(v.bzxrdwqch){
+						v.bzxrdwqch=v.bzxrdwqch.replace(/有房家庭/g,'')
+					}
+				})
 				console.log(51,this.listData)
 				await this.$loading.hide();
 			})	
@@ -571,9 +590,12 @@ export default {
 						yd_ql:res.yd_ql,
 						ssywbh:this.selectYWBH
 					}
-					if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
+					if( this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc.indexOf('测绘成果备案注销')>=0){
+                        postData.yd_f = res.yd_f
+					}else if(res.yd_f&&res.yd_f.zhlist&&res.yd_f.zhlist.length>0&&res.yd_f.zhlist[0].hlist&&res.yd_f.zhlist[0].hlist.length>0){
 						postData.yd_f = {...res.yd_f,zhlist:postZhlist};
 					}
+
 					if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 						postData.jd_f = {...res.jd_f,zhlist:postZhlist};
 					}
@@ -615,6 +637,16 @@ export default {
 							postData = this.$bit.addDLRFn(postData, this.ywdy.hddy, 'jd');
 						}
 					}
+					//价格变更业务需要置空jd_ql带过来的上手价格(第一次导出的价格变更excel变更后价格需要为空)
+					if(this.ywdy.hddy.sjywmc.indexOf('价格备案变更') != -1){
+						postData.jd_ql.syq.forEach(item=>{
+							item.cjjg=null;
+							item.pgjg=null;
+							item.sfkje=null;
+							item.sm=null;
+						})
+					}
+					
 					//生成业务
 					console.log('申请数据：',postData)	
 					if(this.ywxh==820445 || this.ywxh==820485){//价格备案变更校验房屋是否有在办理
@@ -726,7 +758,7 @@ export default {
 					 await this.$loading.hide();
 					this.$bit.router.push('/detail_ysjgba', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf("现售备案注销") != -1) {
-				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+				  this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('建设进度查勘') != -1) {
 					this.$bit.router.push('/detailys_jsjd', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} else if (item.llywmc.indexOf('幢价格会商') != -1) {

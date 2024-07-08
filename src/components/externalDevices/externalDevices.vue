@@ -606,7 +606,9 @@ export default {
                   JSON.stringify({
                     name: data.name, //websocketServer执行事件依据
                     uuid: data.uuid, //序号
-                    grInfo: data.gr, //身份信息
+                    grInfo: data.gr, //身份信息,
+                    sjywmc:data.sjywmc,//实际业务名称
+                    ywxlxh:data.ywxlxh,//业务细类序号
                   })
                 );
                 this.openFn();

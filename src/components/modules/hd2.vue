@@ -72,7 +72,7 @@
                 <template v-else>
                   <template>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                      <bit-select :disabled="!canEdit()" label="业务细类名称" required v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh" :rules="formRules.NOEmpty"></bit-select>
                     </v-col>
                   </template>
                 </template>
@@ -204,16 +204,19 @@
                      <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :max="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                    <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="formRules.NOEmpty"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租终止日期" v-model="data.yd_ql.yyq[0].qljsrq" :min="data.yd_ql.yyq[0].qlqsrq" :rules="formRules.NOEmpty"></bit-date>
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租结束日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                    <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input>
@@ -243,15 +246,15 @@
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].zxyy" :rules="formRules.NOEmpty"></bit-input>
+                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='现房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].zxyy" :rules="formRules.NOEmpty"></bit-input>
+                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('宝鸡')>=0&&ywdy.hddy.sjywmc=='存量房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
-              <v-col v-if="versionType.indexOf('邢台')>=0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('邢台')>=0&&ywdy.hddy.sjywmc.indexOf('注销')<0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="京津老年人本人购房" value="1"></v-checkbox>
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="子女（亲属）购房供京津老年人居住" value="2"></v-checkbox>
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="非来冀康养京津老年人购房情况" value="3" ></v-checkbox>
@@ -334,9 +337,40 @@ export default {
 
       sfqzqzvalue: '',
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      //租赁业务 租赁月月
+      zl_month:0
     };
   },
   async created() {
+    if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
+      if(this.data.yd_ql.yyq[0].qlqsrq&&this.data.yd_ql.yyq[0].qljsrq){
+        const startDate = new Date(this.data.yd_ql.yyq[0].qlqsrq)
+        const endDate = new Date(this.data.yd_ql.yyq[0].qljsrq)
+        console.log(895545,startDate,endDate)
+        this.zl_month=this.getMonthDifference(startDate,endDate)
+        console.log(545522,this.zl_month)
+        //时间大于360个月说明是权利的起终时间
+        if(this.zl_month>359){
+          console.log(899556)
+          this.data.yd_ql.yyq[0].qlqsrq=''
+          this.data.yd_ql.yyq[0].qljsrq=''
+          this.zl_month=0
+        }
+      }
+    }
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
+    }
+    //北海 存量房 带押交易 
+    if(this.versionType.indexOf('北海')!=-1){
+      this.ywdy.ywxl.forEach(v=>{
+        if(v.ywdyxh==this.data.hd.ywxlxh&&v.hdmc=='带押交易'){
+          this.$confirm(`该不动产存在抵押!请知晓`,[{
+            text:'知道了'
+          }])
+        }
+      })
+    }
     if((this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')&&this.versionType.indexOf('北海')!=-1){
       if(this.data.businessinfo.gjjtqje == null ||this.data.businessinfo.gjjtqje == undefined || this.data.businessinfo.gjjtqje == ''){
         this.data.businessinfo.gjjtqje = 0
@@ -356,12 +390,26 @@ export default {
         if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
         }
+        if(this.data.hd.tlsfqzsj == '远程签名'){
+          this.sfqzqzvalue = '远程签名'
+        }
       })
     }
   },
   watch: {},
   mounted() { },
   methods: {
+    //计算月数
+    getMonthDifference(startDate, endDate) {
+      const startYear = startDate.getFullYear();
+      const startMonth = startDate.getMonth();
+      const endYear = endDate.getFullYear();
+      const endMonth = endDate.getMonth();
+    
+      let months = (endYear - startYear) * 12;
+      months += endMonth - startMonth;
+      return months;
+    },
     reset() {
       this.$refs.form_hd2.reset();
     },
@@ -559,7 +607,29 @@ export default {
             }
           },
         ])
-      } else {
+      }else if(e == '远程签名'){
+        this.$confirm('确认需要开启远程签名？', [
+          {
+            text: '取消', onPress: async () => {
+              this.sfqzqzvalue = '否'
+            }
+          },
+          {
+            text: '确定', onPress: async () => {
+              this.$loading.show()
+              await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+              await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+              this.data.hd.tlsfqzsj = '远程签名'
+              this.$api.saveData(this.data)
+              this.$http.post( '/jgdzqz/update/data', {ywbh: this.ywbh} )
+              this.$eventBus.$emit("dzqzqz", '是')
+              this.$loading.hide()
+            }
+          },
+        ])
+      
+      }
+       else {
         this.$confirm('确认需要开启电子签名签章？', [
           {
             text: '取消', onPress: async () => {
@@ -569,6 +639,7 @@ export default {
           {
             text: '确定', onPress: async () => {
               this.$loading.show()
+              await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
               this.$eventBus.$emit("dzqzqz", '是')
               this.$loading.hide()

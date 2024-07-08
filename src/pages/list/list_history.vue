@@ -176,26 +176,28 @@
           <template v-slot:item.zl="{ item }">
             <template v-if="item.sjywmc == '预售方案'||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
               <span style="margin-right:5px">{{item.zdzl}}</span>
-              <span v-if='item.ldhTmp&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
+              <span v-if='item.ldhTmp&&item.ldhTmp.length&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
             </template>
-            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1 ">
+           
+            <template v-else-if="item.sjywmc.indexOf('现售备案新建')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('资金监管协议备案')!=-1||item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
+              <!-- <span>{{item.ssxzqhmc}}{{item.zljx}}{{item.zxqyh}}{{item.lh}}</span> -->
+              <span v-if="item.ldhTmp&&item.ldhTmp.length&&item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
             </template>
-            <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
+            <!-- <template v-else-if="item.sjywmc.indexOf('预售许可')!=-1 || item.sjywmc.indexOf('预售方案')!=-1 || item.sjywmc.indexOf('测绘成果备案')!=-1||item.sjywmc.indexOf('标注')!=-1||item.sjywmc.indexOf('商品房资金监管节点核定')!=-1||item.sjywmc.indexOf('商品房资金监管付款')!=-1">
               <span>{{item.zzl}}</span>
               <span v-if="item.ldhTmp.length&&item.ldhTmp.length>1">共{{item.ldhTmp.length}}幢</span>
-            </template>
+            </template> -->
             <template v-else-if="item.sjywmc.indexOf('存量房资金监管')!=-1||item.sjywmc.indexOf('商品房资金监管子账户冲正')!=-1">
               <span>{{item.zl}}</span>
             </template>
 
-            <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
+            <!-- <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
               <span>{{item.xmmc}}{{item.xmzl}}{{item.lh}}</span>
-
-            </template>
-            <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
+            </template> -->
+            <!-- <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
               <span>{{item.xmzl}}</span>
-            </template>
+            </template> -->
             <template v-else-if="item.sjywmc.indexOf('期房限制')!=-1">
               <span>{{item.zl}}</span>
               <span v-if="item.hcount>1">共{{item.hcount}}套</span>
@@ -208,12 +210,17 @@
           <!-- 当前步骤 -->
           <template v-slot:item.hdmc="{ item }">
             <template v-if="(item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1)&&item.yjnr&&item.yjnr!=''">
+            
               <span v-if="item.yjnr.indexOf('已通过')>=0">{{item.hdmc}}(通过)</span>
               <span v-else-if="item.yjnr.indexOf('未通过')>=0">{{item.hdmc}}(未通过)</span>
+              
               <span v-else>{{item.hdmc}}</span>
             </template>
             <template v-else>
+            
               <span>{{item.hdmc}}</span>
+              <span v-if="item.zt==0">-进行中</span>
+              <span v-else>-已完成</span>
             </template>
 
           </template>
@@ -283,6 +290,8 @@ export default {
       listData: [],
       zt: 0,
       ywdy: {},
+
+      
     };
   },
   created() { },
@@ -383,6 +392,10 @@ export default {
       if(item.sjywmc=='存量房买卖合同注销'){
         config2 = '合同注销申请删除'
         str = '买卖双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给买卖双方确认删除此业务?'
+      }
+      if(item.sjywmc.indexOf('租赁')>=0){
+        config2 = '租赁合同申请删除'
+        str = '租赁双方已签字确认,无法直接删除撤销业务,是否需要分享二维码给租赁双方确认删除此业务?'
       }
       let shareConfig1 = {
         config1: '业务类型:',
@@ -492,7 +505,11 @@ export default {
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
-        this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh })
+		  if(window.baseConfig.lb.indexOf('测试')!=-1){
+		  	this.$bit.router.push('/newzjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  }else{
+		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		  } 
       } else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {

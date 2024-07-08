@@ -35,8 +35,11 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
-                                }
-                                else if ((m.sjywmc == '存量房买卖合同注销'||m.sjywmc == '存量房买卖注销')&&dwlb.indexOf('有房家庭')!=-1) {
+                                }else if(m.sjywmc == '现房按揭'&&(dwlb.indexOf('银行')!=-1||dwlb.indexOf('担保')!=-1)){
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }else if ((m.sjywmc == '存量房买卖合同注销'||m.sjywmc == '存量房买卖注销')&&dwlb.indexOf('有房家庭')!=-1) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
@@ -44,6 +47,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
                                 }else if (m.llywmc.indexOf('现房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
+                                    console.log(m)
                                 } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1&&m.llywmc.indexOf('更人名') == -1&&m.llywmc.indexOf('更物') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                 } else if (m.llywmc.indexOf('存量房') != -1) {
@@ -139,8 +143,15 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         if(window.baseConfig.versionType.indexOf('重庆') !== -1){
                                             Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:m.ywdyxh})
                                         }else{
-                                            let shareConfig = {
-                                                config3: `请分享二维码给卖方授权`
+                                            let shareConfig ={}
+                                            if(m.sjywmc=='房屋租赁备案'){
+                                                shareConfig = {
+                                                    config3: `请分享二维码给出租方授权`
+                                                }
+                                            }else{
+                                                shareConfig = {
+                                                    config3: `请分享二维码给卖方授权`
+                                                }
                                             }
                                             //Vue.prototype.$bit.shareCodeFn(shareConfig, '/validatecode_zjr_yd', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}`);
                                              Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`); 

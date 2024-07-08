@@ -191,6 +191,7 @@ export default {
     this.requestInfo = false
   },
   async created() {
+    // await this.$http.post('/v2/business/validate/testLimit',{sleepTime:1800000})
     await this.init()
   },
   beforeRouteEnter (to, from, next) {
@@ -200,11 +201,13 @@ export default {
   },
   //在页面离开时记录滚动位置
   beforeRouteLeave (to, from, next) {
+    this.requestInfo = false
     this.scrollTop = document.documentElement.scrollTop || document.body.scrollTop
     next()
  },
   async activated() {
     console.log(123)
+    this.requestInfo = true
     await this.init()
   },
   methods: {

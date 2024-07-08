@@ -315,6 +315,11 @@ export default {
                     // if(this.versionType.indexOf('北海')>=0){
                     //     this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
                     // }
+                    if(this.modulesData.hd.cancelTheContract.spfzjjgtktkfs == '原路返回'){
+                        if(this.modulesData.hd.hdmc!='申请'){
+                            this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                        }
+                    }
                     this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
                     reslove()
                 })

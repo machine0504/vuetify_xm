@@ -39,18 +39,34 @@
                   <v-row class="pa-0 ma-0">
                     <!-- 权利人 -->
                     <template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
-                        <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
-                      </v-col>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-                      </v-col>
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('房屋租赁备案')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                          <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue" disabled></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                      </template>
+                      <template v-else>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                            <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="(!canEdit() && +gr.sfyx != 1)||canEdit2()" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="(!canEdit() && +gr.sfyx != 1)||canEdit2()" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="(!canEdit() && +gr.sfyx != 1)||canEdit2()" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          </v-col>
+                      </template>
                       <template v-if="isStaff=='是'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房限制备案注销'||ywdy.hddy.sjywmc=='期房限制备案新建')" :disabled="!canEdit(gr,'lxdh') && +gr.sfyx != 1" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
@@ -74,8 +90,8 @@
                           <bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
                       </template>
-                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(versionType.indexOf('北海')<0||(ywdy.hddy.sjywmc=='期房限制备案新建'&&ywdy.hddy.sjywmc!='期房限制备案注销'))&&$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ()">
-                        <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault :rules="formRules.NOEmpty"></bit-select>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0)">
+                        <bit-select :disabled="!canEdit() && +gr.sfyx != 1" :required="canEdit(gr)" auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault  :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                       </v-col>
                       <!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
@@ -412,7 +428,7 @@ export default {
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
       //新增
       scanShow: false,
-      grInfo: null,
+      grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       externalDevices: null,
 			ydCanEdit:false,
     };
@@ -444,7 +460,7 @@ export default {
 				this.addZwrFn()
 			}
 		}
-		if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc==='期房按揭'){
+		if(this.versionType.indexOf('铜陵')!=-1&&(this.ywdy.hddy.sjywmc==='期房按揭'||this.ywdy.hddy.sjywmc==='现房按揭')){
 			this.ydCanEdit = true
 		}
 
@@ -453,11 +469,6 @@ export default {
 		}
   },
   watch: {},
-  //   mounted: function () {
-  //     this.$nextTick(function () {
-  //       this.bindQRCode();
-  //     });
-  //   },
   methods: {
     //面对面:改手机号、微信号为不必填。20210616
     isBT() {
@@ -466,19 +477,6 @@ export default {
       } else {
 
       }
-    },
-    bindQRCode: function () {
-      //承载页
-      let shareContent = `bitscan/staff/qianzi?ywxh=${this.ywdy.hddy.ywdyxh}&ywbh=${this.ywbh}&grInfo=${JSON.stringify(this.grInfo)}&signType=${2}`;
-      this.$refs.qrCodeDiv.innerHTML = '';
-      new QRCode(this.$refs.qrCodeDiv, {
-        text: encodeURIComponent(shareContent),
-        width: 200,
-        height: 200,
-        colorDark: '#333333', //二维码颜色
-        colorLight: '#ffffff', //二维码背景色
-        correctLevel: QRCode.CorrectLevel.L //容错率，L/M/H
-      });
     },
     close() {
       this.scanShow = false;
@@ -693,32 +691,6 @@ export default {
 		  this.data.yd_gr.splice(this.data.yd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), 1);
 		  await this.$loading.hide();
 		},
-    //签名
-    async signatureFn(gr) {
-      //不需要人脸识别
-      if (this.ywdy.hddy.sfsmrz == 0) {
-        if (gr.grqch && gr.zjhm) {
-          await this.$bit.bitKycFn(this.ywdy.hddy, gr).then(async res1 => {
-            await this.$bit.signature(this.ywbh, gr).then(async res2 => {
-              await this.$loading.hide();
-              await this.$confirm('签名成功!', [{ text: '知道了' }]);
-            }).catch(async err => {
-              await this.$loading.hide();
-              await this.$confirm('签名失败,请重试!', [{ text: '知道了' }]);
-            });
-          });
-        } else {
-          await this.$message.warning('请先完善信息!');
-        }
-      } else {
-        this.grInfo = {
-          grqch: gr.grqch,
-          zjhm: gr.zjhm
-        };
-        this.scanShow = true;
-        this.bindQRCode();
-      }
-    },
     //外设读卡
     async cardOCR(gr) {
       let params = {
@@ -743,8 +715,10 @@ export default {
               zjhm: gr.zjhm,
               zjlb: gr.zjlb,
             },
+            sjywmc:this.ywdy.hddy.sjywmc,
+            ywxlxh:this.data.hd.ywxlxh,
             ywbh: this.data.ywbh,
-            name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+            name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
             uuid: this.$bit.uuid(),
           };
           await this.externalDevices.signature(params).then(async (res1) => {
@@ -856,8 +830,10 @@ export default {
                       zjhm: gr.zjhm,
                       zjlb: gr.zjlb,
                     },
+                    sjywmc:this.ywdy.hddy.sjywmc,
+                    ywxlxh:this.data.hd.ywxlxh,
                     ywbh: this.data.ywbh,
-                    name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                    name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                     uuid: this.$bit.uuid(),
                   };
                   await this.externalDevices.signature(params).then(async (res1) => {
@@ -901,8 +877,10 @@ export default {
                   zjhm: gr.zjhm,
                   zjlb: gr.zjlb,
                 },
+                sjywmc:this.ywdy.hddy.sjywmc,
+                ywxlxh:this.data.hd.ywxlxh,
                 ywbh: this.data.ywbh,
-                name: "signbitKycFn", //signature只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                 uuid: this.$bit.uuid(),
               };
               await this.externalDevices.signature(params).then(async (res1) => {
@@ -963,6 +941,12 @@ export default {
       })
     },
     canEdit(gr, zd) {
+
+      //20240605 铜陵期房/现房预抵押 默认返回true 看不懂判断 太复杂 
+      if(this.versionType.indexOf('铜陵')!=-1&&(this.ywdy.hddy.sjywmc==='期房按揭'||this.ywdy.hddy.sjywmc==='现房按揭')){
+        return true
+      }
+      //
 			if(this.ydCanEdit){
 				if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
 				  return true;
@@ -1075,6 +1059,18 @@ export default {
         } else {
           return this.$bit.canEditJDFn(this.data, this.confirm);
         }
+      }
+    },
+    //能否编辑 汪佳琦20240625-002
+    canEdit2(){
+      if(this.grInfo){
+        if(this.versionType.indexOf('铜陵')!=-1&&(this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')&&(this.grInfo.dqdwlb.indexOf('资规')!=-1||this.grInfo.dqdwlb.indexOf('银行')!=-1||this.grInfo.dqdwlb.indexOf('担保企业')!=-1)){
+          return true
+        }else{
+          return false
+        }
+      }else{
+        console.log(51235645,this.grInfo)
       }
     }
   }

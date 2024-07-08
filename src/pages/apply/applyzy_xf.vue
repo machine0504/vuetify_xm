@@ -288,7 +288,9 @@ export default {
 			//新增
 			qianZiScan:false,
 			grType:null,
-			signType:null
+			signType:null,
+			//房屋是否抵押 
+			hasDy:false
 		};
 	},
 	async activated() {
@@ -485,38 +487,98 @@ export default {
 							} else {
 								indexModulesData.glywbh = this.ywbh;
 							}
-							await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
-								if (index == 0) {
-									this.ywbh = res1;
-									//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
-									this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))	
-								}
-								if (index == this.paramData.houseArr.length - 1) {
-									await this.getDetailDataFn(async () => {
-										await this.getRightHolderConfirmData(async ()=>{
-											//获取合同
-											await this.getHtFn(async () => {
-												await this.getZjlbFn(async () => {
-														//判断房屋是否存在
-														if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-															await this.$loading.hide();
-															await this.$confirm('无房屋信息!', [
-																{
-																	text: '知道了',
-																	onPress: () => {
-																		this.$bit.router.back();
-																	}
+							//北海 现房 带押交易
+							if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15951'){
+								await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+									fwxx:[{
+									fbm:this.paramData.houseArr[index].fbm,
+									fh:this.paramData.houseArr[index].fh,
+									zl:this.paramData.houseArr[index].zl,
+									bdcdyh:this.paramData.houseArr[index].bdcdyh,
+									grqch:this.paramData.houseArr[index].grqch,
+									zjhm:this.paramData.houseArr[index].zjhm,
+									}],
+									ywxh:this.ywxh
+								},{ bitload: false }).then(async res=>{
+									if(res.hasDy){
+										this.hasDy=res.hasDy
+										this.$confirm(`该不动产存在抵押!请知晓`,[{
+											text:'知道了'
+										}])
+									}else{
+										this.hasDy=false
+									}
+									//北海房屋有抵押 不传ywxlxh
+									if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+										delete indexModulesData.hd.ywxlxh
+									}
+									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+										if (index == 0) {
+											this.ywbh = res1;
+											//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+											this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))	
+										}
+										if (index == this.paramData.houseArr.length - 1) {
+											await this.getDetailDataFn(async () => {
+												await this.getRightHolderConfirmData(async ()=>{
+													//获取合同
+													await this.getHtFn(async () => {
+														await this.getZjlbFn(async () => {
+																//判断房屋是否存在
+																if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+																	await this.$loading.hide();
+																	await this.$confirm('无房屋信息!', [
+																		{
+																			text: '知道了',
+																			onPress: () => {
+																				this.$bit.router.back();
+																			}
+																		}
+																	]);
+																	return false;
 																}
-															]);
-															return false;
-														}
-														this.btnTypeFn();
-												});
+																this.btnTypeFn();
+														});
+													});
+												})
 											});
-										})
-									});
-								}
-							})
+										}
+									})
+								})
+							}else{
+								await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+									if (index == 0) {
+										this.ywbh = res1;
+										//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+										this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))	
+									}
+									if (index == this.paramData.houseArr.length - 1) {
+										await this.getDetailDataFn(async () => {
+											await this.getRightHolderConfirmData(async ()=>{
+												//获取合同
+												await this.getHtFn(async () => {
+													await this.getZjlbFn(async () => {
+															//判断房屋是否存在
+															if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+																await this.$loading.hide();
+																await this.$confirm('无房屋信息!', [
+																	{
+																		text: '知道了',
+																		onPress: () => {
+																			this.$bit.router.back();
+																		}
+																	}
+																]);
+																return false;
+															}
+															this.btnTypeFn();
+													});
+												});
+											})
+										});
+									}
+								})
+							}
 						});
 					})
 					.catch(async err => {
@@ -624,6 +686,7 @@ export default {
 				}).catch(async err => {
 					this.isLoad = false;
 					await this.$loading.hide();
+					await this.$router.go(-1)
 				});
 			}
 		},

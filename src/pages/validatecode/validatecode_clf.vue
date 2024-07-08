@@ -450,7 +450,7 @@ export default {
 								await this.getRightHolderConfirmData(async ()=>{
 									await this.getHtFn(async ()=>{
 										await this.getZjlbFn(async ()=>{
-											this.btnTypeFn();
+											await this.btnTypeFn();
 										});
 									})
 								});
@@ -639,6 +639,7 @@ export default {
 				}).catch(async err => {
 					this.isLoad = false;
 					await this.$loading.hide();
+					await this.$router.push('/list_history')
 				});
 			}
 		},
@@ -766,7 +767,7 @@ export default {
 							}
 							if(fillGR=='jd'&&(this.confirmData.isJD=='是'||this.confirmData.jddlr == '是')){
 								if(fillQL=='dyq'&&this.ywdy.hddy.sjywmc.indexOf('注销')==-1){
-									if(this.confirmData.isJDXgr=='是'){
+									if(this.confirmData.isJDXgr=='是'||(this.ywxh&&this.ywxh=='92140'&&this.versionType.indexOf('铜陵')!=-1)){
 										this.btnType = {
 											tip: '请确认以上信息,如实无误!',
 											btns: [
