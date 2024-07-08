@@ -124,7 +124,8 @@ export default {
       singleExpand: true,
       isMiddleman: false,
       isAgent: false,
-      jfjfz: false
+      jfjfz: false,
+      hasDy:false
     };
   },
   async mounted() {
@@ -603,16 +604,73 @@ export default {
                   //获取房屋信息之后先保存一次,即先生成业务编号
                   //await this.$loading.hide();
                   console.log('初次保存的数据:', indexModulesData)
-                  await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-                    await this.$loading.hide();
-                    await this.$message.success('业务生成成功!');
-                    if (this.$bit.isStaffFn({}, this.ywdy.hddy) === '是') {
-                      await this.$bit.router.push('/detail_staff', { ywbh: res1, ywxh: this.ywxh });
-                    } else {
-                      await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
-                    }
-                  })
-				  
+                  //北海 现房 带押交易
+							    if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15951'){
+                    let dq_grqch=''
+                    let dq_zjhm=''
+                    let dq_fbm=''
+                    let dq_fh=''
+                    let dq_bdcdyh=''
+                    let dq_zl=''
+                    indexModulesData.yd_gr.map( val => {
+                      if ( val.grlb=='出让方' ) {
+                        dq_grqch=val.grqch
+                        dq_zjhm=val.zjhm
+                        return
+                      }
+                    });
+                    indexModulesData.yd_f.zhlist.forEach(v=>{
+                        v.hlist.forEach(m=>{
+                          dq_fbm=m.fbm
+                          dq_fh=m.fh
+                          dq_zl=m.zl
+                          dq_bdcdyh=m.hdjdydm
+                        })
+                    })
+                    await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+                      fwxx:[{
+                        fbm:dq_fbm,
+                        fh:dq_fh,
+                        zl:dq_zl,
+                        bdcdyh:dq_bdcdyh,
+                        grqch:dq_grqch,
+                        zjhm:dq_zjhm,
+                      }],
+                      ywxh:this.ywxh
+                    },{ bitload: false }).then(async res=>{
+                      if(res.hasDy){
+                        this.hasDy=res.hasDy
+                        this.$confirm(`该不动产存在抵押!请知晓`,[{
+                          text:'知道了'
+                        }])
+                      }else{
+                        this.hasDy=false
+                      }
+                      //北海房屋有抵押 不传ywxlxh
+                      if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+                        delete indexModulesData.hd.ywxlxh
+                      }
+                        await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                          await this.$loading.hide();
+                          await this.$message.success('业务生成成功!');
+                          if (this.$bit.isStaffFn({}, this.ywdy.hddy) === '是') {
+                            await this.$bit.router.push('/detail_staff', { ywbh: res1, ywxh: this.ywxh });
+                          } else {
+                            await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
+                          }
+                        })
+                    })
+                  }else{
+                    await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                      await this.$loading.hide();
+                      await this.$message.success('业务生成成功!');
+                      if (this.$bit.isStaffFn({}, this.ywdy.hddy) === '是') {
+                        await this.$bit.router.push('/detail_staff', { ywbh: res1, ywxh: this.ywxh });
+                      } else {
+                        await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
+                      }
+                    })
+                  }			  
                 });
               })
             })

@@ -72,7 +72,7 @@
                 <template v-else>
                   <template>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select :disabled="!canEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                      <bit-select :disabled="!canEdit()" label="业务细类名称" required v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh" :rules="formRules.NOEmpty"></bit-select>
                     </v-col>
                   </template>
                 </template>
@@ -362,10 +362,14 @@ export default {
       this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
     //北海 存量房 带押交易 
-    if(this.data.hd.ywxlxh=='820586'&&this.versionType.indexOf('北海')!=-1){
-      this.$confirm(`该不动产存在抵押!请知晓`,[{
-        text:'知道了'
-      }])
+    if(this.versionType.indexOf('北海')!=-1){
+      this.ywdy.ywxl.forEach(v=>{
+        if(v.ywdyxh==this.data.hd.ywxlxh&&v.hdmc=='带押交易'){
+          this.$confirm(`该不动产存在抵押!请知晓`,[{
+            text:'知道了'
+          }])
+        }
+      })
     }
     if((this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')&&this.versionType.indexOf('北海')!=-1){
       if(this.data.businessinfo.gjjtqje == null ||this.data.businessinfo.gjjtqje == undefined || this.data.businessinfo.gjjtqje == ''){

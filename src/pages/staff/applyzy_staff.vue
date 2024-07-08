@@ -725,11 +725,15 @@
 									if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
 										await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
 											fwxx:[{
-											fbm:this.paramData.houseArr[index].fbm,
-											fh:this.paramData.houseArr[index].fh
+												fbm:this.paramData.houseArr[index].fbm,
+												fh:this.paramData.houseArr[index].fh,
+												zl:this.paramData.houseArr[index].zl,
+												bdcdyh:this.paramData.houseArr[index].bdcdyh,
+												grqch:this.paramData.houseArr[index].grqch,
+												zjhm:this.paramData.houseArr[index].zjhm,
 											}],
 											ywxh:this.ywxh
-										}).then(async res=>{
+										},{ bitload: false }).then(async res=>{
 											if(res.hasDy){
 												this.hasDy=res.hasDy
 												this.$confirm(`该不动产存在抵押!请知晓`,[{
@@ -1221,6 +1225,7 @@
 					}).catch(async err => {
 						this.isLoad = false;
 						await this.$loading.hide();
+						await this.$router.go(-1)
 					});
 				}
 			},

@@ -665,6 +665,7 @@ export default {
         }).catch(async err => {
           this.isLoad = false;
           await this.$loading.hide();
+          await this.$router.go(-1)
         });
       }
     },
@@ -1319,14 +1320,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                     {
@@ -1350,14 +1353,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -1379,14 +1384,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -1431,14 +1438,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -1459,14 +1468,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -1862,14 +1873,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     }
                   ]
@@ -1931,6 +1944,7 @@ export default {
                         str: `保存`,
                         color: '#FF9652',
                         fn: async () => {
+                        if (this.formValidateFn()) {
                           await this.$loading.show();
                           await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
                             await this.$loading.hide();
@@ -1939,6 +1953,7 @@ export default {
                             await this.$loading.hide();
                             await this.$confirm('保存失败!', [{ text: '知道了' }])
                           })
+                        }
                         }
                       }
                     ]
@@ -2047,14 +2062,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                     {
@@ -2078,14 +2095,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -2106,14 +2125,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -2157,14 +2178,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
@@ -2185,14 +2208,16 @@ export default {
                       str: `保存`,
                       color: '#FF9652',
                       fn: async () => {
-                        await this.$loading.show();
-                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                        }).catch(async err => {
-                          await this.$loading.hide();
-                          await this.$confirm('保存失败!', [{ text: '知道了' }])
-                        })
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
                       }
                     },
                       {
