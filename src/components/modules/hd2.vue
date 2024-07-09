@@ -254,7 +254,7 @@
               <v-col v-if="versionType.indexOf('宝鸡')>=0&&ywdy.hddy.sjywmc=='存量房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
-              <v-col v-if="versionType.indexOf('邢台')>=0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('邢台')>=0&&ywdy.hddy.sjywmc.indexOf('注销')<0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="京津老年人本人购房" value="1"></v-checkbox>
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="子女（亲属）购房供京津老年人居住" value="2"></v-checkbox>
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="非来冀康养京津老年人购房情况" value="3" ></v-checkbox>
@@ -358,6 +358,9 @@ export default {
         }
       }
     }
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
+    }
     //北海 存量房 带押交易 
     if(this.versionType.indexOf('北海')!=-1){
       this.ywdy.ywxl.forEach(v=>{
@@ -386,6 +389,9 @@ export default {
       this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
         if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
+        }
+        if(this.data.hd.tlsfqzsj == '远程签名'){
+          this.sfqzqzvalue = '远程签名'
         }
       })
     }
@@ -601,7 +607,29 @@ export default {
             }
           },
         ])
-      } else {
+      }else if(e == '远程签名'){
+        this.$confirm('确认需要开启远程签名？', [
+          {
+            text: '取消', onPress: async () => {
+              this.sfqzqzvalue = '否'
+            }
+          },
+          {
+            text: '确定', onPress: async () => {
+              this.$loading.show()
+              await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+              await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+              this.data.hd.tlsfqzsj = '远程签名'
+              this.$api.saveData(this.data)
+              await this.$http.post('/jgdzqz/tlskipqyqz', { ywbh: this.ywbh })
+              this.$eventBus.$emit("dzqzqz", '是')
+              this.$loading.hide()
+            }
+          },
+        ])
+      
+      }
+       else {
         this.$confirm('确认需要开启电子签名签章？', [
           {
             text: '取消', onPress: async () => {
@@ -611,6 +639,7 @@ export default {
           {
             text: '确定', onPress: async () => {
               this.$loading.show()
+              await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
               this.$eventBus.$emit("dzqzqz", '是')
               this.$loading.hide()
