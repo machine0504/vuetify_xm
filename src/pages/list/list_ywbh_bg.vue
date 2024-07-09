@@ -107,7 +107,7 @@
 				</v-data-table>
 			</div>
 			<!-- 按钮区域 -->
-			<div class="btn-area" ref="btnRef">
+			<div v-if="false" class="btn-area" ref="btnRef">
 				<div class="btn-tip" v-if="pageSetData.btnArea.show">
 					<span>{{pageSetData.btnArea.tip}}</span>
 				</div>
@@ -442,6 +442,11 @@ export default {
 				info.kfqy = {...res.jd_gr[0]},
 				info.zh.qf = [...res.jd_f.zhlist[0].hlist]
 				info.zh.qzh = {...res.jd_f.zhlist[0]}
+				this.$http.post('/v2/business/saveChbgData',info,{bitload:false}).then(async res1=>{
+						await this.$message.success('业务生成成功!');
+						await this.$bit.router.push('detail_chbg',{ywxh:this.ywxh,ywbh:res1});
+					})
+				
 			})
 		},
 	

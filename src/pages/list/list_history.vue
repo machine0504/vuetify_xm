@@ -524,9 +524,11 @@ export default {
 		  }  
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('测绘成果备案变更') != -1) {
+        this.$bit.router.push('/detail_chbg', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
+      }  else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
