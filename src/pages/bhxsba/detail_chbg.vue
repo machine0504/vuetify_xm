@@ -57,7 +57,7 @@
           <v-tab-item :eager="false" :value="`tab_zh_0`" :key="`tab_zh_0`">
             <div style="display: flex;justify-content: space-between;align-items: flex-start;">
               <div class="l" style="flex: 1;margin-right: 5px;" v-if="ywData.zh.qf.length>0">
-                <bit-title title="期幢"></bit-title>
+                <bit-title title="旧幢"></bit-title>
                 <div class="modules-div">
                   <div class="modules-content">
                     <v-card outlined>
@@ -187,7 +187,7 @@
                 </div>
               </div>
               <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length>0">
-                <bit-title title="现幢">
+                <bit-title title="新幢">
                   <template slot="btn">
                     <div v-if="ywdy.hddy.hdmc=='申请'" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
                       <input title="" type="file" @change="uploadFileExcel($event)" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; " accept=".xlsx,.xls" />
@@ -329,7 +329,7 @@
               </div>
               <!-- 未上传excel -->
               <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length<=0">
-                <bit-title title="现幢"></bit-title>
+                <bit-title title="新幢"></bit-title>
                 <div class="modules-div" style="display: flex;justify-content: center;align-items: center;">
                   <div class="upload-file" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;flex-direction: column;width: 125px;height: 150px;margin-top: 80px;">
                     <input title="" type="file" @change="uploadFileExcel($event)" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; " accept=".xlsx,.xls" />
@@ -371,7 +371,7 @@
                   <div class="choose_div" style="margin-left: 5%;padding-bottom: 4px;display:flex">
                     <bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="fShowModel" radio :nullAble="false" :items="[{ text: '全部', value: '全部' },{ text: '已匹配', value: '是',color:'#4caf50' },{ text: '未匹配', value: '否',color:'#fb8c00' }]"></bit-checkbox>
                     <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="printQzxdyb">
-                      期转现对应表
+                      变更对应表
                     </v-btn>
                   </div>
                 </div>
@@ -394,7 +394,7 @@
                       <td :colspan="headers.length" class="py-3 px-3 pt-2">
                         <div class="f-div" :style="{'align-items':item.qf&&item.qf.length>0?'flex-start':'initial'}">
                           <div class="f-div-l">
-                            <bit-title title="期房:">
+                            <bit-title title="旧房:">
                               <template slot="btn" v-if="ywdy.hddy.hdmc=='申请'&&item.qf&&item.qf.length>0">
                                 <v-btn style="margin: 5px 5px 0;" small color="warning" @click="matchedQFFn(item)">
                                   重新匹配
@@ -455,7 +455,7 @@
                             </div>
                           </div>
                           <div class="f-div-c">
-                            <bit-title title="现房:"></bit-title>
+                            <bit-title title="新房:"></bit-title>
                             <div class="modules-div">
                               <div class="modules-content">
                                 <v-card outlined>
@@ -543,7 +543,7 @@
           </v-tab>
           <v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
             <div class="info-box-item" v-for="(scwj, index) in bgfj" :key="index + 'scwj'">
-            <div class="info-title"><span></span>已上传现房数据</div>
+            <div class="info-title"><span></span>已上传新测绘数据</div>
             <div class="info-file">
               <div class="upload-file">
                 <img src="../../assets/excel.jpg" alt @click="exportExclefILE(scwj.wjxh)" />
@@ -981,7 +981,7 @@
                 }
                 
               })
-              str =  `以下现房未匹配:${xfstr}`
+              str =  `以下房屋未匹配:${xfstr}`
             }
             if(QFhouseinfo.length>0){
               let qfstr = ''
