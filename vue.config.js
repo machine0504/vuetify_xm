@@ -19,12 +19,13 @@ module.exports = {
 		//hotOnly:false,
 		proxy: {
 			// 配置跨域
+      
 			'/api': {
 				//祥哥地址
 				// target:'https://34784h32y7.imdo.co/iinew-ui',
 				//测试服务器地址
 				//target: 'http://180.142.131.11:30003/ii-ui',
-        target:'http://60.6.198.33:30006/ii-ui',
+        target:'http://180.142.131.11:30003/ii-ui',
           onProxyReq(proxyReq){
             proxyReq.removeHeader('origin')
         }, // 代理的接口域名以及端口号；
