@@ -261,6 +261,7 @@ export default {
             versionType: window.baseConfig.versionType,
             wjbm:'',
             downUrl: '',
+            submitNum:0
         }
     },
     async created(){
@@ -378,107 +379,115 @@ export default {
         async ptRegister(){
             if (this.$refs.form.validate()) {
                 if(this.password==this.passwordSet){
-                    if(window.baseConfig.versionType.indexOf('铜陵') != -1&&window.baseConfig.lb.indexOf('测试') != -1){
-                        if(!this.wjbm){
-                            for(var i=0;i<6;i++){
-                                this.wjbm+=Math.floor(Math.random()*10)
-                            }
-                        }
-                        await this.$videoUpload_register({grqch:this.grqch,zjhm:this.zjhm},this.wjbm).then(async res2=>{
-                            await this.$http.post("/v1/user/register", {
-                                grqch: this.grqch,
-                                zjlb: this.zjlb,
-                                zjhm: this.zjhm.toLocaleUpperCase(),
-                                lxdh: this.lxdh,
-                                dlzh: this.lxdh,
-                                dlmm: this.password,
-                                wxno: this.wxno,
-                                dz:this.dz,
-                                smrz: 1,
-                                smrz_uuid: "smrz_uuid",
-                                smrz_auth: "smrz_auth"
-                            }).then(res => {
-                                this.$message.success("注册成功!");
-                                loginApi({ account: this.lxdh, password: this.password }).then(res => {
-                                    localStorage["isLogin"] = true;
-                                    localStorage["isToken"] = JSON.parse(res).token;
-                                    let isLogin = Boolean(localStorage["isLogin"]);
-                                    this.$store.commit("isLogin", isLogin);
-                                    this.$store.commit("isToken", JSON.parse(res).token);
-                                    this.$loading.show()
-                                    this.$api.getGrInfo().then(async info=>{
-                                        info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
-                                        await this.$store.commit("userInfo/set", info);
-                                        let isdfq = localStorage.getItem('panduandfq')
-                                        if(this.$route.query.sxd){
-                                        if(isdfq=='true'){
-                                            this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
-                                            this.$router.push('/govlogin?dfq=true');
-                                        }else{
-                                            this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
-                                            this.$router.push('/govlogin');
-                                        }
-                                        }else{
-                                            this.$router.push({
-                                                name:'index',
-                                                params:{
-                                                account: this.lxdh,
-                                                password: this.password,
-                                                firstlogin: 1
+                    if(!this.submitNum){
+                        this.submitNum++
+                        if(window.baseConfig.versionType.indexOf('铜陵') != -1&&window.baseConfig.lb.indexOf('测试') != -1){
+                                if(!this.wjbm){
+                                    for(var i=0;i<6;i++){
+                                        this.wjbm+=Math.floor(Math.random()*10)
+                                    }
+                                }
+                                await this.$videoUpload_register({grqch:this.grqch,zjhm:this.zjhm},this.wjbm).then(async res2=>{
+                                    await this.$http.post("/v1/user/register", {
+                                        grqch: this.grqch,
+                                        zjlb: this.zjlb,
+                                        zjhm: this.zjhm.toLocaleUpperCase(),
+                                        lxdh: this.lxdh,
+                                        dlzh: this.lxdh,
+                                        dlmm: this.password,
+                                        wxno: this.wxno,
+                                        dz:this.dz,
+                                        smrz: 1,
+                                        smrz_uuid: "smrz_uuid",
+                                        smrz_auth: "smrz_auth"
+                                    }).then(res => {
+                                        this.$message.success("注册成功!");
+                                        this.submitNum=0
+                                        loginApi({ account: this.lxdh, password: this.password }).then(res => {
+                                            localStorage["isLogin"] = true;
+                                            localStorage["isToken"] = JSON.parse(res).token;
+                                            let isLogin = Boolean(localStorage["isLogin"]);
+                                            this.$store.commit("isLogin", isLogin);
+                                            this.$store.commit("isToken", JSON.parse(res).token);
+                                            this.$loading.show()
+                                            this.$api.getGrInfo().then(async info=>{
+                                                info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
+                                                await this.$store.commit("userInfo/set", info);
+                                                let isdfq = localStorage.getItem('panduandfq')
+                                                if(this.$route.query.sxd){
+                                                if(isdfq=='true'){
+                                                    this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+                                                    this.$router.push('/govlogin?dfq=true');
+                                                }else{
+                                                    this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+                                                    this.$router.push('/govlogin');
                                                 }
-                                            })
-                                        }
-                                    }) 
-                                })
-                            })
-                        })
-                    }else{
-                        await this.$http.post("/v1/user/register", {
-                            grqch: this.grqch,
-                            zjlb: this.zjlb,
-                            zjhm: this.zjhm.toLocaleUpperCase(),
-                            lxdh: this.lxdh,
-                            dlzh: this.lxdh,
-                            dlmm: this.password,
-                            wxno: this.wxno,
-                            dz:this.dz,
-                            smrz: 1,
-                            smrz_uuid: "smrz_uuid",
-                            smrz_auth: "smrz_auth"
-                        }).then(res => {
-                            this.$message.success("注册成功!");
-                            loginApi({ account: this.lxdh, password: this.password }).then(res => {
-                                localStorage["isLogin"] = true;
-                                localStorage["isToken"] = JSON.parse(res).token;
-                                let isLogin = Boolean(localStorage["isLogin"]);
-                                this.$store.commit("isLogin", isLogin);
-                                this.$store.commit("isToken", JSON.parse(res).token);
-                                this.$loading.show()
-                                this.$api.getGrInfo().then(async info=>{
-                                    info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
-                                    await this.$store.commit("userInfo/set", info);
-                                    let isdfq = localStorage.getItem('panduandfq')
-                                    if(this.$route.query.sxd){
-                                    if(isdfq=='true'){
-                                        this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
-                                        this.$router.push('/govlogin?dfq=true');
-                                    }else{
-                                        this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
-                                        this.$router.push('/govlogin');
-                                    }
-                                    }else{
-                                        this.$router.push({
-                                            name:'index',
-                                            params:{
-                                            account: this.lxdh,
-                                            password: this.password,
-                                            firstlogin: 1
-                                            }
+                                                }else{
+                                                    this.$router.push({
+                                                        name:'index',
+                                                        params:{
+                                                        account: this.lxdh,
+                                                        password: this.password,
+                                                        firstlogin: 1
+                                                        }
+                                                    })
+                                                }
+                                            }) 
                                         })
-                                    }
-                                }) 
-                            })
-                        })
+                                    })
+                                })
+                        }else{
+                                await this.$http.post("/v1/user/register", {
+                                    grqch: this.grqch,
+                                    zjlb: this.zjlb,
+                                    zjhm: this.zjhm.toLocaleUpperCase(),
+                                    lxdh: this.lxdh,
+                                    dlzh: this.lxdh,
+                                    dlmm: this.password,
+                                    wxno: this.wxno,
+                                    dz:this.dz,
+                                    smrz: 1,
+                                    smrz_uuid: "smrz_uuid",
+                                    smrz_auth: "smrz_auth"
+                                }).then(res => {
+                                    this.$message.success("注册成功!");
+                                    this.submitNum=0
+                                    loginApi({ account: this.lxdh, password: this.password }).then(res => {
+                                        localStorage["isLogin"] = true;
+                                        localStorage["isToken"] = JSON.parse(res).token;
+                                        let isLogin = Boolean(localStorage["isLogin"]);
+                                        this.$store.commit("isLogin", isLogin);
+                                        this.$store.commit("isToken", JSON.parse(res).token);
+                                        this.$loading.show()
+                                        this.$api.getGrInfo().then(async info=>{
+                                            info.userinfo.dqdwlb = info.dqdwlb[0].dwlb;
+                                            await this.$store.commit("userInfo/set", info);
+                                            let isdfq = localStorage.getItem('panduandfq')
+                                            if(this.$route.query.sxd){
+                                            if(isdfq=='true'){
+                                                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1&dfq=true')
+                                                this.$router.push('/govlogin?dfq=true');
+                                            }else{
+                                                this.$bit.storage.setItem('_fromLogin','/govlogin?suxiaodeng=1')
+                                                this.$router.push('/govlogin');
+                                            }
+                                            }else{
+                                                this.$router.push({
+                                                    name:'index',
+                                                    params:{
+                                                    account: this.lxdh,
+                                                    password: this.password,
+                                                    firstlogin: 1
+                                                    }
+                                                })
+                                            }
+                                        }) 
+                                    })
+                                })
+                        }
+                    }else{
+                        this.submitNum=0
+                        this.$message.warning('操作太频繁了,请过会儿再试!');
                     }
                 }else{
                     this.$confirm("密码不一致,请检查!", [
@@ -541,64 +550,78 @@ export default {
         },
         //人脸识别
         faceConfirm(){
-            window.bitPlugins.bitKyc({
-                grqch: this.grqch,//姓名
-                zjhm: this.zjhm.toLocaleUpperCase()//身份证号
-            }).then(res=>{
-                if(res.msg == "活体核验成功"){
-                    if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-                        this.smrz_uuid='smrz_uuid'
-                        this.smrz_auth='smrz_auth'
+            if(!this.submitNum){
+                this.submitNum++
+                window.bitPlugins.bitKyc({
+                    grqch: this.grqch,//姓名
+                    zjhm: this.zjhm.toLocaleUpperCase()//身份证号
+                }).then(res=>{
+                    this.submitNum=0
+                    if(res.msg == "活体核验成功"){
+                        if(window.baseConfig.versionType.indexOf('重庆')!=-1){
+                            this.smrz_uuid='smrz_uuid'
+                            this.smrz_auth='smrz_auth'
+                        }else{
+                            this.smrz_uuid=res.data.smrz_uuid
+                            this.smrz_auth=res.data.smrz_auth
+                        }
+                        this.faceConfirmOk();
                     }else{
-                        this.smrz_uuid=res.data.smrz_uuid
-                        this.smrz_auth=res.data.smrz_auth
+                        this.submitNum=0
+                        this.$message.error(res.msg);
                     }
-                    this.faceConfirmOk();
-                }else{
-                    this.$message.error(res.msg);
-                }
-            }).catch(err=>{
-                this.$message.error(err);
-            })
+                }).catch(err=>{
+                    this.$message.error(err);
+                })
+            }else{
+                this.$message.warning('操作太频繁了,请过会儿再试!');
+            }
         },
         //人脸识别成功
         async faceConfirmOk(){
-            await this.$http.post("/v1/user/account/forget/register/check", {
-                phoneNumByToken: this.lxdh,
-                type: 'register',
-                userCode:this.code
-            }).then(async res0 => {
-                await this.$http.post("/v1/user/register", {
-                    grqch: this.grqch,
-                    zjlb: this.zjlb,
-                    zjhm: this.zjhm.toLocaleUpperCase(),
-                    lxdh: this.lxdh,
-                    wxno: this.wxno,
-                    dz:this.dz,
-                    dlzh: this.lxdh,
-                    dlmm: this.password,
-                    smrz: 1,
-                    smrz_uuid: this.smrz_uuid,
-                    smrz_auth: this.smrz_auth
-                }).then( res => {
-                    this.$message.success("注册成功!");
-                    loginApi({ account: this.lxdh, password: this.password }).then(res => {
-                        localStorage["isLogin"] = true;
-                        localStorage["isToken"] = JSON.parse(res).token;
-                        let isLogin = Boolean(localStorage["isLogin"]);
-                        this.$store.commit("isLogin", isLogin);
-                        this.$store.commit("isToken", JSON.parse(res).token);
-                        this.$router.push({
-                            name:'index',
-                            params:{
-                            account: this.lxdh,
-                            password: this.password,
-                            firstlogin: 1
-                            }
+            if(!this.submitNum){
+                this.submitNum++
+                await this.$http.post("/v1/user/account/forget/register/check", {
+                    phoneNumByToken: this.lxdh,
+                    type: 'register',
+                    userCode:this.code
+                }).then(async res0 => {
+                    await this.$http.post("/v1/user/register", {
+                        grqch: this.grqch,
+                        zjlb: this.zjlb,
+                        zjhm: this.zjhm.toLocaleUpperCase(),
+                        lxdh: this.lxdh,
+                        wxno: this.wxno,
+                        dz:this.dz,
+                        dlzh: this.lxdh,
+                        dlmm: this.password,
+                        smrz: 1,
+                        smrz_uuid: this.smrz_uuid,
+                        smrz_auth: this.smrz_auth
+                    }).then( res => {
+                        this.$message.success("注册成功!");
+                        this.submitNum=0
+                        loginApi({ account: this.lxdh, password: this.password }).then(res => {
+                            localStorage["isLogin"] = true;
+                            localStorage["isToken"] = JSON.parse(res).token;
+                            let isLogin = Boolean(localStorage["isLogin"]);
+                            this.$store.commit("isLogin", isLogin);
+                            this.$store.commit("isToken", JSON.parse(res).token);
+                            this.$router.push({
+                                name:'index',
+                                params:{
+                                account: this.lxdh,
+                                password: this.password,
+                                firstlogin: 1
+                                }
+                            })
                         })
                     })
                 })
-            })
+            }else{
+                this.submitNum=0
+                this.$message.warning('操作太频繁了,请过会儿再试!');
+            }
         },
         //身份证检测
         zjhmTest() {

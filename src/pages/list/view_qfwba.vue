@@ -8,8 +8,10 @@
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input> -->
 						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							搜索
@@ -19,7 +21,13 @@
 							重置
 						</v-btn>
 					</template>
-                </div>    
+                </div>   
+				<div class="r">
+						<bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+				</div> 
             </div>
         </div>
         <div  class="result-area" ref="resultRef">
@@ -36,8 +44,8 @@
             disable-sort
             >
 			<!-- 业务编号跳转 -->
-			<template v-slot:item.jyywzmzshm="{ item }">
-			  <span style="cursor: pointer;color: #1976d2;" @click="goLdbFn(item)">{{item.jyywzmzshm}}</span>
+			<template v-slot:item.ywbh="{ item }">
+			  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.ywbh}}</span>
 			</template>		
 			<!-- 操作 -->
 			<template v-slot:item.btns="{ item }">
@@ -50,7 +58,7 @@
 			    进度
 			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 			  </v-btn>
-			  <v-btn v-if="item.htzt=='已备案'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
+			  <v-btn v-if="item.htzt=='已备案'&&versionType.indexOf('北海') !=-1" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
 			  	查询备案证明
 			  	<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 			  </v-btn>
@@ -139,6 +147,8 @@
             searchFndata(){
 				this.headers=[
 					{ text: '序号', align: 'center', value: 'xh' },
+					{ text: '业务编号', align: 'center', value: 'ywbh' },
+					{ text: '业务名称', align: 'center', value: 'sjywmc' },
 					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
@@ -148,35 +158,37 @@
 					{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
 					{ text: '规划用途', align: 'center', value: 'ghyt' },
 					{ text: '房屋性质', align: 'center', value: 'fwxz' },
-					{ text: '开发企业', align: 'center', value: 'kfdwmc' },
-					{ text: '购房人', align: 'center', value: 'gfr' },
-					{ text: '购房人证件号', align: 'center', value: 'gfrzjhm' },
-					{ text: '合同金额', align: 'center', value: 'cjjg' },
+					{ text: '出卖人', align: 'center', value: 'kfdwmc' },
+					{ text: '买受人', align: 'center', value: 'gfr' },
+					{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
+					{ text: '合同总价', align: 'center', value: 'cjjg' },
 					{ text: '合同状态', align: 'center', value: 'htzt' },
-					{ text: '合同状态生成时间', align: 'center', value: 'cjsj' },
+					{ text: '合同网签时间', align: 'center', value: 'cjsj' },
+					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '当前步骤', align: 'center', value: 'hdmc' },
+					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 				]
-				if(this.versionType.indexOf('北海') !=-1){
-					this.headers=[
-						{ text: '序号', align: 'center', value: 'xh' },
-						{ text: '业务编号', align: 'center', value: 'ywbh' },
-						{ text: '业务名称', align: 'center', value: 'sjywmc' },
-						{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
-						{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
-						{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
-						{ text: '买受人', align: 'center', value: 'gfr' },
-						{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
-						{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
-						{ text: '规划用途', align: 'center', value: 'ghyt' },
-						{ text: '房屋性质', align: 'center', value: 'fwxz' },
-						{ text: '合同总价', align: 'center', value: 'cjjg' },
-						{ text: '合同网签时间', align: 'center', value: 'cjsj' },
-						{ text: '合同备案时间', align: 'center', value: 'htbasj' },
-						{ text: '合同状态', align: 'center', value: 'htzt' },
-						{ text: '当前步骤', align: 'center', value: 'hdmc' },
-						{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
-					]
-				}
+				// if(this.versionType.indexOf('北海') !=-1){
+				// 	this.headers=[
+				// 		{ text: '序号', align: 'center', value: 'xh' },
+				// 		{ text: '业务编号', align: 'center', value: 'ywbh' },
+				// 		{ text: '业务名称', align: 'center', value: 'sjywmc' },
+				// 		{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
+				// 		{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
+				// 		{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
+				// 		{ text: '买受人', align: 'center', value: 'gfr' },
+				// 		{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
+				// 		{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
+				// 		{ text: '规划用途', align: 'center', value: 'ghyt' },
+				// 		{ text: '房屋性质', align: 'center', value: 'fwxz' },
+				// 		{ text: '合同总价', align: 'center', value: 'cjjg' },
+				// 		{ text: '合同网签时间', align: 'center', value: 'cjsj' },
+				// 		{ text: '合同备案时间', align: 'center', value: 'htbasj' },
+				// 		{ text: '合同状态', align: 'center', value: 'htzt' },
+				// 		{ text: '当前步骤', align: 'center', value: 'hdmc' },
+				// 		{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+				// 	]
+				// }
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
@@ -186,26 +198,30 @@
 				this.pageFrom
                 this.searchFn()
             },
-			//楼栋表
-			async goLdbFn(item) {
-				if(item.llywmc.indexOf("存量房")!=-1){
-					this.$confirm('该【存量房】业务暂不支持查看楼盘表。', [{ text: '知道了' }])
-				}else{
-					let postPram={
-							"currPageNo": 1,
-							"pageSize": 19,
-							"pageTotal": 0,
-							"total": 0,
-							"ywxh": "18125",
-							"xmmc": item.xmmc,
-							"grqch": item.kfdwmc,
-							"cxsj": "spfhtcx",
-							"lh":item.lh,
-							"dqdwlb": "住建/房管"
-						}
-					this.$bit.router.push('view_lpb', postPram, true)	
-				}
+			//查看业务历史
+			goYwDetail(item){
+
 			},
+			//楼栋表
+			// async goLdbFn(item) {
+			// 	if(item.llywmc.indexOf("存量房")!=-1){
+			// 		this.$confirm('该【存量房】业务暂不支持查看楼盘表。', [{ text: '知道了' }])
+			// 	}else{
+			// 		let postPram={
+			// 				"currPageNo": 1,
+			// 				"pageSize": 19,
+			// 				"pageTotal": 0,
+			// 				"total": 0,
+			// 				"ywxh": "18125",
+			// 				"xmmc": item.xmmc,
+			// 				"grqch": item.kfdwmc,
+			// 				"cxsj": "spfhtcx",
+			// 				"lh":item.lh,
+			// 				"dqdwlb": "住建/房管"
+			// 			}
+			// 		this.$bit.router.push('view_lpb', postPram, true)	
+			// 	}
+			// },
 	
             //搜索时点击的方法
             searchDataFn(){
