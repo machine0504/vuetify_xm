@@ -288,6 +288,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/detail_chbg',
+		name: 'detail_chbg',
+		component: () => import('@/pages/bhxsba/detail_chbg.vue'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_ywbh_bg',
 		name: 'list_ywbh_bg',
