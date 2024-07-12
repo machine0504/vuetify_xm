@@ -780,8 +780,11 @@ export default {
 			this.autocompleteList = this.$http.post("/organization/query", {dwqch: v})
       return  this.autocompleteList
 		},
-    xmQuery(v){
-      this.autoXmList = this.$http.post("/query/business/queryXmmc ", {xmmc: v})
+    async xmQuery(v){
+      let data =  await this.$http.post("/query/business/queryXmmc ", {xmmc: v})
+      
+      this.autoXmList = data.dataList
+
       return this.autoXmList
     },
     autocompleteChange(e){
@@ -797,7 +800,7 @@ export default {
       this.autoXmList.then(res=>{
             res.forEach(item=>{
                 if(item.dwxh == e) {
-                    this.companyInfo = item
+                    this.xmInfo = item
                 }
             })
         })
