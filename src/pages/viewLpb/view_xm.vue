@@ -30,12 +30,19 @@
                   </template>
                 </template>
               </bit-input>
+            
             </template>
             <template v-if="pageSetData.searchArea.keywordArr.length>1">
               <template v-for="(search,index) in pageSetData.searchArea.keywordArr">
-                <bit-input v-if="search.type=='input'" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-                <bit-select v-if="isShowSelect&&search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
+                <template v-if="versionType.indexOf('北海')<0">
+                  <bit-input v-if="search.type=='input'" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
+                  <bit-select v-if="isShowSelect&&search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
+                </template>
               </template>
+              <bit-autocomplete required  label="开发企业" v-model="searchData.kfqy" select :items="dwQuery" :text="companyInfo.dwqch" @change='autocompleteChange' item-text="dwqch" item-value="dwqch"  auto-grow></bit-autocomplete>
+              <bit-autocomplete required  label="项目名称" v-model="searchData.xmmc" select :items="xmQuery" :text="xmInfo.xmmc"       @change='autoXmChange'       item-text="xmmc"  item-value="xmmc"   auto-grow></bit-autocomplete>
+              
+
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                 搜索
@@ -543,6 +550,12 @@ export default {
         }
       },
       isShowSelect: true,
+      autocompleteList:[],
+      companyInfo:{},
+
+      xmInfo:{},
+      autoXmList:[]
+
     };
   },
   async mounted() {
@@ -762,7 +775,34 @@ export default {
     //关闭dialog
     dialogCloseFn() {
       this.dialogShow = false;
-    }
+    },
+    dwQuery(v) {
+			this.autocompleteList = this.$http.post("/organization/query", {dwqch: v})
+      return  this.autocompleteList
+		},
+    xmQuery(v){
+      this.autoXmList = this.$http.post("/query/business/queryXmmc ", {xmmc: v})
+      return this.autoXmList
+    },
+    autocompleteChange(e){
+      this.autocompleteList.then(res=>{
+          res.forEach(item=>{
+              if(item.dwxh == e) {
+                  this.companyInfo = item
+              }
+          })
+      })
+    },
+    autoXmChange(e){
+      this.autoXmList.then(res=>{
+            res.forEach(item=>{
+                if(item.dwxh == e) {
+                    this.companyInfo = item
+                }
+            })
+        })
+    },
+    
 
   }
 };
