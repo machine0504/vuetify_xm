@@ -346,7 +346,9 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0" >
                       <template>
-
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
+                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色" v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input  required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
                         </v-col>

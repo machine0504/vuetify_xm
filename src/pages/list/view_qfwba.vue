@@ -8,8 +8,10 @@
 						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海') !=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input> -->
 						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchDataFn">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							搜索
@@ -19,7 +21,13 @@
 							重置
 						</v-btn>
 					</template>
-                </div>    
+                </div>   
+				<div class="r">
+						<bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+				</div> 
             </div>
         </div>
         <div  class="result-area" ref="resultRef">
@@ -36,8 +44,8 @@
             disable-sort
             >
 			<!-- 业务编号跳转 -->
-			<template v-slot:item.jyywzmzshm="{ item }">
-			  <span style="cursor: pointer;color: #1976d2;" @click="goLdbFn(item)">{{item.jyywzmzshm}}</span>
+			<template v-slot:item.ywbh="{ item }">
+			  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.ywbh}}</span>
 			</template>		
 			<!-- 操作 -->
 			<template v-slot:item.btns="{ item }">
@@ -50,7 +58,7 @@
 			    进度
 			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 			  </v-btn>
-			  <v-btn v-if="item.htzt=='已备案'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
+			  <v-btn v-if="item.htzt=='已备案'&&versionType.indexOf('北海') !=-1" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
 			  	查询备案证明
 			  	<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 			  </v-btn>
@@ -64,7 +72,295 @@
             </template>
         </v-data-table>				
         </div>
-  
+        <!-- 户的信息和业务历史 -->
+      <v-dialog v-model="dialogInfoHistory.show" persistent scrollable max-width="80%" content-class="bit_info_dialog">
+        <div class="bit_dialog_info_container" ref="containerRef">
+          <div class="bit_dialog_info_tabs">
+            <v-tabs v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined">
+              <!-- 房屋信息 -->
+              <template>
+                <v-tab :href="`#tab_fwxx`">
+                  <span>房屋信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_fwxx`" style="padding: 0;">
+                  <template>
+                    <v-card outlined style="border: none;" class="px-3">
+                      <template v-for="(fwxx,index) in dialogInfoHistory.info.fwxx">
+                        <v-card outlined class="mt-2 mb-3" :key="'ysxx_'+index">
+                          <v-card-text class="pa-1 pb-3 pt-0">
+                            <v-row class="pa-0 ma-0">
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房屋坐落" v-model="fwxx.fwzl"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="不动产单元号" v-model="fwxx.djdydm"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房编码" v-model="fwxx.fbm"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="单元" v-model="fwxx.dy"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房号" v-model="fwxx.fh"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="起始层" v-model="fwxx.qsc"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="终止层" v-model="fwxx.zhzhc"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="名义层" v-model="fwxx.mylc"></bit-input>
+                              </v-col>
+                              <!-- //差起始层 终止层 名义层 -->
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="规划用途" v-model="fwxx.fwyt"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.ycjzmj" disabled auto-grow label="建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
+                                </template>
+                                <bit-input v-else disabled auto-grow label="预测建筑面积" v-model="fwxx.ycjzmj" suffix="㎡"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.yctnjzmj" disabled auto-grow label="套内面积" v-model="fwxx.yctnjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="套内面积" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
+                                </template>
+                                <bit-input v-else disabled auto-grow label="其中套内面积(预测)" v-model="fwxx.yctnjzmj" suffix="㎡"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <template v-if="versionType.indexOf('北海')>=0">
+                                  <bit-input v-if="fwxx.ycgtjzmj" disabled auto-grow label="分摊面积" v-model="fwxx.ycgtjzmj" suffix="㎡"></bit-input>
+                                  <bit-input v-else disabled auto-grow label="分摊面积" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
+                                </template>
+                                <bit-input v-else disabled auto-grow label="其中共摊面积(预测)" v-model="fwxx.ycgtjzmj" suffix="㎡"></bit-input>
+                              </v-col>
+                              <!-- 20230711 除去北海显示实测 -->
+                              <template v-if="versionType.indexOf('北海')==-1">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="实测建筑面积" v-model="fwxx.scjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="其中套内面积(实测)" v-model="fwxx.sctnjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                  <bit-input disabled auto-grow label="其中共摊面积(实测)" v-model="fwxx.scgtjzmj" suffix="㎡"></bit-input>
+                                </v-col>
+                              </template>
+
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="建筑结构" v-model="fwxx.jzjg"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房屋性质" v-model="fwxx.fwxz"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="装修水平" v-model="fwxx.zxsp"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="层高" v-model="fwxx.cg" suffix="㎡"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="朝向" v-model="fwxx.chx"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="户型" v-model="fwxx.hx"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="房屋类型" v-model="fwxx.fwlx"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="土地用途" v-model="fwxx.tdyt"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="土地面积" v-model="fwxx.zdmj" suffix="㎡"></bit-input>
+                              </v-col>
+
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="土地使用起始日期" v-model="fwxx.qsrq"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="土地使用终止日期" v-model="fwxx.zzrq"></bit-input>
+                              </v-col>
+
+                              <!-- <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+																<bit-input disabled auto-grow label="房屋分层分户图" v-model="fwxx.fcfht" suffix="㎡"></bit-input>
+															</v-col> -->
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="未封闭阳台数" v-model="fwxx.wfbyts" suffix="㎡"></bit-input>
+                              </v-col>
+                              <v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="封闭阳台数" v-model="fwxx.fbyts" suffix="㎡"></bit-input>
+                              </v-col>
+                            </v-row>
+                          </v-card-text>
+                        </v-card>
+                      </template>
+                    </v-card>
+                  </template>
+                </v-tab-item>
+              </template>
+
+              <!-- 房屋业务 -->
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
+                <v-tab :href="`#tab_fwyw`">
+                  <span>房屋业务</span>
+                </v-tab>
+                <v-tab-item :value="`tab_fwyw`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="fwywHeaders" :items="dialogInfoHistory.info.fwyw" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <template v-slot:item.zt="{ item }">
+                      <span>{{item.zt==1?'是':'否'}}</span>
+                    </template>
+                    <template v-slot:item.ywbh="{ item }">
+                      <span style="cursor: pointer;color: #1976d2;" @click="goDetailFn(item)">{{item.ywbh}}</span>
+                    </template>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+
+              <!-- 价格备案信息 -->
+              <template v-if="versionType.indexOf('北海')==-1">
+                <v-tab :href="`#tab_jgbaxx`">
+                  <span>价格备案信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_jgbaxx`" style="padding: 0;">
+                  <template>
+                    <v-card outlined style="border: none;" class="px-3">
+                      <template v-for="(jgbaxx,index) in dialogInfoHistory.info.jgbaxx">
+                        <v-card outlined class="mt-2 mb-3" :key="'ysxx_'+index">
+                          <v-card-text class="pa-1 pb-3 pt-0">
+                            <v-row class="pa-0 ma-0">
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="拟售单价" v-model="jgbaxx.nsdj" suffix="元/㎡"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="其中毛坯备案价" v-model="jgbaxx.mpbajj" suffix="元/㎡"></bit-input>
+                              </v-col>
+                              <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                <bit-input disabled auto-grow label="其中装修备案价" v-model="jgbaxx.zxbajg" suffix="元/㎡"></bit-input>
+                              </v-col>
+                            </v-row>
+                          </v-card-text>
+                        </v-card>
+                      </template>
+                    </v-card>
+                  </template>
+                </v-tab-item>
+              </template>
+
+              <!-- 商品房交易信息 -->
+              <template v-if="versionType.indexOf('北海')==-1">
+                <v-tab :href="`#tab_fwjyxx`">
+                  <span>商品房交易信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_fwjyxx`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="fwjyxxHeaders" :items="dialogInfoHistory.info.fwjyxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <!-- 点击合同编号可查看 -->
+                    <template v-slot:item.htbh="{ item }">
+                      <span style="cursor: pointer;color: #1976d2;" @click="htbhClickFn(item)">{{item.htbh}}</span>
+                    </template>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+
+              <!-- 资金监管信息 -->
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
+                <v-tab :href="`#tab_zjjgxx`">
+                  <span>资金监管信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_zjjgxx`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="zjjgxxHeaders" :items="dialogInfoHistory.info.zjjgxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+
+              <!-- 登记信息 -->
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
+                <v-tab :href="`#tab_djxx`">
+                  <span>登记信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_djxx`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="djxxHeaders" :items="dialogInfoHistory.info.djxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+
+              <!-- 行政限制信息 -->
+              <template v-if="!(versionType.indexOf('北海')!=-1&&grInfo.dwinfo.dwlb.indexOf('审批')!=-1)">
+                <v-tab :href="`#tab_xzxzxx`">
+                  <span>限制信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_xzxzxx`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="xzxzxxHeaders" :items="dialogInfoHistory.info.xzxzxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <template v-slot:item.ywbh="{ item }">
+                      <span style="cursor: pointer;color: #1976d2;" @click="searchDetail(item)">{{item.ywbh}}</span>
+                    </template>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+
+              <!-- 维修资金信息 -->
+              <template v-if="!(versionType.indexOf('北海')!=-1&&(grInfo.dwinfo.dwlb.indexOf('资规')!=-1||grInfo.dwinfo.dwlb.indexOf('审批')!=-1))">
+                <v-tab :href="`#tab_wxzjxx`">
+                  <span>维修资金信息</span>
+                </v-tab>
+                <v-tab-item :value="`tab_wxzjxx`" style="padding: 0;">
+                  <v-data-table :height="(containerRefOffsetHeight-107)+'px'" class="bit-table" :headers="wxzjxxHeaders" :items="dialogInfoHistory.info.wxzjxx" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+                    <!-- 未获取到或匹配到数据 -->
+                    <template v-slot:no-data>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                    <template v-slot:no-results>
+                      <bit-empty tip="未获取到数据"></bit-empty>
+                    </template>
+                  </v-data-table>
+                </v-tab-item>
+              </template>
+            </v-tabs>
+          </div>
+          <div class="bit_dialog_info_btn">
+            <v-btn color="primary" style="margin: 0 10px;" @click="dialogInfoHistory.close()">知道了</v-btn>
+          </div>
+        </div>
+      </v-dialog>
 	</div>
 </template>
 
@@ -100,7 +396,81 @@
             queryMap:{},
             listLoad:false,
             showLIstMore:false,
-           
+            dialogInfoHistory: {
+				show: false,
+				info: {
+				fwxx: [{}],
+				jgbaxx: [{}],
+				fwjyxx: [],
+				zjjgxx: [],
+				djxx: [],
+				xzxzxx: [],
+				wxzjxx: [],
+				},
+				history: [],
+				dyqjl: [],
+				xzqjl: [],
+				close: () => {
+				this.dialogInfoHistory.show = false;
+				this.dialogInfoHistory.info = {};
+				this.dialogInfoHistory.history = [];
+				}
+			},
+			containerRefOffsetHeight:0,
+			tab: 'tab_info',
+			fwjyxxHeaders: [
+				{ text: '合同编号', align: 'center', class: 'bit-table-header font', value: 'htbh' },
+				{ text: '买受人', align: 'center', class: 'bit-table-header font', value: 'msr' },
+				{ text: '合同当前状态', align: 'center', class: 'bit-table-header font', value: 'htzt' },
+				{ text: '合同网签时间', align: 'center', class: 'bit-table-header font', value: 'qyrq' },
+				{ text: '备案时间', align: 'center', class: 'bit-table-header font', value: 'barq' },
+				{ text: '撤销时间', align: 'center', class: 'bit-table-header font', value: 'cxrq' },
+				{ text: '变更时间', align: 'center', class: 'bit-table-header font', value: 'bgrq' },
+			],
+			zjjgxxHeaders: [
+				{ text: '合同编号', align: 'center', class: 'bit-table-header font', value: 'htbh' },
+				{ text: '账号', align: 'center', class: 'bit-table-header font', value: 'zh' },
+				{ text: '入账金额(元)', align: 'center', class: 'bit-table-header font', value: 'rzje' },
+				{ text: '状态', align: 'center', class: 'bit-table-header font', value: 'zt' },
+				{ text: '入账日期', align: 'center', class: 'bit-table-header font', value: 'rzsj' },
+			],
+			djxxHeaders: [
+				{ text: '登记业务名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '权利人', align: 'center', class: 'bit-table-header font', value: 'qlr' },
+				{ text: '登记时间', align: 'center', class: 'bit-table-header font', value: 'djsj' },
+				{ text: '权属状态', align: 'center', class: 'bit-table-header font', value: 'qszt' },
+				{ text: '附记', align: 'center', class: 'bit-table-header font', value: 'fj' },
+			],
+			xzxzxxHeaders: [
+				{ text: '限制业务名称', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '限制标的', align: 'center', class: 'bit-table-header font', value: 'xzbd' },
+				{ text: '限制机关', align: 'center', class: 'bit-table-header font', value: 'xzjg' },
+				{ text: '限制/限制注销文号', align: 'center', class: 'bit-table-header font', value: 'xzwh' },
+				{ text: '申请执行人', align: 'center', class: 'bit-table-header font', value: 'sqzxr' },
+				{ text: '业务发起者', align: 'center', class: 'bit-table-header font', value: 'czr' },
+				{ text: '操作时间', align: 'center', class: 'bit-table-header font ', value: 'czsj', width: '117' },
+				{ text: '状态', align: 'center', class: 'bit-table-header font', value: 'zt' },
+				{ text: '附记', align: 'center', class: 'bit-table-header font', value: 'fj' },
+				{ text: '限制原因', align: 'center', class: 'bit-table-header font', value: 'xzyy' },
+			],
+			wxzjxxHeaders: [
+				{ text: '合同编号', align: 'center', class: 'bit-table-header font', value: 'htbh' },
+				{ text: '交存时间', align: 'center', class: 'bit-table-header font', value: 'jcsj' },
+			],
+			fwywHeaders: [
+				{ text: '业务编号', align: 'center', class: 'bit-table-header font', value: 'ywbh' },
+				{ text: '业务大类', align: 'center', class: 'bit-table-header font', value: 'ywdl' },
+				{ text: '业务细类', align: 'center', class: 'bit-table-header font', value: 'ywxl' },
+				{ text: '已登权利人', align: 'center', class: 'bit-table-header font', value: 'owner' },
+				{ text: '将登权利人', align: 'center', class: 'bit-table-header font', value: 'futureOwner' },
+				{ text: '已登坐落', align: 'center', class: 'bit-table-header font', value: 'houseLocation' },
+				{ text: '将登坐落', align: 'center', class: 'bit-table-header font', value: 'houseLocation' },
+				{ text: '当前步骤', align: 'center', class: 'bit-table-header font', value: 'hdmc' },
+				{ text: '是否办结', align: 'center', class: 'bit-table-header font', value: 'zt' },
+				{ text: '申请时间', align: 'center', class: 'bit-table-header font', value: 'cjsj' },
+				{ text: '办结时间', align: 'center', class: 'bit-table-header font', value: 'wcsj' },
+				{ text: '发起人', align: 'center', class: 'bit-table-header font', value: 'cjrmc' },
+			],
             }
 		},
         watch: {
@@ -139,6 +509,8 @@
             searchFndata(){
 				this.headers=[
 					{ text: '序号', align: 'center', value: 'xh' },
+					{ text: '业务编号', align: 'center', value: 'ywbh' },
+					{ text: '业务名称', align: 'center', value: 'sjywmc' },
 					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
@@ -148,35 +520,37 @@
 					{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
 					{ text: '规划用途', align: 'center', value: 'ghyt' },
 					{ text: '房屋性质', align: 'center', value: 'fwxz' },
-					{ text: '开发企业', align: 'center', value: 'kfdwmc' },
-					{ text: '购房人', align: 'center', value: 'gfr' },
-					{ text: '购房人证件号', align: 'center', value: 'gfrzjhm' },
-					{ text: '合同金额', align: 'center', value: 'cjjg' },
+					{ text: '出卖人', align: 'center', value: 'kfdwmc' },
+					{ text: '买受人', align: 'center', value: 'gfr' },
+					{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
+					{ text: '合同总价', align: 'center', value: 'cjjg' },
 					{ text: '合同状态', align: 'center', value: 'htzt' },
-					{ text: '合同状态生成时间', align: 'center', value: 'cjsj' },
+					{ text: '合同网签时间', align: 'center', value: 'cjsj' },
+					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '当前步骤', align: 'center', value: 'hdmc' },
+					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 				]
-				if(this.versionType.indexOf('北海') !=-1){
-					this.headers=[
-						{ text: '序号', align: 'center', value: 'xh' },
-						{ text: '业务编号', align: 'center', value: 'ywbh' },
-						{ text: '业务名称', align: 'center', value: 'sjywmc' },
-						{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
-						{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
-						{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
-						{ text: '买受人', align: 'center', value: 'gfr' },
-						{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
-						{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
-						{ text: '规划用途', align: 'center', value: 'ghyt' },
-						{ text: '房屋性质', align: 'center', value: 'fwxz' },
-						{ text: '合同总价', align: 'center', value: 'cjjg' },
-						{ text: '合同网签时间', align: 'center', value: 'cjsj' },
-						{ text: '合同备案时间', align: 'center', value: 'htbasj' },
-						{ text: '合同状态', align: 'center', value: 'htzt' },
-						{ text: '当前步骤', align: 'center', value: 'hdmc' },
-						{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
-					]
-				}
+				// if(this.versionType.indexOf('北海') !=-1){
+				// 	this.headers=[
+				// 		{ text: '序号', align: 'center', value: 'xh' },
+				// 		{ text: '业务编号', align: 'center', value: 'ywbh' },
+				// 		{ text: '业务名称', align: 'center', value: 'sjywmc' },
+				// 		{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
+				// 		{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
+				// 		{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
+				// 		{ text: '买受人', align: 'center', value: 'gfr' },
+				// 		{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
+				// 		{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
+				// 		{ text: '规划用途', align: 'center', value: 'ghyt' },
+				// 		{ text: '房屋性质', align: 'center', value: 'fwxz' },
+				// 		{ text: '合同总价', align: 'center', value: 'cjjg' },
+				// 		{ text: '合同网签时间', align: 'center', value: 'cjsj' },
+				// 		{ text: '合同备案时间', align: 'center', value: 'htbasj' },
+				// 		{ text: '合同状态', align: 'center', value: 'htzt' },
+				// 		{ text: '当前步骤', align: 'center', value: 'hdmc' },
+				// 		{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+				// 	]
+				// }
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
@@ -186,26 +560,72 @@
 				this.pageFrom
                 this.searchFn()
             },
-			//楼栋表
-			async goLdbFn(item) {
-				if(item.llywmc.indexOf("存量房")!=-1){
-					this.$confirm('该【存量房】业务暂不支持查看楼盘表。', [{ text: '知道了' }])
-				}else{
-					let postPram={
-							"currPageNo": 1,
-							"pageSize": 19,
-							"pageTotal": 0,
-							"total": 0,
-							"ywxh": "18125",
-							"xmmc": item.xmmc,
-							"grqch": item.kfdwmc,
-							"cxsj": "spfhtcx",
-							"lh":item.lh,
-							"dqdwlb": "住建/房管"
+			//查看业务历史
+			async goYwDetail(h){
+				await this.$loading.show();
+				this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm }, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:h.jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
+					console.log(res)
+					this.tab = 'tab_fwxx';
+					this.dialogInfoHistory.show = true;
+					this.dialogInfoHistory.info.fwxx = (res[1].fwxx && res[1].fwxx.length > 0) ? res[1].fwxx : [{}];
+					this.dialogInfoHistory.info.jgbaxx = (res[1].jgbaxx && res[1].jgbaxx.length > 0) ? res[1].jgbaxx : [{}];
+					this.dialogInfoHistory.info.fwjyxx = res[1].fwjyxx ? res[1].fwjyxx : [];
+					this.dialogInfoHistory.info.zjjgxx = res[1].zjjgxx ? res[1].zjjgxx.map(item => {
+					if (item.rzsj&&item.rzsj.indexOf('T')) {
+						item.rzsj = this.$bit.bitDateFormat(item.rzsj)
+					}
+					return item
+					}) : [];
+					try{
+					this.dialogInfoHistory.info.djxx = res[1].djxx ? res[1].djxx.map(item => {
+					if (item.djsj.indexOf('T')) {
+						item.djsj = this.$bit.bitDateFormat(item.djsj)
+					}
+					item.qszt = item.qszt == 1 ? '现势' : '历史'
+					return item
+					}) : [];
+					}catch(e){}
+					
+					this.dialogInfoHistory.info.xzxzxx = res[1].xzxzxx ? res[1].xzxzxx : [];
+					this.dialogInfoHistory.info.wxzjxx = res[1].wxzjxx ? res[1].wxzjxx : [];
+					this.dialogInfoHistory.info.fwyw = res[0] ? res[0] : []
+					if (this.dialogInfoHistory.info.xzxzxx && this.dialogInfoHistory.info.xzxzxx.length > 1) {
+					this.dialogInfoHistory.info.xzxzxx.sort((a, b) => {
+						if (a.czsj && b.czsj) {
+						return b.czsj > a.czsj ? 1 : -1;
+						} else {
+						return -1;
 						}
-					this.$bit.router.push('view_lpb', postPram, true)	
-				}
+					})
+					}
+					console.log(7755533, this.dialogInfoHistory.info.xzxzxx)
+					await this.$loading.hide();
+					setTimeout(async () => {
+					this.containerRefOffsetHeight = this.$refs.containerRef.offsetHeight;
+					}, 0)
+					await this.$loading.hide();
+				});
 			},
+			//楼栋表
+			// async goLdbFn(item) {
+			// 	if(item.llywmc.indexOf("存量房")!=-1){
+			// 		this.$confirm('该【存量房】业务暂不支持查看楼盘表。', [{ text: '知道了' }])
+			// 	}else{
+			// 		let postPram={
+			// 				"currPageNo": 1,
+			// 				"pageSize": 19,
+			// 				"pageTotal": 0,
+			// 				"total": 0,
+			// 				"ywxh": "18125",
+			// 				"xmmc": item.xmmc,
+			// 				"grqch": item.kfdwmc,
+			// 				"cxsj": "spfhtcx",
+			// 				"lh":item.lh,
+			// 				"dqdwlb": "住建/房管"
+			// 			}
+			// 		this.$bit.router.push('view_lpb', postPram, true)	
+			// 	}
+			// },
 	
             //搜索时点击的方法
             searchDataFn(){

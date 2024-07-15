@@ -98,6 +98,7 @@
 </template>
 
 <script>
+//北海发起调账也在这里
 import { formRules } from '@/common/validate-rules.js';
 	export default {
         name:'list_spf_cz',

@@ -505,11 +505,7 @@ export default {
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
-		  if(window.baseConfig.lb.indexOf('测试')!=-1){
-		  	this.$bit.router.push('/newzjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
-		  }else{
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
-		  } 
       } else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {
@@ -524,9 +520,11 @@ export default {
 		  }  
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('测绘成果备案变更') != -1) {
+        this.$bit.router.push('/detail_chbg', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
+      }  else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })

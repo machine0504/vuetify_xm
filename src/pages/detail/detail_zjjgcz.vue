@@ -1,6 +1,6 @@
 <template>
     <div>
-        <div class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" v-if="!ifShow">
+        <div v-if="versionType.indexOf('北海')<0&&!ifShow" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -172,17 +172,84 @@
             </v-tabs>
 
         </div>
-        
+        <div v-if="versionType.indexOf('北海')>=0&&!ifShow"> 
+            <v-tabs
+                v-model="tab"
+                class="bit-tabs"
+                :class="{ vertical: $bit.deviceType == 'PC' }"
+                dark
+                center-active
+                :centered="false"
+                :vertical="$bit.deviceType == 'PC' ? true : false"
+                :grow="$bit.deviceType == 'PC' ? false : true"
+                :prev-icon="undefined"
+                :next-icon="undefined"
+		    >
+           
+
+                <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
+					<span>调账信息</span>
+				</v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
+                    <div class="bit-title">
+                        <bit-title :title="'录入调账信息'">
+                            <template slot="btn">
+                                <template >
+                                    <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                </template>
+                            </template>
+                        </bit-title>
+                    </div>
+                    <v-card   outlined>
+                        <v-card-text  class="pa-2 pb-3 pt-1">
+                            <v-row   class="pa-0 ma-0">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="交易流水号" v-model="zjjgdata.yhlsh"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="交易时间" v-model="zjjgdata.rzsj"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                </v-col>
+                            </v-row>
+                            <div class="modules-content" >
+								<v-card outlined>
+									<div class="tool-btn-div" >
+										<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+									</div>
+									<v-card-text class="pa-1 pb-3 pt-1">
+										<v-row class="pa-0 ma-0">
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow  label="合同编号" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow  label="调入金额" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                            </v-col>
+										</v-row>
+									
+									</v-card-text>
+								</v-card>
+							</div>
+                        </v-card-text>
+                    </v-card>
+                    
+                    
+                </v-tab-item>
+           
+
+           
+            </v-tabs>
+        </div>
         <btn ref="btn"  :btnType="btnType"></btn>
 
    
 
-       
-     
     </div>
 </template>
 
 <script>
+//北海冲正也在这里
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
@@ -207,6 +274,7 @@ export default {
             ywdy:{},
             tab:null,
             showTabItem:false,
+            versionType:window.baseConfig.versionType,
             data:null,
             btnType:{},
             zjlbData:[],

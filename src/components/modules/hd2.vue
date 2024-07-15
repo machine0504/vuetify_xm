@@ -600,6 +600,8 @@ export default {
           {
             text: '确定', onPress: async () => {
               this.$loading.show()
+              this.data.hd.tlsfqzsj = ''
+              this.$api.saveData(this.data)
               await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '否' })
               this.$eventBus.$emit("dzqzqz", '否')
@@ -621,7 +623,7 @@ export default {
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
               this.data.hd.tlsfqzsj = '远程签名'
               this.$api.saveData(this.data)
-              this.$http.post( '/jgdzqz/update/data', {ywbh: this.ywbh} )
+              await this.$http.post('/jgdzqz/tlskipqyqz', { ywbh: this.ywbh })
               this.$eventBus.$emit("dzqzqz", '是')
               this.$loading.hide()
             }
@@ -639,6 +641,8 @@ export default {
           {
             text: '确定', onPress: async () => {
               this.$loading.show()
+              this.data.hd.tlsfqzsj = ''
+              this.$api.saveData(this.data)
               await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
               await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
               this.$eventBus.$emit("dzqzqz", '是')

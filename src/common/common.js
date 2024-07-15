@@ -3454,7 +3454,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 
 //限售
 const xszcFn = async ( data, hddy, callback ) => {
-	if ( hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('注销')==-1 &&data.yd_f&&data.yd_f.zhlist.length>0&&data.yd_f.zhlist[ 0 ].hlist&&data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm) {
+	if ( (hddy.hdczqllb == '所有权'||hddy.hdczqllb == '用益权')&&hddy.sjywmc.indexOf('注销')==-1 &&data.yd_f&&data.yd_f.zhlist.length>0&&data.yd_f.zhlist[ 0 ].hlist&&data.yd_f.zhlist[ 0 ].hlist[ 0 ].hdjdydm) {
 		let qlrArr = data.yd_gr.filter( ( val ) => {
 			return val.grlb == '出让方'
 		} )

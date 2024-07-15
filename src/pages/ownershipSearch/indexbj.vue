@@ -219,7 +219,8 @@ export default {
   },
   mounted() {
     if (this.versionType.indexOf('宝鸡') != -1) {
-      this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
+		this.rangeArr = this.$bit.returnQXArrFn('610300');
+       // this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
     }
     if (this.$route.query.ywbh) {
       this.init()

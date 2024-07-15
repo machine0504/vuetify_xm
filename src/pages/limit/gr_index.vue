@@ -286,12 +286,17 @@ export default {
         type:'gr'
       }).then(res=>{
         this.$api.submitData({ hdxh: this.$route.query.ywxh, ywbh: res, yijian: '同意' }).then(res1=>{
-            this.$confirm('提交成功!',[{
-              text:'知道了',
-              onPress:()=>{
-                this.$router.push('/index')
-              }
-            }])
+              //刷新es
+              this.$http.post('/bms/search/exsitYwbhsListToEs',{
+                ywbhs:[res]
+              }).then(res2=>{
+                this.$confirm('提交成功!',[{
+                  text:'知道了',
+                  onPress:()=>{
+                    this.$router.push('/index')
+                  }
+                }])
+              })
           })
       })
     },

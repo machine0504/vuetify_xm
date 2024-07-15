@@ -288,6 +288,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/detail_chbg',
+		name: 'detail_chbg',
+		component: () => import('@/pages/bhxsba/detail_chbg.vue'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_ywbh_bg',
 		name: 'list_ywbh_bg',
@@ -1175,14 +1182,14 @@ export default [
 	{
 		path: '/zjjg_directory_relation',
 		name: 'zjjg_directory_relation',
-		component: () => import('@/pages/zjjg/directory_relation')
+		component: () => import('@/pages/zjjg/new_directory_relation')
 	},
-	//20240618   北海新版资金名录关联
+	/* //20240618   北海新版资金名录关联
 	{
 		path: '/newzjjg_directory_relation',
 		name: 'newzjjg_directory_relation',
 		component: () => import('@/pages/zjjg/new_directory_relation')
-	},
+	}, */
 	//20230222   盐城预售分析
 	{
 		path: '/business_statistics_ysfx',
