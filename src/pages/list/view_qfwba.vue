@@ -378,6 +378,7 @@
 			searchData:{
 				kfdwmc:'',
 				grqch:'',
+        dwqch:'',
 				zjhm:'',
 				zl:'',
 				jyywzmzshm:'',
@@ -494,7 +495,7 @@
 						}
 					}
 				})
-			}
+			},
 		},
 		async created() {
 		    this.searchFndata()
@@ -644,11 +645,13 @@
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  this.searchData={
-			  	grqch:'',
-			  	zjhm:'',
-			  	zl:'',
-			  	jyywzmzshm:'',
-			  	ywbh:''
+          kfdwmc:'',
+          grqch:'',
+          dwqch:'',
+          zjhm:'',
+          zl:'',
+          jyywzmzshm:'',
+          ywbh:''
 			  },
 			  this.pageInfo={
 			      currPageNo : 1,
@@ -670,6 +673,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
+                    this.searchData.dwqch=this.searchData.grqch
 					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
@@ -697,6 +701,7 @@
             },
             //初始化
 			async searchFn(){
+        this.searchData.dwqch=this.searchData.grqch
 				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{

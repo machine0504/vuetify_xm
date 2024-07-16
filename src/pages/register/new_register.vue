@@ -200,8 +200,8 @@
             </v-form>
             <div class="footer_content">
                 <div class="btn_wrap">
-                    <button class="btn" @click="ptRegister" v-if="sfsmrz==0||zjlb!='居民身份证'">注册</button>
-                    <button class="btn" @click="smRegister" v-else>提交并人脸核验</button>
+                    <button class="btn" @click="ptRegister" v-if="sfsmrz==0||zjlb!='居民身份证'" v-prevent-repeat-click>注册</button>
+                    <button class="btn" @click="smRegister" v-else v-prevent-repeat-click>提交并人脸核验</button>
                 </div>
             </div>
         </v-container>
@@ -261,7 +261,6 @@ export default {
             versionType: window.baseConfig.versionType,
             wjbm:'',
             downUrl: '',
-            submitNum:0
         }
     },
     async created(){
@@ -379,8 +378,6 @@ export default {
         async ptRegister(){
             if (this.$refs.form.validate()) {
                 if(this.password==this.passwordSet){
-                    if(!this.submitNum){
-                        this.submitNum++
                         if(window.baseConfig.versionType.indexOf('铜陵') != -1&&window.baseConfig.lb.indexOf('测试') != -1){
                                 if(!this.wjbm){
                                     for(var i=0;i<6;i++){
@@ -402,7 +399,6 @@ export default {
                                         smrz_auth: "smrz_auth"
                                     }).then(res => {
                                         this.$message.success("注册成功!");
-                                        this.submitNum=0
                                         loginApi({ account: this.lxdh, password: this.password }).then(res => {
                                             localStorage["isLogin"] = true;
                                             localStorage["isToken"] = JSON.parse(res).token;
@@ -451,7 +447,6 @@ export default {
                                     smrz_auth: "smrz_auth"
                                 }).then(res => {
                                     this.$message.success("注册成功!");
-                                    this.submitNum=0
                                     loginApi({ account: this.lxdh, password: this.password }).then(res => {
                                         localStorage["isLogin"] = true;
                                         localStorage["isToken"] = JSON.parse(res).token;
@@ -485,10 +480,7 @@ export default {
                                     })
                                 })
                         }
-                    }else{
-                        this.submitNum=0
-                        this.$message.warning('操作太频繁了,请过会儿再试!');
-                    }
+
                 }else{
                     this.$confirm("密码不一致,请检查!", [
                         {
@@ -550,13 +542,10 @@ export default {
         },
         //人脸识别
         faceConfirm(){
-            if(!this.submitNum){
-                this.submitNum++
                 window.bitPlugins.bitKyc({
                     grqch: this.grqch,//姓名
                     zjhm: this.zjhm.toLocaleUpperCase()//身份证号
                 }).then(res=>{
-                    this.submitNum=0
                     if(res.msg == "活体核验成功"){
                         if(window.baseConfig.versionType.indexOf('重庆')!=-1){
                             this.smrz_uuid='smrz_uuid'
@@ -567,20 +556,14 @@ export default {
                         }
                         this.faceConfirmOk();
                     }else{
-                        this.submitNum=0
                         this.$message.error(res.msg);
                     }
                 }).catch(err=>{
                     this.$message.error(err);
                 })
-            }else{
-                this.$message.warning('操作太频繁了,请过会儿再试!');
-            }
         },
         //人脸识别成功
         async faceConfirmOk(){
-            if(!this.submitNum){
-                this.submitNum++
                 await this.$http.post("/v1/user/account/forget/register/check", {
                     phoneNumByToken: this.lxdh,
                     type: 'register',
@@ -600,7 +583,6 @@ export default {
                         smrz_auth: this.smrz_auth
                     }).then( res => {
                         this.$message.success("注册成功!");
-                        this.submitNum=0
                         loginApi({ account: this.lxdh, password: this.password }).then(res => {
                             localStorage["isLogin"] = true;
                             localStorage["isToken"] = JSON.parse(res).token;
@@ -618,10 +600,6 @@ export default {
                         })
                     })
                 })
-            }else{
-                this.submitNum=0
-                this.$message.warning('操作太频繁了,请过会儿再试!');
-            }
         },
         //身份证检测
         zjhmTest() {
