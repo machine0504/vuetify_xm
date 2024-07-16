@@ -5,9 +5,9 @@
                 <div class="r">
 					<template>
 						<bit-input class="search-input" v-model="searchData.ydrmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
+            <bit-input class="search-input" v-model="searchData.ydrzjhm" auto-grow label="出卖人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jdrmc" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jdrzjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
 						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
 						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
@@ -23,10 +23,11 @@
 					</template>
                 </div>   
 				<div class="r">
-						<bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
-						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
-						<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+          	<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
+						<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+						<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+						<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+						<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
 				</div> 
             </div>
         </div>
@@ -377,6 +378,7 @@
 			pageEnd:0,
 			searchData:{
 				ydrmc:'',
+        ydrzjhm:'',
 				jdrmc:'',
 				jdrzjhm:'',
 				zl:'',
@@ -513,14 +515,14 @@
 					{ text: '业务名称', align: 'center', value: 'sjywmc' },
 					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
-					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },
 					{ text: '房号', align: 'center', value: 'fh' },
 					{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
 					{ text: '规划用途', align: 'center', value: 'ghyt' },
 					{ text: '房屋性质', align: 'center', value: 'fwxz' },
-					{ text: '出卖人', align: 'center', value: 'kfdwmc' },
+					{ text: '出卖人', align: 'center', value: 'cmr' },
+          { text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
 					{ text: '买受人', align: 'center', value: 'gfr' },
 					{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
 					{ text: '合同总价', align: 'center', value: 'cjjg' },
@@ -530,27 +532,28 @@
 					{ text: '当前步骤', align: 'center', value: 'hdmc' },
 					{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
 				]
-				// if(this.versionType.indexOf('北海') !=-1){
-				// 	this.headers=[
-				// 		{ text: '序号', align: 'center', value: 'xh' },
-				// 		{ text: '业务编号', align: 'center', value: 'ywbh' },
-				// 		{ text: '业务名称', align: 'center', value: 'sjywmc' },
-				// 		{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
-				// 		{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
-				// 		{ text: '出卖人', align: 'center', width:'200px',value: 'kfdwmc' },
-				// 		{ text: '买受人', align: 'center', value: 'gfr' },
-				// 		{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
-				// 		{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
-				// 		{ text: '规划用途', align: 'center', value: 'ghyt' },
-				// 		{ text: '房屋性质', align: 'center', value: 'fwxz' },
-				// 		{ text: '合同总价', align: 'center', value: 'cjjg' },
-				// 		{ text: '合同网签时间', align: 'center', value: 'cjsj' },
-				// 		{ text: '合同备案时间', align: 'center', value: 'htbasj' },
-				// 		{ text: '合同状态', align: 'center', value: 'htzt' },
-				// 		{ text: '当前步骤', align: 'center', value: 'hdmc' },
-				// 		{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
-				// 	]
-				// }
+				if(this.versionType.indexOf('北海') !=-1){
+					this.headers=[
+						{ text: '序号', align: 'center', value: 'xh' },
+						{ text: '业务编号', align: 'center', value: 'ywbh' },
+						{ text: '业务名称', align: 'center', value: 'sjywmc' },
+						{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
+						{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
+						{ text: '出卖人', align: 'center', width:'200px',value: 'cmr' },
+            { text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
+						{ text: '买受人', align: 'center', value: 'gfr' },
+						{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
+						{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
+						{ text: '规划用途', align: 'center', value: 'ghyt' },
+						{ text: '房屋性质', align: 'center', value: 'fwxz' },
+						{ text: '合同总价', align: 'center', value: 'cjjg' },
+						{ text: '合同网签时间', align: 'center', value: 'cjsj' },
+						{ text: '合同备案时间', align: 'center', value: 'htbasj' },
+						{ text: '合同状态', align: 'center', value: 'htzt' },
+						{ text: '当前步骤', align: 'center', value: 'hdmc' },
+						{ text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
+					]
+				}
                 this.showLIstMore = false
                 this.listData = []
                 this.pageInfo = {
