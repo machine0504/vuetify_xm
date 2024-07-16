@@ -20,6 +20,9 @@
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="业务编号" v-model="ywData.hd.ywbh" :hint="ywbh ? '' : '保存后回显业务编号'"></bit-input>
                       </v-col>
+					  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					    <bit-input :disabled="!canEditFn()" auto-grow label="初始登记大证号" v-model="ywData.hd.bdccsdjdzh"></bit-input>
+					  </v-col>
                     </v-row>
                   </v-card-text>
                 </v-card>

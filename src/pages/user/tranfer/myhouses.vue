@@ -165,7 +165,8 @@ export default {
       btnType: {},
       zjrData: {},
       isMiddleman: false,
-      issxd: false
+      issxd: false,
+      isdfq:false,
     };
   },
   created() { },
@@ -173,6 +174,9 @@ export default {
   async mounted() {
     if (this.$route.query.isSuxiaodeng) {
       this.issxd = true
+    }
+    if (this.$route.query.isdfq) {
+      this.isdfq = true
     }
     this.isLoad = true;
     let size = Math.ceil(window.innerHeight / 50) + 2;
@@ -263,7 +267,7 @@ export default {
       if( this.searchData.xzqhdm!=''&& this.searchData.xzqhdm!=null&& this.searchData.xzqhdm!=undefined){
         isSelectxzqhdm = false
       }
-      if (isSelectxzqhdm&&this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('盐城') != -1) {
+      if (isSelectxzqhdm&&this.versionType.indexOf('宝鸡') != -1||(this.versionType.indexOf('盐城') != -1&&!this.isdfq)) {
         await this.inputDataPopFn(async inputRes => {
 					console.log(inputRes)
           await this.$loading.show();
@@ -295,6 +299,9 @@ export default {
         } else {
           this.searchData.grqch = this.grInfo.dwinfo.dwqch;
           this.searchData.zjhm = this.grInfo.dwinfo.zjhm;
+        }
+        if(this.issxd){
+
         }
         console.log('初始化...')
         this.pageData.currPageNo = 1;

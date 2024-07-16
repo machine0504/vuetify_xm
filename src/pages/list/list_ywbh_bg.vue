@@ -81,7 +81,11 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<template >
-						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="apply(item)">
+						<v-btn v-if="ywdy.hddy.sjywmc=='现售备案注销'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="zxapply(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+						<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="apply(item)">
 							变更
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -449,6 +453,24 @@ export default {
 				
 			})
 		},
+		//现售备案注销
+		zxapply(item){
+			//bhxsba_xq
+			this.$http.post('/v2/business/queryXfData', { ywbh: item.ywbh }, { bitload: false }).then(res=>{
+				let data = {}
+				data.hd = {}
+				data.ywxh = this.ywxh
+				data.jsxm = res.jsxm
+				data.kfqy = res.kfqy
+				data.zh = res.zh
+				this.$message.success('业务生成成功!');
+				this.$http.post('/v2/business/saveXfData',data,{bitload:false}).then( res1=>{
+					this.$message.success('业务生成成功!');
+					this.$bit.router.push('bhxsba_xq',{ywxh:this.ywxh,ywbh:res1});
+				})
+			})
+		}
+
 	
 	
 	}

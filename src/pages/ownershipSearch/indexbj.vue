@@ -19,7 +19,7 @@
                       <bit-input disabled auto-grow label="业务大类名称" value="房屋权属证明查询"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('宝鸡')>=0">
-                      <bit-select  :noDefault='true' required label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dickey" v-model="cxfw"></bit-select>
+                      <bit-select  :noDefault='true' required label="查询范围" :items="rangeArr" :disabled="disabled" item-text="dickey" item-value="dicvalue" v-model="cxfw"></bit-select>
                     </v-col>
                   </v-row>
                 </v-card-text>
@@ -219,8 +219,12 @@ export default {
   },
   mounted() {
     if (this.versionType.indexOf('宝鸡') != -1) {
-      this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
+       this.rangeArr = JSON.parse(this.$bit.storage.getItem('allXZQH')).filter(item => item.dickey == '陕西省')[0].shiList.filter(item1 => item1.dickey == '宝鸡市')[0].qxList.filter(item2 => item2.dicvalue != 610302 && item2.dicvalue != 610303 && item2.dicvalue != 610304 && item2.dicvalue != 610305)
     }
+	this.rangeArr.unshift({
+	  dickey: "市本级",
+	  dicvalue: '000001'
+	})
     if (this.$route.query.ywbh) {
       this.init()
     } else if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {

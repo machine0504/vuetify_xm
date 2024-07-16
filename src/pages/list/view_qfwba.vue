@@ -4,9 +4,9 @@
              <div class='search'  ref='search'>
                 <div class="r">
 					<template>
-						<bit-input class="search-input" v-model="searchData.kfdwmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.grqch" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ydrmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jdrmc" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jdrzjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
 						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
 						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
@@ -376,10 +376,9 @@
 			pageFrom: 0,
 			pageEnd:0,
 			searchData:{
-				kfdwmc:'',
-				grqch:'',
-        dwqch:'',
-				zjhm:'',
+				ydrmc:'',
+				jdrmc:'',
+				jdrzjhm:'',
 				zl:'',
 				jyywzmzshm:'',
 				ywbh:''
@@ -645,13 +644,11 @@
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  this.searchData={
-          kfdwmc:'',
-          grqch:'',
-          dwqch:'',
-          zjhm:'',
-          zl:'',
-          jyywzmzshm:'',
-          ywbh:''
+			  	jdrmc:'',
+			  	jdrzjhm:'',
+			  	zl:'',
+			  	jyywzmzshm:'',
+			  	ywbh:''
 			  },
 			  this.pageInfo={
 			      currPageNo : 1,
@@ -673,7 +670,7 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    this.searchData.dwqch=this.searchData.grqch
+                    // this.searchData.dwqch=this.searchData.grqch
 					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
@@ -701,7 +698,7 @@
             },
             //初始化
 			async searchFn(){
-        this.searchData.dwqch=this.searchData.grqch
+        // this.searchData.dwqch=this.searchData.grqch
 				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
