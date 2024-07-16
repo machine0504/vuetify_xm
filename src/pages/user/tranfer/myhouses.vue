@@ -222,8 +222,17 @@ export default {
       })
     },
     //2.有房无房查询
-    yfwfCx() {
-      this.$router.push('/user/yfwfcx')
+   yfwfCx() {
+		let qxmc='市本级';
+		if(this.searchData.xzqhdm==320904){
+			qxmc = '大丰区'
+		}
+       this.$router.push({
+         path: '/user/yfwfcx',
+         query: {
+           xzqhdm:qxmc
+         }
+       })
     },
     //3.不动产证书状态查询
     zsztCx() {
@@ -235,7 +244,16 @@ export default {
     },
     //5.未成年人不动产查询
     wcnCx(){
-      this.$router.push('/user/wcnselect')
+	  let qxmc='市本级';
+	  if(this.searchData.xzqhdm==320904){
+			qxmc = '大丰区'
+	  }
+      this.$router.push({
+        path: '/user/wcnselect',
+        query: {
+          xzqhdm:qxmc
+        }
+      })
     },
     //上拉加载
     async pullLoadingFn() {
@@ -429,6 +447,9 @@ export default {
             postData.cxqx = '市本级'
           }
         }
+		if(this.searchData.xzqhdm==320904){
+			postData.cxqx = '大丰区'
+		}
         //增加新接口后台生成pdf调用电子签章
         this.getBdcdjzl(postData);
         //this.$router.push({path:'/user/housedetailesu',query:{item:item}})

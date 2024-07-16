@@ -49,10 +49,18 @@ export default {
       valid: true,
       name: "",
       zjhm: "",
-	  cxqx:"市本级"
+	  cxqx:"市本级",
+	  xzqhdm:"市本级",
     };
   },
   created() {},
+  async mounted() {
+    if (this.$route.query) {
+      if (this.$route.query.xzqhdm) {
+        this.xzqhdm = this.$route.query.xzqhdm;
+      }
+    }
+  },
   methods: {
     async selectCont() {
       if (this.$refs.form.validate()) {
@@ -109,7 +117,7 @@ export default {
 			grqch:this.name,
 			zjhm:this.zjhm,
 			cxyt:'契税缴纳',
-			cxqx:this.cxqx
+			cxqx:this.xzqhdm
 		  }).then(res=>{
 			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
 		  })

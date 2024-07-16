@@ -44,7 +44,15 @@ export default {
       cxyt: "",
       cxqx:"市本级",
       grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
+	  xzqhdm:"市本级",
     };
+  },
+  async mounted() {
+    if (this.$route.query) {
+      if (this.$route.query.xzqhdm) {
+        this.xzqhdm = this.$route.query.xzqhdm;
+      }
+    }
   },
   methods: {
     async bdcSelect() {
@@ -61,7 +69,7 @@ export default {
         grqch:this.grInfo.grqch,
         zjhm:this.grInfo.zjhm,
         cxyt:this.cxyt,
-        cxqx:this.cxqx
+        cxqx:this.xzqhdm
       }).then(res=>{
         this.$router.replace(`/pdf-view?pdfUrl=${encodeURIComponent(window.baseConfig.baseUrl + '/file/downloadpdf?id='+res.wjxh)}`)
       })
