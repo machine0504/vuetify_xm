@@ -45,25 +45,32 @@
             disable-sort
             >
 			<!-- 业务编号跳转 -->
-			<template v-slot:item.ywbh="{ item }">
-			  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.ywbh}}</span>
-			</template>		
-			<!-- 操作 -->
-			<template v-slot:item.btns="{ item }">
-			  <span style="width: 0 !important;"></span>
-			  <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goDetailFn(item)">
-			    详情
-			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-			  </v-btn>
-				<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goProcessFn(item)">
-			    进度
-			    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-			  </v-btn>
-			  <v-btn v-if="item.htzt=='已备案'&&versionType.indexOf('北海') !=-1" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
-			  	查询备案证明
-			  	<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-			  </v-btn>
-			</template>
+          <template v-slot:item="{ item }">
+            <tr  :class="{ 'select-row':isItemSelected == item.ywbh }"  @click="handleSelect(item)" >
+              <td v-for="header in headers" :key="header.value">
+                <div v-if="header.value!='ywbh'&&header.value!='btns'"> {{ item[header.value] }}</div>
+                <div v-if="header.value=='ywbh'"> 
+                  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.ywbh}}</span>
+                </div>
+                <template v-if="header.value=='btns'"> 
+                  <span style="width: 0 !important;"></span>
+                  <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goDetailFn(item)">
+                    详情
+                    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goProcessFn(item)">
+                    进度
+                    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                  </v-btn>
+                  <v-btn v-if="item.htzt=='已备案'&&versionType.indexOf('北海') !=-1" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goBacxzmFn(item)">
+                    查询备案证明
+                    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                  </v-btn>
+                </template>
+              </td>
+            </tr>
+          </template>
+		
             <!-- 未获取到或匹配到数据 -->
             <template v-slot:no-data>
                 <bit-empty tip=""></bit-empty>
@@ -419,6 +426,7 @@
 				}
 			},
 			containerRefOffsetHeight:0,
+      isItemSelected:{},
 			tab: 'tab_info',
 			fwjyxxHeaders: [
 				{ text: '合同编号', align: 'center', class: 'bit-table-header font', value: 'htbh' },
@@ -508,6 +516,10 @@
         },
 		
 		methods: {
+      handleSelect(item) {
+        console.log(item)
+        this.isItemSelected = item.ywbh
+      },
             searchFndata(){
 				this.headers=[
 					{ text: '序号', align: 'center', value: 'xh' },
@@ -811,5 +823,7 @@
 	color:#fff;
 	border-radius: 3px;
 }
-
+.select-row {
+  background-color: #BBDEFB !important; /* 选中时的背景色 */
+}
 </style>
