@@ -31,6 +31,9 @@
 				</div> 
             </div>
         </div>
+        <bit-title :title="'总条数：'+ total">
+         
+        </bit-title>
         <div  class="result-area" ref="resultRef">
         <v-data-table
             class="bit-table-2"
@@ -419,10 +422,12 @@
 				history: [],
 				dyqjl: [],
 				xzqjl: [],
+        total:0,
 				close: () => {
 				this.dialogInfoHistory.show = false;
 				this.dialogInfoHistory.info = {};
 				this.dialogInfoHistory.history = [];
+       
 				}
 			},
 			containerRefOffsetHeight:0,
@@ -727,6 +732,7 @@
 					}
 					this.pageEnd = res.pageEnd
 					this.xhPos = res.xhPos
+          this.total = res.total
 				})
 			},
 			//详情
