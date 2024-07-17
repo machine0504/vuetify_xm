@@ -25,7 +25,7 @@ module.exports = {
 				// target:'https://34784h32y7.imdo.co/iinew-ui',
 				//测试服务器地址
 				//target: 'http://180.142.131.11:30003/ii-ui',
-        target:'http://34784h32y7.imdo.co:80/ii-ui',
+        target:'http://180.142.131.11:30003/ii-ui',
           onProxyReq(proxyReq){
             proxyReq.removeHeader('origin')
         }, // 代理的接口域名以及端口号；

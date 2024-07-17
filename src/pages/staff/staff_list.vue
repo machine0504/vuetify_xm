@@ -2484,7 +2484,8 @@ export default {
     async dyCreateYWBBHFn() {
       console.log(this.selected);
     },
-    async switchExpandFn(item) {this.$loading.show()
+    async switchExpandFn(item) {
+      this.$loading.show()
       let index = this.expanded.findIndex((val) => val.uuid === item.uuid);
       if (item.lpb) {
         await this.$loading.show();
@@ -2591,71 +2592,81 @@ export default {
       });
       return returnData;
     },
-
-    async xzbasq() {
-      this.$loading.show();
-      let zhlist = this.dealSelectHFn();
-      console.log(zhlist);
-      if (zhlist.length < 1) {
-        this.$loading.hide();
-        this.$message.warning("请先选择不动产!");
-        return false;
-      }
-      let data = {
-        ywxh: this.ywxh,
-        ...zhlist[0].hlist[0],
-        ...{
-          dqdwlb: this.grInfo.dqdwlb,
-          llywmc: this.ywdy.hddy.llywmc,
-          sjywmc: this.ywdy.hddy.sjywmc,
-          ...this.searchData,
-        },
-        jzhwzht:2
-      };
-      this.$http
-        .post("/businesslpb/getHouseDetail", data, {
-          bitload: false
-        })
-        .then(async (res) => {
-          let indexModulesData = await this.$bit.modulesDataFn(res);
-          indexModulesData.ywxh = this.ywxh;
-          indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
-            zhlist[0].hlist[0].ywxl :
-            "";
-          indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
-          if (this.versionType.indexOf("北海") >= 0) {
-            indexModulesData = this.$bit.addJDQLFn(
-              indexModulesData,
-              this.ywdy.hddy,
-              this.grInfo
-            );
-          } else {
-            indexModulesData = this.$bit.addJDGRFn(
-              indexModulesData,
-              this.ywdy.hddy
-            );
-            indexModulesData = this.$bit.addJDQLFn(
-              indexModulesData,
-              this.ywdy.hddy,
-              this.grInfo
-            );
+    xzbasqxg(){
+      if(this.selected.length&&this.selected.length>=0){
+        this.$confirm(`是否按幢申请限制备案业务？`, [
+				  { text: '否' },
+          {
+            text: '是',
+            onPress: async () => {
+              
+            }
           }
-          //加入多个房子
-          indexModulesData.yd_f.zhlist = zhlist;
-          //初始化快递信息
-          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
-          //生成业务
-          await this.$bit
-            .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
-            .then(async (res) => {
-              await this.$loading.hide();
-              await this.$message.success("业务创建成功!");
-              await this.$bit.router.replace("/detail_staff", {
-                ywbh: res,
-                ywxh: this.ywxh,
+			]);
+      }else{
+        this.xzbasq()
+      }
+    },
+    async xzbasq() { 
+        this.$loading.show();
+        let zhlist = this.dealSelectHFn();
+        if (zhlist.length < 1) {
+          this.$loading.hide();
+          this.$message.warning("请先选择不动产!");
+          return false;
+        }
+        let data = {
+          ywxh: this.ywxh,
+          ...zhlist[0].hlist[0],
+          ...{
+            dqdwlb: this.grInfo.dqdwlb,
+            llywmc: this.ywdy.hddy.llywmc,
+            sjywmc: this.ywdy.hddy.sjywmc,
+            ...this.searchData,
+          },
+          jzhwzht:2
+        };
+        this.$http.post("/businesslpb/getHouseDetail", data, {bitload: false}).then(async (res) => {
+            let indexModulesData = await this.$bit.modulesDataFn(res);
+            indexModulesData.ywxh = this.ywxh;
+            indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
+              zhlist[0].hlist[0].ywxl :
+              "";
+            indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            if (this.versionType.indexOf("北海") >= 0) {
+              indexModulesData = this.$bit.addJDQLFn(
+                indexModulesData,
+                this.ywdy.hddy,
+                this.grInfo
+              );
+            } else {
+              indexModulesData = this.$bit.addJDGRFn(
+                indexModulesData,
+                this.ywdy.hddy
+              );
+              indexModulesData = this.$bit.addJDQLFn(
+                indexModulesData,
+                this.ywdy.hddy,
+                this.grInfo
+              );
+            }
+            //加入多个房子
+            indexModulesData.yd_f.zhlist = zhlist;
+            //初始化快递信息
+            indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+            //生成业务
+            await this.$bit
+              .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
+              .then(async (res) => {
+                await this.$loading.hide();
+                await this.$message.success("业务创建成功!");
+                await this.$bit.router.replace("/detail_staff", {
+                  ywbh: res,
+                  ywxh: this.ywxh,
+                });
               });
-            });
-        });
+          });
+           return false
     },
     async xfxzbasq() {
       this.$loading.show();

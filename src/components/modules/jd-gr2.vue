@@ -831,6 +831,7 @@ export default {
               ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
             })
           }else{
+            console.log('1111')
             this.data.jd_gr.push({
               qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
               grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
