@@ -20,6 +20,10 @@
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							重置
 						</v-btn>
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="nextFn" v-if="versionType.indexOf('北海')!=-1&&showStep">
+							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-arrow-left</v-icon>
+							上一步
+						</v-btn>
 					</template>
                 </div>   
 				<div class="r">
@@ -372,6 +376,7 @@
         name:'list_clf_cz',
 		data(){
             return {
+              showStep:false,
 			versionType:window.baseConfig.versionType,
 			ywbh: "",
 			pageFrom: 0,
@@ -632,6 +637,7 @@
 	
             //搜索时点击的方法
             searchDataFn(){
+              this.showStep=true
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
@@ -642,17 +648,42 @@
 				this.xhPos = 0,
                 this.searchFn()
             },
-			//重置
+      async nextFn(){
+        this.showStep=false
+			  console.log(this.searchData)
+			  await this.$loading.show()
+			  let copyData={
+          ydrmc:'',
+          ydrzjhm:'',
+          jdrmc:'',
+          jdrzjhm:'',
+          zl:'',
+          jyywzmzshm:'',
+          ywbh:''
+			}
+			  this.pageInfo={
+			      currPageNo : 1,
+			      pageSize : 20,
+			  },
+			  this.pageFrom = 0,
+			  this.pageEnd = 0,
+			  this.xhPos = 0,
+			  this.searchFn(copyData)
+      },
+			//重置-保留搜索条件
 			async resetFn() {
+        this.showStep=false
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  this.searchData={
-			  	jdrmc:'',
-			  	jdrzjhm:'',
-			  	zl:'',
-			  	jyywzmzshm:'',
-			  	ywbh:''
-			  },
+          ydrmc:'',
+          ydrzjhm:'',
+          jdrmc:'',
+          jdrzjhm:'',
+          zl:'',
+          jyywzmzshm:'',
+          ywbh:''
+			},
 			  this.pageInfo={
 			      currPageNo : 1,
 			      pageSize : 20,
@@ -673,7 +704,6 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-                    // this.searchData.dwqch=this.searchData.grqch
 					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
@@ -700,9 +730,8 @@
                 }
             },
             //初始化
-			async searchFn(){
-        // this.searchData.dwqch=this.searchData.grqch
-				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
+			async searchFn(copyData=''){
+				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":copyData?copyData:this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					if(res.rows&&res.rows.length&&res.rows.length>0){

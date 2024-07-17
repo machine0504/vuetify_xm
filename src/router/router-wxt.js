@@ -378,7 +378,6 @@ export default [
 		name: 'view_qfwba',
 		component: () => import('@/pages/list/view_qfwba'),
 		meta: {
-			keepAlive: true,
 			auth: true
 		}
 	}, {
