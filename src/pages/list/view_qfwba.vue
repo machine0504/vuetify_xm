@@ -53,11 +53,14 @@
             >
 			<!-- 业务编号跳转 -->
           <template v-slot:item="{ item }">
-            <tr  :class="{ 'select-row':isItemSelected == item.ywbh }"  @click="handleSelect(item)" >
+            <tr  :class="{ 'select-row':isItemSelected == item.zl }"  @click="handleSelect(item)" >
               <td v-for="header in headers" :key="header.value">
-                <div v-if="header.value!='ywbh'&&header.value!='btns'"> {{ item[header.value] }}</div>
-                <div v-if="header.value=='ywbh'"> 
-                  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.ywbh}}</span>
+                <div v-if="header.value!='zl'&&header.value!='jyywzmzshm'&&header.value!='btns'"> {{ item[header.value] }}</div>
+                <div v-if="header.value=='zl'"> 
+                  <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.zl}}</span>
+                </div>
+                <div v-if="header.value=='jyywzmzshm'"> 
+                  <span style="cursor: pointer;color: #66BB6A;" @click="seeHt(item)">{{item.jyywzmzshm}}</span>
                 </div>
                 <template v-if="header.value=='btns'"> 
                   <span style="width: 0 !important;"></span>
@@ -386,6 +389,7 @@
         name:'list_clf_cz',
 		data(){
             return {
+                      total:0,
               showStep:false,
 			versionType:window.baseConfig.versionType,
 			ywbh: "",
@@ -427,7 +431,6 @@
 				history: [],
 				dyqjl: [],
 				xzqjl: [],
-        total:0,
 				close: () => {
 				this.dialogInfoHistory.show = false;
 				this.dialogInfoHistory.info = {};
@@ -526,9 +529,27 @@
         },
 		
 		methods: {
+      async seeHt(item){
+        if (item.ywbh != '' && item.ywbh != null) {
+          let url = '/export/file/download?id=1202&ywbh=' + item.ywbh;
+          await this.$http.post('/v1/business/queryPdfForWorkflow', { ywbh: item.ywbh }).then(async res => {
+            let processHtData = res;
+            if (processHtData.length > 0) {
+              for (let i = 0; processHtData.length > i; i++) {
+                for (let j = 0; processHtData[i].wj.length > j; j++) {
+                  if (processHtData[i].wj[j].mc == '买卖合同') {
+                    url = processHtData[i].wj[j].lj;
+                  }
+                }
+              }
+            }
+          });
+          this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url) });
+        }
+      },
       handleSelect(item) {
         console.log(item)
-        this.isItemSelected = item.ywbh
+        this.isItemSelected = item.zl
       },
             searchFndata(){
 				this.headers=[
