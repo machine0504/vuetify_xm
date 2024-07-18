@@ -74,8 +74,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list_fb', 'staff_clf');
                                     }else if(m.sjywmc.indexOf('交易数据日|月报表')>=0){
 										m.hddyymxh = m.hddyymxh.replace('list', 'list');
-									}
-                                    else if (m.xtmc == '一体化') {
+									}else if(m.sjywmc.indexOf('资金对账')>=0){
+                                        console.log(m)
+										m.hddyymxh = m.hddyymxh.replace('list', 'list');
+									}else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
                                 }
