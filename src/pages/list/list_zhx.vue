@@ -99,6 +99,20 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
+					<template v-else-if="versionType.indexOf('北海')>=0&&(item.sjywmc.indexOf('房屋租赁备案')!=-1)">
+						<template v-if="ywdy.hddy.sjywmc.indexOf('房屋租赁备案变更')!=-1">
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
+								变更
+								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+						<template v-if="ywdy.hddy.sjywmc.indexOf('房屋租赁备案注销')!=-1">
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
+								注销
+								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+					</template>
 					<template v-else>
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
 							楼盘表
@@ -500,7 +514,13 @@ export default {
 				let postData = {
 					hd:{
 						zxyy:'',
-						ywxlxh:this.ywdy.ywxl[0].ywdyxh
+						ywxlxh:this.ywdy.ywxl[0].ywdyxh,
+						//租赁数据
+						zlmj:res.hd.zlmj,
+						zlbw:res.hd.zlbw,
+						yzj:res.hd.yzj,
+						nzj:res.hd.nzj,
+						zhyt:res.hd.zhyt
 					},
 					jd_f:null,
 					yd_f:null,

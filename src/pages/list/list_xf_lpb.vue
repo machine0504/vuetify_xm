@@ -605,7 +605,7 @@ export default {
                   //await this.$loading.hide();
                   console.log('初次保存的数据:', indexModulesData)
                   //北海 现房 带押交易
-							    if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15951'){
+							    if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.ywxh=='15951'){
                     let dq_grqch=''
                     let dq_zjhm=''
                     let dq_fbm=''
@@ -647,7 +647,7 @@ export default {
                         this.hasDy=false
                       }
                       //北海房屋有抵押 不传ywxlxh
-                      if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+                      if(this.hasDy&&(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)){
                         delete indexModulesData.hd.ywxlxh
                       }
                         await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {

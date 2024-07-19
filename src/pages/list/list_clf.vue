@@ -174,6 +174,7 @@ export default {
   data() {
     return {
       nameExit,
+      hasDy:false,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       isLoad: true,
@@ -937,22 +938,68 @@ export default {
             indexModulesData = this.$bit.initKDXXFn(indexModulesData);
             //获取房屋信息之后先保存一次,即先生成业务编号
             console.log('初次保存的数据:', indexModulesData)
-            if (index == 0) {
-              this.modulesData = indexModulesData;
-            } else {
-              indexModulesData.glywbh = this.ywbh;
-            }
-            await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
-              if (index == 0) { this.ywbh = res1; }
-              if (index == this.selected.length - 1) {
-                await this.$loading.hide();
-                await this.$confirm('授权成功', [{
-                  text: '知道了', onPress: async () => {
-                    await this.$bit.router.replace('/list_history');
+
+            //北海/邢台-存量房买卖
+            if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
+              console.log(5566622,this.selected)
+              await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
+                fwxx:[{
+                  fbm:val.fbm,
+                  fh:val.fh,
+                  zl:val.zl,
+                  bdcdyh:val.bdcdyh,
+                  grqch:val.grqch,
+                  zjhm:val.zjhm,
+                }],
+                ywxh:this.ywxh
+              },{ bitload: false }).then(async res=>{
+                if(res.hasDy){
+                  this.hasDy=res.hasDy
+                  this.$confirm(`该不动产存在抵押!请知晓`,[{
+                    text:'知道了'
+                  }])
+                }else{
+                  this.hasDy=false
+                }
+                //北海房屋有抵押 不传ywxlxh
+                if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+                  delete indexModulesData.hd.ywxlxh
+                }
+                if (index == 0) {
+                  this.modulesData = indexModulesData;
+                } else {
+                  indexModulesData.glywbh = this.ywbh;
+                }
+                await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                  if (index == 0) { this.ywbh = res1; }
+                  if (index == this.selected.length - 1) {
+                    await this.$loading.hide();
+                    await this.$confirm('授权成功', [{
+                      text: '知道了', onPress: async () => {
+                        await this.$bit.router.replace('/list_history');
+                      }
+                    }])
                   }
-                }])
+                })
+              })
+            }else {
+              if (index == 0) {
+                this.modulesData = indexModulesData;
+              } else {
+                indexModulesData.glywbh = this.ywbh;
               }
-            })
+              await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                if (index == 0) { this.ywbh = res1; }
+                if (index == this.selected.length - 1) {
+                  await this.$loading.hide();
+                  await this.$confirm('授权成功', [{
+                    text: '知道了', onPress: async () => {
+                      await this.$bit.router.replace('/list_history');
+                    }
+                  }])
+                }
+              })
+            }
           });
         })
           .catch(async err => {

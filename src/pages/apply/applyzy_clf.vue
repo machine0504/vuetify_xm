@@ -652,7 +652,7 @@ export default {
               indexModulesData.glywbh = this.ywbh;
             }
             console.log('初次保存的数据:', indexModulesData)
-            //北海-存量房买卖
+            //北海/邢台-存量房买卖
             if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
               await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
                 fwxx:[{

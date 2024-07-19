@@ -488,7 +488,7 @@ export default {
 								indexModulesData.glywbh = this.ywbh;
 							}
 							//北海 现房 带押交易
-							if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15951'){
+							if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.ywxh=='15951'){
 								await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
 									fwxx:[{
 									fbm:this.paramData.houseArr[index].fbm,
@@ -509,7 +509,7 @@ export default {
 										this.hasDy=false
 									}
 									//北海房屋有抵押 不传ywxlxh
-									if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+									if(this.hasDy&&(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)){
 										delete indexModulesData.hd.ywxlxh
 									}
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{

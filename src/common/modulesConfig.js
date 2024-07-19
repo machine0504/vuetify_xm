@@ -2496,6 +2496,80 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "820723",
+		"llywmc": "存量房租赁：网签资管备案|收款|登记注销",
+		"sjywmc": "房屋租赁备案注销",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "承租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "出租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
+		"ywxh": "820680",
+		"llywmc": "存量房租赁：网签资管备案|收款|登记变更",
+		"sjywmc": "房屋租赁备案变更",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "承租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "新用益权",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "出租方",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "老用益权",
+			"qllb": "用益权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "16151",
 		"llywmc": "存量房租赁：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "存量房出租人更名",
