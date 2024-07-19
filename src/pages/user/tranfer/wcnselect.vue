@@ -50,7 +50,7 @@ export default {
       name: "",
       zjhm: "",
 	  cxqx:"市本级",
-	  xzqhdm:"市本级",
+	  xzqhdm:"",
     };
   },
   created() {},
@@ -113,11 +113,14 @@ export default {
 		}else{
 		  this.cxqx='市本级'
 		}
+		if(this.xzqhdm!=""){
+			this.cxqx = this.xzqhdm;
+		}
 		  await this.$http.post('/export/grfwxxcx',{
 			grqch:this.name,
 			zjhm:this.zjhm,
 			cxyt:'契税缴纳',
-			cxqx:this.xzqhdm
+			cxqx:this.cxqx
 		  }).then(res=>{
 			this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + `/file/downloadpdf?id=${res.wjxh}`) })
 		  })
