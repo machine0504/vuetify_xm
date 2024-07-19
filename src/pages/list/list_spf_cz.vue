@@ -29,12 +29,16 @@
             </template>
             <template v-slot:item.btns="{item}">
                 <div style="text-align:right">
-                <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="ywxh!=820767" @click='apply(item)'  class="ml-1 l0"  color="primary" >
                     发起冲正
                 </v-btn>
                 <v-btn v-if="versionType.indexOf('北海')<0" @click='showdialog(item)'  class="ml-1 l0"  color="primary" >
                     发起调账
                 </v-btn>
+
+                <!-- <v-btn v-if="ywxh==820767"   class="ml-1 l0"  color="primary" >
+                    发起调账
+                </v-btn> -->
                 </div>
             </template>
             <!-- 未获取到或匹配到数据 -->
@@ -138,7 +142,8 @@ import { formRules } from '@/common/validate-rules.js';
             hth:'',
             jianguan:false,
             zzlbinfo:[{text:'自有款',value:0},{text:'公积金',value:1},{text:'商业贷款',value:2}],
-            zzlb:null
+            zzlb:null,
+            ywxh:'',
             }
 		},
   
@@ -148,6 +153,7 @@ import { formRules } from '@/common/validate-rules.js';
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${60}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
+            this.ywxh = this.$route.query.ywxh
         },
 		
 		methods: {

@@ -599,7 +599,7 @@ export default {
       }
       let sfkbj = this.$bit.canEditYDFn(this.modulesData, this.confirmData) ? 1 : 0;
       //莫可衡20220517-003,获取监管子账户后，合同的所有内容都不允许进行更改；
-      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "") {
+      if (this.versionType.indexOf('北海') != -1 && this.modulesData.zjjg && this.modulesData.zjjg.jgzzh != "" && this.ywdy.hddy.sjywmc.indexOf('租赁备案') ==-1) {
         sfkbj = 0;
       }
       await this.$api.queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj }).then(async res => {
@@ -2128,6 +2128,15 @@ export default {
                         if (this.formValidateFn()) {
                           await this.$loading.show();
                           await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+							await this.saveHtcol();//保存合同字段
+							//更新合同
+							await this.tabArr.forEach(val => {
+							  if (val.indexOf('tab_htwh') != -1) {
+							    if (this.$refs[val][0].init) {
+							      this.$refs[val][0].init();
+							    }
+							  }
+							});
                             await this.$loading.hide();
                             await this.$confirm('保存成功!', [{ text: '知道了' }]);
                           }).catch(async err => {
@@ -2156,6 +2165,15 @@ export default {
                                 await this.$loading.show();
                                 await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                                   await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '用益权', grlb: '出租方' }).then(async res4 => {
+									await this.saveHtcol();//保存合同字段
+									//更新合同
+									await this.tabArr.forEach(val => {
+									  if (val.indexOf('tab_htwh') != -1) {
+									    if (this.$refs[val][0].init) {
+									      this.$refs[val][0].init();
+									    }
+									  }
+									});
                                     await this.$loading.hide();
                                     this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
                                   })
