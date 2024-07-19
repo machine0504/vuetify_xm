@@ -202,6 +202,8 @@ let ydqItems = [
     {name: '贷款付款首付款金额大写', id: 'ydq#sfkjedx_dkfk'},
     {name: '贷款付款首付款占比', id: 'ydq#sfkjezb'},
     {name: '贷款方式', id: 'ydq#dkfs'},
+	{name: '房屋抵押情况', id: 'ydq#fwdyqk'},
+	{name: '房屋租赁情况', id: 'ydq#zlbaqk'},
 ]
 
 let hdItems = [
