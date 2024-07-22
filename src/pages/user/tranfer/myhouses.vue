@@ -440,6 +440,7 @@ export default {
         let postData = JSON.parse(sessionStorage.getItem('houseInfoSu'))
         postData.czlx = 'ck'
         postData.ywxh = '15991'
+		postData.xzqhdm = this.searchData.xzqhdm=='市本级'?'320900':this.searchData.xzqhdm
         if (this.$route.query.isSuxiaodeng) {
           if (this.$route.query.isdfq) {
             postData.cxqx = '大丰区'
