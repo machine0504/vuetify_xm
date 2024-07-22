@@ -1040,66 +1040,64 @@ export default {
 				
 				//20240624北海租赁合同中抵押情况复选框勾选判断
 				if (checkbokDom && window.baseConfig.versionType.indexOf('北海') !== -1) {
-					///抵押情况复选框
-					if((this.wdlb.indexOf("-ZLHT-QBFW")==-1 || this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1)  && (ywInfo.zlbaxx.zlqyqk || ywInfo.ydq.fwdyqk) ){
-						if('ht-checkbox-30'== checkboxId || 'ht-checkbox-1'== checkboxId || 'ht-checkbox-68'== checkboxId){
-							let checkbokDom = document.getElementById(checkboxId)
-							if(ywInfo.zlbaxx.zlqyqk=='已设立抵押' || ywInfo.ydq.fwdyqk=='已设立抵押'){
-								checkbokDom.classList.remove('icon-checkbox')
-								checkbokDom.classList.add('icon-checkbox-fill')
+					if(this.wdlb.indexOf("-ZLHT-QBFW")==-1 || this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1){
+						let checkbokDom = document.getElementById(checkboxId)
+						///抵押情况复选框
+						if(ywInfo.zlbaxx.zlqyqk || ywInfo.ydq.fwdyqk ){
+							if('ht-checkbox-30'== checkboxId || 'ht-checkbox-1'== checkboxId || 'ht-checkbox-68'== checkboxId){
+								if(ywInfo.zlbaxx.zlqyqk=='已设立抵押' || ywInfo.ydq.fwdyqk=='已设立抵押'){
+									checkbokDom.classList.remove('icon-checkbox')
+									checkbokDom.classList.add('icon-checkbox-fill')
+								}else{
+									checkbokDom.classList.remove('icon-checkbox-fill')
+									checkbokDom.classList.add('icon-checkbox')
+								}
 								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
 								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
-							}else{
-								checkbokDom.classList.remove('icon-checkbox-fill')
-								checkbokDom.classList.add('icon-checkbox')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
-							}
-						}else if('ht-checkbox-31'== checkboxId || 'ht-checkbox-2'== checkboxId || 'ht-checkbox-69'== checkboxId){
-							let checkbokDom = document.getElementById(checkboxId)
-							if(ywInfo.zlbaxx.zlqyqk=='未设立抵押' || ywInfo.ydq.fwdyqk=='未设立抵押'){
-								checkbokDom.classList.remove('icon-checkbox')
-								checkbokDom.classList.add('icon-checkbox-fill')
+								htisEditableList[checkboxId]=false
+							}else if('ht-checkbox-31'== checkboxId || 'ht-checkbox-2'== checkboxId || 'ht-checkbox-69'== checkboxId){
+								if(ywInfo.zlbaxx.zlqyqk=='未设立抵押' || ywInfo.ydq.fwdyqk=='未设立抵押'){
+									checkbokDom.classList.remove('icon-checkbox')
+									checkbokDom.classList.add('icon-checkbox-fill')
+								}else{
+									checkbokDom.classList.remove('icon-checkbox-fill')
+									checkbokDom.classList.add('icon-checkbox')
+								}
 								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
 								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
-							}else{
-								checkbokDom.classList.remove('icon-checkbox-fill')
-								checkbokDom.classList.add('icon-checkbox')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
-							}
-						}
-					///租赁情况复选框
-					}else if((this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1) && ywInfo.ydq.zlbaqk){
-						if('ht-checkbox-140'== checkboxId || 'ht-checkbox-73'== checkboxId ){
-							let checkbokDom = document.getElementById(checkboxId)
-							if(ywInfo.ydq.zlbaqk=='已出租'){
-								checkbokDom.classList.remove('icon-checkbox')
-								checkbokDom.classList.add('icon-checkbox-fill')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
-							}else{
-								checkbokDom.classList.remove('icon-checkbox-fill')
-								checkbokDom.classList.add('icon-checkbox')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
-							}
-						}else if('ht-checkbox-141'== checkboxId || 'ht-checkbox-74'== checkboxId){
-							let checkbokDom = document.getElementById(checkboxId)
-							if(ywInfo.ydq.zlbaqk=='未出租'){
-								checkbokDom.classList.remove('icon-checkbox')
-								checkbokDom.classList.add('icon-checkbox-fill')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: true}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: true}
-							}else{
-								checkbokDom.classList.remove('icon-checkbox-fill')
-								checkbokDom.classList.add('icon-checkbox')
-								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
-								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+								htisEditableList[checkboxId]=false
 							}
 						}
+				    }
+					if(this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1){
+						let checkbokDom = document.getElementById(checkboxId)
+						///租赁情况复选框
+						if(ywInfo.ydq.zlbaqk){
+							if('ht-checkbox-140'== checkboxId || 'ht-checkbox-73'== checkboxId ){
+								if(ywInfo.ydq.zlbaqk=='已出租'){
+									checkbokDom.classList.remove('icon-checkbox')
+									checkbokDom.classList.add('icon-checkbox-fill')
+								}else{
+									checkbokDom.classList.remove('icon-checkbox-fill')
+									checkbokDom.classList.add('icon-checkbox')
+								}
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+								htisEditableList[checkboxId]=false
+							}else if('ht-checkbox-141'== checkboxId || 'ht-checkbox-74'== checkboxId){
+								if(ywInfo.ydq.zlbaqk=='未出租'){
+									checkbokDom.classList.remove('icon-checkbox')
+									checkbokDom.classList.add('icon-checkbox-fill')
+								}else{
+									checkbokDom.classList.remove('icon-checkbox-fill')
+									checkbokDom.classList.add('icon-checkbox')
+								}
+								this.checkboxCfgInfo[checkboxId] = {id: checkboxId, value: false}
+								checkboxCfgInfoList[checkboxId] = {id: checkboxId, value: false}
+								htisEditableList[checkboxId]=false
+							}
+					    }
 					}
-					
 				}
 				
                 if (checkbokDom) {
