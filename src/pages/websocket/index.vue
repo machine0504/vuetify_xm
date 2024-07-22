@@ -621,7 +621,7 @@ export default {
             }).then(async (res1) => {
               if (res1.msg == "活体核验成功") {
                 await this.$bit.bhqzts(hddy,ywbh).then(async zt=>{
-                  await this.$signature({ name: name }).then(res2 => {
+                  await this.$signature({hddy:hddy,ywbh:ywbh, name: name }).then(res2 => {
                       try{
                         this.wsserver.send(
                             { uuid: conn.uuid },
