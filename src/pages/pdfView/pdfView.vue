@@ -285,7 +285,7 @@ export default {
 			axios.get(this.allurl, config).then(res => {
 				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
 		        data: res.data,
-				cMapUrl:'font_family'
+				//cMapUrl:'font_family'
 		      });
 				console.log(this.pdfh5)
 		    });
