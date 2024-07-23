@@ -526,12 +526,13 @@ export default {
 			//bhxsba_xq
 			this.$http.post('/v2/business/queryXfData', { ywbh: selectywbh }, { bitload: false }).then(res=>{
 				let data = {}
-				data.hd = {}
+				data.hd = {
+					ssywbh:selectywbh
+				}
 				data.ywxh = this.ywxh
 				data.jsxm = res.jsxm
 				data.kfqy = res.kfqy
 				data.zh = res.zh
-				data.ssywbh = selectywbh
 				data.zh = {
 					qf :res.zh.qf,
 					qzh:res.zh.qzh,
