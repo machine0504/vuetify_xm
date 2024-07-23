@@ -81,8 +81,8 @@
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
 					<template >
-						<v-btn v-if="ywdy.hddy.sjywmc=='现售备案注销'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="zxapply(item)">
-							注销
+						<v-btn v-if="ywdy.hddy.sjywmc=='测绘成果备案变更'||ywdy.hddy.sjywmc=='现售备案注销'||ywdy.hddy.sjywmc=='现售备案变更'" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
+							楼盘表
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 						<v-btn v-else class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="apply(item)">
@@ -111,7 +111,7 @@
 				</v-data-table>
 			</div>
 			<!-- 按钮区域 -->
-			<div v-if="false" class="btn-area" ref="btnRef">
+			<div class="btn-area" ref="btnRef">
 				<div class="btn-tip" v-if="pageSetData.btnArea.show">
 					<span>{{pageSetData.btnArea.tip}}</span>
 				</div>
@@ -248,9 +248,13 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445 ||this.ywxh==820485)?'变更':'注销',
+							text:(this.ywxh==820645||this.ywxh==16514)?'变更':'注销',
 							fn:async ()=>{
-								await this.applyFn();
+								if(this.ywxh == '16514'){
+									this.apply()
+								}else{
+									this.zxapply()
+								}
 							}
 						}
 					]
@@ -432,20 +436,56 @@ export default {
 			return returnData;
 		},
 	    //测绘成果备案变更业务生成
-	    apply(item){
+	    apply(){
 			this.$loading.show()
-			this.$api.queryDetailData({ ywbh: item.ywbh}).then(res=>{
+	        let selectywbh = ''
+			this.$loading.show()
+			let selectHArr = [];
+			let zhlist = [];
+			this.expanded.forEach(data=>{
+				if(data.lpbData&&data.lpbData.length>0){
+					data.lpbData.forEach(lpbData=>{
+						let lsObj = {...lpbData,hlist:[],lpb:{}};
+						selectHArr.push(...this.dealHDataFn(lpbData.lpb));
+						lsObj.hlist.push(...this.dealHDataFn(lpbData.lpb));
+						zhlist.push(lsObj)
+						if(selectHArr.length>0){
+							selectywbh = data.ywbh
+						}
+					})
+				}
+			})
+			let postZhlist = [];
+			zhlist.forEach(zh=>{
+				if(zh&&zh.hlist&&zh.hlist.length>0){
+					postZhlist.push(zh);
+				}
+			})
+			if(selectHArr.length<=0){
+				this.$loading.hide();
+				this.$message.warning('请先选择房屋!');
+				return false
+			}
+			this.$api.queryDetailData({ ywbh: selectywbh}).then(res=>{
                 let info = {
 					hd:{},
 					jsxm:{},
 					kfqy:{},
 					ywxh:this.ywxh,
-					zh:{}
+					zh:{
+						qf:[]
+					}
 				}
 				info.jsxm = { ...res.jd_f}
 				info.kfqy = {...res.jd_gr[0]},
-				info.zh.qf = [...res.jd_f.zhlist[0].hlist]
 				info.zh.qzh = {...res.jd_f.zhlist[0]}
+				res.jd_f.zhlist[0].hlist.forEach(item=>{
+					postZhlist[0].hlist.forEach(h=>{
+						if(item.zl == h.zl){
+							info.zh.qf.push(item)
+						}
+					})
+				})
 				this.$http.post('/v2/business/saveChbgData',info,{bitload:false}).then(async res1=>{
 						await this.$message.success('业务生成成功!');
 						await this.$bit.router.push('detail_chbg',{ywxh:this.ywxh,ywbh:res1});
@@ -454,16 +494,57 @@ export default {
 			})
 		},
 		//现售备案注销
-		zxapply(item){
+		zxapply(){
+			let selectywbh = ''
+			this.$loading.show()
+			let selectHArr = [];
+			let zhlist = [];
+			this.expanded.forEach(data=>{
+				if(data.lpbData&&data.lpbData.length>0){
+					data.lpbData.forEach(lpbData=>{
+						let lsObj = {...lpbData,hlist:[],lpb:{}};
+						selectHArr.push(...this.dealHDataFn(lpbData.lpb));
+						lsObj.hlist.push(...this.dealHDataFn(lpbData.lpb));
+						zhlist.push(lsObj)
+						if(selectHArr.length>0){
+							selectywbh = data.ywbh
+						}
+					})
+				}
+			})
+			let postZhlist = [];
+			zhlist.forEach(zh=>{
+				if(zh&&zh.hlist&&zh.hlist.length>0){
+					postZhlist.push(zh);
+				}
+			})
+			if(selectHArr.length<=0){
+				this.$loading.hide();
+				this.$message.warning('请先选择房屋!');
+				return false
+			}
 			//bhxsba_xq
-			this.$http.post('/v2/business/queryXfData', { ywbh: item.ywbh }, { bitload: false }).then(res=>{
+			this.$http.post('/v2/business/queryXfData', { ywbh: selectywbh }, { bitload: false }).then(res=>{
 				let data = {}
 				data.hd = {}
 				data.ywxh = this.ywxh
 				data.jsxm = res.jsxm
 				data.kfqy = res.kfqy
 				data.zh = res.zh
-				this.$message.success('业务生成成功!');
+				data.ssywbh = selectywbh
+				data.zh = {
+					qf :res.zh.qf,
+					qzh:res.zh.qzh,
+					xzh:res.zh.xzh,
+					xf:[]
+				}
+				res.zh.xf.forEach(item=>{
+					postZhlist[0].hlist.forEach(h=>{
+						if(item.zl == h.zl){
+							data.zh.xf.push(item)
+						}
+					})
+				})
 				this.$http.post('/v2/business/saveXfData',data,{bitload:false}).then( res1=>{
 					this.$message.success('业务生成成功!');
 					this.$bit.router.push('bhxsba_xq',{ywxh:this.ywxh,ywbh:res1});
