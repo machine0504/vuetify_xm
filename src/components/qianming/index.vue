@@ -326,7 +326,7 @@ export default {
                   }
                 })
                 if(showConfirm){
-                  this.$confirm(`该不动产存在抵押,请知晓!是否继续办理业务?`,[{
+                  this.$confirm(`当前正在进行交易业务涉及的房屋已设立抵押权。请确保您已充分了解该房屋的抵押情况，是否希望继续办理带押交易业务？s`,[{
                     text:'否',
                     onPress:()=>{
                       this.$router.replace('/index')
