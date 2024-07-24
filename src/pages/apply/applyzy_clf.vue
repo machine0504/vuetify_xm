@@ -652,7 +652,7 @@ export default {
               indexModulesData.glywbh = this.ywbh;
             }
             console.log('初次保存的数据:', indexModulesData)
-            //北海-存量房买卖
+            //北海/邢台-存量房买卖
             if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15991'){
               await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
                 fwxx:[{
@@ -1712,6 +1712,15 @@ export default {
                         if (this.formValidateFn()) {
                           await this.$loading.show();
                           await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+							await this.saveHtcol();//保存合同字段
+							//更新合同
+							await this.tabArr.forEach(val => {
+							  if (val.indexOf('tab_htwh') != -1) {
+							    if (this.$refs[val][0].init) {
+							      this.$refs[val][0].init();
+							    }
+							  }
+							});
                             await this.$loading.hide();
                             await this.$confirm('保存成功!', [{ text: '知道了' }]);
                           }).catch(async err => {
@@ -1728,6 +1737,15 @@ export default {
                           if (this.formValidateFn()) {
                             if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+								  await this.saveHtcol();//保存合同字段
+								  //更新合同
+								  await this.tabArr.forEach(val => {
+								    if (val.indexOf('tab_htwh') != -1) {
+								      if (this.$refs[val][0].init) {
+								        this.$refs[val][0].init();
+								      }
+								    }
+								  });
                                 this.qianZiScan = true
                                 this.signType = 0
                                 this.grType = { sfyd: '已登', qllb: '用益权', grlb: '出租方' }
@@ -1743,6 +1761,15 @@ export default {
                               await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                                 await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                                   await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '用益权', grlb: '出租方' }).then(async res4 => {
+									  await this.saveHtcol();//保存合同字段
+									  //更新合同
+									  await this.tabArr.forEach(val => {
+									    if (val.indexOf('tab_htwh') != -1) {
+									      if (this.$refs[val][0].init) {
+									        this.$refs[val][0].init();
+									      }
+									    }
+									  });
                                     this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_yyq`);
                                   })
                                 })

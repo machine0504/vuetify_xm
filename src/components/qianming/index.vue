@@ -316,6 +316,35 @@ export default {
               ])
             }
           })
+        }else if(window.baseConfig.versionType.indexOf("北海") !== -1||window.baseConfig.versionType.indexOf("邢台") !== -1){
+          this.$http.get('/ywdy/getYwdy?ywmcxh='+this.hddy.ywdyxh).then(res=>{
+            this.$http.get('/v2/business/queryDetailData?ywbh=' + this.ywbh).then(res1=>{
+              let showConfirm=false
+              res.ywxl.forEach(v=>{
+                  if(v.ywdyxh==res1.hd.ywxlxh&&v.hdmc=='带押交易'){
+                    showConfirm=true
+                  }
+                })
+                if(showConfirm){
+                  this.$confirm(`当前正在进行交易业务涉及的房屋已设立抵押权。请确保您已充分了解该房屋的抵押情况，是否希望继续办理带押交易业务？s`,[{
+                    text:'否',
+                    onPress:()=>{
+                      this.$router.replace('/index')
+                    }
+                    },
+                  {
+                    text:'是',
+                    onPress:()=>{
+                      this.src = this.$refs.canvasF.toDataURL("image/png");
+                      this.closeFn(null, this.src);
+                    }
+                  }])
+                }else{
+                      this.src = this.$refs.canvasF.toDataURL("image/png");
+                      this.closeFn(null, this.src);
+                }
+            })
+          })
         }
         else {
           this.src = this.$refs.canvasF.toDataURL("image/png");

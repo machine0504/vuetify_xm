@@ -286,6 +286,9 @@ export default {
       }
     },
     btApply() {
+      if(this.ywdy.hddy.sjywmc == '期房限制备案新建'){
+        return false
+      }
       if (this.ywdy.hddy.hdczqllb == '所有权' || this.ywdy.hddy.hdczqllb == '抵押权' || this.ywdy.hddy.hdczqllb == '用益权') {
         if (this.ywdy.hddy.hdczqllb == '抵押权' && this.itemsFWXX.syq === 'true') {
           return true;

@@ -202,6 +202,8 @@ let ydqItems = [
     {name: '贷款付款首付款金额大写', id: 'ydq#sfkjedx_dkfk'},
     {name: '贷款付款首付款占比', id: 'ydq#sfkjezb'},
     {name: '贷款方式', id: 'ydq#dkfs'},
+	{name: '房屋抵押情况', id: 'ydq#fwdyqk'},
+	{name: '房屋租赁情况', id: 'ydq#zlbaqk'},
 ]
 
 let hdItems = [
@@ -378,6 +380,19 @@ let zlbaxxItems = [
     {name: '租赁抵押情况', id: 'zlbaxx#zlqyqk'},
 	{name: '租赁月数', id: 'zlbaxx#yfs'},
 	{name: '租赁方式', id: 'zlbaxx#zlfs'},
+]
+
+let sdqghxxItems = [
+    {name: '是否水电气暖一次过户', id: 'sdqghxx#sfsdqgh'},
+    {name: '水表用户姓名', id: 'sdqghxx#sfyhxm'},
+    {name: '水表用户编号', id: 'sdqghxx#sfyhbh'},
+    {name: '供电用户姓名', id: 'sdqghxx#dfyhxm'},
+    {name: '供电用户编号', id: 'sdqghxx#dfyhbh'},
+    {name: '燃气用户姓名', id: 'sdqghxx#rqyhxm'},
+    {name: '燃气用户编号', id: 'sdqghxx#rqyhbh'},
+    {name: '热力用户姓名', id: 'sdqghxx#nqyhxm'},
+	{name: '热力公司名称', id: 'sdqghxx#nqgygs'},
+	{name: '热力用户编号', id: 'sdqghxx#nqyhbh'},
 ]
 
 let fjxxItems = [
@@ -703,6 +718,11 @@ let all = [
 	    id: 'zlbaxx',
 	    children: zlbaxxItems,
 	},
+	{
+	    name: '水电气过户信息',
+	    id: 'sdqghxx',
+	    children: sdqghxxItems,
+	},
     {
         name: '合同附件',
         id: 'fjxx',
@@ -783,6 +803,11 @@ let syq = [
         id: 'fjxx',
         children: fjxxItems,
     },
+	{
+	    name: '水电气过户信息',
+	    id: 'sdqghxx',
+	    children: sdqghxxItems,
+	},
 ]
 
 
@@ -1511,6 +1536,10 @@ let translateBaseData = (data,htlx) => {
 	let zlbaxxResult = data.zlbaxx || []
 	zlbaxxResult = zlbaxxResult[0] || {}
 	
+	//水电气过户信息
+	let sdqghxxResult = data.sdqghxx || []
+	sdqghxxResult = sdqghxxResult[0] || {}
+	
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
@@ -2032,6 +2061,7 @@ let translateBaseData = (data,htlx) => {
         jjjg: jjjgResult,
 		swgzcns:swgzcnsResult,
 		zlbaxx: zlbaxxResult,
+		sdqghxx: sdqghxxResult,
         xsxx: xsxxResult,
 		ysxx: ysxxResult,
         fjxx: fjxxResult,

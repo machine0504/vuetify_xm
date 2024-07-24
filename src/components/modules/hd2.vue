@@ -362,7 +362,7 @@ export default {
       this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
     //北海 存量房 带押交易 
-    if(this.versionType.indexOf('北海')!=-1){
+    if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1){
       this.ywdy.ywxl.forEach(v=>{
         if(v.ywdyxh==this.data.hd.ywxlxh&&v.hdmc=='带押交易'){
           this.$confirm(`该不动产存在抵押!请知晓`,[{

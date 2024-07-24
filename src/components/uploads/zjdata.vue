@@ -662,6 +662,7 @@ export default {
         }
       })
     }
+    console.log(8965,this.zjlbData)
     /*判断是否已经上传了完税证明*/
     this.zjlbData.forEach(v => {
       if (v.wjmc == '完税证明' && v.uploadList.length > 0) {

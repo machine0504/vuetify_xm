@@ -488,7 +488,7 @@ export default {
 								indexModulesData.glywbh = this.ywbh;
 							}
 							//北海 现房 带押交易
-							if(this.versionType.indexOf('北海')!=-1&&this.ywxh=='15951'){
+							if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)&&this.ywxh=='15951'){
 								await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{
 									fwxx:[{
 									fbm:this.paramData.houseArr[index].fbm,
@@ -509,7 +509,7 @@ export default {
 										this.hasDy=false
 									}
 									//北海房屋有抵押 不传ywxlxh
-									if(this.hasDy&&this.versionType.indexOf('北海')!=-1){
+									if(this.hasDy&&(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1)){
 										delete indexModulesData.hd.ywxlxh
 									}
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
@@ -1364,6 +1364,20 @@ export default {
 										tip: `请确认以上信息,如实无误!`,
 										btns:[
 											{
+												str: `保存`,
+												color: '#FF9652',
+												fn: async () => {
+													await this.$loading.show();
+													await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+														await this.$loading.hide();
+														await this.$confirm('保存成功!',[{text:'知道了'}]);
+													}).catch(async err=>{
+														await this.$loading.hide();
+														await this.$confirm('保存失败!',[{text:'知道了'}])
+													})
+												}
+											},
+											{
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
@@ -1381,6 +1395,20 @@ export default {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
+													str: `保存`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+															await this.$loading.hide();
+															await this.$confirm('保存成功!',[{text:'知道了'}]);
+														}).catch(async err=>{
+															await this.$loading.hide();
+															await this.$confirm('保存失败!',[{text:'知道了'}])
+														})
+													}
+												},
+												{
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
 													fn: async () => {
@@ -1394,6 +1422,20 @@ export default {
 										this.btnType = {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
+												{
+													str: `保存`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+															await this.$loading.hide();
+															await this.$confirm('保存成功!',[{text:'知道了'}]);
+														}).catch(async err=>{
+															await this.$loading.hide();
+															await this.$confirm('保存失败!',[{text:'知道了'}])
+														})
+													}
+												},
 												{
 													str: `分享二维码给${this.configName.jdStr}`,
 													color: '#FF9652',
@@ -1433,6 +1475,20 @@ export default {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
+													str: `保存`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+															await this.$loading.hide();
+															await this.$confirm('保存成功!',[{text:'知道了'}]);
+														}).catch(async err=>{
+															await this.$loading.hide();
+															await this.$confirm('保存失败!',[{text:'知道了'}])
+														})
+													}
+												},
+												{
 													str: `分享二维码给共有人`,
 													color: '#FF9652',
 													fn: async () => {
@@ -1446,6 +1502,20 @@ export default {
 										this.btnType = {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
+												{
+													str: `保存`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+															await this.$loading.hide();
+															await this.$confirm('保存成功!',[{text:'知道了'}]);
+														}).catch(async err=>{
+															await this.$loading.hide();
+															await this.$confirm('保存失败!',[{text:'知道了'}])
+														})
+													}
+												},
 												{
 													str: `分享二维码给共有人`,
 													color: '#FF9652',
