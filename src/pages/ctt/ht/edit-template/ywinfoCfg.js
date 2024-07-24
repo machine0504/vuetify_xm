@@ -382,6 +382,19 @@ let zlbaxxItems = [
 	{name: '租赁方式', id: 'zlbaxx#zlfs'},
 ]
 
+let sdqghxxItems = [
+    {name: '是否水电气暖一次过户', id: 'sdqghxx#sfsdqgh'},
+    {name: '水表用户姓名', id: 'sdqghxx#sfyhxm'},
+    {name: '水表用户编号', id: 'sdqghxx#sfyhbh'},
+    {name: '供电用户姓名', id: 'sdqghxx#dfyhxm'},
+    {name: '供电用户编号', id: 'sdqghxx#dfyhbh'},
+    {name: '燃气用户姓名', id: 'sdqghxx#rqyhxm'},
+    {name: '燃气用户编号', id: 'sdqghxx#rqyhbh'},
+    {name: '热力用户姓名', id: 'sdqghxx#nqyhxm'},
+	{name: '热力公司名称', id: 'sdqghxx#nqgygs'},
+	{name: '热力用户编号', id: 'sdqghxx#nqyhbh'},
+]
+
 let fjxxItems = [
     {name: '分层分户图', id: 'fjxx#fj-fcfht'},
 ]
@@ -705,6 +718,11 @@ let all = [
 	    id: 'zlbaxx',
 	    children: zlbaxxItems,
 	},
+	{
+	    name: '水电气过户信息',
+	    id: 'sdqghxx',
+	    children: sdqghxxItems,
+	},
     {
         name: '合同附件',
         id: 'fjxx',
@@ -785,6 +803,11 @@ let syq = [
         id: 'fjxx',
         children: fjxxItems,
     },
+	{
+	    name: '水电气过户信息',
+	    id: 'sdqghxx',
+	    children: sdqghxxItems,
+	},
 ]
 
 
@@ -1513,6 +1536,10 @@ let translateBaseData = (data,htlx) => {
 	let zlbaxxResult = data.zlbaxx || []
 	zlbaxxResult = zlbaxxResult[0] || {}
 	
+	//水电气过户信息
+	let sdqghxxResult = data.sdqghxx || []
+	sdqghxxResult = sdqghxxResult[0] || {}
+	
     //预售/现售信息
     let xsxxResult = data.xsxx || []
     xsxxResult = xsxxResult[0] || {}
@@ -2034,6 +2061,7 @@ let translateBaseData = (data,htlx) => {
         jjjg: jjjgResult,
 		swgzcns:swgzcnsResult,
 		zlbaxx: zlbaxxResult,
+		sdqghxx: sdqghxxResult,
         xsxx: xsxxResult,
 		ysxx: ysxxResult,
         fjxx: fjxxResult,
