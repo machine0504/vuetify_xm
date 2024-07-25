@@ -429,26 +429,6 @@ export default {
 			await this.$loading.show();
 			//数据处理
 			let saveDataObj = JSON.parse(JSON.stringify(this.ywData));
-			/* for (let j = 0, len = saveDataObj.jd_gr.length; j < len; j++) {
-				console.log(saveDataObj.jd_gr[j]);
-				if (!saveDataObj.jd_gr[j].dwqch || saveDataObj.jd_gr[j].dwqch == '') {
-					saveDataObj.jd_gr.splice(j, 1);
-					len--;
-					j--;
-				} else {
-					if (saveDataObj.jd_gr[j].grxx) {
-						for (let k = 0, len = saveDataObj.jd_gr[j].grxx.length; k < len; k++) {
-							if (!saveDataObj.jd_gr[j].grxx[k] || !saveDataObj.jd_gr[j].grxx[k].grqch || !saveDataObj.jd_gr[j].grxx[k].zjhm) {
-								saveDataObj.jd_gr[j].grxx.splice(k, 1);
-								len--;
-								k--;
-							}
-						}
-					} else {
-						saveDataObj.jd_gr[j].grxx = [];
-					}
-				}
-			} */
 			console.log(saveDataObj);
 			await this.$api.saveData(saveDataObj).then(async res => {
 				if (callback) {
