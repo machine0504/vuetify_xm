@@ -282,7 +282,10 @@ export default {
         { text: '新建商品房转移登记', router: '/list_xf', query: { ywxh: 15951, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖
         { text: '预告商品房期转现(所有权、抵押权)', router: '/list_xf', query: { ywxh: 17709, jfjfz: 1, type: 'agent' }, img: img2 },//现房买卖抵(买卖)
         { text: '房屋抵押权首次登记', router: '/list_clf', query: { ywxh: 16071 }, img: img6 },//存量房抵押
-        { text: '抵押权注销登记', router: '/list_clf', query: { ywxh: 16076 }, img: img6 }
+        { text: '抵押权注销登记', router: '/list_clf', query: { ywxh: 16076 }, img: img6 },
+
+        //20240723 盐城苏小登添加功能
+        { text: '商品房业主共有部分首次登记(开发商)', router: '/list_clf', query: { ywxh: 16076 }, img: img5 },
       ],
 
       isshowTabdw: false,
@@ -430,7 +433,7 @@ export default {
       this.imgdata = [{ img: img3, text: '预约' }];
       let pushData = [];
       if (res.dqdwlb == '开发企业') {
-        pushData = ['不动产登记资料查询', '预告预抵押合并登记', '预购商品房预告登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];
+        pushData = ['商品房业主共有部分首次登记(开发商)','不动产登记资料查询', '预告预抵押合并登记', '预购商品房预告登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];
       }
       if (res.dqdwlb == '有房家庭') {
         pushData = ['房屋抵押权首次登记', '预告预抵押合并登记', '预购商品房预告登记', '不动产登记资料查询', '有房无房查询', '未成年人不动产查询', '不动产证书状态查询','地籍图查询', '存量房转移、抵押组合登记', '存量房买卖转移登记', '预告商品房期转现(所有权、抵押权)', '新建商品房转移登记'];

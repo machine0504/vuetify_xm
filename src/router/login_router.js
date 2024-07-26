@@ -78,6 +78,11 @@ export default [
                 name: 'yuyue',
                 component: () => import('@/pages/thirdLogin/suxiaodeng/yuyue.vue'),
              },
+             {
+                path: '/govlogintext/scdj',
+                name: 'scdj',
+                component: () => import('@/pages/thirdLogin/suxiaodeng/scdj.vue'),
+             },
             
         ]
 	},

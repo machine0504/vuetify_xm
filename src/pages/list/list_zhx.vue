@@ -382,7 +382,11 @@ export default {
 									dy.c.forEach(c=>{
 										c.sfyx = '0'
 										c.h.forEach(h=>{
-											h.sfyx = '0'
+											try{
+                                                h.sfyx = '0'
+											}catch(e){
+												
+											}
 										})
 									})
 								})
@@ -472,6 +476,7 @@ export default {
 		},
 		//楼盘表
 		async lpbFn(item){
+			console.log(item)
 			//查询业务
 			await this.$loading.show();
 			if(item.lpbData){
