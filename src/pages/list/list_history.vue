@@ -373,11 +373,9 @@ export default {
       }
       if((item.sjywmc == '期房买卖'||item.sjywmc == '期房买卖抵(买卖)' ) && this.versionType.indexOf('盐城') >= 0){
         let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
-        if (sfty && !sfty.isPass) {
-          if (sfty.sfczzzh) {
-            this.$confirm('买卖双方已共同申请合同网签备案，无法撤回/删除，需通过“期房买卖注销”业务申请解除买卖合同!', [{ text: '确定' }])
+        if (sfty && !sfty.isPass&&this.grInfo.dwinfo.dwlb != '有房家庭' ) {
+            this.$confirm('买卖双方已签字确认,开发企业无法直接删除买卖业务!', [{ text: '确定' }])
             return false
-          }
         }
       }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
