@@ -285,7 +285,7 @@ export default {
         { text: '抵押权注销登记', router: '/list_clf', query: { ywxh: 16076 }, img: img6 },
 
         //20240723 盐城苏小登添加功能
-        { text: '商品房业主共有部分首次登记(开发商)', router: '/list_clf', query: { ywxh: 16076 }, img: img5 },
+       // { text: '商品房业主共有部分首次登记(开发商)', router: '/list_clf', query: { ywxh: 16076 }, img: img5 },
       ],
 
       isshowTabdw: false,
