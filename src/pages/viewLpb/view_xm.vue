@@ -639,11 +639,6 @@ export default {
           show: true,
           keywordArr: [
             {
-              label: '项目名称',
-              value: 'xmmc',
-              type: 'input'
-            },
-            {
               label: '区县名称',
               value: 'xzqhmc',
               type: 'select'
