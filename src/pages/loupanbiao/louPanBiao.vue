@@ -335,6 +335,12 @@ export default {
         if (this.fwqyxxData.ywxl.indexOf('已认购') != -1 || this.fwqyxxData.ywxl.indexOf('可售') != -1) {
           return true;
         }
+        //20240729 后台返回为可售的时候 房屋允许出售
+        if (this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+          if (this.fwqyxxData.ywxl.indexOf('可售') != -1) {
+            return true;
+          } 
+        }
         return false;
       } else if (this.ywdy.hddy.hdczqllb == '限制权') {
         if (this.grInfo.dwinfo.dwlb.indexOf('资规') != -1 || this.grInfo.dwinfo.dwlb.indexOf('住建') != -1 || this.grInfo.dwinfo.dwlb.indexOf('法院') != -1) {
