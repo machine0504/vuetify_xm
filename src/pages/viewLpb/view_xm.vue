@@ -19,7 +19,7 @@
       <div class="search-area" ref="searchRef">
         <div class="search-div">
           <div class="r" v-if="pageSetData.searchArea.show">
-            <template v-if="pageSetData.searchArea.keywordArr.length==1">
+            <!-- <template v-if="pageSetData.searchArea.keywordArr.length==1">
               <bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" :key="index" class="search-input  bit-search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label">
                 <template v-slot:bitappend>
                   <template>
@@ -31,8 +31,8 @@
                 </template>
               </bit-input>
             
-            </template>
-            <template v-if="pageSetData.searchArea.keywordArr.length>1">
+            </template> -->
+            <template >
               <template v-for="(search,index) in pageSetData.searchArea.keywordArr">
                 <template v-if="versionType.indexOf('北海')<0">
                   <bit-input v-if="search.type=='input'" :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
@@ -41,8 +41,6 @@
               </template>
               <bit-autocomplete class="search-input" required  label="开发企业" v-model="searchData.kfqy" select :items="dwQuery" :text="companyInfo.dwqch" @change='autocompleteChange' item-text="dwqch" item-value="dwqch"  auto-grow></bit-autocomplete>
               <bit-autocomplete class="search-input" required  label="项目名称" v-model="searchData.xmmc" select :items="xmQuery" :text="xmInfo.xmmc"       @change='autoXmChange'       item-text="xmmc"  item-value="xmmc"   auto-grow></bit-autocomplete>
-              
-
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                 搜索
