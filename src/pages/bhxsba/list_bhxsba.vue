@@ -437,7 +437,9 @@ export default {
 							qf:res.lpb,
                             qzh:postZH,
                         },
-                       
+                        hd:{
+							ywxh:this.ywxh 
+						},
                         jsxm:{},
                         kfqy:{},
                     }
@@ -459,10 +461,13 @@ export default {
             this.$loading.show()
             let data = {
                 ywxh: this.ywxh,
+				hd:{
+					ywxh:this.ywxh 
+				},
                 zh:{},
                 xzh:{},
                 qzh:{},
-
+           
 
             }
             this.$http.post('/v2/business/saveXfData',{...data}).then(res=>{

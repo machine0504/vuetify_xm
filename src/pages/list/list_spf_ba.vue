@@ -67,7 +67,7 @@ import { formRules } from '@/common/validate-rules.js';
 			listData: [],
 	        resultRefH:0,
 			headers:[
-              
+				{ text: '业务编号', align: 'center', value: 'ywbh' },
                 { text: '单位全称', align: 'center', value: 'crfqc' },
                 { text: '坐落 ', align: 'center', value: 'zl' },
               
@@ -143,7 +143,7 @@ import { formRules } from '@/common/validate-rules.js';
                         { text: '取消'},
                         { text: '确定' ,onPress:()=>{
                         this.$loading.show()
-                        this.$http.post('/businesswqba/getwqba',{grqch:this.grqch,zjhm:this.zjhm,ywxh:this.ywxh,hdjdydm:item.hdjdydm}).then(res=>{
+                        this.$http.post('/businesswqba/getwqba',{grqch:this.grqch,zjhm:this.zjhm,ywxh:this.ywxh,ywbh:item.ywbh}).then(res=>{
                            let data = res
                            data.ywxh = this.ywxh
                            data.hd.ywxlxh =  this.ywdy.ywxl[0].ywdyxh

@@ -468,7 +468,7 @@ export default {
 			}
 			this.$api.queryDetailData({ ywbh: selectywbh}).then(res=>{
                 let info = {
-					hd:{},
+					hd:{ssywbh:selectywbh},
 					jsxm:{},
 					kfqy:{},
 					ywxh:this.ywxh,

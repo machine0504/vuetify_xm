@@ -160,6 +160,9 @@ export default {
                     let data = {
                         ywxh:this.ywxh,
                         ywbh:this.ywbh,
+                        hd:{
+                          ywxh:this.ywxh 
+                        },
                         zh:{
                             xf:res.zh.xf,
                             xzh:res.zh.xzh,

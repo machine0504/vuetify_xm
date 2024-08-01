@@ -371,6 +371,13 @@ export default {
           return false
         }
       }
+      if((item.sjywmc == '期房买卖'||item.sjywmc == '期房买卖抵(买卖)' ) && this.versionType.indexOf('盐城') >= 0){
+        let sfty = await this.$http.get('/validate/validate/is/agree?ywbh=' + item.ywbh)
+        if (sfty && !sfty.isPass&&this.grInfo.dwinfo.dwlb != '有房家庭' ) {
+            this.$confirm('买卖双方已签字确认,开发企业无法直接删除买卖业务!', [{ text: '确定' }])
+            return false
+        }
+      }
       await this.$confirm(`业务编号:${item.ywbh},确认取消此业务?`, [
         { text: '暂不取消' },
         {
@@ -506,6 +513,8 @@ export default {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('首次登记') != -1) {
+		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {

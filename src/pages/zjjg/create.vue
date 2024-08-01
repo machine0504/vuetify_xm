@@ -1648,10 +1648,10 @@ export default {
 			if(this.ywData.hd.sjly == null|| this.ywData.hd.sjly == undefined){
 				this.ywData.hd.sjly = ''
 			}
-			// if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('第三方')>=0){
-			// 	this.jy_jgzijin()
-			// 	return false
-			// }
+			if(this.versionType.indexOf('济源')>=0&&this.ywData.hd.sjly&&this.ywData.hd.sjly.indexOf('第三方')>=0){
+				//20240729 资金显示异常修改
+				return false
+			}
 			let xmjgzjzje = 0;
 			this.ywData.yd_f.zhlist.forEach(zh => {
 				let zhdsjgzjzje = 0;

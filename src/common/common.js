@@ -3298,7 +3298,12 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			//目前 价格存在2个地方 单套跟多套存的地方不一样 单套要给房子赋值
 			if (hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1&&modulesData.yd_f&&modulesData.yd_f.zhlist&&modulesData.yd_f.zhlist.length>0) {
 				if(modulesData.yd_f.zhlist.length==1&&(modulesData.yd_f.zhlist[0].hlist&&modulesData.yd_f.zhlist[0].hlist.length==1)){
-					modulesData.yd_f.zhlist[0].hlist[0].cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+					try {
+						modulesData.yd_f.zhlist[0].hlist[0].cjjg = modulesData.yd_ql.syq[ 0 ].cjjg;
+					} catch (error) {
+						
+					}
+					
 				}
 			}
 			if ( modulesData.jd_ql && modulesData.jd_ql.syq.length > 0 && hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1) {

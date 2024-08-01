@@ -1984,7 +1984,7 @@ export default {
                 console.log(applyInfo)
 				
 				//多套房屋特殊处理
-				if(this.ywInfo.h && this.ywInfo.h.length>1 && this.htlx.indexOf('HTMB-MMHT-QFFW-ZX') != -1){
+				if(this.ywInfo.h && this.ywInfo.h.length>1 && (this.htlx.indexOf('-MMHT-QFFW-') != -1 || this.htlx.indexOf('-MMHT-XFFW-') != -1)){
 					for (let key in apply_fwInfo1) {
 						if(key.indexOf('ydw_') !== -1){
 							let ydwResult = apply_fwInfo1[key] || []

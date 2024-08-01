@@ -1205,7 +1205,7 @@ export default {
       if (this.isGR) {
         return true;
       }
-      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true&&this.versionType.indexOf('盐城')<0) {
         return false;
       } 
 			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
