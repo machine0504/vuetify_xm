@@ -42,8 +42,8 @@
 			</template>
 			<!-- 单位和个人 -->
 			<template>
-				<v-tab href="#tab_gr_1" key="tab_gr_1" title="开发企业">
-					<span>开发企业</span>
+				<v-tab href="#tab_gr_1" key="tab_gr_1" title="权利人">
+					<span>权利人</span>
 					<span class="bit-hidden">{{ initTabFn(`tab_gr_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
@@ -52,22 +52,22 @@
 							<template v-for="(gr, index) in ywData.jd_gr">
 								<!-- 开发企业 -->
 								<div v-if="gr.js === '出让方'" :key="index">
-									<div class="bit-title"><bit-title title="开发企业"></bit-title></div>
+									<div class="bit-title"><bit-title title="权利人"></bit-title></div>
 									<div class="modules-content">
 										<v-card outlined>
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="开发企业名称" v-model="gr.dwqch"></bit-input>
+														<bit-input disabled auto-grow label="名称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input  disabled label="开发企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input  disabled label="证件号码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="开发企业地址" v-model="gr.dz"></bit-input>
+														<bit-input disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input disabled auto-grow label="开发企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input disabled auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -113,6 +113,35 @@
 											</v-card>
 										</div>
 									</template>
+								</div>
+								<!-- 个人 -->
+								<div v-else :key="index">
+									<div class="bit-title"><bit-title title="权利人"></bit-title></div>
+									<div class="modules-content">
+										<!-- 个人 -->
+										<template v-for="(fd, index2) in gr.grxx">
+											<div class="modules-content mt-2" :key="index2" v-if="fd.grlb === '出让方'">
+												<v-card outlined>
+													<v-card-text class="pa-1 pb-3 pt-1">
+														<v-row class="pa-0 ma-0">
+															<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input disabled auto-grow label="名称" v-model="fd.grqch"></bit-input>
+															</v-col>
+															<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input disabled auto-grow label="证件号码" v-model="fd.zjhm"></bit-input>
+															</v-col>
+															<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input disabled auto-grow label="联系电话" v-model="fd.lxdh"></bit-input>
+															</v-col>
+															<v-col :key="index2 + '4'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+																<bit-input disabled auto-grow label="联系地址" v-model="fd.dz"></bit-input>
+															</v-col>
+														</v-row>
+													</v-card-text>
+												</v-card>
+											</div>
+										</template>
+									</div>
 								</div>
 							</template>
 						</v-form>
