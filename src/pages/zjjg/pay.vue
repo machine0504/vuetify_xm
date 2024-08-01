@@ -191,6 +191,13 @@
 														v-model='showzhuang'
                                                     ></bit-select>
 												</v-col>
+												<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
+													<div  class="select-title" :key="'indext1_'+indext" v-if="zh.lh==showzhuang&&versionType.indexOf('济源')>=0">
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
+														</v-col>
+													</div>
+												</template>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -496,18 +503,25 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input  auto-grow v-model='zh.ssfkjdbl' label="上次付款节点比例"  suffix="%" disabled :rules="formRules.NOEmpty"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow  v-model='zh.fkjdbl' required label="本次付款节点比例"  suffix="%" @input="watchjidian($event, indext)" :disabled="!canEditFn()" :rules="formRules.NUMRules"></bit-input></v-col>
 											</v-row>
+
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													幢资金监管信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													资金监管到账信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
 											<v-row  class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签到账总金额" suffix="万元"></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签到账总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签总金额" suffix="万元"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
-												</v-col>
+											</v-row>
+
+											<div class="select-title">
+												<div class="select-icon"></div>
+												<div class="select-text">
+													监管资金拨付信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+												</div>
+											</div>
+											<v-row  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  uppercase auto-grow label="已申请拨付总金额" v-model="zh.ybfzje" suffix="万元" disabled></bit-input>
 												</v-col>
@@ -517,6 +531,15 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input uppercase auto-grow label="已申请拨付金额-非重点" v-model="zh.fzdybfje" suffix="万元" disabled></bit-input>
 												</v-col>
+											</v-row>
+
+											<div class="select-title">
+												<div class="select-icon"></div>
+												<div class="select-text">
+													监管资金余额信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+												</div>
+											</div>
+											<v-row  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  uppercase auto-grow label="监管资金总余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
 												</v-col>
@@ -526,10 +549,23 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input   uppercase auto-grow label="监管资金余额-非重点" v-model="zh.fzdyszjye" disabled suffix="万元"></bit-input>
 												</v-col>
+											</v-row>
+
+											<div class="select-title">
+												<div class="select-icon"></div>
+												<div class="select-text">
+													监管资金退款信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+												</div>
+											</div>
+											<v-row  class="pa-0 ma-0">
+												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
+												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ythYbahtTkzje"  suffix="万元" label="退款总金额"  disabled :rules="formRules.NOEmpty"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lxtYbahtTkzje" @input='watchAllMoney(index)' required  suffix="万元" label="退款金额(老系统)"  :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ybahtTkzje"  suffix="万元" label="退款金额(一体化)"  disabled ></bit-input></v-col>
 											</v-row>
+
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
@@ -540,6 +576,7 @@
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhsjzdz"  required label="监管账户实际到账金额"  suffix="万元" :disabled="!canEditFn()" ></bit-input></v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhssye " label="监管账户实时余额"  disabled suffix="万元" ></bit-input></v-col>
 											</v-row>
+
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
@@ -689,6 +726,7 @@ import upLoad from '@/components/uploads/zjdata';
 import {http_no_response} from '@/common/http';
 import bankselect from '@/pages/cq_clf/components/bankselect.vue'
 
+import Decimal from 'decimal.js';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: { btn, upLoad,bankselect },
@@ -950,9 +988,9 @@ export default {
 				this.$nextTick(()=>{
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje)){
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.ywData.yd_f.zhlist[index].ybahtZdzje).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'') 
 						}
 					}catch(e){
 						console.log(e)
@@ -962,9 +1000,10 @@ export default {
 				this.$nextTick(()=>{
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100)*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+							
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = ((parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy))*10000000 - (parseFloat(this.ywData.yd_f.zhlist[index].zdybfje))*10000000)/10000000
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.ywData.yd_f.zhlist[index].bqsrjy).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}
 					}catch(e){
 						console.log(e)

@@ -39,7 +39,7 @@
                   <bit-select v-if="isShowSelect&&search.type=='select'&&versionType.indexOf('盐城')!=-1" class="search-select" noDefault :key="index" :label="search.label" :items="xzqhList" item-text="dickey" item-value="dickey" v-model="searchData[search.value]" :placeholder="search.placeholder?search.placeholder:'请选择'+search.label"></bit-select>
                 </template>
               </template>
-              <bit-autocomplete class="search-input" required  label="开发企业" v-model="searchData.kfqy" select :items="dwQuery" :text="companyInfo.dwqch" @change='autocompleteChange' item-text="dwqch" item-value="dwqch"  auto-grow></bit-autocomplete>
+              <bit-autocomplete class="search-input" required  label="开发企业" v-model="searchData.grqch" select :items="dwQuery" :text="companyInfo.dwqch" @change='autocompleteChange' item-text="dwqch" item-value="dwqch"  auto-grow></bit-autocomplete>
               <bit-autocomplete class="search-input" required  label="项目名称" v-model="searchData.xmmc" select :items="xmQuery" :text="xmInfo.xmmc"       @change='autoXmChange'       item-text="xmmc"  item-value="xmmc"   auto-grow></bit-autocomplete>
               <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
                 <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -774,7 +774,7 @@ export default {
       return  this.autocompleteList
 		},
     async xmQuery(v){
-      let data =  await this.$http.post("/query/business/queryXmmc ", {xmmc: v,dwqch:this.searchData.kfqy})
+      let data =  await this.$http.post("/query/business/queryXmmc ", {xmmc: v,dwqch:this.searchData.grqch})
       this.autoXmList = data.dataList
       return this.autoXmList
     },

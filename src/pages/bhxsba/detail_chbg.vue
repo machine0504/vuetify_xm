@@ -542,6 +542,9 @@
             <span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
           </v-tab>
           <v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
+            <v-btn styl="margin-left:10px" @click="exportExcel" depressed small color="primary">
+              导出测绘文件
+            </v-btn>
             <div class="info-box-item" v-for="(scwj, index) in bgfj" :key="index + 'scwj'">
             <div class="info-title"><span></span>已上传新测绘数据</div>
             <div class="info-file">
@@ -783,6 +786,15 @@
         this.$http.post("/chcgba/ywsjwjhx", {ywbh: this.ywbh,wjlx:'xls'}).then((res) => {
           this.bgfj = res;
         });
+      },
+      exportExcel(){
+        let fbm = []
+        this.ywData.zh.qf.forEach(h=>{
+            fbm.push({
+              fbm:h.fbm
+            })
+        })
+        this.$http.post('/v2/business/updateChbgData',{ywbh:this.ywbh,fbmList:fbm})
       },
       exportExclefILE(wjx) {
         this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {
