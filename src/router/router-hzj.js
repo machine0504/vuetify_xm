@@ -132,6 +132,15 @@ export default [
 		}
 	},
 	{
+		path: '/detail_scdj',
+		name: 'detail_scdj',
+		component: () => import('@/pages/detail/detail_scdj'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/detail_ysjgba',
 		name: 'detail_ysjgba',
 		component: () => import('@/pages/detail/detail_ysjgba'),

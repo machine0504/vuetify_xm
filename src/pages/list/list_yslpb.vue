@@ -391,7 +391,7 @@ export default {
 				console.log("choosedArr2",choosedArr2)
 				this.$http.post("/v2/business/validateCanDone", data).then(res => {//校验房屋是否有在办理
 					this.$store.commit("userInfo/set", choosedArr2);//将勾选的房屋存到storage里面
-					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465'){//预售许可新建和预售方案新建和现售方案/价格新建/价格变更
+					if(this.ywxh=='15781' || this.ywxh=='41213' || this.ywxh=='15931' || this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465' || this.ywxh=='15941'){//预售许可新建和预售方案新建和现售方案/价格新建/价格变更
 						if(this.ywxh=='15931' && this.versionType.indexOf('北海') >= 0){//北海现售许可新建校验不动产落宗情况20230927
 							this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
 								if(res && res.indexOf('请确认是否继续提交业务') != -1){
@@ -547,6 +547,7 @@ export default {
 					kfqyInfo = {...res}
 					kfqyInfo.fddbr.grxh = null;
 					kfqyInfo.fddbr.dwxh = null;
+					kfqyInfo.fddbr.grlb = '法定代表人';
 					kfqyInfo.dwlb = '开发企业'
 					kfqyInfo.grxx = [kfqyInfo.fddbr]
 					kfqyInfo.dwxh = null
@@ -609,6 +610,8 @@ export default {
 								this.$bit.router.push('/detailXian_Shou', { ywbh: res, ywxh: this.ywxh });
 							}else if(this.ywxh=='820425' || this.ywxh=='820445' || this.ywxh=='820465'){
 								this.$bit.router.push('/detail_ysjgba', { ywbh: res, ywxh: this.ywxh });
+							}else if(this.ywxh=='15941'){
+								this.$bit.router.push('/detail_scdj', { ywbh: res, ywxh: this.ywxh });
 							}
 						}).catch(async err => {
 							 this.$loading.hide();
