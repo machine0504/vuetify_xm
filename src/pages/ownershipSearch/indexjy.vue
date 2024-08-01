@@ -715,14 +715,18 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
       }).then(async res => {
         	await this.$http.post("/v1/business/judgeXtfwqszmCando", {ywbh:this.ywbh}).then(async res => {
 				if(res && res.doNextOP && res.doNextOP=="YES"){
-					console.log('可提交');
-                    await this.$loading.hide();
-                    await this.printHt()
+          // await this.$http.post('/v1/business/queryFwqsxxList', {ywbh:this.ywbh}).then(async res1=>{
+          //   console.log(res1)
+          //   	// console.log('可提交');
+          //     // await this.$loading.hide();
+          //     // await this.printHt()
+          // })
+          this.$router.push(`/jy_fw_list?ywbh=${this.ywbh}`)
 				}
-			}).catch(async err => {
-				await this.$message.error(err);
-				await this.$loading.hide();
-			});
+        }).catch(async err => {
+          await this.$message.error(err);
+          await this.$loading.hide();
+        });
       })
     },
     submit() {

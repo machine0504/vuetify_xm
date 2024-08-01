@@ -45,9 +45,10 @@
                   <div class="group">
                     <div class="tag" :style="versionType.indexOf('宝鸡')!=-1?{'background':'#66A077'}:''"></div>
                     <span class="text">{{ item.fzmc }}</span>
+                    <!-- <v-icon style="color: #ccc;" @click="setShowGroup(item)">{{item.group_no_show?'mdi-eye-off':'mdi-eye'}}</v-icon> -->
                   </div>
                    <v-row style="padding:0 0 8px 0">
-                    <template v-if="item.children.length > 0">
+                    <template v-if="item.children.length > 0 && !item.group_no_show">
                       <v-col
                         :cols="cols"
                         v-for="(item1, k) in item.children"
@@ -211,6 +212,14 @@ export default {
     await this.init()
   },
   methods: {
+    setShowGroup(item){
+      if(item.group_no_show){
+        item.group_no_show=!item.group_no_show
+      }else{
+        item.group_no_show=true
+      }
+      this.$forceUpdate()
+    },
     async init(){
       // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
         //   console.log(512,res)
@@ -587,6 +596,7 @@ export default {
     line-height: 22px;
     height: 22px;
     display: block;
+    margin-right: 10px;
   }
 }
 .cont_clf {

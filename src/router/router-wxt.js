@@ -1056,6 +1056,15 @@ export default [
 		}
 	},
 	{
+		path: '/jy_fw_list',
+		name: 'jy_fw_list',
+		component: () =>import('@/pages/ownershipSearch/jy_fw_list'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
+	},
+	{
 		path: '/ownershipSearchbj',
 		name: 'ownershipSearchbj',
 		component: () => import('@/pages/ownershipSearch/indexbj')
