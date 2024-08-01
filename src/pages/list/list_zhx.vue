@@ -113,6 +113,14 @@
 							</v-btn>
 						</template>
 					</template>
+					<template v-else-if="item.llywmc.indexOf('商品房资金监管协议')!=-1">
+						<template v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管协议变更')!=-1">
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
+								变更
+								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+					</template>
 					<template v-else>
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
 							楼盘表
