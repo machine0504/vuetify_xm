@@ -71,7 +71,11 @@
                             <div class='countbox' v-if="count[item1.ywdyxh]!=''&&count[item1.ywdyxh]!=undefined&&count[item1.ywdyxh]!=null">
                               {{count[item1.ywdyxh]}}
                             </div>
-                            <v-img v-if="item1.hdtb"
+                            <div class='countbox' v-if="item1.hdzsmc&&item1.hdzsmc == '个人办件进度'">
+                              {{ywcount}}
+                            </div>
+                            <v-img v-i
+                            f="item1.hdtb"
                               width="40"
                               height="40"
                               :src="require('@/assets/cq/' + item1.hdtb)"
@@ -184,7 +188,8 @@ export default {
       textArray:[],
       requestInfo:true,
       isFirstEnter:false,
-      scrollTop:''
+      scrollTop:'',
+      ywcount:0,
     }
   },
   destroyed(){
@@ -458,6 +463,7 @@ export default {
            // request.push(http_no_response.post('/bms/search/queryYwCount',{hddyxh:arr}))
             hdxh.push(arr)
           }
+       
           this.getInfoFn(hdxh,0)
           // Promise.all([...request]).then(res=>{
           //   res.forEach(item=>{
@@ -465,6 +471,15 @@ export default {
           //   })
           // })
       }}
+      http_no_response.post('/bms/bigData/queryGrYwCount',{grxh:this.grInfo.grxh}).then(res=>{
+        try {
+          console.log(res)
+          this.ywcount = res.data.data[0].count
+        } catch (error) {
+          this.ywcount = 0
+        }
+       
+      })
     },
     getInfoFn(hdxh,index){
       if(!this.requestInfo){

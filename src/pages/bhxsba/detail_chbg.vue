@@ -794,7 +794,9 @@
               fbm:h.fbm
             })
         })
-        this.$http.post('/v2/business/updateChbgData',{ywbh:this.ywbh,fbmList:fbm})
+        this.$http.post('/v2/business/updateChbgData',{ywbh:this.ywData.hd.ssywbh,fbmList:fbm}).then(res=>{
+          this.saveDataFile(res.data.excelDate,res.data.fileName)
+        })
       },
       exportExclefILE(wjx) {
         this.$http.get("/file/getExcel?wjxh=" + wjx).then((res) => {

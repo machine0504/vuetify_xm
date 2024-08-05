@@ -963,7 +963,7 @@ export default {
 		    this.$message.error('意见内容不能为空')
 		  }
 	    }else {//普通的提交页面
-        if(item.sjywmc.indexOf('期转现新建')>=0){
+        if(item.sjywmc.indexOf('期转现新建')>=0||(this.versionType.indexOf('北海')>=0&&item.sjywmc.indexOf('现售备案新建')>=0)){
           await this.validateQzx(item.ywbh)
         }
         if (this.yjnr != '' && this.yjnr != null) {
