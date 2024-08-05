@@ -417,7 +417,7 @@
             queryMap:{},
             listLoad:false,
             showLIstMore:false,
-            dialogInfoHistory: {
+      dialogInfoHistory: {
 				show: false,
 				info: {
 				fwxx: [{}],
