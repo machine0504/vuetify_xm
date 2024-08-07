@@ -120,6 +120,12 @@
 								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
+						<template v-else>
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
+							    楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+						</template>
 					</template>
 					<template v-else>
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="lpbFn(item)">
