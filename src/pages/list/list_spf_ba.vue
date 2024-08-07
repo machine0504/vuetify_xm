@@ -5,6 +5,8 @@
                 <div class="r">
                     <bit-input class="search-input bdcdyh" v-model="search.grqch" label="个人全称" placeholder="请输入个人全称" ></bit-input>
                     <bit-input class="search-input bdcdyh" v-model="search.zjhm" label="证件号码" placeholder="请输入证件号码" ></bit-input>
+                    <bit-input class="search-input bdcdyh" v-model="search.zl" label="坐落" placeholder="请输入证件号码" ></bit-input>
+                    <bit-input class="search-input bdcdyh" v-model="search.ywbh" label="业务编号" placeholder="请输入证件号码" ></bit-input>
                     <v-btn class="mb-1 ml-2 mt-1" @click="searchFn" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
