@@ -721,7 +721,10 @@ typeArr:[{dickey:'个人',dicvalue:'个人'},{dickey:'单位',dicvalue:'单位'}
           //     // await this.$loading.hide();
           //     // await this.printHt()
           // })
-          this.$router.push(`/jy_fw_list?ywbh=${this.ywbh}`)
+              console.log('可提交');
+              await this.$loading.hide();
+              await this.printHt()
+          // this.$router.push(`/jy_fw_list?ywbh=${this.ywbh}`)
 				}
         }).catch(async err => {
           await this.$message.error(err);

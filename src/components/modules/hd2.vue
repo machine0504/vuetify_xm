@@ -365,9 +365,21 @@ export default {
     if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1){
       this.ywdy.ywxl.forEach(v=>{
         if(v.ywdyxh==this.data.hd.ywxlxh&&v.hdmc=='带押交易'){
-          this.$confirm(`该不动产存在抵押!请知晓`,[{
-            text:'知道了'
-          }])
+          if(this.versionType.indexOf('邢台')!=-1){
+            this.$confirm(`此商品房存在抵押情况，是否继续签订商品房买卖合同?`,[{
+              text:'否',
+              onPress:()=>{
+                this.$router.push('/list_history')
+              }
+            },{
+              text:'是',
+            }
+            ])
+          }else{
+            this.$confirm(`该不动产存在抵押!请知晓`,[{
+              text:'知道了'
+            }])
+          }
         }
       })
     }

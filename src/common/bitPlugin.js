@@ -297,7 +297,9 @@ const pluginsFn = (versionType) => {
 										cwyy: resobj
 									}).then(res => {
 										//不直接提示json 提示msg
-										reject(resobj.msg);
+										// reject(resobj.msg);
+										//后续改回来 提示msg
+										reject(resobj)
 									})
 								}
 							}, function (err) {

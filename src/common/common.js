@@ -2349,7 +2349,7 @@ const initKDXXFn = ( modulesData ) => {
 const bitKycFn = async ( hddy, grData, options ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
-		if ( hddy.sfsmrz == 1 ) {
+		if ( hddy.sfsmrz == 0 ) {
 			if ( deviceType == 'Mobile' ) {
 				let grInfo, opts;
 				if ( grData == void 0 ) {

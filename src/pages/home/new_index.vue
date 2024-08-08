@@ -75,8 +75,7 @@
                             <div class='countbox' v-if="item1.hdzsmc&&item1.hdzsmc == '个人办件进度'">
                               {{ywcount}}
                             </div>
-                            <v-img v-i
-                            f="item1.hdtb"
+                            <v-img v-if="item1.hdtb"
                               width="40"
                               height="40"
                               :src="require('@/assets/cq/' + item1.hdtb)"
@@ -217,13 +216,25 @@ export default {
     await this.init()
   },
   methods: {
-    setShowGroup(item){
+    async setShowGroup(item){
+      console.log(item)
       if(item.group_no_show){
         item.group_no_show=!item.group_no_show
       }else{
         item.group_no_show=true
       }
-      this.$forceUpdate()
+      await this.$http.post(`/v2/business/setMenuStatus`,{
+        grxh:this.grInfo.grxh,
+        menuId:item.xh,
+        status:item.group_no_show?'hide':'show'
+      }).then(async res=>{
+        await this.$http.post(`/v2/business/getMenuStatus`,{
+          grxh:JSON.parse(localStorage.getItem('_userinfo')).grxh
+        }).then(res1=>{
+            console.log(6666,res1)
+          })
+        this.$forceUpdate()
+      })
     },
     async init(){
       // this.$http.post('/qx/getGrantMenusGrouped',{}).then(res=>{
@@ -235,7 +246,6 @@ export default {
         //判断屏幕大小 向下兼容5s等小屏设备
         // var str = "今天是星期" + "日一二三四五六".charAt(new Date().getDay());
         // console.log(str)
-      
         this.requestInfo = true
         //重新加载以后清除掉  vuex中不需要加载的参数
         await this.$store.commit("appBar/clearNokeepdata", 'home')
@@ -395,6 +405,9 @@ export default {
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(async res=>{
           console.log(5555,res)
+          // await this.$http.get(`/v2/business/getMenuStatus?grxh=${JSON.parse(localStorage.getItem('_userinfo')).grxh}`).then(res1=>{
+          //   console.log(6666,res1)
+          // })
           // try{
           let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
