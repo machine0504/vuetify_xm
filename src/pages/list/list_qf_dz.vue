@@ -26,7 +26,7 @@
                 :data="listData"
                
                 style="width: 100%">
-                <el-table-column prop="jylsh" align='center' label="对账时间" ></el-table-column>
+                <el-table-column prop="jyfqsj" align='center' label="对账时间" ></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
                 <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
                 <el-table-column align='center' label="入金合计(收款+利息)" >

@@ -192,11 +192,9 @@
                                                     ></bit-select>
 												</v-col>
 												<template v-for="(zh, indext) in ywData.yd_f.zhlist" >
-													<div  class="select-title" :key="'indext1_'+indext" v-if="zh.lh==showzhuang&&versionType.indexOf('济源')>=0">
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
-														</v-col>
-													</div>
+													<v-col :key="'indext1_'+indext" v-if="zh.lh==showzhuang&&versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
+													</v-col>
 												</template>
 										</v-row>
 									</v-card-text>
@@ -507,12 +505,12 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													资金监管到账信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													资金监管网签到账信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
 											<v-row  class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签到账总金额" suffix="万元"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签总金额" suffix="万元"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同备案总金额" suffix="万元"></bit-input></v-col>
 											</v-row>
 
 											<div class="select-title">
@@ -536,18 +534,18 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													监管资金余额信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													网签监管资金余额信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
 											<v-row  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="监管资金总余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
+													<bit-input  uppercase auto-grow label="网签监管资金总余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  uppercase auto-grow label="监管资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
+													<bit-input  uppercase auto-grow label="网签监管资金余额-重点" v-model="zh.zdyszjye" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input   uppercase auto-grow label="监管资金余额-非重点" v-model="zh.fzdyszjye" disabled suffix="万元"></bit-input>
+													<bit-input   uppercase auto-grow label="网签监管资金余额-非重点" v-model="zh.fzdyszjye" disabled suffix="万元"></bit-input>
 												</v-col>
 											</v-row>
 
