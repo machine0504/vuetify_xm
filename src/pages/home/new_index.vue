@@ -45,7 +45,7 @@
                   <div class="group">
                     <div class="tag" :style="versionType.indexOf('宝鸡')!=-1?{'background':'#66A077'}:''"></div>
                     <span class="text">{{ item.fzmc }}</span>
-                    <!-- <v-icon style="color: #ccc;" @click="setShowGroup(item)">{{item.group_no_show?'mdi-eye-off':'mdi-eye'}}</v-icon> -->
+                    <v-icon style="color: #ccc;" @click="setShowGroup(item)">{{item.group_no_show?'mdi-eye-off':'mdi-eye'}}</v-icon>
                   </div>
                    <v-row style="padding:0 0 8px 0">
                     <template v-if="item.children.length > 0 && !item.group_no_show">
@@ -228,12 +228,23 @@ export default {
         menuId:item.xh,
         status:item.group_no_show?'hide':'show'
       }).then(async res=>{
-        await this.$http.post(`/v2/business/getMenuStatus`,{
-          grxh:JSON.parse(localStorage.getItem('_userinfo')).grxh
-        }).then(res1=>{
-            console.log(6666,res1)
-          })
-        this.$forceUpdate()
+          this.$forceUpdate()
+          // await this.$http.post(`/v2/business/getMenuStatus`,{
+          //   grxh:JSON.parse(localStorage.getItem('_userinfo')).grxh
+          // }).then(res1=>{
+          //     console.log(7777,res1.data)
+          //     console.log(8888,this.menusGroup)
+          //     if(res1.data && JSON.stringify(res1.data) != "{}"){
+          //       let keys=Object.keys(res1.data)
+          //       console.log(9999,keys)
+          //       this.menusGroup.forEach(v=>{
+          //         if(keys.indexOf(String(v.xh))!=-1){
+          //           v.group_no_show=true
+          //         }
+          //       })
+          //     }
+          //     this.$forceUpdate()
+          // })
       })
     },
     async init(){
@@ -405,12 +416,38 @@ export default {
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(async res=>{
           console.log(5555,res)
-          // await this.$http.get(`/v2/business/getMenuStatus?grxh=${JSON.parse(localStorage.getItem('_userinfo')).grxh}`).then(res1=>{
-          //   console.log(6666,res1)
-          // })
           // try{
           let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
           this.menusGroup=customMenuAddGroup(objmenu.menusGroup)
+          await this.$http.post(`/v2/business/getMenuStatus`,{
+            grxh:JSON.parse(localStorage.getItem('_userinfo')).grxh
+          }).then(res1=>{
+              console.log(7777,res1.data)
+              console.log(8888,this.menusGroup)
+              if(res1.data && JSON.stringify(res1.data) != "{}"){
+                let keys=[]
+                for(var key in res1.data){
+                  if(res1.data[key]=='hide'){
+                    keys.push(key)
+                  }
+                }
+                console.log(9999,keys)
+                if(keys.length>0){
+                  this.menusGroup.forEach(v=>{
+                    if(keys.indexOf(String(v.xh))!=-1){
+                      v.group_no_show=true
+                    }
+                  })
+                }
+                // let keys=Object.keys(res1.data)
+                // console.log(9999,keys)
+                // this.menusGroup.forEach(v=>{
+                //   if(keys.indexOf(String(v.xh))!=-1){
+                //     v.group_no_show=true
+                //   }
+                // })
+              }
+          })
           //跑马灯效果
           this.$nextTick(()=>{
             let textArray=[]
