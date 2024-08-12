@@ -267,6 +267,18 @@
 			            }else{
 			                this.yewuItems = [...this.yewuItems,...res.rows]
 			            }
+						for (let i = 0; this.yewuItems.length > i; i++) {
+							this.$http.post("/v1/business/judgeSfdyjyYw", {ywbh:this.yewuItems[i].ywbh}).then(async res => {
+								if(res && res.doNextOP){
+									if(res.doNextOP=="YES"){
+										this.yewuItems[i].sfdyjy="已设立抵押";
+									}else{
+										this.yewuItems[i].sfdyjy="未设立抵押";
+									} 
+								}
+							})
+						}
+						console.log('刷新业务信息',this.yewuItems);
 			    })
 			    }
 			},
@@ -298,6 +310,18 @@
 				    this.$loading.hide()
 					this.yewuItems = []
 				    this.yewuItems = res.rows
+					for (let i = 0; this.yewuItems.length > i; i++) {
+						this.$http.post("/v1/business/judgeSfdyjyYw", {ywbh:this.yewuItems[i].ywbh}).then(async res => {
+							if(res && res.doNextOP){
+								if(res.doNextOP=="YES"){
+									this.yewuItems[i].sfdyjy="已设立抵押";
+								}else{
+									this.yewuItems[i].sfdyjy="未设立抵押";
+								} 
+							}
+						})
+					}
+					console.log('刷新业务信息',this.yewuItems);
 					this.$refs.scroll.scrollTop  = 0
 					this.pagetotel  = res.total
 					if(res.rows.length>0){
@@ -345,14 +369,34 @@
 				}
 			},
 			async tiTiaoData(item){
-				this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
-					this.dialog = false;
-					setTimeout(() => {
-						this.ywPdfPushTrigger(item);
-						this.searchFn();
-					}, 500);
-					this.$message.success(this.$CT.OPER_SUCCESS)
-				});
+				//北海 存量房 带押交易
+				if(item.sfdyjy=='已设立抵押'){
+					  this.$confirm(`【${item.zl}】已设立抵押权，是否继续提交业务?`,[{
+					    text:'否',
+					  },{
+					    text:'是',
+						onPress: async () => {
+							this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
+								this.dialog = false;
+								setTimeout(() => {
+									this.ywPdfPushTrigger(item);
+									this.searchFn();
+								}, 500);
+								this.$message.success(this.$CT.OPER_SUCCESS)
+							});
+						}
+					  }
+					  ])
+				}else{
+					this.$ctt_workflow_submit(this.ywxh, item.ywbh, this.yjnr).then(resp => {
+						this.dialog = false;
+						setTimeout(() => {
+							this.ywPdfPushTrigger(item);
+							this.searchFn();
+						}, 500);
+						this.$message.success(this.$CT.OPER_SUCCESS)
+					});
+				}
 			},
 			//根据ywbh获取输出信息
 			ywPdfPushTrigger(item) {
