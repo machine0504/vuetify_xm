@@ -1312,7 +1312,7 @@ export default {
       relationshipArr: ["配偶", "子女", "本人"],
       typeArr: [
         { dickey: "个人", dicvalue: "个人" },
-        { dickey: "单位", dicvalue: "单位" },
+        // { dickey: "单位", dicvalue: "单位" },
       ],
       zjlbData: [],
       rangeArr: [],
