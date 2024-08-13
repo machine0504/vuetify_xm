@@ -261,17 +261,18 @@
 										<v-card outlined>
 											<v-card-text class="pa-1 pb-3 pt-1">
 												<v-row class="pa-0 ma-0">
+													<!-- 济源资金监管备案 20240812 刘圆圆 要求半路上车能够修改监管机构信息 -->
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构名称" v-model="gr.dwqch"></bit-input>
+														<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="监管机构名称" v-model="gr.dwqch"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="监管机构信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="监管机构地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监管机构电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="监管机构电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -284,13 +285,13 @@
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
+															<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="代理人全称" v-model="dl.grqch"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
+															<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="代理人身份证号码" v-model="dl.zjhm"></bit-input>
 														</v-col>
 														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input :disabled="!canEditFn()" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
+															<bit-input :disabled="!canEditFn('jgjg')" auto-grow label="代理人电话" v-model="dl.lxdh"></bit-input>
 														</v-col>
 													</v-row>
 												</v-card-text>
@@ -1491,7 +1492,7 @@ export default {
 		},
 		//是否可编辑
 		canEditFn(zd) {
-			if(this.isBlsc){
+			if(this.isBlsc&&zd!='jgjg'){
 				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 				if(zd&&zd=='zxyy'){
