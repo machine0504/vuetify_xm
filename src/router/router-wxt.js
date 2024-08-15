@@ -766,8 +766,8 @@ export default [
 	},//存量房资金监管业务业务
 	{
 		path: '/detail_zjjgcz',
-		name: 'detail_zjjgcz',
-		component: () => import('@/pages/detail/detail_zjjgcz'),
+		name: 'detail_zjjg_cztz',
+		component: () => import('@/pages/detail/detail_zjjg_cztz'),
 		meta: {
 			auth: true
 		}

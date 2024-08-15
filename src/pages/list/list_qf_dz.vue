@@ -24,7 +24,6 @@
         <div class='table-div'  ref='resultRef'>
             <el-table
                 :data="listData"
-               
                 style="width: 100%">
                 <el-table-column prop="jyfqsj" align='center' label="对账时间" ></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
@@ -53,6 +52,7 @@
                     <template slot-scope="scope">
                         <span  v-if='scope.row.sfzzt==1' @click='showDio(scope.row)' color="primary" >核对一致</span>
                         <v-btn v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
+                        <v-btn style="margin-top: 5px;" v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='validate(scope.row)' color="primary" >再次核对</v-btn>
                         <span  v-if="scope.row.sfzzt!=1&&(scope.row.mx==''||scope.row.mx==null)" @click='showDio(scope.row)' color="primary" >{{scope.row.sm}}</span>
                     </template>
                 </el-table-column>
@@ -62,7 +62,40 @@
             <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
        
-       
+        <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
+            <v-card >
+                <v-card-title style='text-align:center' class="headline">
+					流水明细
+				</v-card-title>
+            <v-card-text  v-for='(mx,index) in mxsz' :key="index+'i'"  style="padding: 0 10px;">
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行名称</v-col>
+                    <v-col cols="7" class="text-right">{{mx.dwqc}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">交易流水号 ：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.jylsh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">银行账号：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.lzh}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">说明 ：</v-col>
+                    <v-col cols="7" class="text-right">{{mx.sm}}</v-col>
+                </v-row>
+                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                    <v-col cols="5" class="text-left">入金合计:</v-col>
+                    <v-col cols="7" class="text-right">{{mx.xzhbqfs}}</v-col>
+                </v-row>
+               
+            </v-card-text>
+            <v-divider></v-divider>
+            <v-card-actions style="display: flex;justify-content: center;">
+                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+            </v-card-actions>
+            </v-card>
+    </v-dialog>
 	</div>
 </template>
 
@@ -174,6 +207,12 @@
             showDio(row){
                 this.lsShow =true
                 this.mxsz = row.mx
+            },
+            validate(row){
+                this.$http.post('/spfzjjg/checkSpfzjjgAccount',{dwqc:row.dwqc,jgzzh :row.jgzzh,kssj:row.jyfqsj,jssj :row.jyfqsj}).then(res=>{
+                  this.$message.success('核对成功')
+                  this.searchFn()
+                })
             },
 
         }

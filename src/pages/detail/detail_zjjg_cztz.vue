@@ -1,6 +1,7 @@
 <template>
+    <!-- 按业务进行调账 -->
     <div>
-        <div v-if="versionType.indexOf('北海')<0&&!ifShow" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
+        <div v-if="ywxh!='820770'&&!ifShow" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -172,7 +173,7 @@
             </v-tabs>
 
         </div>
-        <div v-if="versionType.indexOf('北海')>=0&&!ifShow"> 
+        <div v-if="ywxh=='820770'&&!ifShow"> 
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -191,40 +192,40 @@
 					<span>调账信息</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
-                    <div class="bit-title">
-                        <bit-title :title="'录入调账信息'">
-                            <template slot="btn">
-                                <template >
-                                    <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-                                </template>
-                            </template>
-                        </bit-title>
-                    </div>
                     <v-card   outlined>
                         <v-card-text  class="pa-2 pb-3 pt-1">
                             <v-row   class="pa-0 ma-0">
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="交易流水号" v-model="zjjgdata.yhlsh"></bit-input>
+                                    <bit-input disabled auto-grow  label="交易流水号" v-model="data.yhlsh"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="交易时间" v-model="zjjgdata.rzsj"></bit-input>
+                                    <bit-input disabled auto-grow  label="交易时间" v-model="data.rzsj"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                    <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="data.rzje"></bit-input>
                                 </v-col>
                             </v-row>
                             <div class="modules-content" >
+                                <div class="bit-title">
+                                    <bit-title :title="'录入调账信息'">
+                                        <template slot="btn">
+                                            <template >
+                                                <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                            </template>
+                                        </template>
+                                    </bit-title>
+                                </div>
 								<v-card outlined>
-									<div class="tool-btn-div" >
-										<v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-									</div>
 									<v-card-text class="pa-1 pb-3 pt-1">
-										<v-row class="pa-0 ma-0">
+										<v-row class="pa-0 ma-0" v-for="(item,index) in data.tzxx" :key ="index+'tz'">
+                                            <div class="tool-btn-div" >
+                                                <v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                            </div>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow  label="合同编号" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                                <bit-input disabled auto-grow  label="合同编号" suffix="元" v-model="item.rzje"></bit-input>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow  label="调入金额" suffix="元" v-model="zjjgdata.rzje"></bit-input>
+                                                <bit-input disabled auto-grow  label="调入金额" suffix="元" v-model="item.rzje"></bit-input>
                                             </v-col>
 										</v-row>
 									
@@ -255,7 +256,7 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 export default {
-    name:'detail_zjjgcz',
+    name:'detail_zjjg_cztz',
     components: { btn,upLoad},
     async mounted(){
         this.ywbh = this.$route.query.ywbh
@@ -307,6 +308,13 @@ export default {
             })
         },
         getdata(callback){
+            if(this.ywxh == '820770'){
+                //调账详情接口
+                if(callback){
+                    callback()
+                }
+                return false
+            }
             this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
                 this.data = res
                 this.$http.post('/spfzjjg/getCzxx',{ jylsh:this.data.hd.jylsh}).then(res=>{
