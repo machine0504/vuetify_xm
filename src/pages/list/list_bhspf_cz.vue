@@ -33,9 +33,7 @@
                     发起冲正
                 </v-btn>
                 <!-- 按业务发起调账 -->
-                <v-btn @click='applytz(item)'  class="ml-1 l0"  color="primary" >
-                    发起调账
-                </v-btn>
+             
                 </div>
             </template>
             <!-- 未获取到或匹配到数据 -->
@@ -213,24 +211,7 @@ import { formRules } from '@/common/validate-rules.js';
                 )
                 
             },
-            applytz(item){
-                let data = {
-                    ywxh:820770,
-                    hd:{
-                        cjrdwmc:this.grInfo.dwinfo.dwqch,
-                        cjrdwxh:this.grInfo.dwinfo.dwxh,
-                        cjrmc:this.grInfo.grqch,
-                        cjrxh:this.grInfo.grxh,
-                        ywxlxh:820775
-                    },
-                    jylsh:item.jylsh,
-                    tzxx:[],
 
-                }
-                this.$http.post('/spfzjjg/saveYszjjgBmkTzSq',{...data}).then(res=>{
-                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820770 });
-                })
-            },
         
         
 		   

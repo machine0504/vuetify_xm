@@ -1,7 +1,7 @@
 <template>
     <!-- 按业务进行调账 -->
     <div>
-        <div v-if="ywxh!='820770'&&!ifShow" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
+        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')<0" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -173,7 +173,7 @@
             </v-tabs>
 
         </div>
-        <div v-if="ywxh=='820770'&&!ifShow"> 
+        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0"> 
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -193,16 +193,17 @@
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
                     <v-card   outlined>
+                        <v-form ref="money" lazy-validation >
                         <v-card-text  class="pa-2 pb-3 pt-1">
                             <v-row   class="pa-0 ma-0">
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="交易流水号" v-model="data.yhlsh"></bit-input>
+                                    <bit-input disabled auto-grow  label="交易流水号" v-model="data.jylsh"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="交易时间" v-model="data.rzsj"></bit-input>
+                                    <bit-input disabled auto-grow  label="交易时间" v-model="data.jysj"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="data.rzje"></bit-input>
+                                    <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
                             </v-row>
                             <div class="modules-content" >
@@ -210,7 +211,7 @@
                                     <bit-title :title="'录入调账信息'">
                                         <template slot="btn">
                                             <template >
-                                                <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                                <v-btn title="添加" @click="addInfo" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                                             </template>
                                         </template>
                                     </bit-title>
@@ -218,14 +219,14 @@
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0" v-for="(item,index) in data.tzxx" :key ="index+'tz'">
-                                            <div class="tool-btn-div" >
-                                                <v-btn title="移除" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                            <div v-if = "data.tzxx.length>1" class="tool-btn-div" >
+                                                <v-btn title="移除" @click="moveList(index)" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                             </div>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow  label="合同编号" suffix="元" v-model="item.rzje"></bit-input>
+                                                <bit-input :rules="formRules.NOEmpty" :disabled="!canEdit" auto-grow  label="合同编号" suffix="元" v-model="item.htbh"></bit-input>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow  label="调入金额" suffix="元" v-model="item.rzje"></bit-input>
+                                                <bit-input :rules="formRules.moneyRules" :disabled="!canEdit" auto-grow  label="调入金额" suffix="元" v-model="item.trje"></bit-input>
                                             </v-col>
 										</v-row>
 									
@@ -233,6 +234,7 @@
 								</v-card>
 							</div>
                         </v-card-text>
+                        </v-form  >
                     </v-card>
                     
                     
@@ -298,20 +300,29 @@ export default {
                         if(this.ywdy.hddy.llywmc.indexOf('注销')>=0||this.ywdy.hddy.sjywmc.indexOf('退款')>=0){
                             this.canEdit = false;
                         }
-
-                        
                     } else {
                         this.canEdit = false;
+                    }
+
+                    if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
+                        this.canEdit = true;
                     }
                     resolve()
                 });
             })
         },
         getdata(callback){
-            if(this.ywxh == '820770'){
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
                 //调账详情接口
                 if(callback){
-                    callback()
+                    this.$http.post('/spfzjjg/rebackBmkTzInfo',{ywbh:this.ywbh}).then(res=>{
+                        this.data = res
+                        if(this.data.tzxx&&this.data.tzxx.length<1){
+                            this.addInfo()
+                        }
+                        callback()
+                    })
+                    
                 }
                 return false
             }
@@ -327,26 +338,83 @@ export default {
             
         },
         btnTypeFn(){
-            if (this.ywdy.hddy.hdwzh === '首活动' && this.data.hd.hdwzh === '首活动') {
+            try {
+                if (this.ywdy.hddy.hdwzh === '首活动' && this.data.hd.hdwzh === '首活动') {
+                    this.btnType = {
+                        tip: `请确认以上信息,如实无误!`,
+                        btns: [
+                        {
+                            str: `提交冲正`,
+                            color: '#FF9652',
+                            fn: async () => {
+                            await this.fileCheck()
+                            await this.$loading.show();
+                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async res4 => {
+                                await this.$loading.hide();
+                                await this.$confirm(`提交成功!`, [{
+                                text: '知道了', onPress: async () => {
+                                    await this.$bit.router.replace('/list_history');
+                                }
+                                }])
+                            })
+                            }
+                        }
+                        ]
+                    }
+                }
+            } catch (error) {
+                
+            }
+          
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
-                    {
-                        str: `提交冲正`,
-                        color: '#FF9652',
-                        fn: async () => {
-                          await this.fileCheck()
-                          await this.$loading.show();
-                          this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(async res4 => {
-                            await this.$loading.hide();
-                            await this.$confirm(`提交成功!`, [{
-                              text: '知道了', onPress: async () => {
-                                await this.$bit.router.replace('/list_history');
-                              }
-                            }])
-                          })
+                        {
+                            str: `保存`,
+                            color: '#FF9652',
+                            fn:  () => {
+                                if(!this.$refs.money.validate()){
+                                    this.$message.error('请先填写数据!')
+                                    return false
+                                }
+                                if(!this.moneyCheck()){
+                                    this.$message.error('调入金额之和需等于待分账金额!')
+                                    return false
+                                }
+                                this.$loading.show();
+                               
+                                this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
+                                    this.$loading.hide();
+                                    this.$message.success('保存成功!')
+                                })
+                            }
+                        },
+                        {
+                            str: `提交`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                if(!this.$refs.money.validate()){
+                                    this.$message.error('请先填写数据!')
+                                    return false
+                                }
+                                if(!this.moneyCheck()){
+                                    this.$message.error('调入金额之和需等于待分账金额!')
+                                    return false
+                                }
+                                await this.fileCheck()
+                                this.$loading.show();
+                                await  this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data})
+                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then( res4 => {
+                                    this.$loading.hide();
+                                    this.$confirm(`提交成功!`, [{
+                                    text: '知道了', onPress: async () => {
+                                         this.$bit.router.replace('/list_history');
+                                    }
+                                    }])
+                                })
+                            }
                         }
-                    }
                     ]
                 }
             }
@@ -375,10 +443,27 @@ export default {
                 }
             })
         },
+        moneyCheck(){
+            let sum = 0
+            this.data.tzxx.forEach(item=>{
+                sum = item.trje + sum 
+            })
+            let check = false
+            if(sum ==  this.data.tzzje){
+                check = true
+            }
+            return check
+        },
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
             })
+        },
+        addInfo(){
+            this.data.tzxx.push({})
+        },
+        moveList(index){
+            this.data.tzxx = this.data.tzxx.splice(index, 1)
         },
     }
 }
