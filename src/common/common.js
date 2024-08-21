@@ -3928,6 +3928,17 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												}
 											} )
 										}else if(window.baseConfig.versionType.indexOf( '济源' ) !=-1){
+											if(hddy.sjywmc.indexOf('解除合同退款')>=0){
+                                                await Vue.prototype.$api.submitData( {hdxh: ywxh,ywbh: ywbh,yijian: '同意'} ).then( res7 => {
+													throttleMark = 0;
+													resolve( res7 );
+												} ).catch( err => {
+													throttleMark = 0;
+													Vue.prototype.$loading.hide( );
+													reject( err );
+												} );
+												return false
+											}
 											//调用张永胜接口获取业务签章状态-8.24
 											await Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 												ywbh: ywbh
