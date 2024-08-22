@@ -986,9 +986,12 @@ export default {
 				this.$nextTick(()=>{
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje)){
-							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
 							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.ywData.yd_f.zhlist[index].ybahtZdzje).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'') 
+						}
+						if(this.ywData.yd_f.zhlist[index].zdSqzcjy>this.ywData.yd_f.zhlist[index].zdyszjye){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = this.ywData.yd_f.zhlist[index].zdyszjye
 						}
 					}catch(e){
 						console.log(e)
@@ -999,9 +1002,12 @@ export default {
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
 							
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
 							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.ywData.yd_f.zhlist[index].bqsrjy).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+						}
+						if(this.ywData.yd_f.zhlist[index].zdSqzcjy>this.ywData.yd_f.zhlist[index].zdyszjye){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = this.ywData.yd_f.zhlist[index].zdyszjye
 						}
 					}catch(e){
 						console.log(e)
