@@ -1153,7 +1153,7 @@ export default {
                 }
 		
 		        //20240814邢台合同第六条计价方式显示修改
-				if(window.baseConfig.versionType.indexOf('邢台') !== -1 && inputDomCfg.id=='ht-input-86' && (this.htlx.indexOf("HTMB-MMHT-XF")!=-1||this.htlx.indexOf("HTMB-MMHT-QF")!=-1)){
+				if(window.baseConfig.versionType.indexOf('邢台') !== -1 && inputDomCfg.id=='ht-input-86' && this.htlx.indexOf("HTMB-MMHT-QF")!=-1){
 					var jjfskey=inputDomCfg.value
 					if(jjfskey=='3'){
 						ywInfo.ydq.cjjg='/'
