@@ -199,6 +199,9 @@
 			<v-card-text v-if="ywxh==15782 || (ywxh==15932 && (versionType.indexOf('盐城') != -1 || versionType.indexOf('济源') != -1) )">
 			  <text-area-auto-complete label="请输入预售/现售证备注项" v-model="ysxkzbz" />
 			</v-card-text>
+			<v-card-text v-if="ywxh==15944">
+			  <text-area-auto-complete label="请输首登证号:" v-model="ysxkzh" />
+			</v-card-text>
             <v-card-text>
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
             </v-card-text>
@@ -848,7 +851,7 @@ export default {
         return false
       }
       //这里加一个预售许可受理步骤的特殊提交
-      if (this.ywxh == 15782 || this.ywxh == '15782' || this.ywxh == 15932) {
+      if (this.ywxh == 15782 || this.ywxh == '15782' || this.ywxh == 15932 || this.ywxh == 15944) {
         if (this.versionType.indexOf('邢台') != -1) {
 			if(this.ywxh == 15782){//预售许可
 				if (this.checkbox) {
