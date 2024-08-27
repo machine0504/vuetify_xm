@@ -239,7 +239,16 @@
                     
                     
                 </v-tab-item>
-           
+                <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
+                    <span>附件</span>
+                </v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                    
+                    <div v-if="zjlbData.length>0" class="modules-content" >
+                        <!-- <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
+                        <up-load  :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc == '申请'" :zjlbData="zjlbData"></up-load>
+                    </div>
+                </v-tab-item>
 
            
             </v-tabs>
@@ -378,6 +387,7 @@ export default {
                                     this.$message.error('请先填写数据!')
                                     return false
                                 }
+                
                                 if(!this.moneyCheck()){
                                     this.$message.error('调入金额之和需等于待分账金额!')
                                     return false
@@ -394,10 +404,12 @@ export default {
                             str: `提交`,
                             color: '#FF9652',
                             fn: async () => {
+
                                 if(!this.$refs.money.validate()){
                                     this.$message.error('请先填写数据!')
                                     return false
                                 }
+                                await this.fileCheck()
                                 if(!this.moneyCheck()){
                                     this.$message.error('调入金额之和需等于待分账金额!')
                                     return false
@@ -446,10 +458,12 @@ export default {
         moneyCheck(){
             let sum = 0
             this.data.tzxx.forEach(item=>{
-                sum = item.trje + sum 
+                sum =parseFloat( item.trje) + parseFloat( sum) 
             })
+            console.log(sum)
+            console.log(this.data.tzzje)
             let check = false
-            if(sum ==  this.data.tzzje){
+            if(sum == this.data.tzzje){
                 check = true
             }
             return check
