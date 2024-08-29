@@ -1017,8 +1017,11 @@ export default {
 		watchMoneyInput(v, index) {
 			console.log(this.zhuang)
 			if(this.versionType.indexOf('济源')>=0&&(this.ywData.yd_f.zhlist[index].zhssye<v)){
-				this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+				
 				this.$message.error('本次申请支付金额超出监管账户实时余额!')
+				this.$nextTick(()=>{
+					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+				})
 				return false
 			}
 			//console.log(this.zhuang[index])
@@ -1049,7 +1052,9 @@ export default {
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
 			if(this.versionType.indexOf('济源')>=0&&(this.ywData.yd_f.zhlist[index].zhssye<v)){
-				this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+				this.$nextTick(()=>{
+					this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+				})
 				this.$message.error('本次申请支付金额超出监管账户实时余额!')
 				return false
 			}
