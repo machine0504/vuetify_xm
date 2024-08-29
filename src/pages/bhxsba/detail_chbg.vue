@@ -795,10 +795,10 @@
             })
         })
         this.$http.post('/v2/business/updateChbgData',{ywbh:this.ywData.hd.ssywbh,fbmList:fbm}).then(res=>{
-          //this.saveDataFile(res.data.excelDate,res.data.fileName)
-          let url =  window.location.href.split('/ii')[0]+'/images/'+res.data.fileName
-          console.log(url)
-          Window.open(url)
+          this.saveDataFile(res.excelDate,res.fileName)
+          // let url =  window.location.href.split('/ii')[0]+'/images/'+res.data.fileName
+          // console.log(url)
+          // Window.open(url)
           
         })
       },
