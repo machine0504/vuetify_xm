@@ -448,7 +448,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
