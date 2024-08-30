@@ -965,7 +965,25 @@ export default {
 		  } else {
 		    this.$message.error('意见内容不能为空')
 		  }
-	    }else {//普通的提交页面
+	    }else if ((this.ywxh == '820470' || this.ywxh == '820490')  && this.versionType.indexOf('北海') != -1) {
+			if (this.yjnr == '' || this.yjnr == null) {
+			  this.$message.error('意见内容不能为空')
+			} else {
+			  this.$loading.show()
+			  await this.$http.post('/v1/business/testSaveNsjg',{ywbh:item.ywbh})
+			  this.$loading.show()
+			  this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+			    this.$loading.show()
+			    this.dialog = false
+			    //这里等待0.5秒  让后台流程代码走完再刷新列表
+			    setTimeout(() => {
+			      this.searchFn()
+			    }, 500);
+			    this.$message.success('审核成功')
+			  })
+			
+			}
+		}else {//普通的提交页面
         if(item.sjywmc.indexOf('期转现新建')>=0||(this.versionType.indexOf('北海')>=0&&item.sjywmc.indexOf('现售备案新建')>=0)){
           await this.validateQzx(item.ywbh)
         }
