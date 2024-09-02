@@ -1157,14 +1157,18 @@ export default {
 								}
 								if(item.zdBqzcfs!=null&item.zdBqzcfs!=0){
 									item.fkyt = item.zdFkyt
-									item.zjlb = '重点'
 								    this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
+									if(item.zjlb == ''||item.zjlb == null||item.zjlb == undefined){
+                                        item.zjlb = '重点'
+									}
 								}
 
 								if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=0){
 									item.fkyt = item.fzdFkyt
-									item.zjlb = '非重点'
+									if(item.zjlb == ''||item.zjlb == null||item.zjlb == undefined){
+                                        item.zjlb = '非重点'
+									}
 									this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
 								}
