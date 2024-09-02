@@ -925,6 +925,22 @@ export default {
 
 		selectchange(v,index) {
 			this.$nextTick(()=>{
+				if(this.versionType.indexOf('济源')>=0&&v.indexOf('调款')>=0){
+					if(v == '调款-重点'){
+						console.log('1111')
+						this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+						this.ywData.yd_f.zhlist[index].zdBqzcfs = this.ywData.yd_f.zhlist[index].zhssye
+						this.$forceUpdate();
+					}
+					if(v == '调款-非重点'){
+						this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+						this.ywData.yd_f.zhlist[index].fzdBqzcfs = this.ywData.yd_f.zhlist[index].zhssye
+						this.$forceUpdate();
+					}
+					return false
+
+				}
+
 				if(v.indexOf('非重点')>=0){
 					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
 					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0
@@ -935,17 +951,7 @@ export default {
                     this.$forceUpdate();
 				} 
 
-				if(this.versionType.indexOf('济源')>=0){
-					if(v == '调款-重点'){
-						this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
-						this.ywData.yd_f.zhlist[index].zdBqzcjy = this.ywData.yd_f.zhlist[index].zhssye
-					}
-					if(v == '调款-非重点'){
-						this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
-						this.ywData.yd_f.zhlist[index].fzdBqzcfs = this.ywData.yd_f.zhlist[index].zhssye
-						
-					}
-				}
+				
 			})
 		},
 		//初始化
