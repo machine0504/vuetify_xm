@@ -602,7 +602,7 @@
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
-														:disabled="zh.zjlb != '重点'"
+														
 														v-else
 														uppercase
 														@input="watchMoneyInput($event, indext)"
@@ -637,7 +637,6 @@
 														uppercase
 														@input="watchfeiMoneyInput($event, indext)"
 														auto-grow
-														:disabled="zh.zjlb != '非重点'"
 														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
 														suffix="万元"
 													></bit-input>
@@ -929,12 +928,12 @@ export default {
 					if(v == '调款-重点'){
 						console.log('1111')
 						this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
-						this.ywData.yd_f.zhlist[index].zdBqzcfs = this.ywData.yd_f.zhlist[index].zhssye
+						this.ywData.yd_f.zhlist[index].zdSqzcjy  = this.ywData.yd_f.zhlist[index].zhssye
 						this.$forceUpdate();
 					}
 					if(v == '调款-非重点'){
 						this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
-						this.ywData.yd_f.zhlist[index].fzdBqzcfs = this.ywData.yd_f.zhlist[index].zhssye
+						this.ywData.yd_f.zhlist[index].fzdSqzcjy = this.ywData.yd_f.zhlist[index].zhssye
 						this.$forceUpdate();
 					}
 					return false
@@ -1202,14 +1201,11 @@ export default {
 							}
 							this.ywData.yd_f.zhlist.forEach(zh=>{
 								if(zh.zjlb== '调款-重点'){
-									if(zh.zdBqzcfs == ''||zh.zdBqzcfs==null||zh.zdBqzcfs==undefined){
-										zh.zdBqzcfs = zh.zhssye
-									}
+									zh.zdSqzcjy  = zh.zhssye
+									
 								}
 								if(zh.zjlb== '调款-非重点'){
-									if(zh.fzdBqzcfs == ''||zh.fzdBqzcfs==null||zh.fzdBqzcfs==undefined){
-										zh.fzdBqzcfs = zh.zhssye
-									}
+									zh.fzdSqzcjy = zh.zhssye
 								}
 							})
 						} catch (error) {
