@@ -39,6 +39,10 @@
                 <v-btn v-if="ywxh == 820770" @click='showdialog(item)'  class="ml-1 l0"  color="primary" >
                     发起调账
                 </v-btn>
+
+                <v-btn @click='applytz(item)'  class="ml-1 l0"  color="primary" >
+                    发起调账
+                </v-btn>
                 <!-- <v-btn v-if="ywxh==820767"   class="ml-1 l0"  color="primary" >
                     发起调账
                 </v-btn> -->
@@ -210,9 +214,26 @@ import { formRules } from '@/common/validate-rules.js';
                 this.$http.post('/spfzjjg/saveSpfTzjg',{yhjylsh: this.info.yhjylsh,zrfhtbah:this.hth,zzlb:this.zzlb}).then(res=>{
                     this.$message.success('调整完成')
                 })
-           }
+           },
         
-		   
+           applytz(item){
+                let data = {
+                    ywxh:820780,
+                    hd:{
+                        cjrdwmc:this.grInfo.dwinfo.dwqch,
+                        cjrdwxh:this.grInfo.dwinfo.dwxh,
+                        cjrmc:this.grInfo.grqch,
+                        cjrxh:this.grInfo.grxh,
+                        ywxlxh:820775
+                    },
+                    jylsh:item.yhjylsh,
+                    tzxx:[],
+
+                }
+                this.$http.post('/spfzjjg/saveYszjjgBmkTzSq',{...data}).then(res=>{
+                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820780 });
+                })
+            },
 		
 		
       

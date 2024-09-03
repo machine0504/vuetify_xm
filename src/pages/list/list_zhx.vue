@@ -113,10 +113,16 @@
 							</v-btn>
 						</template>
 					</template>
-					<template v-else-if="item.llywmc.indexOf('商品房资金监管协议')!=-1">
+					<template v-else-if="item.llywmc.indexOf('商品房资金监管协议')!=-1 ||item.llywmc.indexOf('期房限制备案')!=-1 ">
 						<template v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管协议变更')!=-1">
 							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
 								变更
+								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+							</v-btn>
+						</template>
+						<template v-else-if="ywdy.hddy.sjywmc.indexOf('期房限制备案续封')!=-1">
+							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
+								续封
 								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
@@ -442,7 +448,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){

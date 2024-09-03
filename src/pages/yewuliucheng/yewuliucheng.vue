@@ -199,6 +199,9 @@
 			<v-card-text v-if="ywxh==15782 || (ywxh==15932 && (versionType.indexOf('盐城') != -1 || versionType.indexOf('济源') != -1) )">
 			  <text-area-auto-complete label="请输入预售/现售证备注项" v-model="ysxkzbz" />
 			</v-card-text>
+			<v-card-text v-if="ywxh==15944">
+			  <text-area-auto-complete label="请输首登证号:" v-model="ysxkzh" />
+			</v-card-text>
             <v-card-text>
               <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr" :history.sync="yjnrList" />
             </v-card-text>
@@ -848,7 +851,7 @@ export default {
         return false
       }
       //这里加一个预售许可受理步骤的特殊提交
-      if (this.ywxh == 15782 || this.ywxh == '15782' || this.ywxh == 15932) {
+      if (this.ywxh == 15782 || this.ywxh == '15782' || this.ywxh == 15932 || this.ywxh == 15944) {
         if (this.versionType.indexOf('邢台') != -1) {
 			if(this.ywxh == 15782){//预售许可
 				if (this.checkbox) {
@@ -962,7 +965,25 @@ export default {
 		  } else {
 		    this.$message.error('意见内容不能为空')
 		  }
-	    }else {//普通的提交页面
+	    }else if ((this.ywxh == '820470' || this.ywxh == '820490')  && this.versionType.indexOf('北海') != -1) {
+			if (this.yjnr == '' || this.yjnr == null) {
+			  this.$message.error('意见内容不能为空')
+			} else {
+			  this.$loading.show()
+			  await this.$http.post('/v1/business/testSaveNsjg',{ywbh:item.ywbh})
+			  this.$loading.show()
+			  this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+			    this.$loading.show()
+			    this.dialog = false
+			    //这里等待0.5秒  让后台流程代码走完再刷新列表
+			    setTimeout(() => {
+			      this.searchFn()
+			    }, 500);
+			    this.$message.success('审核成功')
+			  })
+			
+			}
+		}else {//普通的提交页面
         if(item.sjywmc.indexOf('期转现新建')>=0||(this.versionType.indexOf('北海')>=0&&item.sjywmc.indexOf('现售备案新建')>=0)){
           await this.validateQzx(item.ywbh)
         }
@@ -1206,7 +1227,9 @@ export default {
 		  }else{
 			 this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh }) 
 		  }  
-      } else if (item.llywmc.indexOf('标注') != -1) {
+      } else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
+		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });

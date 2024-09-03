@@ -32,7 +32,8 @@
                 <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
                     发起冲正
                 </v-btn>
-                
+                <!-- 按业务发起调账 -->
+             
                 </div>
             </template>
             <!-- 未获取到或匹配到数据 -->
@@ -209,7 +210,8 @@ import { formRules } from '@/common/validate-rules.js';
                     ]
                 )
                 
-           },
+            },
+
         
         
 		   

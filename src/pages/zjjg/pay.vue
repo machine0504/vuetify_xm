@@ -560,7 +560,7 @@
 													<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
 												</v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ythYbahtTkzje"  suffix="万元" label="退款总金额"  disabled :rules="formRules.NOEmpty"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lxtYbahtTkzje" @input='watchAllMoney(index)' required  suffix="万元" label="退款金额(老系统)"  :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.lxtYbahtTkzje" @input='watchAllMoney(indext)' required  suffix="万元" label="退款金额(老系统)"  :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.ybahtTkzje"  suffix="万元" label="退款金额(一体化)"  disabled ></bit-input></v-col>
 											</v-row>
 
@@ -583,7 +583,7 @@
 											</div>
 											<v-row  class="pa-0 ma-0">
 												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow :label="'本次可支付的重点监管资金额'"  v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
+													<bit-input required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付的重点监管资金额'"  v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 												</v-col>
 												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
@@ -593,7 +593,7 @@
 														required
 														uppercase
 													    v-if='!canEditFn()'
-														:label="'本次支付重点金额'"
+														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
 														disabled
 														suffix="万元"
 													></bit-input>
@@ -602,19 +602,19 @@
 														:rules="formRules.moneyRules"
 														auto-grow
 														required
+														
 														v-else
 														uppercase
 														@input="watchMoneyInput($event, indext)"
-														:label="'本次支付重点金额'"
-														:disabled="zh.zjlb!='重点'"
+														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
 														suffix="万元"
 													></bit-input>
 												</v-col>
 												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="'本次剩余重点资金余额'"  suffix="万元"></bit-input>
+													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余重点资金余额'"  suffix="万元"></bit-input>
 												</v-col>
 												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  required uppercase auto-grow :label="'本次可支付非重点金额'" v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
+													<bit-input  required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付非重点金额'"  v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
 												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input
@@ -626,24 +626,23 @@
 														v-if='!canEditFn()'
 														@input="watchfeiMoneyInput($event, indext)"
 														auto-grow
-														:label="'本次支付非重点金额'"
+														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
 														suffix="万元"
 													></bit-input>
 													<bit-input
 													    v-else
 														:rules="formRules.moneyRules"
 														v-model="zh.fzdBqzcfs"
-														:disabled="zh.zjlb!='非重点'"
 														required
 														uppercase
 														@input="watchfeiMoneyInput($event, indext)"
 														auto-grow
-														:label="'本次支付非重点金额'"
+														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
 														suffix="万元"
 													></bit-input>
 												</v-col>
 												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" :label="'本次剩余非重点金余额'" ></bit-input>
+													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" 	:label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余非重点金余额'"  ></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
@@ -925,7 +924,23 @@ export default {
 
 		selectchange(v,index) {
 			this.$nextTick(()=>{
-				if(v=='非重点'){
+				if(this.versionType.indexOf('济源')>=0&&v.indexOf('调款')>=0){
+					if(v == '调款-重点'){
+						console.log('1111')
+						this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+						this.ywData.yd_f.zhlist[index].zdSqzcjy  = this.ywData.yd_f.zhlist[index].zhssye
+						this.$forceUpdate();
+					}
+					if(v == '调款-非重点'){
+						this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+						this.ywData.yd_f.zhlist[index].fzdSqzcjy = this.ywData.yd_f.zhlist[index].zhssye
+						this.$forceUpdate();
+					}
+					return false
+
+				}
+
+				if(v.indexOf('非重点')>=0){
 					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
 					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0
 					this.$forceUpdate();
@@ -934,6 +949,8 @@ export default {
 					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0 
                     this.$forceUpdate();
 				} 
+
+				
 			})
 		},
 		//初始化
@@ -986,9 +1003,12 @@ export default {
 				this.$nextTick(()=>{
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje)){
-							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
 							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.ywData.yd_f.zhlist[index].ybahtZdzje).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'') 
+						}
+						if(this.ywData.yd_f.zhlist[index].zdSqzcjy>this.ywData.yd_f.zhlist[index].zdyszjye){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = this.ywData.yd_f.zhlist[index].zdyszjye
 						}
 					}catch(e){
 						console.log(e)
@@ -999,9 +1019,12 @@ export default {
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
 							
-							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
 							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.ywData.yd_f.zhlist[index].bqsrjy).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
+						}
+						if(this.ywData.yd_f.zhlist[index].zdSqzcjy>this.ywData.yd_f.zhlist[index].zdyszjye){
+							this.ywData.yd_f.zhlist[index].zdSqzcjy = this.ywData.yd_f.zhlist[index].zdyszjye
 						}
 					}catch(e){
 						console.log(e)
@@ -1012,6 +1035,14 @@ export default {
 		//监听付款重点付款金额是否超过上限制 如果付款用途无重点将值改成0
 		watchMoneyInput(v, index) {
 			console.log(this.zhuang)
+			if(this.versionType.indexOf('济源')>=0&&(this.ywData.yd_f.zhlist[index].zhssye<v)){
+				
+				this.$message.error('本次申请支付金额超出监管账户实时余额!')
+				this.$nextTick(()=>{
+					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
+				})
+				return false
+			}
 			//console.log(this.zhuang[index])
 			if(this.ywData.yd_f.zhlist[index].zdSqzcjy<v){
 				this.$message.error('本次申请支付金额超出可支付金额上限')
@@ -1025,14 +1056,13 @@ export default {
 		},
 		//济源监听总金额
 		watchAllMoney(index){
+	
 			try {
 				this.$nextTick(() => {
-					this.ywData.yd_f.zhlist[index].ythYbahtTkzje = (parseFloat(this.ywData.yd_f.zhlist[index].ybahtTkzje)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].lxtYbahtTkzje)*10000000)/10000000;
-					if (isNaN(this.ywData.yd_f.zhlist[index].ythYbahtTkzje)) {
-						this.ywData.yd_f.zhlist[index].ythYbahtTkzje = parseFloat(this.ywData.yd_f.zhlist[index].ybahtTkzje) - 0;
-					}
+					this.ywData.yd_f.zhlist[index].ythYbahtTkzje   = (new Decimal(this.ywData.yd_f.zhlist[index].lxtYbahtTkzje).add(new Decimal(this.ywData.yd_f.zhlist[index].ybahtTkzje))).toNumber()+''
 				});
 			} catch (error) {
+				console.log(error)
 				this.ywData.yd_f.zhlist[index].ythYbahtTkzje = 0
 			}
 			
@@ -1040,6 +1070,13 @@ export default {
 
 		//监听非重点付款金额是否超过上线 如果付款用途无非重点将值改成0
 		watchfeiMoneyInput(v, index) {
+			if(this.versionType.indexOf('济源')>=0&&(this.ywData.yd_f.zhlist[index].zhssye<v)){
+				this.$nextTick(()=>{
+					this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
+				})
+				this.$message.error('本次申请支付金额超出监管账户实时余额!')
+				return false
+			}
 			if(this.ywData.yd_f.zhlist[index].fzdSqzcjy<v){
 				this.$message.error('本次申请支付金额超出可支付金额上限')
 			}
@@ -1120,14 +1157,18 @@ export default {
 								}
 								if(item.zdBqzcfs!=null&item.zdBqzcfs!=0){
 									item.fkyt = item.zdFkyt
-									item.zjlb = '重点'
 								    this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
+									if(item.zjlb == ''||item.zjlb == null||item.zjlb == undefined){
+                                        item.zjlb = '重点'
+									}
 								}
 
 								if(item.fzdBqzcfs!=null&item.fzdBqzcfs!=0){
 									item.fkyt = item.fzdFkyt
-									item.zjlb = '非重点'
+									if(item.zjlb == ''||item.zjlb == null||item.zjlb == undefined){
+                                        item.zjlb = '非重点'
+									}
 									this.showzhuang = item .lh
 									ismoney = '幢上产生付款金额'
 								}
@@ -1157,7 +1198,23 @@ export default {
                             this.$confirm('数据获取格式失败',[{text:'知道了'}])
 							console.log(e)
 						}
-						
+						//济源调账金额初始化
+						try {
+							if(this.versionType.indexOf('济源')>=0){
+
+							}
+							this.ywData.yd_f.zhlist.forEach(zh=>{
+								if(zh.zjlb== '调款-重点'){
+									zh.zdSqzcjy  = zh.zhssye
+									
+								}
+								if(zh.zjlb== '调款-非重点'){
+									zh.fzdSqzcjy = zh.zhssye
+								}
+							})
+						} catch (error) {
+							
+						}
 						
 					})
 					.catch(() => {
