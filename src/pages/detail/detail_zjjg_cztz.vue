@@ -379,27 +379,27 @@ export default {
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
-                        {
-                            str: `保存`,
-                            color: '#FF9652',
-                            fn:  () => {
-                                if(!this.$refs.money.validate()){
-                                    this.$message.error('请先填写数据!')
-                                    return false
-                                }
+                        // {
+                        //     str: `保存`,
+                        //     color: '#FF9652',
+                        //     fn:  () => {
+                        //         if(!this.$refs.money.validate()){
+                        //             this.$message.error('请先填写数据!')
+                        //             return false
+                        //         }
                 
-                                if(!this.moneyCheck()){
-                                    this.$message.error('调入金额之和需等于待分账金额!')
-                                    return false
-                                }
-                                this.$loading.show();
+                        //         if(!this.moneyCheck()){
+                        //             this.$message.error('调入金额之和需等于待分账金额!')
+                        //             return false
+                        //         }
+                        //         this.$loading.show();
                                
-                                this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
-                                    this.$loading.hide();
-                                    this.$message.success('保存成功!')
-                                })
-                            }
-                        },
+                        //         this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
+                        //             this.$loading.hide();
+                        //             this.$message.success('保存成功!')
+                        //         })
+                        //     }
+                        // },
                         {
                             str: `提交`,
                             color: '#FF9652',
