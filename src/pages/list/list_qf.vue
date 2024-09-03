@@ -392,25 +392,51 @@ export default {
     },
     //中途上车 购房人发起
     async getListDataFn2(btnFn) {
-      await this.$http.post('/businesswqba/getwqbalist', { ...this.searchData, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
-        this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
-        console.log(this.listData)
-        this.listLoad = false;
-        if (btnFn) {
-          this.btnTypeFn();
-        } else {
+      if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='15851'){
+        //铜陵期房预抵押
+        await this.$http.post('/spqf/business/house/list',{
+          ...this.searchData,
+          zl: this.searchData.fwzl,
+          ywxh: this.ywxh,
+          ...this.pageData,
+          houseType: "",
+          ...{
+            dqdwlb: this.grInfo.dqdwlb,
+            llywmc: this.ywdy.hddy.llywmc
+          },
+        },{
+          bitload: false
+        }).then(async res=>{
+          console.log(res)
+            this.listData = res.filter((val) => {
+              val.uuid = this.$bit.uuid();
+              return val;
+            });
           this.isLoad = false;
+          this.listLoad = false;
           await this.$loading.hide();
-        }
-        if (this.listData.length === 0) {
-          this.$confirm('该用户名下未查询到新建商品房备案信息,无法申请办理该业务!', [{
-            text: '知道了',
-            onPress: () => {
-              this.$bit.router.back();
-            }
-          }]);
-        }
-      })
+        })
+      }else{
+        await this.$http.post('/businesswqba/getwqbalist', { ...this.searchData, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+          this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
+          console.log(this.listData)
+          this.listLoad = false;
+          if (btnFn) {
+            this.btnTypeFn();
+          } else {
+            this.isLoad = false;
+            await this.$loading.hide();
+          }
+          if (this.listData.length === 0) {
+            this.$confirm('该用户名下未查询到新建商品房备案信息,无法申请办理该业务!', [{
+              text: '知道了',
+              onPress: () => {
+                this.$bit.router.back();
+              }
+            }]);
+          }
+        })
+      }
     },
     //搜索 现在只有注销的有搜索
     async searchFn() {

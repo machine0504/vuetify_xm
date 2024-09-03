@@ -367,7 +367,7 @@ export default {
 				{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
 				{ text: '业务', align: 'center', value: 'sjywmc' },
 				{ text: '坐落', align: 'center', value: this.ywxh==19211 || this.ywxh==15786?'zzl':'zl' },
-				{ text: '操作人', align: 'center', value: 'fqr' },
+				{ text: '操作人', align: 'center', value: 'cjrmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
 			if(this.ywxh == '15926'){
@@ -379,7 +379,7 @@ export default {
 					{ text: '限制文号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '限制方', align: 'center', value: 'dwqch' },
 					{ text: '被限制方', align: 'center', value: 'bzxrdwqch' },
-					{ text: '操作人', align: 'center', value: 'fqr' },
+					{ text: '操作人', align: 'center', value: 'cjrmc' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
 				];
 			}

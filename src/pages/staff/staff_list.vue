@@ -1,4 +1,4 @@
-getListDataQFFn<template>
+<template>
   <div class="page-list px-4 py-3" v-if="!isLoad">
     <!-- 提示信息 -->
     <template>

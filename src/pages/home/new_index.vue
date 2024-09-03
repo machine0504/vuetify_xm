@@ -75,17 +75,10 @@
                             <div class='countbox' v-if="item1.hdzsmc&&item1.hdzsmc == '个人办件进度'">
                               {{ywcount}}
                             </div>
-                            <!-- <v-img v-if="item1.hdtb"
-                              width="40"
-                              height="40"
-                              :src="require('@/assets/cq/' + item1.hdtb)"
-                              lazy-src="../../assets/loading.gif"
-                              style="margin-left:15px"
-                            ></v-img> -->
                             <v-img v-if="item1.hdtb"
                               width="40"
                               height="40"
-                              :src="toCardImg"
+                              :src="require('@/assets/cq/' + item1.hdtb)"
                               lazy-src="../../assets/loading.gif"
                               style="margin-left:15px"
                             ></v-img>
