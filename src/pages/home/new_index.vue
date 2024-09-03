@@ -75,10 +75,17 @@
                             <div class='countbox' v-if="item1.hdzsmc&&item1.hdzsmc == '个人办件进度'">
                               {{ywcount}}
                             </div>
-                            <v-img v-if="item1.hdtb"
+                            <!-- <v-img v-if="item1.hdtb"
                               width="40"
                               height="40"
                               :src="require('@/assets/cq/' + item1.hdtb)"
+                              lazy-src="../../assets/loading.gif"
+                              style="margin-left:15px"
+                            ></v-img> -->
+                            <v-img v-if="item1.hdtb"
+                              width="40"
+                              height="40"
+                              :src="toCardImg"
                               lazy-src="../../assets/loading.gif"
                               style="margin-left:15px"
                             ></v-img>
@@ -103,7 +110,7 @@
     </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
         <div class="bottom_content_text">苏服办</div>
-        <div class="bottom_content_text">本服务由盐城市行政审批局提供</div>
+        <div class="bottom_content_text">本服务由盐城市数据局提供</div>
     </div>
     <div style="width:100%;height:85px"></div>
     <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
@@ -171,6 +178,7 @@ export default {
       panel:0,
       allData:[],
       topBannerImg:require('../../assets/cq/ty_home_pc.svg'),
+      toCardImg:require('../../assets/cq/sfb_ty.png'),
       //获取有分组的菜单
       menusGroup:[],
       //获取未被分组的菜单
@@ -350,6 +358,9 @@ export default {
         }
         if (localStorage.getItem('_userinfo')) {
           this.grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+          if(this.jszw_show){
+            this.grInfo.grqch=this.$bit.desensitizeName(this.grInfo.grqch)
+          }
           let dqjs = JSON.parse(localStorage.getItem('_userinfo')).dwinfo
             ? JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwlb.indexOf(
                 '有房家庭'
@@ -373,7 +384,7 @@ export default {
                 '-' +
                 JSON.parse(localStorage.getItem('_userinfo')).dwinfo.dwqch
             : '游客'
-          let dqgr = JSON.parse(localStorage.getItem('_userinfo')).grqch
+          let dqgr = this.grInfo.grqch?this.grInfo.grqch:JSON.parse(localStorage.getItem('_userinfo')).grqch
           let dq_dw_data={
             dqjs:dqjs,
             dqgr:dqgr

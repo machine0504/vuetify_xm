@@ -703,6 +703,7 @@ export default {
                     ? '权调企业-' + this.grInfo.dwinfo.dwqch
                     : this.grInfo.dwinfo.dwlb + '-' + this.grInfo.dwinfo.dwqch
             : '游客';
+          this.grInfo.grqch=this.$bit.desensitizeName(this.grInfo.grqch)
           let dqgr = this.grInfo.grqch;
           let dq_dw_data = {
             dqjs: dqjs,

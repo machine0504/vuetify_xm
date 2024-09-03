@@ -600,23 +600,43 @@ const pluginsFn = (versionType) => {
 				plugins.bitKyc = async (kycObj) => {
 					console.log('jszw_face')
 					return new Promise((resolve, reject) => {
-						lightAppJssdk.face.face({
-							success: function (data) {
-								console.log('face', data, data.result)
-								console.log('face_result', data.result)
-								let faceResult = JSON.parse(data)
-								if (faceResult.result == 'true') {
-									faceResult.msg = '活体核验成功';//无人脸截图提供
-									faceResult.cameraImage = data.photoString
-									resolve(faceResult)
-								} else {
-									reject('活体检测失败!')
+						let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
+						lightAppJssdk.face.authFaceCode({
+							arg0:kycObj.grqch,
+							arg1:kycObj.zjhm,
+							arg2:grInfo.lxdh,
+							success:data=>{
+								let facetoken = JSON.parse(JSON.parse(data).data).certify_token
+								console.log(facetoken)
+								if(facetoken){
+									lightAppJssdk.face.livenessFaceAuth({
+										arg0:'ythjydjns',
+										arg1:facetoken,
+										arg2:'1',
+										success:function(data1){
+											console.log(data1)
+											let returnObj={}
+											let returnCode=JSON.parse(data1).msg
+											console.log(returnCode)
+											if(returnCode=='000000'){
+												returnObj.msg='活体核验成功'
+												resolve(data1)
+											}else{
+												reject('活体检测失败!')
+											}
+										},
+										fail:function(err1){
+											reject('活体核验失败!')
+										}
+									})
+								}else{
+									reject('获取身份码失败!')
 								}
 							},
-							fail: function (data) {
-								reject('活体核验失败!')
+							fail:function(err){
+								reject('调取身份码失败!')
 							}
-						});
+						})
 					})
 				}
 				//扫描
@@ -886,23 +906,43 @@ const pluginsFn = (versionType) => {
 				plugins.bitKyc = async (kycObj) => {
 					console.log('jszw_face')
 					return new Promise((resolve, reject) => {
-						lightAppJssdk.face.face({
-							success: function (data) {
-								console.log('face', data, data.result)
-								console.log('face_result', data.result)
-								let faceResult = JSON.parse(data)
-								if (faceResult.result == 'true') {
-									faceResult.msg = '活体核验成功';//无人脸截图提供
-									faceResult.cameraImage = data.photoString
-									resolve(faceResult)
-								} else {
-									reject('活体检测失败!')
+						let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
+						lightAppJssdk.face.authFaceCode({
+							arg0:kycObj.grqch,
+							arg1:kycObj.zjhm,
+							arg2:grInfo.lxdh,
+							success:data=>{
+								let facetoken = JSON.parse(JSON.parse(data).data).certify_token
+								console.log(facetoken)
+								if(facetoken){
+									lightAppJssdk.face.livenessFaceAuth({
+										arg0:'ythjydjns',
+										arg1:facetoken,
+										arg2:'1',
+										success:function(data1){
+											console.log(data1)
+											let returnObj={}
+											let returnCode=JSON.parse(data1).retcode
+											console.log(returnCode)
+											if(returnCode=='000000'){
+												returnObj.msg='活体核验成功'
+												resolve(data1)
+											}else{
+												reject('活体检测失败!')
+											}
+										},
+										fail:function(err1){
+											reject('活体核验失败!')
+										}
+									})
+								}else{
+									reject('获取身份码失败!')
 								}
 							},
-							fail: function (data) {
-								reject('活体核验失败!')
+							fail:function(err){
+								reject('调取身份码失败!')
 							}
-						});
+						})
 					})
 				}
 				//扫描

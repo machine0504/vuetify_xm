@@ -67,6 +67,7 @@ export default {
                 await this.$bit.storage.setItem('deviceType', deviceType);
                 await this.$bit.storage.setItem('isLogin', true);
                 await this.$bit.storage.setItem('isToken', res.token);
+                await this.$bit.storage.setItem('sfbtoken', res.sfbtoken);
                 let isLogin = Boolean(localStorage['isLogin']);
                 this.$store.commit('isLogin', isLogin);
                 this.$store.commit('isToken', res.token);

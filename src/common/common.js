@@ -2177,7 +2177,7 @@ const isFQRFn = ( modulesData, hddy ) => {
 const shareCodeFn = ( config, path, param, isReplace ) => {
 	console.log( config )
 	console.log( 'aaaaa' )
-	isReplace = true;
+	isReplace = false;
 	if(window.baseConfig.versionType.indexOf( '重庆' ) != -1){
 		isReplace = false
 	}
@@ -2665,7 +2665,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 				if ( uploadState ) {
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
-							if ( hddy.sfsmrz == 1) {
+							if ( hddy.sfsmrz == 0) {
 								if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
 									let opts;
 									if ( options == void 0 ) {
@@ -2815,7 +2815,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 					})
 				} else {
 					//添加一个重庆人脸识别判断
-					if ( hddy.sfsmrz == 1 ) {
+					if ( hddy.sfsmrz == 0 ) {
 						if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
 							let opts;
 							if ( options == void 0 ) {
@@ -5954,6 +5954,17 @@ const  gyfejy = (data)=>{
 const roundFun = (value,n)=>{
 	return Math.round(value*Math.pow(10,n))/Math.pow(10,n);
 }
+//姓名脱敏
+
+const desensitizeName=(name)=> {
+	//苏服办
+	let ua = navigator.userAgent
+	if(ua.indexOf('hanweb') != -1){
+		return name.slice(0, 1) + '*'.repeat(name.length - 1);
+	}else{
+		return name
+	}
+  }
 //微信-人脸识别
 const objectToUrl = (urlStr,obj)=>{
 	let returnUrl = urlStr;
@@ -6187,5 +6198,6 @@ export default {
 	validateScroll,
 	roundFun,
 	wxface,
-	chatIm
+	chatIm,
+	desensitizeName
 }

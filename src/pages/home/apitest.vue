@@ -161,7 +161,7 @@ export default {
     }
   },
   created() {
-
+    var vConsole = new window.VConsole()
   },
   methods: {
 		sizeChange(e){

@@ -59,6 +59,7 @@ export default {
     this.$emit('dqbotval', 2)
     //给app.vue传递值表示是新版界面 
     this.$emit('newpage', true)
+    this.grInfo.grqch = this.$bit.desensitizeName(this.grInfo.grqch);
     if (this.versionType.indexOf('宝鸡') != -1) {
       if (this.$bit.deviceType == 'PC') {
         this.topImg = require('../../assets/cq/bj_user_page_bg_pc.svg')
@@ -86,8 +87,9 @@ export default {
     this.fwversion = this.$store.getters['appBar/get'].version.fwversion
     this.cordova = window.cordova
     //配置菜单
+    let ua=navigator.userAgent
     if (this.grInfo.dqdwlb.indexOf('有房家庭') !== -1 || this.grInfo.dqdwlb.indexOf('有房单位') !== -1) {
-      if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
+      if ((this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1)&&ua.indexOf('hanweb') == -1) {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },
@@ -111,7 +113,7 @@ export default {
         })
       }
     } else {
-      if (this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1) {
+      if ((this.cordova || this.$bit.deviceType == 'PC' || window.baseConfig.lb.indexOf('测试') != -1)&&ua.indexOf('hanweb') == -1) {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: '修改密码', icon: 'mdi-lock', to: '/user/resetpassword' },

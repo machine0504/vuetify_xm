@@ -599,7 +599,9 @@ function customMenuAddGroup(menu){
             }
             else if(v.fzmc=='综合事项查询'){
                 // menu[i].children.push(grbjcx)
-                if(window.baseConfig.versionType.indexOf('盐城') != -1 && Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
+                                //苏服办
+                let ua = navigator.userAgent
+                if(window.baseConfig.versionType.indexOf('盐城') != -1 &&ua.indexOf('hanweb') == -1&& Vue.prototype.$bit.deviceType == 'Mobile' && grInfo.dqdwlb === '有房家庭'){
                     menu[i].children.push(ycgjjtq)
                 }
                 if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&Vue.prototype.$bit.isStaffFn()=='是'){
