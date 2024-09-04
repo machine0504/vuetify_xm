@@ -416,6 +416,7 @@ export default {
     dialog: false,
     click_item: {}, //选中某行进行处理
     yjnr: "", //意见内容
+    ywdy:{},
 
     yjnrList: [],
     valid: false,
@@ -552,9 +553,10 @@ export default {
     dialog2: false,
     jzwzt:[]
   }),
-  created() {
+  async created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.ywxh = this.$route.query.ywxh;
+    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
 
   },
   mounted() {
@@ -654,6 +656,9 @@ export default {
       if(this.versionType.indexOf('邢台')){
         search.dyqr = true
       }
+      if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
+        search.jgyhqc = this.grInfo.dwinfo.dwqch
+      }
       this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
         this.c = []
@@ -681,6 +686,9 @@ export default {
         let search = {...this.pageInfo, query: this.searchData.query, hddyxh: this.ywxh, zt: this.zt, xtmc: "交易",}
         if(this.versionType.indexOf('邢台')){
           search.dyqr = true
+        }
+        if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
+          search.jgyhqc = this.grInfo.dwinfo.dwqch
         }
         this.$http.post('/bms/search/pageSearch', {  ...search}).then(res => {
           this.$loading.hide()
@@ -734,7 +742,11 @@ export default {
         hddyxh: this.ywxh,
         zt: this.zt,
         xtmc: "交易",
-        query: ''
+        query: '',
+        jgyhqc:'盐城市国金房产服务有限公司'
+      }
+      if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
+        esobj.jgyhqc = this.grInfo.dwinfo.dwqch
       }
       if(this.versionType.indexOf('邢台')>=0){
         esobj.dyqr = true
