@@ -128,16 +128,16 @@
                               ></v-autocomplete>
 							</v-col>
 							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-							  <bit-input label="开户银行" disabled v-model='skqy.khh'></bit-input>
+							  <bit-input label="开户银行" disabled v-model='skqy.khh' auto-grow></bit-input>
 							</v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="银行账号" disabled v-model='skqy.yhzh'></bit-input>
+                              <bit-input label="银行账号" disabled v-model='skqy.yhzh' auto-grow></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同号" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)"  v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
+                              <bit-input label="合同号" auto-grow :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)"  v-model='skqy.hth' @change='(e)=>{changeHth(index,skqyInx,e)}'></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                              <bit-input label="合同金额" :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" suffix="元"  v-model='skqy.htje'></bit-input>
+                              <bit-input label="合同金额" auto-grow :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" suffix="元"  v-model='skqy.htje'></bit-input>
                             </v-col>
                           </v-row>
                         </div>
