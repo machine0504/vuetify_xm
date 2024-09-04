@@ -553,14 +553,15 @@ export default {
     dialog2: false,
     jzwzt:[]
   }),
-  async created() {
+   created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.ywxh = this.$route.query.ywxh;
-    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
+    
 
   },
-  mounted() {
+  async mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
+    this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
     this.searchFn()
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
