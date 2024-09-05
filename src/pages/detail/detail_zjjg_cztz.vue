@@ -375,7 +375,7 @@ export default {
                 
             }
           
-            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0&&this.ywdy.hddy.hdmc=='申请'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
