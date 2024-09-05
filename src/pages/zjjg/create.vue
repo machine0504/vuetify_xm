@@ -537,7 +537,7 @@
 												</template>
 												<!-- 户数据 楼盘表 -->
 												<template>
-													<div class="modules-content ma-1">
+													<div v-if="versionType.indexOf('北海')<0||grInfo.dwinfo.dwlb!='银行'" class="modules-content ma-1">
 														<div class="bit-title">
 															<bit-title title="楼盘表:">
 																<template slot="btn">
