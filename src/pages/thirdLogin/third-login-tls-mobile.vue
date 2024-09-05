@@ -9,7 +9,7 @@ export default {
 		return {};
 	},
 	async created() {
-		var vConsole = new window.VConsole()
+		// var vConsole = new window.VConsole()
 		await this.tlsMobileLogin();
 	},
 	methods: {
