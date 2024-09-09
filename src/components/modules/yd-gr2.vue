@@ -95,7 +95,7 @@
                       </v-col>
                       <!-- 房屋套次  20210319 根据实际情况 已登含本次交易房屋-->
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&$bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-                        <bit-radio :disabled="!canEdit() && +gr.sfyx != 1" :required="canEdit() || gr.sfyx == 1" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]" itemValue="dicKey" itemText="dicValue" hint="含本次交易房屋"></bit-radio>
+                        <bit-radio :disabled="!canEdit() && +gr.sfyx != 1" :required="canEdit() || gr.sfyx == 1" auto-grow label="家庭住房套数"  v-model="gr.jtzfts" :items="[{ dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]" itemValue="dicKey" itemText="dicValue" :hint="versionType.indexOf('铜陵')>=0?'含本次交易房屋(指办理了产权证的房屋)':'含本次交易房屋'"></bit-radio>
                       </v-col>
                       <!-- //延安添加循环 -->
                       <template v-for="(ql, index) in data.yd_ql.syq">

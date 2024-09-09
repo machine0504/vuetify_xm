@@ -187,7 +187,26 @@
                 :next-icon="undefined"
 		    >
            
-
+                <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
+					<span>业务</span>
+				</v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
+                    <v-card   outlined>
+                        <v-card-text  class="pa-2 pb-3 pt-1">
+                            <v-row   class="pa-0 ma-0">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="业务编号" v-model="ywbh"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow label="业务名称" v-model="ywdy.hddy.sjywmc"></bit-input>
+                                </v-col>
+                            </v-row>
+                         
+                        </v-card-text>
+                    </v-card>
+                    
+                    
+                </v-tab-item>
                 <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
 					<span>调账信息</span>
 				</v-tab>
@@ -211,7 +230,7 @@
                                     <bit-title :title="'录入调账信息'">
                                         <template slot="btn">
                                             <template >
-                                                <v-btn title="添加" @click="addInfo" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                                <v-btn title="添加" v-if="ywdy.hddy.hdmc=='申请'" @click="addInfo" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                                             </template>
                                         </template>
                                     </bit-title>
@@ -312,10 +331,16 @@ export default {
                     } else {
                         this.canEdit = false;
                     }
-
+                    
+                   
                     if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
                         this.canEdit = true;
                     }
+
+                    if(this.ywdy.hddy.hdmc != "申请"){
+                        this.canEdit = false;
+                    }
+
                     resolve()
                 });
             })
