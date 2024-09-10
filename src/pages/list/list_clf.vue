@@ -11,7 +11,17 @@
     </template>
     <!-- 查询 -->
     <template>
-      <div class="node-div" ref="node-Div"></div>
+      <!-- <div class="node-div" ref="node-Div">
+        <v-stepper alt-labels>
+          <v-stepper-header>
+          <v-stepper-step step="1">Ad unit details</v-stepper-step>
+          <v-divider></v-divider>
+          <v-stepper-step step="2">Ad sizes</v-stepper-step>
+          <v-divider></v-divider>
+          <v-stepper-step step="3">Ad templates</v-stepper-step>
+        </v-stepper-header>
+      </v-stepper>
+      </div> -->
       <div class="search-div" ref="searchDiv">
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
         <div class="r" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
