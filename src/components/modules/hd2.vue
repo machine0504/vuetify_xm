@@ -226,6 +226,11 @@
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
+                  <template v-if="ywdy.hddy.sjywmc.indexOf('变更')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="变更内容" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                  </template>
                 </template>
                 <!-- 限制权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">

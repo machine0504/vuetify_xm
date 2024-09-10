@@ -179,7 +179,7 @@
         </template>
       </template>
       <!-- 土地出让金 -->
-      <template v-if="pageConfig && pageConfig.sort.length > 0">
+      <template v-if="pageConfig && pageConfig.sort.length > 0&&false">
         <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
@@ -679,7 +679,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请共有人使用APP应用扫描此二维码`,
+        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig2 = {
@@ -687,7 +687,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.jdStr}使用APP应用扫描此二维码`,
+        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig3 = {
@@ -695,7 +695,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.ydStr}使用APP应用扫描此二维码`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
       console.log('同意状态:', this.confirmData)
@@ -2344,7 +2344,7 @@ export default {
           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
           config11: '业务编号:',
           config22: this.ywbh,
-          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用APP应用扫描此二维码`
+          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`
         }
         if (isRevoke || (this.$route.query.type && this.$route.query.type === 'revoke')) {
           this.modulesData.hd.type = 'revoke';

@@ -1014,7 +1014,7 @@ export default {
                                 //         this.statusChange('reduce')
                                 //     }
                                 // })
-                                let str = '请权利人使用APP应用扫描此二维码' 
+                                let str = `请权利人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
                                 if(this.versionType.indexOf('重庆')>=0){
                                     str = '请权利人使用渝快办扫描此二维码'
                                 }
@@ -1871,7 +1871,7 @@ export default {
         },
         //签名二维码
         showScanFn(){
-            let str = '请权利人使用APP应用扫描此二维码' 
+            let str = `请权利人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
             if(this.versionType.indexOf('重庆')>=0){
                 str = '请权利人使用渝快办扫描此二维码'
             }
@@ -1886,7 +1886,7 @@ export default {
         },
         //同意二维码
         showAcceptFn(){
-            let str = '请权利人使用APP应用扫描此二维码' 
+            let str = `请权利人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
             if(this.versionType.indexOf('重庆')>=0){
                 str = '请权利人使用渝快办扫描此二维码'
             }

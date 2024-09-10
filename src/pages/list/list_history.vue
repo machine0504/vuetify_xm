@@ -409,7 +409,7 @@ export default {
         config2: config2,
         config11: '业务编号:',
         config22: item.ywbh,
-        config3: `请买卖双方使用APP应用扫描此二维码`,
+        config3: `请买卖双方使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
         config4: `坐落:${item.zl}`
       }
       this.$confirm(str, [

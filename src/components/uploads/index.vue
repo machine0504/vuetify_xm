@@ -347,7 +347,8 @@ export default {
     if (this.wjmc.indexOf('现场照') != -1) {
       if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1||this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1)) {
         this.disXcz = false
-      } else if(window.baseConfig.versionType.indexOf('铜陵') != -1 && this.grInfo.dqdwlb.indexOf('担保企业')!=-1){
+      } else if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+        //铜陵20240905修改
         this.disXcz = false
       }else {
         this.disXcz = this.xczuploadxcz
@@ -397,9 +398,9 @@ export default {
       this.disSfz = false
     } else {
       if (
-        window.baseConfig.versionType.indexOf('铜陵') != -1 &&
-        this.grInfo.dqdwlb.indexOf('资规') != -1||this.grInfo.dqdwlb.indexOf('担保企业') != -1
+        window.baseConfig.versionType.indexOf('铜陵') != -1
       ) {
+        //铜陵20240905修改
         this.disSfz = false
       }else if(
         (window.baseConfig.versionType.indexOf('邢台') != -1||window.baseConfig.versionType.indexOf('济源') != -1) &&

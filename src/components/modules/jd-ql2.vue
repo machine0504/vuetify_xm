@@ -160,10 +160,10 @@
                   </template>
                   <template v-else>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="债务履行起始日期" placeholder="请选择日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                      <bit-date :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" :today="false" auto-grow date label="债务履行起始日期" placeholder="请选择日期" v-model="ql.qlqsrq" :max="ql.qljsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-date :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :today="false" auto-grow date label="债务履行终止日期" placeholder="请选择日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
+                      <bit-date :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" :today="false" auto-grow date label="债务履行终止日期" placeholder="请选择日期" v-model="ql.qljsrq" :min="ql.qlqsrq" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
                   </template>
 
@@ -174,38 +174,38 @@
 												<bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元"></bit-input-2>
 											</template>
 											<template v-else>
-												<bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元"></bit-input>
+												<bit-input :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元"></bit-input>
 											</template>
 										</template>
 										<template v-else>
 											<template v-if="isStaff==='是'&&$bitconfig.showWY()">
-												<bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
+												<bit-input-2 :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
 											</template>
 											<template v-else>
-												<bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
+												<bit-input :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
 											</template>
 										</template>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                      <bit-input-2 :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow label="被担保债权数额" placeholder="请输入金额" v-model="ql.cjjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
+                      <bit-input-2 :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow label="被担保债权数额" placeholder="请输入金额" v-model="ql.cjjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
                     </template>
                     <template v-else>
-                      <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" uppercase auto-grow label="被担保债权数额" placeholder="请输入金额" v-model="ql.cjjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
+                      <bit-input :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow label="被担保债权数额" placeholder="请输入金额" v-model="ql.cjjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
                     </template>
 
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showJZDYCCZR()">
-                    <bit-select :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)" :noDefault="+data.ywxh!=17984" auto-grow label="是否禁止抵押财产转让" v-model="ql.sfjzdycczr" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dickey" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
+                    <bit-select :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" :noDefault="+data.ywxh!=17984" auto-grow label="是否禁止抵押财产转让" v-model="ql.sfjzdycczr" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dickey" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!hthEdit(ql)" auto-grow label="抵押合同号" v-model="data.hd.dyhth"></bit-input>
+                    <bit-input :disabled="!tl_gr?!hthEdit(ql):!tl_gr" auto-grow label="抵押合同号" v-model="data.hd.dyhth"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!hthEdit(ql)" auto-grow label="借款合同号" v-model="data.hd.jkhth"></bit-input>
+                    <bit-input :disabled="!tl_gr?!hthEdit(ql):!tl_gr" auto-grow label="借款合同号" v-model="data.hd.jkhth"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit(ql)&&+ql.sfyx!=1" :required="canEdit(ql)&&wqqkRequiredFn()" auto-grow label="担保范围" :rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.maxLength(500):formRules.nullableAndMaxLength(500)" v-model="ql.wqqk"></bit-input>
+                    <bit-input :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)&&wqqkRequiredFn()" auto-grow label="担保范围" :rules="(canEdit(ql)&&wqqkRequiredFn())?formRules.maxLength(500):formRules.nullableAndMaxLength(500)" v-model="ql.wqqk"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount>1&&versionType.indexOf( '铜陵' ) == -1">
                     <bit-input disabled auto-grow date label="坐落" v-model="ql.zl"></bit-input>
@@ -520,12 +520,23 @@ export default {
       editZdArr: [],
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
-      isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy)
+      isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
+      //铜陵-个人成为抵押权人 可以修改抵押权
+      tl_gr:false
     };
   },
   created() {
     console.log('触发生命周期')
-  
+    if(this.versionType.indexOf('铜陵')!=-1&&this.grInfo.dqdwlb=='有房家庭'){
+      console.log(125,this.data.jd_ql.dyq)
+      let dyqList=[]
+      this.data.jd_ql.dyq.forEach(v=>{
+        dyqList.push(v.zjhm)
+      })
+      if(dyqList.indexOf(this.grInfo.zjhm)!=-1){
+        this.tl_gr=true
+      }
+    }
   },
   watch: {
     data: {

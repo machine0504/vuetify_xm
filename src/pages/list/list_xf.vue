@@ -41,8 +41,13 @@
 							<bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
 						</template>
 						<template v-else>
-							<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
-							<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							<template v-if="versionType.indexOf('铜陵')!=-1&&ywxh=='17011'">
+
+							</template>
+							<template v-else>
+								<bit-input class="search-input" v-model="searchData.dwqch" auto-grow label="开发企业全称" placeholder="请输入开发企业全称"></bit-input>
+								<bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+							</template>
 						</template>
 					</template>
 					<v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">

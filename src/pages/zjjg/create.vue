@@ -1343,7 +1343,7 @@ export default {
 															config2: this.ywData.hd.sjywmc,
 															config11: '业务编号:',
 															config22: this.ywbh,
-															config3: `请监管银行使用APP应用扫描此二维码`
+															config3: `请监管银行使用${this.$bit.setAppName('APP应用')}扫描此二维码`
 														},
 														'/zjjg_create',
 														`ywbh=${this.ywbh}&ywxh=${this.ywxh}&type=validatecode_jgyh`

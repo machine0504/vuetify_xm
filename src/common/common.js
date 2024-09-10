@@ -2633,20 +2633,21 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 								} )
 							}
 						}
-					}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
-						getYwDetail(ywbh).then(response=>{
-							let grjs=false
-							if(response.yd_gr.length>0){
-								response.yd_gr.map(v=>{
-									if(v.grlb=='出让方'||v.grlb=='抵押人'){
-										if(v.zjhm==grInfo.zjhm){
-											grjs=true
-											return
-										}
-									}
-								})
-							}
-							if(v.wjmc.indexOf('视频询问')!=-1&&grjs){
+					}
+					if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+						// getYwDetail(ywbh).then(response=>{
+						// 	let grjs=false
+						// 	if(response.yd_gr.length>0){
+						// 		response.yd_gr.map(v=>{
+						// 			if(v.grlb=='出让方'||v.grlb=='抵押人'){
+						// 				if(v.zjhm==grInfo.zjhm){
+						// 					grjs=true
+						// 					return
+						// 				}
+						// 			}
+						// 		})
+						// 	}
+							if(v.wjmc.indexOf('视频询问')!=-1){
 								bjspxwupload=true
 								spxwwjxh = v.wjxh;
 								spxwwjmc = v.wjmc;
@@ -2658,11 +2659,12 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									} )
 								}
 							}
-						})
+						// })
 					}
 				} )
 				//为false则需要上传身份证
-				if ( uploadState ) {
+				if ( uploadState &&window.baseConfig.versionType.indexOf( '铜陵' ) == -1) {
+					//铜陵不在这里上传身份证
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
 							if ( hddy.sfsmrz == 1) {
@@ -2862,33 +2864,72 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 										resolve( '1' )
 										return false
 									}
-									Vue.prototype.$signature( {
-										ywbh: ywbh,
-										hddy: hddy
-									} ).then( async base64 => {
-										await Vue.prototype.$loading.show( );
-										let arr = [ {
-											zjmc: '电子签名',
-											czzt: grInfo.grqch,
-											czztdm: grInfo.zjhm,
-											suffix: 'png',
-											imgdata: base64.split( ',' )[ 1 ]
-										} ]
-										if ( res1.cameraImage ) {
-											arr.unshift( {
-												zjmc: '现场照',
+									if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+											ywbh:ywbh
+										}).then(response=>{
+											if(response.ywsfxyqz == '是'){
+												//铜陵 开启电子签章则不需要系统签字了
+												resolve('1')
+											}else{
+												Vue.prototype.$signature( {
+													ywbh: ywbh,
+													hddy: hddy
+												} ).then( async base64 => {
+													await Vue.prototype.$loading.show( );
+													let arr = [ {
+														zjmc: '电子签名',
+														czzt: grInfo.grqch,
+														czztdm: grInfo.zjhm,
+														suffix: 'png',
+														imgdata: base64.split( ',' )[ 1 ]
+													} ]
+													if ( res1.cameraImage ) {
+														arr.unshift( {
+															zjmc: '现场照',
+															czzt: grInfo.grqch,
+															czztdm: grInfo.zjhm,
+															imgdata: res1.cameraImage
+														} )
+													}
+													await autoUpLoadFn( arr, ywbh ).then( res2 => {
+														resolve( res2 );
+													} )
+												} ).catch( err => {
+													Vue.prototype.$loading.hide( );
+													reject( err );
+												} );
+											}
+										})
+									}else{
+										Vue.prototype.$signature( {
+											ywbh: ywbh,
+											hddy: hddy
+										} ).then( async base64 => {
+											await Vue.prototype.$loading.show( );
+											let arr = [ {
+												zjmc: '电子签名',
 												czzt: grInfo.grqch,
 												czztdm: grInfo.zjhm,
-												imgdata: res1.cameraImage
+												suffix: 'png',
+												imgdata: base64.split( ',' )[ 1 ]
+											} ]
+											if ( res1.cameraImage ) {
+												arr.unshift( {
+													zjmc: '现场照',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													imgdata: res1.cameraImage
+												} )
+											}
+											await autoUpLoadFn( arr, ywbh ).then( res2 => {
+												resolve( res2 );
 											} )
-										}
-										await autoUpLoadFn( arr, ywbh ).then( res2 => {
-											resolve( res2 );
-										} )
-									} ).catch( err => {
-										Vue.prototype.$loading.hide( );
-										reject( err );
-									} );
+										} ).catch( err => {
+											Vue.prototype.$loading.hide( );
+											reject( err );
+										} );
+									}
 								} )
 							}
 						} else {
@@ -2909,6 +2950,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							resolve( '1' )
 						} 
 						else {
+							console.log(9999999,bjspxwupload)
 							if(bjspxwupload){
 								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
 									Vue.prototype.$signature( {
@@ -2933,26 +2975,58 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									} );
 								})
 							}else{
-								Vue.prototype.$signature( {
-									ywbh: ywbh,
-									hddy: hddy
-								} ).then( async base64 => {
-									console.log( 3 )
-									await Vue.prototype.$loading.show( );
-									let arr = [ {
-										zjmc: '电子签名',
-										czzt: grInfo.grqch,
-										czztdm: grInfo.zjhm,
-										suffix: 'png',
-										imgdata: base64.split( ',' )[ 1 ]
-									} ]
-									await autoUpLoadFn( arr, ywbh ).then( res2 => {
-										resolve( res2 );
-									} )
-								} ).catch( err => {
-									Vue.prototype.$loading.hide( );
-									reject( err );
-								} );
+								if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+									Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+										ywbh:ywbh
+									}).then(response=>{
+										if(response.ywsfxyqz == '是'){
+											//铜陵 开启电子签章则不需要系统签字了
+											resolve('1')
+										}else{
+											Vue.prototype.$signature( {
+												ywbh: ywbh,
+												hddy: hddy
+											} ).then( async base64 => {
+												console.log( 3 )
+												await Vue.prototype.$loading.show( );
+												let arr = [ {
+													zjmc: '电子签名',
+													czzt: grInfo.grqch,
+													czztdm: grInfo.zjhm,
+													suffix: 'png',
+													imgdata: base64.split( ',' )[ 1 ]
+												} ]
+												await autoUpLoadFn( arr, ywbh ).then( res2 => {
+													resolve( res2 );
+												} )
+											} ).catch( err => {
+												Vue.prototype.$loading.hide( );
+												reject( err );
+											} );
+										}
+									})
+								}else{
+									Vue.prototype.$signature( {
+										ywbh: ywbh,
+										hddy: hddy
+									} ).then( async base64 => {
+										console.log( 3 )
+										await Vue.prototype.$loading.show( );
+										let arr = [ {
+											zjmc: '电子签名',
+											czzt: grInfo.grqch,
+											czztdm: grInfo.zjhm,
+											suffix: 'png',
+											imgdata: base64.split( ',' )[ 1 ]
+										} ]
+										await autoUpLoadFn( arr, ywbh ).then( res2 => {
+											resolve( res2 );
+										} )
+									} ).catch( err => {
+										Vue.prototype.$loading.hide( );
+										reject( err );
+									} );
+								}
 							}
 						}
 					}
@@ -6114,6 +6188,20 @@ const chatIm = {
 		}
 	}
 }
+const setAppName=(appname)=> {
+    //苏服办
+    let ua = navigator.userAgent
+    if (ua.indexOf('hanweb') != -1) {
+        return '苏服办内的不动产交易登记纳税平台的扫一扫'
+    }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
+        return '我的盐城内的不动产登记纳税平台的扫一扫'
+    }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+        return '皖事通内的不动产服务一体化平台的扫一扫'
+    }
+    else{
+        return appname
+    }
+}
 
 
 
@@ -6210,5 +6298,6 @@ export default {
 	roundFun,
 	wxface,
 	chatIm,
-	desensitizeName
+	desensitizeName,
+	setAppName
 }

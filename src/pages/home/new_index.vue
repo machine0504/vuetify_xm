@@ -87,7 +87,7 @@
                             {{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
                           </span>
                           <span class="icon-text" style="display: block" v-if="item1.sjywmc&&versionType.indexOf('盐城')==-1" ref="textheight" :class="item1.spanShow?'animate_text':''">
-                            {{(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
+                            {{tlMenuNameSet(item1.sjywmc,(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc))}}
                           </span>
                         </v-card>
                       </v-col>
@@ -566,6 +566,42 @@ export default {
         }
       })
     },
+        //铜陵菜单名字设置
+    tlMenuNameSet(sjywmc,hdzsmc){
+      if(this.versionType.indexOf('铜陵') != -1){
+        let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+          if(grInfo.dqdwlb.indexOf('有房家庭')!=-1){
+              switch(sjywmc){
+                  case '存量房转移（买卖）':
+                      hdzsmc=`${hdzsmc}(卖方先发起申请)`
+                      return hdzsmc
+                  case '存量房抵押':
+                      hdzsmc=`${hdzsmc}(抵押人先发起申请)`
+                      return hdzsmc
+                  case '存量房最高额抵押':
+                      hdzsmc=`${hdzsmc}(抵押人先发起申请)`
+                      return hdzsmc
+                  case '期房按揭':
+                      hdzsmc=`${hdzsmc}(抵押人先发起申请)`
+                      return hdzsmc
+                  case '现房按揭':
+                      hdzsmc=`${hdzsmc}(抵押人先发起申请)`
+                      return hdzsmc
+                  default:
+                    if(sjywmc.indexOf('抵押注销')!=-1){
+                      hdzsmc=`${hdzsmc}(抵押权人发起此业务)`
+                      return hdzsmc
+                    }else{
+                      return hdzsmc   
+                    } 
+              }
+          }else{
+            return hdzsmc
+          }
+      }else{
+          return hdzsmc
+      }
+  },
   },
 }
 </script>

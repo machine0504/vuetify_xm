@@ -9,7 +9,7 @@
         获取签署文件
       </v-btn>
       <v-btn styl="margin-left:10px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
-        批量获取电子证照
+        获取电子证照
       </v-btn>
       <div v-if="!uploadState || !uploadEdit">
         <div class="bit-title" v-if="!notitle">
@@ -136,12 +136,12 @@
               versionType.indexOf('铜陵') !== -1 && uploadEdit && up.wjmc=='土地房屋资产调拨信息'
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
-              <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
+              <!-- <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile'  && 
                 zjSet(up.wjmc) &&
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">人脸获取</span>
-              </v-btn>
+              </v-btn> -->
               <v-btn class="add-btn" color="primary" depressed text @click="getWsxxFn()" v-if="
 						  versionType.indexOf('连云港') !== -1&&up.wjmc=='税票' && uploadEdit&&zjEdit(up.wjmc)
 						  "><span style="font-size: 16px">获取电子税票</span>

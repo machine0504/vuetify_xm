@@ -422,7 +422,7 @@ export default {
                                         data.ywbh = res
                                         data.sm = '房源委托'
                                     })
-                                    let str = '请权利人使用APP应用扫描此二维码' 
+                                    let str = `请权利人使用${this.$bit.setAppName('APP应用')}扫描此二维码'`
                                     if(this.versionType.indexOf('重庆')>=0){
                                         str = '请权利人使用渝快办扫描此二维码'
                                     }

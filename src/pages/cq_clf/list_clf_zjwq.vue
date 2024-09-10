@@ -654,7 +654,7 @@
                                         config2: '买卖注销业务授权',
                                         config11: '业务编号:',
                                         config22: item.ywbh,
-                                        config3: `请买卖双方使用APP应用扫描此二维码`,
+                                        config3: `请买卖双方使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
                                     }
                                     this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&zhuxiao=zhuxiao`)
                                 }},
@@ -692,7 +692,7 @@
                                             config2: '买卖注销业务授权',
                                             config11: '业务编号:',
                                             config22: item.ywbh,
-                                            config3: `请买卖双方使用APP应用扫描此二维码`,
+                                            config3: `请买卖双方使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
                                         }
                                         this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${item.ywbh}&ywxh=${item.hddyxh}&zhuxiao=zhuxiao`)
                                     }},

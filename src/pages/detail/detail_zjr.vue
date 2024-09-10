@@ -602,7 +602,7 @@ export default {
                               config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                               config11: '业务编号:',
                               config22: res.ywbh,
-                              config3: `请抵押权人使用APP应用扫描此二维码`
+                              config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
                             }, url, `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`);
                           }
                         });
