@@ -751,9 +751,18 @@ export default {
 																await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																	await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																		await this.$loading.hide();
-																		await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																			await this.$bit.router.replace('/list_history');
-																		}}])
+																		if(this.versionType.indexOf('铜陵')>=0){
+																			if(this.ywdy.hddy.hdczqllb == '所有权'){
+                                                                                let str1 = '买方'
+																				this.$confirm(`请告知业务发起者(${this.modulesData.yd_xgr.grqch})，您已同意此合同，然后由(${this.modulesData.yd_xgr.grqch})分享新的二维码给买方确认合同，${str1}同意合同后，【易签宝】会向您发送电子签名链接!`,[{text:'知道了',onPress: ()=>{
+																					this.$bit.router.replace('/list_history');
+																				}}])
+																			}else{
+																				this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+																			}
+																		}else{
+																			this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+																		}
 																	})
 																})
 															})
@@ -884,9 +893,17 @@ export default {
 																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
 																			await this.$loading.hide();
-																			await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																				await this.$bit.router.replace('/list_history');
-																			}}])
+																			if(this.versionType.indexOf('铜陵')>=0){
+																				if(this.ywdy.hddy.hdczqllb == '所有权'){
+																					this.$confirm(`请告知卖方，您已同意此合同，然后由卖方发起电子签名任务，【易签宝】会向您发送电子签名链接!`,[{text:'知道了',onPress: ()=>{
+																						this.$bit.router.replace('/list_history');
+																					}}])
+																				}else{
+																					this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+																				}
+																			}else{
+																				this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+																			}
 																		})
 																	})
 																})

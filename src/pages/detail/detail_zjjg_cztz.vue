@@ -238,7 +238,7 @@
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0" v-for="(item,index) in data.tzxx" :key ="index+'tz'">
-                                            <div v-if = "data.tzxx.length>1" class="tool-btn-div" >
+                                            <div v-if = "data.tzxx.length>1&&ywdy.hddy.hdmc=='申请'" class="tool-btn-div" >
                                                 <v-btn title="移除" @click="moveList(index)" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                             </div>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

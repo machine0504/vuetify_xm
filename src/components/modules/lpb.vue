@@ -614,6 +614,7 @@ export default {
       ],
       zjjgxxHeaders: [
         { text: '合同编号', align: 'center', class: 'bit-table-header font', value: 'htbh' },
+        { text: '交易流水号', align: 'center', class: 'bit-table-header font', value: 'jylsh' },
         { text: '账号', align: 'center', class: 'bit-table-header font', value: 'zh' },
         { text: '入账金额(元)', align: 'center', class: 'bit-table-header font', value: 'rzje' },
         { text: '状态', align: 'center', class: 'bit-table-header font', value: 'zt' },
