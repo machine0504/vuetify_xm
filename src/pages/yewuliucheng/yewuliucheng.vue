@@ -744,7 +744,6 @@ export default {
         zt: this.zt,
         xtmc: "交易",
         query: '',
-        jgyhqc:'盐城市国金房产服务有限公司'
       }
       if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
         esobj.jgyhqc = this.grInfo.dwinfo.dwqch

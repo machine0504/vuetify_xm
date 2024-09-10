@@ -1314,6 +1314,19 @@ export default {
                                                 htisEditableList[inputId]=true
                                             }
                                         }
+										if(window.baseConfig.versionType.indexOf('济源') !== -1 && ikey.indexOf("zjtg#")!=-1){
+										    var icl_Val = inputDom.getAttribute("class");
+										    icl_Val = icl_Val.replace("color-blue","color-red");
+										    inputDom.setAttribute("class",icl_Val );
+										    //console.info('inputDomCfg',inputDomCfg)
+										    inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+										    inputDomCfg.value=''
+										    this.inputCfgInfo[inputId] = inputDomCfg
+										    inputCfgInfoList[inputId]=inputDomCfg
+										    if(!onlyYwInfo&&this.isEditable){
+										        htisEditableList[inputId]=true
+										    }
+										}
                                     }
                                     inputDomCfg.value = inputDomCfg.value || ''
                                     this.setInputDomInnerText(inputDom)

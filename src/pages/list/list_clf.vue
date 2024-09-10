@@ -11,6 +11,7 @@
     </template>
     <!-- 查询 -->
     <template>
+      <div class="node-div" ref="node-Div"></div>
       <div class="search-div" ref="searchDiv">
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
         <div class="r" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">

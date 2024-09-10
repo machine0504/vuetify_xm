@@ -332,7 +332,7 @@
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账户名称" v-model="ywData.yd_f.jgzhmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('济源')!=-1||versionType.indexOf('北海')!=-1">
+											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')!=-1||versionType.indexOf('济源')!=-1||versionType.indexOf('北海')!=-1">
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管账户开户行" v-model="ywData.yd_f.jgzhkhh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -537,7 +537,7 @@
 												</template>
 												<!-- 户数据 楼盘表 -->
 												<template>
-													<div class="modules-content ma-1">
+													<div v-if="versionType.indexOf('北海')<0||grInfo.dwinfo.dwlb!='银行'" class="modules-content ma-1">
 														<div class="bit-title">
 															<bit-title title="楼盘表:">
 																<template slot="btn">
