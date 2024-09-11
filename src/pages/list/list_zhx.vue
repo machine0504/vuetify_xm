@@ -332,15 +332,20 @@ export default {
 						},
 					]
 				}
-			} else if (this.ywxh == '820723'){
+			}  else if (this.ywxh == '820723'){
 				this.pageSetData.searchArea = {
 					show:true,
 					keywordArr:[
 						{
-							label:'查询关键词',
-							value:'keyword',
+							label:'出租人',
+							value:'grqch',
 							type:'input'
-						}
+						},
+						{
+							label:'坐落',
+							value:'zl',
+							type:'input'
+						},
 					]
 				}
 			}
