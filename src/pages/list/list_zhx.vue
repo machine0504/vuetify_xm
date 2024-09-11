@@ -337,15 +337,10 @@ export default {
 					show:true,
 					keywordArr:[
 						{
-							label:'承租人/出租人',
-							value:'grqch',
+							label:'查询关键词',
+							value:'keyword',
 							type:'input'
-						},
-						{
-							label:'坐落',
-							value:'zl',
-							type:'input'
-						},
+						}
 					]
 				}
 			}
