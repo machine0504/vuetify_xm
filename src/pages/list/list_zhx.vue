@@ -332,6 +332,22 @@ export default {
 						},
 					]
 				}
+			}  else if (this.ywxh == '820723'){
+				this.pageSetData.searchArea = {
+					show:true,
+					keywordArr:[
+						{
+							label:'出租方/承租方',
+							value:'grqch',
+							type:'input'
+						},
+						{
+							label:'坐落',
+							value:'zl',
+							type:'input'
+						},
+					]
+				}
 			}
 		},
 		//页面区域高度设置

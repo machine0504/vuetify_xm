@@ -698,6 +698,9 @@ export default {
           postObjData.xfcxtj.zl = h.zl;
         } else {
           url = '/spxf/business/house/info';
+          if(this.versionType.indexOf('盐城')>=0){
+            url = '/businesslpb/getHouseDetail'
+          }
           dqdwlb = this.grInfo.dqdwlb;
         }
         let data = { ...this.searchData, ywxh: this.ywxh, ...h, ...postObjData,jzhwzht:3, ...{ dqdwlb: dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc } };
