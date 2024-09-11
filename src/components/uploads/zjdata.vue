@@ -166,8 +166,8 @@
               versionType.indexOf('盐城') !== -1 && up.wjmc.indexOf('登记申请书')!=-1 && uploadEdit
               "><span style="font-size: 16px">点击预览</span>
               </v-btn>
-              <!-- 王剑峰20220412-001 -->
-              <template v-if="versionType.indexOf('盐城') !== -1&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
+              <!-- 王剑峰20220412-001 交房即发证才有-->
+              <template v-if="versionType.indexOf('盐城') !== -1&&data.hd.jfjfz && data.hd.jfjfz == '是'&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
                 <span style="color:red">是否已经缴纳契税:</span>
                 <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit||modulesData.hd.sfjnwszm=='否'||modulesData.hd.sfjnwszm=='是'">
                   <v-radio label="是" value="是"></v-radio>
@@ -975,9 +975,11 @@ export default {
           flag = false
           return flag
         } else if (item.wjmc == '完税证明' && (this.modulesData.ywxh == '15951' || this.modulesData.ywxh == '17709') && this.versionType.indexOf('盐城') !== -1) {
-          if (this.sfjnqs == null) {
-            this.$message.error('请选择是否已经缴纳契税!')
-            return false
+          if(this.data.hd.jfjfz && this.data.hd.jfjfz == '是'){
+            if (this.sfjnqs == null) {
+              this.$message.error('请选择是否已经缴纳契税!')
+              return false
+            }
           }
         }
       })
