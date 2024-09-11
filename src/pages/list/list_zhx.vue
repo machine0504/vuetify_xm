@@ -337,7 +337,7 @@ export default {
 					show:true,
 					keywordArr:[
 						{
-							label:'出租方',
+							label:'出租方/承租方',
 							value:'grqch',
 							type:'input'
 						},
