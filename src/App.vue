@@ -168,6 +168,8 @@
         </div>
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
+        <!-- 聊天IM -->
+        <bitChat ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
       <template v-if="!appShow && !updateData.await">
@@ -262,101 +264,21 @@
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
-    <v-app v-if='isHanZhong' id="inspire">
-      <template v-if="appShow">
-        <v-system-bar  v-if="$store.state.tabload.tabload.show" class='hz-app-header' style='height:60px;background:#328CD1' app>
-          <v-icon class='icon-bar' @click="hzdrawer=!hzdrawer" color='#ffffff' size='22'>mdi-menu</v-icon>
-          <hzheader></hzheader>
-        </v-system-bar>
-        <v-navigation-drawer v-model="hzdrawer" style='background:#328CD1;overflow:hidden;height:100%;z-index:10' v-if="$store.state.tabload.tabload.show" app>
-          <leftlist></leftlist>
-        </v-navigation-drawer>
-
-        <v-content v-if="routerShow" style="width: 100%;height:100%;" :style="{'opacity':hiddenLoad?'0 !important':'1'}">
-          <div class="hz-content">
-            <div class='hz-secondarya'>
-              <keep-alive>
-                <router-view v-if="$route.meta.keepAlive" :key="$route.fullPath"    @homedata="homeselect" @dqdata="dqselect" @dqcityselect="cityselect" @dqbotval="bottomVal" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
-              </keep-alive>
-              <router-view v-if="!$route.meta.keepAlive" @homedata="homeselect" @dqdata="dqselect" @dqbotval="bottomVal" @dqcityselect="cityselect" :key="$route.fullPath" @newpage="newPageFn" @scanType="scanTypeFn"></router-view>
-            </div>
-          </div>
-         
-        </v-content>
-      </template>
-
-      <template v-if="!appShow && !updateData.await">
-        <v-dialog v-model="dialog" persistent max-width="350" class="bit-app-update">
-          <v-card>
-            <v-card-title class="headline" style="font-size:20px !important;">发现新版本 {{ dqversion }}→{{ fwversion }}</v-card-title>
-            <v-card-text class="pb-0">
-              <div class="pb-2"><span style="font-size: 16px;">本次更新内容:</span></div>
-              <div class="pl-1" v-for="(d, i) in updateData.desc" :key="i">
-                <span style="display: inline-block;text-indent: 8px;">{{ i + 1 }}.{{ d }}</span>
-              </div>
-            </v-card-text>
-            <v-card-actions style="display: flex;flex-direction: column;justify-content: center;align-items: center;">
-              <div class="py-1">
-                <span style="font-size: 14px;">正在更新{{updateData.loaded}}MB/{{updateData.total}}MB({{updateData.progress}}%)</span>
-              </div>
-              <v-progress-linear class="bit-app-update-progress-linear" color="light-blue" height="16" striped rounded value="100"></v-progress-linear>
-            </v-card-actions>
-          </v-card>
-        </v-dialog>
-      </template>
-      <!-- 环境选择 .filter(item=>{if(item.name!='aws'){return item}})-->
-      <template v-if="cityOpts.length>0">
-        <v-dialog class='city-box-form' v-model="overlay_city" width="280">
-          <div>
-            <v-card light class="mx-auto pa-4 py-2" width="280">
-              <div class='city-search-box'>
-                <v-icon>mdi-magnify</v-icon>
-                <input v-model="searchCityText" placeholder='输入城市名查询' class='city-search' type="text" />
-              </div>
-              <div>
-                <div class='dqcity-box'>当前城市:<span>{{dqCity}}</span> </div>
-                <div class='search-list' v-if='searchCiytList.length>0'>
-                  <div class='search-list-title'>搜索列表：</div>
-                  <div class='search-list-info'>
-                    <div class='search-list-info-item' @click="changeBaseUrl($event,city.dickey,city)" v-for="city in searchCiytList" :key='city.dicvalue'>
-                      {{city.dickey}}
-                    </div>
-                  </div>
-                </div>
-                <div class='dqcity-box-two' v-if='searchCiytList.length==0'>热门城市:</div>
-                <div class='search-list-info' v-if='searchCiytList.length==0'>
-                  <button @click="changeBaseUrl($event,city.versionType)" v-for="(city,index) in cityOpts" :key="index">
-                    {{city.versionType}}
-                  </button>
-                </div>
-                <v-radio-group v-if='false' v-model="dqCity">
-                  <span class="my-1" v-for="(city,index) in cityOpts" :key="index" @click="changeBaseUrl($event,city.versionType)">
-                    <v-radio :label="city.versionType" :value="city.versionType"></v-radio>
-                  </span>
-                </v-radio-group>
-              </div>
-            </v-card>
-          </div>
-        </v-dialog>
-      </template>
-    </v-app>
+ 
   </div>
 </template>
 <script>
 /*eslint-disable*/
 import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
-
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
-import leftlist from '@/components/left_list/left_list.vue';
-import hzheader from '@/components/hanzhong/hzheader.vue';
+import bitChat from '@/components/bitChat/bitChat.vue';
 // import ChineseHelper from '@/common/ChineseHelper.js'
 export default {
   name: 'App',
   components: {
     externalDevices,
-    leftlist,
-    hzheader
+    bitChat,
     //suxiaodengtab
   },
   data() {

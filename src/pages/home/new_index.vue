@@ -139,7 +139,7 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
-		<bitChat ref="bitChatRef" v-if="versionType.indexOf('铜陵')!=-1"></bitChat>
+		<!-- <bitChat ref="bitChatRef" v-if="versionType.indexOf('铜陵')!=-1"></bitChat> -->
   </div>
 	
 </template>
@@ -148,11 +148,11 @@
 import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func';
 import {http_no_response} from '@/common/http';
 import Notice from './components/slider.vue';
-import bitChat from '@/components/bitChat/bitChat.vue';
+// import bitChat from '@/components/bitChat/bitChat.vue';
 import Vue from 'vue';
 export default {
   name:'home',
-  components: {Notice,bitChat},
+  components: {Notice},
   data() {
     return {
       //用户ID

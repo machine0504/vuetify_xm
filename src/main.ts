@@ -6,6 +6,15 @@ import 'url-search-params-polyfill';//让IE兼容new URLSearchParams()
 import store from './store/index';
 import '@/directives/index';
 
+//IM
+console.log('添加IM')
+import { TUIComponents, TUIChatKit, genTestUserSig } from "./TUIKit";
+
+// TUIChatKit add TUIComponents
+TUIChatKit.components(TUIComponents, Vue);
+// TUIChatKit init
+TUIChatKit.init();
+
 
 //图片懒加载
 import VueLazyload from 'vue-lazyload' 
@@ -17,6 +26,10 @@ Vue.use(VueLazyload, {
 import hevueImgPreview from 'hevue-img-preview'
 Vue.use(hevueImgPreview)
 
+//引入虚拟列表
+import VueVirtualScroller from 'vue-virtual-scroller'
+import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
+Vue.use(VueVirtualScroller)
 
 import element from './element/index'
 Vue.use(element)
@@ -176,6 +189,10 @@ Vue.use(BitFileInput)
 import BitSelect from '@/components/ui/bit-select/index.js'
 Vue.use(BitSelect)
 
+//bit-m-select组件
+import BitMSelect from '@/components/ui/bit-m-select/index.js'
+Vue.use(BitMSelect)
+
 import BitSelect2 from '@/components/ui/bit-select-2/index.js'
 Vue.use(BitSelect2)
 
@@ -282,11 +299,9 @@ Vue.directive('fixed-scroll', ScrollBar)
 Vue.prototype.$xtmc = ''
 
 Vue.prototype.$eventBus = new Vue()
-const app= new Vue({
+new Vue({
   vuetify,
   store,
   router,
   render: h => h(App)
 }).$mount('#app')
-
-export default app;

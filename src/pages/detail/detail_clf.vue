@@ -332,6 +332,9 @@ export default {
       fileInfo: [],
       sfzx: true,
       hasDy:false,
+
+      qianzhang:{},
+      QianZiZhuangTai:{},
     };
   },
   async activated() {
@@ -469,6 +472,7 @@ export default {
         this.tabArr = [];
 
         await this.getYwdyFn(async () => {
+          //铜陵
           //20221014 根据ywbh获取抵押信息 抵押直连
           if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动') {
             this.dyzlData = await this.$http.post('/jgdzqz/dyzlQz', { ywbh: this.ywbh }, { bitload: false });
@@ -486,7 +490,10 @@ export default {
               await this.getRightHolderConfirmData(async () => {
                 await this.getHtFn(async () => {
                   await this.getZjlbFn(async () => {
-                    await this.btnTypeFn();
+                    //铜陵添加签章签字流程
+                    this.newQianZiZhang(async()=>{
+                      await this.btnTypeFn();
+                    })
                   });
                 })
               });
@@ -502,6 +509,37 @@ export default {
         ]);
       }
     },
+    //铜陵添加签章签字流程
+    async newQianZiZhang(callback){
+      if(this.versionType.indexOf('铜陵')<0){
+        if(callback){
+            callback()
+        }
+      }
+			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				if(qianzhang.signData.isFinish){ 
+				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+				}
+			}
+			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(this.qianZhangObj.status=='2'){
+				let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+                                       this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+                if(resArr[0].isExist&&resArr[1].type=='fail'){
+                    if(resArr[0].signData.isFinish){ 
+                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                        await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                    }
+                }
+                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+			}
+			if(callback){
+			    callback()
+			}
+		},
     //根据ywxh获取ywdy
     async getYwdyFn(callback) {
       await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -2594,7 +2632,76 @@ export default {
             }
           ]
       }
+      
+      //铜陵电子签名签章流程
+      if(this.versionType.indexOf('铜陵')>=0){
+        let showSign = false
+        this.btnType.btns.forEach(item=>{
+          if(item.str == '下一步'||item.str == '提交管理部门'){
+            showSign = true
+          }
+        })
+        if(this.qianzhang.status == 0&&showSign){
+          this.btnType.btns =  this.btnType.btns.filter(item=>{
+            return item.str!='下一步'&&item.str!='提交管理部门'
+          })
+          this.btnType.btns.push(
+            {
+              str: `开始电子签章`,
+              color: '#FF9652',
+              fn: async () => {
+                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                    this.$loading.show()
+                    if(res.type=='fail'){
+                        this.$loading.hide()
+                        this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                    }
+                })
+              }
+            }
+          )
+        }
+        if(this.qianzhang.status == 1&&showSign){
+          this.btnType.btns = [(
+            {
+              str: `请等待电子签章完成！`,
+              color: '#FF9652',
+              fn: async () => {
+                
+              }
+            }
+          )]
+        }
 
+        if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
+          this.btnType.btns =  this.btnType.btns.filter(item=>{
+            return item.str!='下一步'&&item.str!='提交管理部门'
+          })
+          this.btnType.btns.push(
+            {
+              str: `开始电子签名`,
+              color: '#FF9652',
+              fn: async () => {
+                
+              }
+            }
+          )
+        }
+        if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
+          this.btnType.btns = [(
+            {
+              str: `请等待电子签名完成！`,
+              color: '#FF9652',
+              fn: async () => {
+                
+              }
+            }
+          )]
+        }
+        
+      }
 
 
 
