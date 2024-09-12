@@ -2634,7 +2634,7 @@ export default {
       }
       
       //铜陵电子签名签章流程
-      if(this.versionType.indexOf('铜陵')>=0){
+      if(false&&this.versionType.indexOf('铜陵')>=0){
         let showSign = false
         this.btnType.btns.forEach(item=>{
           if(item.str == '下一步'||item.str == '提交管理部门'){
@@ -2684,7 +2684,16 @@ export default {
               str: `开始电子签名`,
               color: '#FF9652',
               fn: async () => {
-                
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                this.$loading.show()
+                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+                this.$loading.show()
+                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
               }
             }
           )
