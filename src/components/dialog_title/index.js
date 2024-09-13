@@ -9,6 +9,7 @@ export default{
                 document.body.appendChild(DialogTitleInit.$el)
                 DialogTitleInit.show=true
                 DialogTitleInit.path=data.path
+                DialogTitleInit.name=data.name
                 return new Promise((resolve,reject)=>{
                     window.addEventListener('dialogBack',function(e){
                         if(e.data.path){

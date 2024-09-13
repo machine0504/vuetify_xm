@@ -55,14 +55,38 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
 
                                 }
                                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&dwlb.indexOf('有房家庭')!=-1&&m.sjywmc=='存量房转移（买卖）'){
-                                    Vue.prototype.$DialogTitle({path:'list'}).then(res=>{
-                                        // m.hddyymxh = m.hddyymxh.replace(res, 'list_clf');
+                                    Vue.prototype.$DialogTitle({path:'list',name:'clfzy'}).then(res=>{
                                         Vue.prototype.$bit.router.push(
                                             m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                             true
                                         );
                                     })
-                                }else{
+                                }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&dwlb.indexOf('有房家庭')!=-1&&m.sjywmc=='补证换证'){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'bzhz'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&dwlb.indexOf('有房家庭')!=-1&&m.sjywmc.indexOf('抵押')!=-1&&m.sjywmc.indexOf('注销')==-1&&m.sjywmc.indexOf('变更')==-1){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'dy'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&dwlb.indexOf('有房家庭')!=-1&&m.sjywmc.indexOf('抵押变更')!=-1){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'dybg'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
+                                else{
                                     Vue.prototype.$bit.router.push(
                                         m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                         true

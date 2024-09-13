@@ -55,31 +55,126 @@
         <v-card-title>
           <span class="text-h5">办理流程</span>
         </v-card-title>
-        <v-card-text>
-          <p style="text-indent: 28px">
-            转出方（卖方）其中一人（发起人）选择房产进行申请-->发起人填写信息和上传材料-->共有人填写信息和上传材料（无共有人忽略此步）-->全部转入方（买方）填写信息和上传材料-->文件在线签署-->发起人提交业务-->缴纳税费
-          </p>
-        </v-card-text>
-        <v-card-title>
-          <span class="text-h5">收件材料</span>
-        </v-card-title>
-        <v-card-text>
-          <p style="text-indent: 28px">
-            1、不动产登记申请书（在线电子签署可自动生成）；
-          </p>
-          <p style="text-indent: 28px">
-            2、买卖双方身份证明（可支持获取安徽省内电子证照）；
-          </p>
-          <p style="text-indent: 28px">
-            3、不动产权属证书(可支持获取安徽省内电子证照)；
-          </p>
-          <p style="text-indent: 28px">
-            4、买卖合同(在线电子签署可自动生成)。
-          </p>
-          <p style="text-indent: 28px">
-            5、涉税材料（户口簿（全页），结婚证，监护证明（出生医学证明）均可支持获取安徽省内电子证照））。
-          </p>
-        </v-card-text>
+        <template v-if="name=='clfzy'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                转出方（卖方）其中一人（发起人）选择房产进行申请-->发起人填写信息和上传材料-->共有人填写信息和上传材料（无共有人忽略此步）-->全部转入方（买方）填写信息和上传材料-->文件在线签署-->发起人提交业务-->缴纳税费
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；
+            </p>
+            <p style="text-indent: 28px">
+                2、买卖双方身份证明（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产权属证书(可支持获取安徽省内电子证照)；
+            </p>
+            <p style="text-indent: 28px">
+                4、买卖合同(在线电子签署可自动生成)。
+            </p>
+            <p style="text-indent: 28px">
+                5、涉税材料（户口簿（全页），结婚证，监护证明（出生医学证明）均可支持获取安徽省内电子证照））。
+            </p>
+            </v-card-text>
+        </template>
+        <template v-if="name=='bzhz'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                产权人选择房产进行申请-->填写信息和上传材料-->发起人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；
+            </p>
+            <p style="text-indent: 28px">
+                2、申请人身份证（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产权证书或不动产登记证明（换证时提供，可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                4、遗失、灭失书面声明书（针对补证的情况，在线电子签署可自动生成）。
+            </p>
+            </v-card-text>
+        </template>
+        <template v-if="name=='dy'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                抵押人其中一人（发起人）选择房产进行申请-->发起人填写信息和上传材料-->抵押权人填写信息和上传材料-->所有抵押人核验信息-->文件在线签署-->抵押权人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；；
+            </p>
+            <p style="text-indent: 28px">
+                2、申请人身份证明（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产权属证书（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                4、主债权合同和抵押合同（原件，必要）。
+            </p>
+            </v-card-text>
+        </template>
+        <template v-if="name=='dybg'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                抵押人其中一人（发起人）选择房产进行申请-->发起人填写变更后的抵押信息和上传材料-->抵押权人填写信息和上传材料-->所有抵押人核验信息-->文件在线签署-->抵押权人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；
+            </p>
+            <p style="text-indent: 28px">
+                2、申请人身份证（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产登记证明（抵押人单方申请的除外，可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                4、根据登记原因的不同，分别提交:
+            </p>
+            <p style="text-indent: 56px">
+                A.身份变更的材料；
+            </p>
+            <p style="text-indent: 56px">
+                B.坐落变更的材料；
+            </p>
+            <p style="text-indent: 56px">
+                C.其他约定相关变更内容的协议；
+            </p>
+            <p style="text-indent: 56px">
+                D.最高额抵押权变为一般抵押权的，提交最高额抵押权担保的债权已确定的材料
+            </p>
+            <p style="text-indent: 56px">
+                E.不动产权属证书和变更后的抵押合同；
+            </p>
+            <p style="text-indent: 56px">
+                F.禁止或者限制转让抵押不动产的约定变更的材料；
+            </p>
+            <p style="text-indent: 28px">
+                5.因抵押权顺位、被担保债权数额、最高债权额、担保范围、债务履行期限发生变更等，对其他抵押权人产生不利影响的，提交其他抵押权人的书面同意文件和身份证明文件。
+            </p>
+            </v-card-text>
+        </template>
         <v-card-title>
           <span class="text-h5">本人已阅读上述《办理须知》，知悉并同意须知内容，自愿使用在线申请服务，承担相应风险和法律责任。</span>
         </v-card-title>
@@ -113,6 +208,7 @@ export default {
         dialog:true,
         show:false,
         path:'',
+        name:'',
         time:10,
     };
   },

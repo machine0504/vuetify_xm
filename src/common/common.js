@@ -6267,7 +6267,7 @@ const setAppName=(appname)=> {
     }else if(window.baseConfig.versionType.indexOf('盐城')!=-1){
         return '我的盐城内的不动产登记纳税平台的扫一扫'
     }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
-        return '皖事通内的不动产服务一体化平台的扫一扫'
+        return '皖事通(铜陵市)内的不动产服务一体化平台的扫一扫'
     }
     else{
         return appname
