@@ -1,5 +1,9 @@
 <template>
   <div class="page-list px-4 py-3" v-if="!isLoad">
+    <!-- 铜陵进度条 -->
+    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+      <bitstepper :ywdy="ywdy" :stepperIndex="0"></bitstepper>
+    </div>
     <!-- 提示信息 -->
     <template>
       <div class="tip-div" ref="tipDiv">
@@ -11,17 +15,7 @@
     </template>
     <!-- 查询 -->
     <template>
-      <!-- <div class="node-div" ref="node-Div">
-        <v-stepper alt-labels>
-          <v-stepper-header>
-          <v-stepper-step step="1">Ad unit details</v-stepper-step>
-          <v-divider></v-divider>
-          <v-stepper-step step="2">Ad sizes</v-stepper-step>
-          <v-divider></v-divider>
-          <v-stepper-step step="3">Ad templates</v-stepper-step>
-        </v-stepper-header>
-      </v-stepper>
-      </div> -->
+     
       <div class="search-div" ref="searchDiv">
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
         <div class="r" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
@@ -178,10 +172,11 @@
 
 <script>
 import btn from '@/components/modules/btn';
+import bitstepper from '@/components/stepper/bitstepper';
 import { nameExit } from '@/pages/apply/name';
 export default {
   name: 'list_clf',
-  components: { btn },
+  components: { btn,bitstepper },
   data() {
     return {
       nameExit,
@@ -881,12 +876,13 @@ export default {
       //动态设置高度
       let timer = setTimeout(() => {
         clearTimeout(timer);
+        let steperheight = (this.$refs.steper && this.$refs.steper.offsetHeight) ? this.$refs.steper.offsetHeight : 0;
         let tipDivHeight = (this.$refs.tipDiv && this.$refs.tipDiv.offsetHeight) ? this.$refs.tipDiv.offsetHeight : 0;
         let btnHeight = (this.$refs.btn && this.$refs.btn.$el.offsetHeight) ? this.$refs.btn.$el.offsetHeight : 0;
         let searchDivHeight = (this.$refs.searchDiv && this.$refs.searchDiv.offsetHeight) ? this.$refs.searchDiv.offsetHeight : 0;
         let selectDivHeight = (this.$refs.selectDiv && this.$refs.selectDiv.offsetHeight) ? this.$refs.selectDiv.offsetHeight : 0;
-        console.log(tipDivHeight, searchDivHeight, selectDivHeight, btnHeight);
-        this.$refs.resultRef.style.height = `calc(100% - ${btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
+        console.log(tipDivHeight, searchDivHeight, selectDivHeight, btnHeight,steperheight);
+        this.$refs.resultRef.style.height = `calc(100% - ${btnHeight + steperheight + tipDivHeight + searchDivHeight + selectDivHeight + 12}px)`;
         this.resultRefH = this.$refs.resultRef.offsetHeight;
       }, 0)
       this.$loading.hide();
