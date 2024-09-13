@@ -13,6 +13,15 @@
           </div>
       </div>
     </template>
+    <template v-if="versionType.indexOf('铜陵')!=-1&&$bit.deviceType == 'Mobile'">
+      <div class="notice item_box" >
+          <img src="@/assets/notice.png" alt="">
+          <div class="tit">通知:</div>
+          <div class="notice_con">
+            <Notice :sliderData="sliderDataTl" @getTitle="getSliderTitle"></Notice>
+          </div>
+      </div>
+    </template>
     <div
       class="content_name_dwlb"
       style="position: absolute; top: 40px; left: 10%"
@@ -185,6 +194,11 @@ export default {
       sliderData:[
         {
           title:'友情提醒,您可点击个人办件进度查询随时查看申请业务进度和退件原因,如遇退件,可根据退件原因补充完善材料,并重新提交即可继续办理'
+        }
+      ],
+      sliderDataTl:[
+        {
+          title:'友情提醒,您可点击菜单下侧的紫色小书标查看业务流程指引或点击界面右下侧聊天图标进行群聊天'
         }
       ],
       textArray:[],
@@ -577,7 +591,7 @@ export default {
       if(this.versionType.indexOf('铜陵') != -1){
         let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
         let ragObj={}
-        if(grInfo.dqdwlb.indexOf('有房家庭')!=-1){
+        // if(grInfo.dqdwlb.indexOf('有房家庭')!=-1){
           switch(item.sjywmc){
             case '期房买卖':
               ragObj={
@@ -705,7 +719,7 @@ export default {
               ragObj={show:false}
               return ragObj
           }
-        }
+        // }
       }
     },
     //铜陵菜单名字设置
