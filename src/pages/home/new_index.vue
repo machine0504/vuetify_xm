@@ -87,7 +87,7 @@
                             {{item.fzmc=='综合事项查询'?item1.hdzsmc?item1.hdzsmc:item1.sjywmc:(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
                           </span>
                           <span class="icon-text" style="display: block" v-if="item1.sjywmc&&versionType.indexOf('盐城')==-1" ref="textheight" :class="item1.spanShow?'animate_text':''">
-                            {{tlMenuNameSet(item1.sjywmc,(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc))}}
+                            {{(item1.hdzsmc?item1.hdzsmc:item1.sjywmc+'*')+(item1.hdmc=='申请'?'':'-'+item1.hdmc)}}
                           </span>
                         </v-card>
                       </v-col>

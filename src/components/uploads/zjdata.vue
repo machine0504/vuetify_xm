@@ -167,12 +167,14 @@
               "><span style="font-size: 16px">点击预览</span>
               </v-btn>
               <!-- 王剑峰20220412-001 交房即发证才有-->
-              <template v-if="versionType.indexOf('盐城') !== -1&&data.hd.jfjfz && data.hd.jfjfz == '是'&&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
-                <span style="color:red">是否已经缴纳契税:</span>
-                <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit||modulesData.hd.sfjnwszm=='否'||modulesData.hd.sfjnwszm=='是'">
-                  <v-radio label="是" value="是"></v-radio>
-                  <v-radio label="否" value="否"></v-radio>
-                </v-radio-group>
+              <template v-if="versionType.indexOf('盐城') !== -1&&data.hd.jfjfz &&up.wjmc=='完税证明'&&(modulesData.ywxh=='15951'||modulesData.ywxh=='17709')">
+                <template v-if=" data.hd.jfjfz == '是'">
+                  <span style="color:red">是否已经缴纳契税:</span>
+                  <v-radio-group row dense @change="dzsphmDialogFn" v-model="sfjnqs" :rules="formRules.NOEmpty" :disabled="!uploadEdit||modulesData.hd.sfjnwszm=='否'||modulesData.hd.sfjnwszm=='是'">
+                    <v-radio label="是" value="是"></v-radio>
+                    <v-radio label="否" value="否"></v-radio>
+                  </v-radio-group>
+                </template>
               </template>
               <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
                 <span style="font-size: 16px">拉取资料</span>
@@ -672,6 +674,11 @@ export default {
     if (this.ywbh && this.needGetwszm) {
       let res = await this.$api.queryDetailData({ ywbh: this.ywbh })
       this.modulesData = await this.$bit.modulesDataFn(res);
+      console.log(8955665,this.data)
+      if(!this.data.hd){
+        this.data=this.modulesData
+        console.log(8955665,this.data)
+      }
       this.isStaff=this.$bit.isStaffFn(this.modulesData,this.modulesData.hd)
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
@@ -975,10 +982,12 @@ export default {
           flag = false
           return flag
         } else if (item.wjmc == '完税证明' && (this.modulesData.ywxh == '15951' || this.modulesData.ywxh == '17709') && this.versionType.indexOf('盐城') !== -1) {
-          if(this.data.hd.jfjfz && this.data.hd.jfjfz == '是'){
-            if (this.sfjnqs == null) {
-              this.$message.error('请选择是否已经缴纳契税!')
-              return false
+          if(this.data.hd.jfjfz ){
+            if( this.data.hd.jfjfz == '是'){
+              if (this.sfjnqs == null) {
+                this.$message.error('请选择是否已经缴纳契税!')
+                return false
+              }
             }
           }
         }

@@ -52,11 +52,22 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                 } else if (m.llywmc.indexOf('存量房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
+
                                 }
-                                Vue.prototype.$bit.router.push(
-                                    m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
-                                    true
-                                );
+                                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&dwlb.indexOf('有房家庭')!=-1&&m.sjywmc=='存量房转移（买卖）'){
+                                    Vue.prototype.$DialogTitle({path:'list'}).then(res=>{
+                                        // m.hddyymxh = m.hddyymxh.replace(res, 'list_clf');
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }else{
+                                    Vue.prototype.$bit.router.push(
+                                        m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                        true
+                                    );
+                                }
                             }else if(dwlb.indexOf('住建/房管')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('行政审批局')!=-1||dwlb.indexOf('资规局')!=-1||dwlb.indexOf('房地产协会')!=-1||dwlb.indexOf('保证企业')!=-1){
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                                     

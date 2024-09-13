@@ -91,6 +91,11 @@ Vue.prototype.$bridge = Bridge
 import confirm from './components/confirm/index'
 Vue.use(confirm)
 
+//引入弹窗组件
+//引入confirm组件
+import dialogtitle from './components/dialog_title/index'
+Vue.use(dialogtitle)
+
 //引入argument组件
 import argument from './components/argument/index'
 Vue.use(argument)
