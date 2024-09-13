@@ -105,7 +105,7 @@
                               <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                              <bit-select  :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" :hint="versionType.indexOf('铜陵')>=0?'共同持证只需一人选是,其他共有人选否;单独持证,需所有转入方选是,每增加一本证工本费10元':''" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                           </template>
                           <template v-if="ywdy.hddy.hdwzh!='首活动'&&(grInfo.dwinfo.dwlb.indexOf('住建')==-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1)">

@@ -5,6 +5,9 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
+    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+      <bitstepper :ywdy="ywdy" :stepperIndex="stepperIndex"></bitstepper>
+    </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
       <!-- 业务 -->
@@ -335,6 +338,7 @@ export default {
 
       qianzhang:{},
       QianZiZhuangTai:{},
+      stepperIndex:1,
     };
   },
   async activated() {
@@ -2634,7 +2638,7 @@ export default {
       }
       
       //铜陵电子签名签章流程
-      if(false&&this.versionType.indexOf('铜陵')>=0){
+      if(this.versionType.indexOf('铜陵')>=0){
         let showSign = false
         this.btnType.btns.forEach(item=>{
           if(item.str == '下一步'||item.str == '提交管理部门'){
@@ -2687,13 +2691,27 @@ export default {
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
                 this.$loading.show()
-                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
                 this.$loading.show()
-                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                let name = []
+                  try{
+                    qianziobj.signUrlData.forEach(item=>{name.push(item.userName)})
+                    name = name.toString()
+                  }catch(e){}
+                  let shareConfig = {
+                    config1: `前往签字确认页面:`,
+                    config2: '有待签署的文件',
+                    config11: '业务编号:',
+                    config22: qianziywbh,
+                    config3: `请${name}扫码签字`
+                  }
+                  this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
+
               }
             }
           )
@@ -2711,7 +2729,20 @@ export default {
         }
         
       }
-
+      if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
+        this.stepperIndex = 1
+      }
+      if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
+        this.stepperIndex = 2
+      }
+      this.btnType.btns.forEach(item=>{
+        if(item.str=='提交管理部门'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
+          this.stepperIndex = 3
+        }
+      })
+      if(this.modulesData.hd.hdmc!='申请'){
+        this.stepperIndex = 4
+      }
 
 
 
@@ -2845,5 +2876,8 @@ export default {
   z-index: 4;
   top: 60px;
   left: 0;
+}
+.steper{
+  height: 50px;
 }
 </style>

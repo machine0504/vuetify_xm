@@ -141,7 +141,7 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
-		<!-- <bitChat ref="bitChatRef" v-if="versionType.indexOf('铜陵')!=-1"></bitChat> -->
+
   </div>
 	
 </template>
@@ -150,7 +150,6 @@
 import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func';
 import {http_no_response} from '@/common/http';
 import Notice from './components/slider.vue';
-// import bitChat from '@/components/bitChat/bitChat.vue';
 import Vue from 'vue';
 export default {
   name:'home',
@@ -325,13 +324,10 @@ export default {
               this.roles = res.roles
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
               if(this.versionType.indexOf('铜陵')!=-1){
-                await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
-                  res.userinfo.im_SDKAppID = re.SDKAppID;
-                  res.userinfo.im_UserID = re.UserID;
-                  res.userinfo.im_UserSig = re.UserSig;
+               // await this.$http.get('/chat/getTxUserSig',{bitload: false }).then(async re=>{
+  
                   //存到vuex
                   await this.$store.commit('userInfo/set', res);
-                  await this.$bit.chatIm.init();
                   let _topath_ = this.topathFn()
                   if (_topath_) {
                     await this.$bit.router.push(decodeURIComponent(_topath_))
@@ -339,7 +335,7 @@ export default {
                     console.log(456)
                     await this.useInitFn()
                   }
-                })
+                //})
               }else{
                 //存到vuex
                 await this.$store.commit('userInfo/set', res);
