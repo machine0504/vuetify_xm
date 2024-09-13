@@ -6,7 +6,7 @@
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
-      <bitstepper :ywdy="ywdy" :stepperIndex="1"></bitstepper>
+      <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="1"></bitstepper>
     </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
@@ -334,11 +334,16 @@ export default {
 
       fileInfo: [],
       //房屋是否抵押 
-      hasDy:false
+      hasDy:false,
+
+      tlqzzt:'否'
     };
   },
   async activated() {
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.$eventBus.$on("dzqzqz", this.changeDzqz)
+    }
     this.grInfo = grInfo;
     this.qianZiScan = false
     this.paramId = this.$route.query.paramId;
@@ -867,6 +872,17 @@ export default {
       }).catch(async err => {
         await this.$loading.hide();
       });
+    },
+    //电子签章状态
+    changeDzqz(e){
+      if(e == '是'||e == '远程签名'){
+        this.tlqzzt = '是'
+        this.btnTypeFn();
+      }
+      if(e == '否'){
+        this.tlqzzt = '否'
+        this.btnTypeFn();
+      }
     },
     //业务细类change
     async ywxlChangeFn(e) {
