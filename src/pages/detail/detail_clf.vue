@@ -6,7 +6,7 @@
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
-      <bitstepper :ywdy="ywdy" :stepperIndex="stepperIndex"></bitstepper>
+      <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
     </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
@@ -291,12 +291,12 @@ import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
 import crj from '@/components/modules/crj.vue';
-
+import bitstepper from '@/components/stepper/bitstepper';
 import { updateContractContent, updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-  components: { hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, upLoad, ems, gh, zjjg, scan, crj },
+  components: {bitstepper, hd2, jdGr2, jdQl2, jdF2, ydF2, ydGr2, ydQl2, btn, htcol, htwh, htyl, upLoad, ems, gh, zjjg, scan, crj },
   data() {
     return {
       allurl: '',
@@ -339,16 +339,24 @@ export default {
       qianzhang:{},
       QianZiZhuangTai:{},
       stepperIndex:1,
+
+      tlqzzt:'否'
     };
   },
   async activated() {
     console.log('20240204测试')
+    this.$eventBus.$on("dzqzqz", this.changeDzqz)
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.qianZiScan = false
     this.grInfo = grInfo;
     if (this.$route.query.ywbh && this.$route.query.ywxh) {
       this.ywxh = this.$route.query.ywxh;
       this.ywbh = this.$route.query.ywbh;
+      //铜陵签字状态
+      let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+      if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+        this.tlqzzt = '是'
+      }
       this.init();
     } else {
       await this.$confirm('参数错误!', [
@@ -678,9 +686,20 @@ export default {
         await this.$loading.hide();
       });
     },
+    changeDzqz(e){
+      if(e == '是'||e == '远程签名'){
+        this.tlqzzt = '是'
+        this.btnTypeFn();
+      }
+      if(e == '否'){
+        this.tlqzzt = '否'
+        this.btnTypeFn();
+      }
+    },
     //业务细类change
     async ywxlChangeFn(e) {
       if (!this.isLoad && this.ywbh) {
+        
         console.log('业务细类change')
         await this.$loading.show();
         this.hiddenLoadFn(true);
@@ -2638,7 +2657,7 @@ export default {
       }
       
       //铜陵电子签名签章流程
-      if(this.versionType.indexOf('铜陵')>=0){
+      if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
         let showSign = false
         this.btnType.btns.forEach(item=>{
           if(item.str == '下一步'||item.str == '提交管理部门'){

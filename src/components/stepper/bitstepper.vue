@@ -5,16 +5,18 @@
               {{index+1}}{{item.text}}
             </div>
         </div>
-        <div class="stepper-mobile" v-else>
-            <div  class='step-node' v-for="(item,index) in itemList" >
-                <div  class='step-node-status' :class="{'noColor':stepperIndex<index}">
-                    <span v-show="(index+1) % 2 !== 0">{{index+1}}{{item.text}}</span>
+        <div class="stepper-mobile-scroll" v-else>
+            <div class="stepper-mobile" :class="{'stepper-mobile-width':itemList.length>5}" >
+                <div  class='step-node' v-for="(item,index) in itemList" >
+                    <div  class='step-node-status' :class="{'noColor':stepperIndex<index}">
+                        <span v-show="(index+1) % 2 !== 0">{{index+1}}{{item.text}}</span>
+                    </div>
+                    <div class='step-node-node'>
+                        <div class='step-node-node-ball' :class="{'noball':stepperIndex<index}"></div>
+                        <div class='step-node-node-line' :class="{'nolIne':index == itemList.length-1}"></div>
+                    </div>
+                    <div v-show="(index+1) % 2 == 0" class='step-node-people' :class="{'noColor':stepperIndex<index}" >{{index+1}}{{item.text}}</div>
                 </div>
-                <div class='step-node-node'>
-                    <div class='step-node-node-ball' :class="{'noball':stepperIndex<index}"></div>
-                    <div class='step-node-node-line' :class="{'nolIne':index == itemList.length-1}"></div>
-                </div>
-                <div v-show="(index+1) % 2 == 0" class='step-node-people' :class="{'noColor':stepperIndex<index}" >{{index+1}}{{item.text}}</div>
             </div>
         </div>
     </div>
@@ -35,27 +37,16 @@ export default {
             default:()=>{
                 return {}
             }
+        },
+        tlqzzt:{
+            type:String,
+            default:()=>{
+                return '否'
+            }
         }
     },
     mounted(){
-        if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
-            this.itemList = [
-                {text:'房产申请',value:0},
-                {text:'转出方信息采集',value:1},
-                {text:'转入方信息采集',value:2},
-                {text:'电子签署/提交',value:3},
-                {text:'缴纳税费',value:4},
-            ]
-        }
-        if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
-            this.itemList = [
-                {text:'房产申请',value:0},
-                {text:'抵押人信息采集',value:1},
-                {text:'抵押权人信息采集',value:2},
-                {text:'抵押人信息核验',value:3},
-                {text:'提交',value:4},
-            ]
-        }
+       this.init()
     },
     data(){
         return{
@@ -64,9 +55,55 @@ export default {
         }
         
     },
+    watch:{
+        'tlqzzt'(nVal, oVal) {
+            this.init()
+        },
+    },
   
     methods:{
- 
+        init(){
+            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+                this.itemList = [
+                    {text:'房产申请',value:0},
+                    {text:'转出方信息采集',value:1},
+                    {text:'转入方信息采集',value:2},
+                    {text:'电子签署/提交',value:3},
+                    {text:'缴纳税费',value:4},
+                ]
+            }
+            if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
+                this.itemList = [
+                    {text:'房产申请',value:0},
+                    {text:'抵押人信息采集',value:1},
+                    {text:'抵押权人信息采集',value:2},
+                    {text:'抵押人信息核验',value:3},
+                    {text:'提交',value:4},
+                ]
+            }
+            if(this.tlqzzt == '是'){
+                if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+                    this.itemList = [
+                        {text:'房产申请',value:0},
+                        {text:'转出方信息采集',value:1},
+                        {text:'转入方信息采集',value:2},
+                        {text:'电子签署',value:3},
+                        {text:'提交',value:4},
+                        {text:'缴纳税费',value:5},
+                    ]
+                }
+                if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
+                    this.itemList = [
+                        {text:'房产申请',value:0},
+                        {text:'抵押人信息采集',value:1},
+                        {text:'抵押权人信息采集',value:2},
+                        {text:'抵押人信息核验',value:3},
+                        {text:'电子签署',value:4},
+                        {text:'提交',value:5},
+                    ]
+                }
+            }
+        },
     
     }
 }
@@ -139,11 +176,16 @@ export default {
 }
 
 //手机端步骤条样式
+.stepper-mobile-scroll{
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    overflow-x: scroll;
+    height: 50px;
+}
 .stepper-mobile{
-        display: flex;
-        width: 100%;
-  
-    }
+    display: flex;
+}
 .step-node {
         width: 80px;
         height: auto;
@@ -203,5 +245,8 @@ export default {
 }
 .noball{
     background: #8d8584 !important;;
+}
+.stepper-mobile-width{
+    width: calc(100% + 100px);
 }
 </style>
