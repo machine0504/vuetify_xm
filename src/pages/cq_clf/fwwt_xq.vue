@@ -259,9 +259,8 @@ import upLoad from '@/components/uploads/zjdata';
 import QRCode from "qrcodejs2";
 import { saveInfoFn } from './commonFn.js';
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
-import { async } from 'q';
 export default {
-    name:'fywt_xq',
+    name:'fwwt_xq',
     mixins: [cq_qianzimixin],
     components:{
         btn,htyl,house_dialog,upLoad
@@ -407,7 +406,7 @@ export default {
 		},
         //获取业务信息
 		initYw(){
-			return new Promise((reslove,reject)=>{
+			return new Promise((reslove)=>{
                 this.$api.queryDetailData({ywbh:this.$route.query.ywbh+''}).then(res=>{
                         this.saveObj = res
                         if(this.saveObj.jd_ql.syq.length==0){
