@@ -66,8 +66,10 @@
                             display: flex;
                             align-items: center;
                             border-radius: 10px;
+                            position:relative
                           "
                         >
+                          <v-img v-if="tlShowRag(item1).show" @click="ragFlowFn($event,tlShowRag(item1))" width="24" height="24" src="../../assets/阅读.png" style="position:absolute;z-index:5;right:0;bottom:0"></v-img>
                           <div style="position:relative">
                             <div class='countbox' v-if="count[item1.ywdyxh]!=''&&count[item1.ywdyxh]!=undefined&&count[item1.ywdyxh]!=null">
                               {{count[item1.ywdyxh]}}
@@ -217,6 +219,14 @@ export default {
     await this.init()
   },
   methods: {
+    ragFlowFn(e,obj){
+      e.stopPropagation();
+      if(obj.quearr){
+        this.$router.push({path:`/ragflow`,query:obj})
+      }else{
+        this.$router.push(`/ragflow?quesition=${obj.quesition}&quearr=false`)
+      }
+    },
     async setShowGroup(item){
       console.log(item)
       if(item.group_no_show){
@@ -566,7 +576,143 @@ export default {
         }
       })
     },
-        //铜陵菜单名字设置
+    //铜陵哪些业务需要展示rag
+    tlShowRag(item){
+      if(this.versionType.indexOf('铜陵') != -1){
+        let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+        let ragObj={}
+        if(grInfo.dqdwlb.indexOf('有房家庭')!=-1){
+          switch(item.sjywmc){
+            case '期房买卖':
+              ragObj={
+                show:true,
+                quesition:'如何申请：期房买卖（预告登记）？'
+              }
+              return ragObj
+            case '期房买卖抵(买卖)':
+              ragObj={
+                show:true,
+                quesition:'如何申请：期房买卖抵(预告预抵合并办理)'
+              }
+              return ragObj      
+            case '在建工程抵押':
+              ragObj={
+                show:true,
+                quesition:'如何申请：在建工程抵押？'
+              }
+              return ragObj            
+            case '期房买卖抵(抵押)':
+              ragObj={
+                show:true,
+                quesition:'如何申请：期房买卖抵(抵押)？'
+              }
+              return ragObj            
+            case '期房按揭':
+              ragObj={
+                show:true,
+                quesition:'如何申请：期房预抵押？'
+              }
+              return ragObj              
+            case '期房预抵押注销':
+              ragObj={
+                show:true,
+                quesition:'如何申请：预抵押注销？'
+              }
+              return ragObj   
+            case '交房即发证(全款)':
+              ragObj={
+                show:true,
+                quesition:'如何申请：新购商品房办证（买方全款）？'
+              }
+              return ragObj
+            case '交房即发证(贷款)':
+              ragObj={
+                show:true,
+                quesition:'如何申请：新购商品房办证(买方贷款)？？'
+              }
+              return ragObj 
+            case '拆迁安置房办证':
+              ragObj={
+                show:true,
+                quesition:'如何申请：新购拆迁安置商品房办证（买方全款）？'
+              }
+              return ragObj  
+            case '现房按揭':
+              ragObj={
+                show:true,
+                quesition:'如何申请：现房预抵押'
+              }
+              return ragObj  
+            case '现房抵押':
+              ragObj={
+                show:true,
+                quesition:'如何申请：现房抵押？'
+              }
+              return ragObj  
+            case '存量房买卖抵(买卖)':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房转移+抵押登记？'
+              }
+              return ragObj  
+            case '存量房转移（买卖）':
+              ragObj={
+                show:true,
+                quesition:['如何申请：存量房转移登记？','如何申请：判决、裁决？','如何申请：拍卖？','如何申请：互换?','如何申请：继承?','如何申请：赠与?','如何申请：遗赠?','如何申请：增加或减少共有份额?','如何申请：其它转移登记?'],
+                quearr:true
+                
+              }
+              return ragObj  
+            case '存量房抵押':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房一般抵押？'
+              }
+              return ragObj  
+            case '存量房最高额抵押':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房最高额抵押？'
+              }
+              return ragObj  
+            case '存量房抵押注销':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房一般抵押注销？'
+              }
+              return ragObj  
+            case '存量房最高额抵押注销':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房最高额抵押注销？'
+              }
+              return ragObj  
+            case '存量房抵押变更':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房一般抵押变更？'
+              }
+              return ragObj   
+            case '补证换证':
+              ragObj={
+                show:true,
+                quesition:'如何申请：补换证？'
+              }
+              return ragObj  
+            case '存量房最高额抵押变更':
+              ragObj={
+                show:true,
+                quesition:'如何申请：存量房最高额抵押变更？'
+              }
+              return ragObj 
+            default: 
+              ragObj={show:false}
+              return ragObj
+          }
+        }
+      }
+    },
+    //铜陵菜单名字设置
     tlMenuNameSet(sjywmc,hdzsmc){
       if(this.versionType.indexOf('铜陵') != -1){
         let grInfo=JSON.parse(localStorage.getItem('_userinfo'))

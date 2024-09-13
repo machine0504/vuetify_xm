@@ -304,5 +304,10 @@ export default [{
   path:'/user/setting/bdcselect',
   name:'tl_bdcselect',
   component: () => import('../pages/user/setting/bdcselect')
+},
+{
+  path:'/ragflow',
+  name:'ragflow',
+  component: () => import('../pages/ragflow/index')
 }
 ]
