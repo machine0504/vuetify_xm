@@ -345,7 +345,9 @@ export default {
   },
   async activated() {
     console.log('20240204测试')
-    this.$eventBus.$on("dzqzqz", this.changeDzqz)
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.$eventBus.$on("dzqzqz", this.changeDzqz)
+    }
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.qianZiScan = false
     this.grInfo = grInfo;
@@ -353,10 +355,13 @@ export default {
       this.ywxh = this.$route.query.ywxh;
       this.ywbh = this.$route.query.ywbh;
       //铜陵签字状态
-      let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
-      if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
-        this.tlqzzt = '是'
+      if(this.versionType.indexOf('铜陵')>=0){
+        let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+        if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+          this.tlqzzt = '是'
+        }
       }
+      
       this.init();
     } else {
       await this.$confirm('参数错误!', [

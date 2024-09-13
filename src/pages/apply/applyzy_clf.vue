@@ -341,7 +341,9 @@ export default {
   },
   async activated() {
     let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
-    this.$eventBus.$on("dzqzqz", this.changeDzqz)
+    if(this.versionType.indexOf('铜陵')>=0){
+      this.$eventBus.$on("dzqzqz", this.changeDzqz)
+    }
     this.grInfo = grInfo;
     this.qianZiScan = false
     this.paramId = this.$route.query.paramId;
