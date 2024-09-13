@@ -2634,7 +2634,7 @@ export default {
       }
       
       //铜陵电子签名签章流程
-      if(false&&this.versionType.indexOf('铜陵')>=0){
+      if(this.versionType.indexOf('铜陵')>=0){
         let showSign = false
         this.btnType.btns.forEach(item=>{
           if(item.str == '下一步'||item.str == '提交管理部门'){
@@ -2687,13 +2687,27 @@ export default {
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
                 this.$loading.show()
-                this.qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
                 this.$loading.show()
-                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                let name = []
+                  try{
+                    qianziobj.signUrlData.forEach(item=>{name.push(item.userName)})
+                    name = name.toString()
+                  }catch(e){}
+                  let shareConfig = {
+                    config1: `前往签字确认页面:`,
+                    config2: '有待签署的文件',
+                    config11: '业务编号:',
+                    config22: qianziywbh,
+                    config3: `请${name}扫码签字`
+                  }
+                  this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
+
               }
             }
           )

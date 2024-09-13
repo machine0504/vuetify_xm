@@ -40,8 +40,7 @@ export default {
   methods: {
     //登录
 		bitChatLogin(){
-			this.grInfo.yddhhm = '1261841'
-			const userID = this.grInfo.yddhhm; // User ID
+			const userID = this.grInfo.lxdh; // User ID
 			const SDKAppID = 1600015301; // Your SDKAppID
 			const secretKey = "128ae502acdca417e8345cec989a2ca2e1339acbe62db81586a889d591759904"; //Your secretKey
 			// const SDKAppID = 1600013353; // Your SDKAppID
