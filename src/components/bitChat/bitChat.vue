@@ -41,8 +41,8 @@ export default {
     //登录
 		bitChatLogin(){
 			const userID = this.grInfo.grqch +  this.grInfo.zjhm.substr(this.grInfo.zjhm.length - 6); // User ID
-			const SDKAppID = 1600015301; // Your SDKAppID
-			const secretKey = "128ae502acdca417e8345cec989a2ca2e1339acbe62db81586a889d591759904"; //Your secretKey
+			const SDKAppID = 1600053167; // Your SDKAppID
+			const secretKey = "1eeeb7441207fd3a08db2852a8e9d1e96ff5922c79d72931231836a5841d178b"; //Your secretKey
 			// const SDKAppID = 1600013353; // Your SDKAppID
 			// const secretKey = "f477a1d755103799120bb6d5c8f176b344441bcab448bcb4629492508ff5acad"; //Your secretKey
 			
