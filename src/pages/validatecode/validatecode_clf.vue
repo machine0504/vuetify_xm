@@ -303,12 +303,12 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
-
+import bitstepper from '@/components/stepper/bitstepper';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: {bitstepper, hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			allurl:'',
@@ -345,7 +345,7 @@ export default {
 			showNoAccept:false,
 
 			tlqzzt:'否',
-			stepperIndex:'1'
+			stepperIndex:1
 		};
 	},
 	async created() {
@@ -696,13 +696,7 @@ export default {
 						let fillQL = this.autofill.split('_')[1];
 						let canValidateCode = false;
 						let sfyd,qllb,grlb;
-
-						if(grlb == '将登'){
-							this.stepperIndex =2
-						}
-						if(grlb == '已登'){
-							this.stepperIndex =1
-						}
+						
 						if (this.ywdy.hddy.hdczqllb == '所有权') {
 							if (fillQL.indexOf('syq') != -1) {
 								canValidateCode = true;
@@ -732,7 +726,12 @@ export default {
 								grlb = fillGR=='jd'?'限制方':fillGR=='yd'?'被限制方':'';
 							}
 						}
-					
+					    if(sfyd == '将登'){
+							this.stepperIndex =2
+						}
+						if(sfyd == '已登'){
+							this.stepperIndex =1
+						}
 						if(canValidateCode){
 							console.log(fillGR,this.confirmData.isYD)
 							if(fillGR=='yd'&&(this.confirmData.isYD=='是'||this.confirmData.yddlr == '是')){
@@ -1268,5 +1267,8 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+}
+.steper{
+  height: 50px;
 }
 </style>
