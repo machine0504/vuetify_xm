@@ -6,7 +6,7 @@
             </div>
         </div>
         <div class="stepper-mobile-scroll" v-else>
-            <div class="stepper-mobile" :class="{'stepper-mobile-width':itemList.length>5}" >
+            <div class="stepper-mobile" :class="{'stepper-mobile-width':itemList.length>4}" >
                 <div  class='step-node' v-for="(item,index) in itemList" >
                     <div  class='step-node-status' :class="{'noColor':stepperIndex<index}">
                         <span v-show="(index+1) % 2 !== 0">{{index+1}}{{item.text}}</span>
@@ -65,7 +65,7 @@ export default {
         init(){
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
                 this.itemList = [
-                    {text:'房产申请',value:0},
+                    {text:'不动产申请',value:0},
                     {text:'转出方信息采集',value:1},
                     {text:'转入方信息采集',value:2},
                     {text:'电子签署/提交',value:3},
@@ -74,7 +74,7 @@ export default {
             }
             if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
                 this.itemList = [
-                    {text:'房产申请',value:0},
+                    {text:'不动产申请',value:0},
                     {text:'抵押人信息采集',value:1},
                     {text:'抵押权人信息采集',value:2},
                     {text:'抵押人信息核验',value:3},
@@ -84,7 +84,7 @@ export default {
             if(this.tlqzzt == '是'){
                 if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
                     this.itemList = [
-                        {text:'房产申请',value:0},
+                        {text:'不动产申请',value:0},
                         {text:'转出方信息采集',value:1},
                         {text:'转入方信息采集',value:2},
                         {text:'电子签署',value:3},
@@ -94,7 +94,7 @@ export default {
                 }
                 if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
                     this.itemList = [
-                        {text:'房产申请',value:0},
+                        {text:'不动产申请',value:0},
                         {text:'抵押人信息采集',value:1},
                         {text:'抵押权人信息采集',value:2},
                         {text:'抵押人信息核验',value:3},
@@ -247,6 +247,6 @@ export default {
     background: #8d8584 !important;;
 }
 .stepper-mobile-width{
-    width: calc(100% + 100px);
+    width: calc(100% + 200px);
 }
 </style>
