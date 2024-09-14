@@ -19,7 +19,7 @@
               <span style="white-space: normal; word-break: break-all;display:block;font-size:18px;text-align: center;font-weight: 400;"
                 >{{scanTitle}}</span
               >
-              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E">请签字确认以后在关闭二维码</span>
+              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">请签字确认以后在关闭二维码</span>
             </div>
           </div>
         </template>
@@ -132,4 +132,5 @@ export default {
   },
 };
 </script>
+
 

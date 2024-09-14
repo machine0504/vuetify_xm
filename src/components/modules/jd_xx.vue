@@ -122,7 +122,7 @@
 														itemValue="dicKey" 
 														itemText="dicValue"
 														:rules="canEdit(gr)?formRules.NOEmpty:[]"
-														hint="不含本次交易房屋"
+														hint="不含本次交易房屋（指办理了产权证的房屋）"
 													></bit-radio>
 												</v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

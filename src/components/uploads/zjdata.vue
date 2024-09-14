@@ -114,7 +114,8 @@
                 uploadEdit&&zjEdit(up.wjmc)
               "><span style="font-size: 16px">获取电子证照</span>
               </v-btn>
-              <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
+
+              <!-- <v-btn class="add-btn" color="primary" depressed text @click="openTLDialog(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'PC' &&
                 zjSet(up.wjmc) && up.wjmc!='婚姻证明' &&
                 uploadEdit&&zjEdit(up.wjmc)
@@ -135,7 +136,9 @@
               <v-btn class="add-btn" color="primary" depressed text @click="tlGetTdXx(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1 && uploadEdit && up.wjmc=='土地房屋资产调拨信息'
               "><span style="font-size: 16px">获取电子证照</span>
-              </v-btn>
+              </v-btn> -->
+
+              
               <!-- <v-btn class="add-btn" color="primary" depressed text @click="renlian(up.wjmc, up.wjxh, index)" v-if="
               versionType.indexOf('铜陵') !== -1  && $bit.deviceType == 'Mobile'  && 
                 zjSet(up.wjmc) &&
