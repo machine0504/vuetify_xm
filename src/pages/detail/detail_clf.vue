@@ -2689,31 +2689,36 @@ export default {
         }else{
           showSign = true
         }
-        console.log(showSign)
-        console.log(this.QianZiZhuangTai)
         if(this.qianZhangObj.status == 0&&showSign){
-          this.btnType.btns =  this.btnType.btns.filter(item=>{
-            return item.str!='下一步'&&item.str!='提交管理部门'
-          })
-          this.btnType.btns.push(
-            {
-              str: `开始电子签章`,
-              color: '#FF9652',
-              fn: async () => {
-                await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-                await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-                    this.$loading.show()
-                    if(res.type=='fail'){
-                        this.$loading.hide()
-                        this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
-                    }
-                })
+          if(this.btnType&&this.btnType.btns){
+            this.btnType.btns =  this.btnType.btns.filter(item=>{
+                return item.str!='下一步'&&item.str!='提交管理部门'
+              })
+              this.btnType.btns.push(
+              {
+                str: `开始电子签章`,
+                color: '#FF9652',
+                fn: async () => {
+                  await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                  await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                  await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                      this.$loading.show()
+                      if(res.type=='fail'){
+                          this.$loading.hide()
+                          this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                      }
+                  })
+                }
               }
+            )
+            this.stepperIndex = 4
+            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+              this.stepperIndex = 3
             }
-          )
-        }
-        if(this.qianZhangObj.status == 1&&showSign){
+          }
+         
+          
+        }else if(this.qianZhangObj.status == 1&&showSign){
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
@@ -2727,9 +2732,7 @@ export default {
               }
             }
           )]
-        }
-
-        if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
+        }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
           
           this.btnType.btns =  this.btnType.btns.filter(item=>{
             return item.str!='下一步'&&item.str!='提交管理部门'
@@ -2766,8 +2769,11 @@ export default {
               }
             }
           )
-        }
-        if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
+          this.stepperIndex = 4
+          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+            this.stepperIndex = 3
+          }
+        }else if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3

@@ -36,6 +36,7 @@ export default Vue.extend({
     TUIGroup,
     TUIConversation,
     TUIChat,
+    TUIContact,
     TUICallKit,
   },
   data() {

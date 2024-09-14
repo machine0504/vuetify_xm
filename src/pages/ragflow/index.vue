@@ -11,7 +11,7 @@
 		<!-- <div class="web-delete-history" v-if="web_select.length > 2&&web_search_delete_show">
 			<button  type="warn" style="height: 36px;text-align: center;line-height: 36px;" @click="clearHistory">清空聊天界面</button>
 		</div> -->
-        <template v-if="quesitionarr">
+        <template v-if="false&&quesitionarr">
             <!-- <v-chip-group selected-class="text-primary" mandatory>
                 <v-chip v-for="(item,index) in quesitionObj" :key="index">{{item}}</v-chip>
             </v-chip-group> -->
@@ -33,7 +33,7 @@
                 {{item}}
             </div> -->
         </template>
-		<template v-if="web_select.length > 0">
+		<template v-if="false&&web_select.length > 0">
 			<div
 				class="web-quesition-answer"
 				:style="{ 'margin-bottom': index + 1 == web_select.length ? question_answer_bottom + 'px' : '8px' }"
@@ -58,6 +58,21 @@
 				</div>
 			</div>
 		</template>
+		<div class="info-content">
+			<div v-if="web_select.length > 0"  style="margin-top: 100px;margin-left: 20px;margin-right: 20px;">
+				<v-card
+					class="mx-auto"
+					max-width="600"
+				>
+			    <v-card-title>
+				<span class="text-h6 font-weight-bold">{{ywdy.ywxl[0].hdzsmc}}</span>
+				</v-card-title>
+				<v-card-text class="text-h5 ">
+					<span class='font-class' v-html="text"></span>
+				</v-card-text>
+			</v-card>
+			</div>
+		</div>
 	</div>
 </template>
 <script setup>
@@ -98,17 +113,18 @@ export default {
             ragflowId:'',
             quesitionarr:false,
             quesitionObj:[],
-                  tags: [
-        'Work',
-        'Home Improvement',
-        'Vacation',
-        'Food',
-        'Drawers',
-        'Shopping',
-        'Art',
-        'Tech',
-        'Creative Writing',
-      ],
+			tags: [
+				'Work',
+				'Home Improvement',
+				'Vacation',
+				'Food',
+				'Drawers',
+				'Shopping',
+				'Art',
+				'Tech',
+				'Creative Writing',
+			],
+			text:''
 		};
 	},
 	watch: {
@@ -122,10 +138,11 @@ export default {
 		}
 	},
 	async created() {
+		this.ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.quesition})
 		// this.setupWebSocket();
         if(localStorage.getItem('ragflowid')){
             this.ragflowId=localStorage.getItem('ragflowid')
-            let quesition=this.$route.query.quesition
+            let quesition= this.ywdy.ywxl[0].llywmc + '-' + this.ywdy.ywxl[0].hdmc + '-' + this.ywdy.ywxl[0].hdzsmc
             let quearr=this.$route.query.quearr
             console.log(quearr,quesition)
             if(quearr=='false'){
@@ -142,6 +159,7 @@ export default {
                         this.search_bottom = 46;
                         this.question_answer_bottom = 96;
                     }
+					this.text =  this.web_select[0].answer.replace(/\n/g, '<br>')
                 })
             }else{
                 this.quesitionarr=true
@@ -159,7 +177,7 @@ export default {
                         question:'',
                         answer:res.message[0].content
                     })
-                    let quesition=this.$route.query.quesition
+                    let quesition= this.ywdy.ywxl[0].llywmc + '-' + this.ywdy.ywxl[0].hdmc + '-' + this.ywdy.ywxl[0].hdzsmc
                     let quearr=this.$route.query.quearr
                     console.log(quearr,quesition)
                     if(quearr=='false'){
@@ -176,6 +194,7 @@ export default {
                                 this.search_bottom = 46;
                                 this.question_answer_bottom = 96;
                             }
+							this.text =  this.web_select[0].answer.replace(/\n/g, '<br>')
                         })
                     }else{
                         this.quesitionarr=true
@@ -476,5 +495,17 @@ export default {
 			}
 		}
 	}
+}
+.info-content{
+	max-width: 1000px;
+	height: 100vh;
+	overflow: hidden;
+
+	margin-left: auto;
+	margin-right: auto;
+}
+.font-class{
+	text-indent: 2em;
+	font-size: 14px;
 }
 </style>

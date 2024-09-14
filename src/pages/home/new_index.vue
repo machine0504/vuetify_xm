@@ -596,79 +596,79 @@ export default {
             case '期房买卖':
               ragObj={
                 show:true,
-                quesition:'如何申请：期房买卖（预告登记）？'
+                quesition: item.ywdyxh
               }
               return ragObj
             case '期房买卖抵(买卖)':
               ragObj={
                 show:true,
-                quesition:'如何申请：期房买卖抵(预告预抵合并办理)'
+                quesition: item.ywdyxh
               }
               return ragObj      
             case '在建工程抵押':
               ragObj={
                 show:true,
-                quesition:'如何申请：在建工程抵押？'
+                quesition: item.ywdyxh
               }
               return ragObj            
             case '期房买卖抵(抵押)':
               ragObj={
                 show:true,
-                quesition:'如何申请：期房买卖抵(抵押)？'
+                quesition: item.ywdyxh
               }
               return ragObj            
             case '期房按揭':
               ragObj={
                 show:true,
-                quesition:'如何申请：期房预抵押？'
+                quesition: item.ywdyxh
               }
               return ragObj              
             case '期房预抵押注销':
               ragObj={
                 show:true,
-                quesition:'如何申请：预抵押注销？'
+                quesition: item.ywdyxh
               }
               return ragObj   
             case '交房即发证(全款)':
               ragObj={
                 show:true,
-                quesition:'如何申请：新购商品房办证（买方全款）？'
+                quesition: item.ywdyxh
               }
               return ragObj
             case '交房即发证(贷款)':
               ragObj={
                 show:true,
-                quesition:'如何申请：新购商品房办证(买方贷款)？？'
+                quesition: item.ywdyxh
               }
               return ragObj 
             case '拆迁安置房办证':
               ragObj={
                 show:true,
-                quesition:'如何申请：新购拆迁安置商品房办证（买方全款）？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '现房按揭':
               ragObj={
                 show:true,
-                quesition:'如何申请：现房预抵押'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '现房抵押':
               ragObj={
                 show:true,
-                quesition:'如何申请：现房抵押？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房买卖抵(买卖)':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房转移+抵押登记？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房转移（买卖）':
               ragObj={
                 show:true,
-                quesition:['如何申请：存量房转移登记？','如何申请：判决、裁决？','如何申请：拍卖？','如何申请：互换?','如何申请：继承?','如何申请：赠与?','如何申请：遗赠?','如何申请：增加或减少共有份额?','如何申请：其它转移登记?'],
+                quesition: item.ywdyxh,
                 quearr:true
                 
               }
@@ -676,43 +676,43 @@ export default {
             case '存量房抵押':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房一般抵押？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房最高额抵押':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房最高额抵押？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房抵押注销':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房一般抵押注销？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房最高额抵押注销':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房最高额抵押注销？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房抵押变更':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房一般抵押变更？'
+                quesition: item.ywdyxh
               }
               return ragObj   
             case '补证换证':
               ragObj={
                 show:true,
-                quesition:'如何申请：补换证？'
+                quesition: item.ywdyxh
               }
               return ragObj  
             case '存量房最高额抵押变更':
               ragObj={
                 show:true,
-                quesition:'如何申请：存量房最高额抵押变更？'
+                quesition: item.ywdyxh
               }
               return ragObj 
             default: 
