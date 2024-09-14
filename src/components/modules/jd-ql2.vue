@@ -182,7 +182,7 @@
 												<bit-input-2 :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
 											</template>
 											<template v-else>
-                        <bit-input-2 v-if="versionType.indexOf('铜陵')>=0" :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
+                        <bit-input-2 v-if="versionType.indexOf('铜陵')>=0" :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="万元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input-2>
 												<bit-input v-else :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" uppercase auto-grow :label="'抵押物价值'" v-model="ql.pgjg" suffix="元" :rules="canEdit(ql)?formRules.moneyRules:[]"></bit-input>
 											</template>
 										</template>

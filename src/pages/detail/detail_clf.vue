@@ -2678,18 +2678,19 @@ export default {
       
       //铜陵电子签名签章流程
       if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
+
         let showSign = false
         if(this.btnType&&this.btnType.btns){
           this.btnType.btns.forEach(item=>{
-            if(item.str == '下一步'||item.str == '提交管理部门'){
+            if(item.str == '下一步'||item.str.indexOf('提交管理部门')>=0 ){
               showSign = true
             }
           })
         }else{
           showSign = true
         }
-        console.log(this.QianZiZhuangTai)
         console.log(showSign)
+        console.log(this.QianZiZhuangTai)
         if(this.qianZhangObj.status == 0&&showSign){
           this.btnType.btns =  this.btnType.btns.filter(item=>{
             return item.str!='下一步'&&item.str!='提交管理部门'
@@ -2713,6 +2714,10 @@ export default {
           )
         }
         if(this.qianZhangObj.status == 1&&showSign){
+          this.stepperIndex = 4
+          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+            this.stepperIndex = 3
+          }
           this.btnType.btns = [(
             {
               str: `请等待电子签章完成！`,
@@ -2764,6 +2769,9 @@ export default {
         }
         if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
           this.stepperIndex = 4
+          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+            this.stepperIndex = 3
+          }
           this.btnType.btns = [(
             {
               str: `请等待电子签名完成！`,

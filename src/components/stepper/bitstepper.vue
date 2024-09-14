@@ -68,7 +68,7 @@ export default {
                     {text:'不动产申请',value:0},
                     {text:'转出方信息采集',value:1},
                     {text:'转入方信息采集',value:2},
-                    {text:'电子签署/提交',value:3},
+                    {text:'提交',value:3},
                     {text:'缴纳税费',value:4},
                 ]
             }
