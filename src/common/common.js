@@ -2829,7 +2829,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							if(bjspxwupload){
 								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
 									bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-										if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+										if(window.baseConfig.versionType.indexOf( 'xxx' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 											Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 												ywbh:ywbh
 											}).then(response=>{
@@ -2903,7 +2903,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 										resolve( '1' )
 										return false
 									}
-									if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+									if(window.baseConfig.versionType.indexOf( 'xxx' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 											ywbh:ywbh
 										}).then(response=>{
@@ -2991,7 +2991,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						else {
 							if(bjspxwupload){
 								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
-									if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+									if(window.baseConfig.versionType.indexOf( 'xxx' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 											ywbh:ywbh
 										}).then(response=>{
@@ -3046,7 +3046,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									}
 								})
 							}else{
-								if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+								if(window.baseConfig.versionType.indexOf( 'xxx' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 									Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 										ywbh:ywbh
 									}).then(response=>{

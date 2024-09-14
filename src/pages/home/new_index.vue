@@ -720,6 +720,8 @@ export default {
               return ragObj
           }
         // }
+      }else{
+        return false
       }
     },
     //铜陵菜单名字设置

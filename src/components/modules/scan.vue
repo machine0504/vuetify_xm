@@ -17,7 +17,7 @@
           <div class="t">
             <div class="l">
               <span style="white-space: normal; word-break: break-all;display:block;font-size:18px;text-align: center;font-weight: 400;"
-                >请使用APP扫码签字</span
+                >{{scanTitle}}</span
               >
               <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E">请签字确认以后在关闭二维码</span>
             </div>
@@ -52,6 +52,7 @@ export default {
   data() {
     return {
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
+      scanTitle:'请使用APP扫码签字'
     };
   },
   props: {
@@ -83,7 +84,9 @@ export default {
       },
     },
   },
-  created() {},
+  created() {
+    this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码签字`
+  },
   mounted: function () {
     this.$nextTick(function () {
       this.bindQRCode();
