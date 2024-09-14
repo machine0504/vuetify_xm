@@ -5,6 +5,9 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
+		<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+		    <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
+		</div>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -340,13 +343,25 @@ export default {
 			giveupzjtg:false,
 			cancel:"",
 			showNoAccept:false,
+
+			tlqzzt:'否',
+			stepperIndex:'1'
 		};
 	},
 	async created() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		this.qianZiScan=false
+
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+
+			if(this.versionType.indexOf('铜陵')>=0){
+				let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+				if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+				   this.tlqzzt = '是'
+				}
+			}
+
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
 			this.autofill = this.$route.query.autofill?this.$route.query.autofill:'';
@@ -681,6 +696,13 @@ export default {
 						let fillQL = this.autofill.split('_')[1];
 						let canValidateCode = false;
 						let sfyd,qllb,grlb;
+
+						if(grlb == '将登'){
+							this.stepperIndex =2
+						}
+						if(grlb == '已登'){
+							this.stepperIndex =1
+						}
 						if (this.ywdy.hddy.hdczqllb == '所有权') {
 							if (fillQL.indexOf('syq') != -1) {
 								canValidateCode = true;
@@ -1041,6 +1063,8 @@ export default {
 					]
 				}
 			}
+
+			
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{
