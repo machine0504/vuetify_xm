@@ -5,6 +5,9 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
+		<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+		    <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
+		</div>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -300,12 +303,12 @@ import ems from '@/components/modules/ems2.vue';
 import gh from '@/components/modules/gh2.vue';
 import zjjg from '@/components/modules/zjjg.vue';
 import scan from '@/components/modules/scan.vue';
-
+import bitstepper from '@/components/stepper/bitstepper';
 import { updateContractContent } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
+	components: {bitstepper, hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,gh,zjjg,scan },
 	data() {
 		return {
 			allurl:'',
@@ -340,13 +343,25 @@ export default {
 			giveupzjtg:false,
 			cancel:"",
 			showNoAccept:false,
+
+			tlqzzt:'否',
+			stepperIndex:1
 		};
 	},
 	async created() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		this.qianZiScan=false
+
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+
+			if(this.versionType.indexOf('铜陵')>=0){
+				let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+				if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+				   this.tlqzzt = '是'
+				}
+			}
+
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
 			this.autofill = this.$route.query.autofill?this.$route.query.autofill:'';
@@ -681,6 +696,7 @@ export default {
 						let fillQL = this.autofill.split('_')[1];
 						let canValidateCode = false;
 						let sfyd,qllb,grlb;
+						
 						if (this.ywdy.hddy.hdczqllb == '所有权') {
 							if (fillQL.indexOf('syq') != -1) {
 								canValidateCode = true;
@@ -710,7 +726,18 @@ export default {
 								grlb = fillGR=='jd'?'限制方':fillGR=='yd'?'被限制方':'';
 							}
 						}
-					
+						//铜陵进度条判断
+					    if(sfyd == '将登'){
+							this.stepperIndex =2
+						}
+						if(sfyd == '已登'){
+							this.stepperIndex =1
+						}
+						if(this.confirmData.jd_qlrsfty == '同意'){
+							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'){
+								this.stepperIndex =3
+							}
+						}
 						if(canValidateCode){
 							console.log(fillGR,this.confirmData.isYD)
 							if(fillGR=='yd'&&(this.confirmData.isYD=='是'||this.confirmData.yddlr == '是')){
@@ -1043,6 +1070,8 @@ export default {
 					]
 				}
 			}
+
+			
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{
@@ -1246,5 +1275,8 @@ export default {
 	z-index: 4;
 	top: 60px;
 	left: 0;
+}
+.steper{
+  height: 50px;
 }
 </style>

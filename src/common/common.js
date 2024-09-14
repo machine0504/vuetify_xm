@@ -3853,7 +3853,10 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 	}
 	if ( window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) {
 		if ( hddy.sjywmc.indexOf( '现房买卖' ) != -1 || hddy.sjywmc.indexOf( '期房买卖' ) != -1 || hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
-			await DianZiQianZi( ywbh )
+			if(grInfo.dqdwlb.indexOf('有房家庭')<0||(hddy.sjywmc != '存量房转移（买卖）'&&hddy.sjywmc != '存量房抵押'&&hddy.sjywmc != '存量房最高额抵押'&&hddy.sjywmc != '存量房抵押变更')){
+				await DianZiQianZi( ywbh )
+			}
+			
 			Vue.prototype.$loading.show( )
 		}
 	}

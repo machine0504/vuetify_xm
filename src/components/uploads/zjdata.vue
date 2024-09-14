@@ -5,7 +5,10 @@
       <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('抵押') != -1)">
         获取签署文件
       </v-btn>
-      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&grInfo.dqdwlb.indexOf('有房家庭') == -1">
+        获取签署文件
+      </v-btn>
+      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-else-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&ywdy&&ywdy.hddy&&showqzyw.indexOf(ywdy.hddy.sjywmc)<0">
         获取签署文件
       </v-btn>
       <v-btn styl="margin-left:10px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
@@ -507,6 +510,7 @@
 import axios from "axios";
 import { formRules } from '@/common/validate-rules.js';
 import { getZjList } from "@/common/getZjList";
+import { getYwdy } from "@/apis/halfDayNews";
 export default {
   name: "uploads",
   components: {
@@ -588,6 +592,8 @@ export default {
       multipleStaffSelectDialog: false,
       staffUserIndex: 'undefined',
       staffUserList: [],
+
+      showqzyw:['存量房转移（买卖）','存量房抵押', '存量房最高额抵押', '存量房抵押变更' ]
     };
   },
   props: {
@@ -625,6 +631,12 @@ export default {
       },
     },
     hddy: {
+      type: Object,
+      default: () => {
+        return {};
+      },
+    },
+    ywdy: {
       type: Object,
       default: () => {
         return {};
