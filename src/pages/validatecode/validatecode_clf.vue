@@ -726,11 +726,17 @@ export default {
 								grlb = fillGR=='jd'?'限制方':fillGR=='yd'?'被限制方':'';
 							}
 						}
+						//铜陵进度条判断
 					    if(sfyd == '将登'){
 							this.stepperIndex =2
 						}
 						if(sfyd == '已登'){
 							this.stepperIndex =1
+						}
+						if(this.confirmData.jd_qlrsfty == '同意'){
+							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'){
+								this.stepperIndex =3
+							}
 						}
 						if(canValidateCode){
 							console.log(fillGR,this.confirmData.isYD)

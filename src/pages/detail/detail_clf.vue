@@ -2689,8 +2689,7 @@ export default {
         }else{
           showSign = true
         }
-        if(this.qianZhangObj.status == 0&&showSign){
-          if(this.btnType&&this.btnType.btns){
+        if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
             this.btnType.btns =  this.btnType.btns.filter(item=>{
                 return item.str!='下一步'&&item.str!='提交管理部门'
               })
@@ -2715,10 +2714,7 @@ export default {
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
               this.stepperIndex = 3
             }
-          }
-         
-          
-        }else if(this.qianZhangObj.status == 1&&showSign){
+        }else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
