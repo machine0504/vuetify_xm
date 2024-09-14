@@ -169,6 +169,11 @@
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
         <!-- 聊天IM -->
+        <!-- <div class='ALL-rag'>
+          <span class="logo" title="消息" @click="bitChatLogin">
+            <v-icon style="font-size: 35px;transform: scaleX(-1);">mdi-chat-processing-outline</v-icon>
+          </span>
+        </div> -->
         <bitChat ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
@@ -1419,7 +1424,7 @@ export default {
   }
 };
 </script>
-<style lang="scss">
+<style lang="scss" scoped>
 .v-navigation-drawer__border {
   width: 0px !important;
 }
@@ -1733,5 +1738,30 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+.ALL-rag{
+  position: fixed;
+	right: 0;
+	bottom: 180px;
+	z-index: 999;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+.logo{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffa85b;
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0.65;
+  position: relative;
+  cursor: pointer;
+  margin-top: 1px;
 }
 </style>

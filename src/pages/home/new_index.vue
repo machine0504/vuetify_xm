@@ -71,6 +71,7 @@
                           height="60px"
                           class="cont_col"
                           :class="item1.spanShow?'animate_cont':''"
+                          :title="item1.hdbgdnr&&item1.hdbgdnr.indexOf('转移')>=0?'（卖方先发起申请）':''"
                           style="
                             display: flex;
                             align-items: center;
@@ -206,6 +207,7 @@ export default {
       isFirstEnter:false,
       scrollTop:'',
       ywcount:0,
+      
     }
   },
   destroyed(){
