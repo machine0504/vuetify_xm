@@ -2786,7 +2786,12 @@ export default {
         }
       }
      
-      
+      if(this.confirmData.yd_qlrsfty == '同意'&&this.confirmData.jd_qlrsfty == '同意'){
+        this.stepperIndex = 4
+        if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+          this.stepperIndex = 3
+        }
+      }
       if(this.modulesData.hd.hdmc!='申请'){
         this.stepperIndex = 4
       }
