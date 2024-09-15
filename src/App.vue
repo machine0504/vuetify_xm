@@ -196,7 +196,7 @@
             <div class='button-box-text'>rag</div>
            </div>
         </div>
-        <bitChat :isOpen="isOpen" ref="bitChatRef"></bitChat>
+        <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
       <template v-if="!appShow && !updateData.await">
@@ -546,6 +546,9 @@ export default {
     // },
     messageClick(){
       this.isOpen = true
+    },
+    CloseOpen(){
+      this.isOpen = false
     },
     async argsClick(){
       this.$loading.show()
