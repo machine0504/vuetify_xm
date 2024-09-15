@@ -169,7 +169,7 @@
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
         <!-- 聊天IM -->
-        <div v-if="isTongLing&&$route.path!='/login'" class='ALL-icon'>
+        <div v-if="$route.path!='/login'" class='ALL-icon'>
            <div class="button-box">
             <div class="button-box-icon" >
               <v-img
