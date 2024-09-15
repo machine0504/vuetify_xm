@@ -169,12 +169,34 @@
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
         <!-- 聊天IM -->
-        <!-- <div class='ALL-rag'>
-          <span class="logo" title="消息" @click="bitChatLogin">
-            <v-icon style="font-size: 35px;transform: scaleX(-1);">mdi-chat-processing-outline</v-icon>
-          </span>
-        </div> -->
-        <bitChat ref="bitChatRef"></bitChat>
+        <div v-if="isTongLing&&$route.path!='/login'" class='ALL-icon'>
+           <div class="button-box">
+            <div class="button-box-icon" >
+              <v-img
+                @click="messageClick"
+								width="30"
+								height="30"
+								:src="require('./assets/message.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+            </div>
+            <div class='button-box-text'>消息</div>
+           </div>
+           <div class="button-box-line"></div>
+           <div class="button-box">
+            <div class="button-box-icon" >
+              <v-img
+                @click="argsClick"
+								width="30"
+								height="30"
+								:src="require('./assets/book.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+            </div>
+            <div class='button-box-text'>args</div>
+           </div>
+        </div>
+        <bitChat :isOpen="isOpen" ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
       <template v-if="!appShow && !updateData.await">
@@ -266,6 +288,29 @@
             </v-card>
         </v-dialog>
       </template>
+
+      <!-- rag弹窗 -->
+      <v-dialog class='city-box-form' v-model="showRag"  max-width="600" min-height="65%" persistent>
+        
+            <v-card
+              class="mx-auto"
+              max-width="600"
+            >
+              <v-card-title>
+            <span class="text-h6 font-weight-bold">{{ragTitle}}</span>
+            </v-card-title>
+            <v-card-text class="text-h5 ">
+              <span class='font-class' v-html="ragText"></span>
+            </v-card-text>
+            <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 l0" color="primary"  @click="showRag=!showRag" >
+              关闭
+            </v-btn>
+          </v-card-actions>
+          </v-card>
+        
+        </v-dialog>
     </v-app>
     <!-- 汉中需要全新的布局 -->
 
@@ -302,6 +347,7 @@ export default {
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
       isHanZhong: window.baseConfig.versionType.indexOf('汉中') != -1,
+      isTongLing:window.baseConfig.versionType.indexOf('铜陵') != -1,
       hiddenLoad: false,
       //导航抽屉
       drawer: false,
@@ -350,7 +396,12 @@ export default {
 			touchmove: false,
       //
       shzt:'',
-      ywmcxh:0
+      ywmcxh:0,
+      isOpen:false,
+
+      ragText:'',
+      showRag:false,
+      ragTitle:''
     };
   },
   provide() {
@@ -493,6 +544,35 @@ export default {
     //     // 我给状态栏字体色为白色的路由都设置了一个路由元meta,属性statusBgc为1
     //     this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
     // },
+    messageClick(){
+      this.isOpen = true
+    },
+    async argsClick(){
+      this.$loading.show()
+      this.ragText = ''
+      this.ragTitle = ''
+      if(this.$route&&this.$route.query&&this.$route.query.ywxh){
+        let ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh})
+        let ragflowId = ''
+        let grInfo =  JSON.parse(this.$bit.storage.getItem('_userinfo'))
+        if(!localStorage.getItem('ragflowid')){
+          let res = await this.$http.post(`/adiAllPost/ragflow_new_conversation`,{lxdh:grInfo.lxdh})
+          if(res.id){
+            localStorage.setItem('ragflowid',res.id)
+          }
+        }
+        ragflowId = localStorage.getItem('ragflowid')
+        let quesition= ywdy.ywxl[0].llywmc + '-' + ywdy.ywxl[0].hdmc + '-' + ywdy.ywxl[0].hdzsmc
+        this.ragTitle = ywdy.ywxl[0].hdzsmc
+        this.$loading.show()
+        let info = await this.$http.post('/adiAllPost/ragflow_getanswer',{id:ragflowId,question:quesition})
+        this.$loading.hide()
+        this.ragText =  info.answer.replace(/\n/g, '<br>')
+        this.showRag = true
+      }else{
+        this.$message.error('未检测到您需要咨询的业务,请在办理过程中进行点击咨询!')
+      }
+    },
     selectInput(){
       this.$refs.inputSelect.click()
     },
@@ -1739,29 +1819,43 @@ export default {
     justify-content: center;
     align-items: center;
 }
-.ALL-rag{
+.ALL-icon{
   position: fixed;
 	right: 0;
-	bottom: 180px;
+	bottom: 120px;
+  right: 10px;
 	z-index: 999;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-}
-.logo{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ffa85b;
-  color: #fff;
+	height: 128px;
   width: 50px;
-  height: 50px;
-  border-radius: 2px;
-  overflow: hidden;
-  opacity: 0.65;
-  position: relative;
-  cursor: pointer;
-  margin-top: 1px;
+  background-color: #1976d2;
+  border-radius: 5px;
+  box-shadow:0 4px 5px -2px rgba(0,0,0,.2),0 7px 10px 1px rgba(0,0,0,.14),0 2px 16px 1px rgba(0,0,0,.12)!important;
+  border-color: #1976d2;
+  padding: 10px;
+  box-sizing: border-box;
+  .button-box-icon{
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    color: #0d0f17;
+    cursor: pointer;
+  }
+  .button-box-text{
+    width: 30px;
+    height: 16px;
+    line-height: 20px;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 200;
+    text-align: center;
+  }
+  .button-box-line{
+    border-bottom: 1px solid #eff0f1;
+    margin-top: 10px;
+    margin-bottom: 5px;
+   
+  }
 }
+
 </style>

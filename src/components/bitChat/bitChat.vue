@@ -1,17 +1,17 @@
 <template>
 	<div class="bit-chat">
-		<div class="bit-chat-menu" v-if="!isOpen">
+		<!-- <div class="bit-chat-menu" v-if="!isOpen">
 			<span class="logo" title="消息" @click="bitChatLogin">
 				<v-icon style="font-size: 35px;transform: scaleX(-1);">mdi-chat-processing-outline</v-icon>
 			</span>
-		</div>
-		<div class="bit-chat-content" draggable="true" v-if="isOpen">
+		</div> -->
+		<div class="bit-chat-content" draggable="true" v-if="Open">
 			<div class="top-tool">
 				<div class="l">
 					<h3>{{grInfo.yddhhm}}</h3>
 				</div>
 				<div class="r">
-					<v-icon title="最小化" class="tool-icon" @click="isOpen=!isOpen">mdi-window-minimize</v-icon>
+					<v-icon title="最小化" class="tool-icon" @click="Open=!Open">mdi-window-minimize</v-icon>
 				</div>
 			</div>
 			<chatIm></chatIm>
@@ -25,11 +25,25 @@ import { TUILogin } from "@tencentcloud/tui-core";
 export default {
   name: "bitChat",
 	components:{chatIm},
-  props: {},
+    props: {
+	isOpen:{
+		type: Boolean,
+		default: () => {
+			return false;
+		}
+	}
+  },
+  watch:{
+	'isOpen'(nVal){
+		if(nVal){
+			this.bitChatLogin()
+		}
+	},
+  },
   data() {
     return {
-      isOpen: false, 
-			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+	  grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
+	  Open:false,
     };
   },
   created() {
@@ -65,7 +79,7 @@ export default {
 			  useProfanityFilterPlugin: false,
 			  framework: "vue2",
 			});
-			this.isOpen=!this.isOpen
+			this.Open=!this.Open
 		},
     //打开 对话框
     openFn() {

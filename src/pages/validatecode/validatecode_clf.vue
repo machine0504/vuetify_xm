@@ -734,7 +734,7 @@ export default {
 							this.stepperIndex =1
 						}
 						if(this.confirmData.jd_qlrsfty == '同意'){
-							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'){
+							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
 								this.stepperIndex =3
 							}
 						}
