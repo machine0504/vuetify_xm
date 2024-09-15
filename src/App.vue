@@ -193,7 +193,7 @@
 								lazy-src="./assets/loading.gif"
 							></v-img>
             </div>
-            <div class='button-box-text'>args</div>
+            <div class='button-box-text'>rag</div>
            </div>
         </div>
         <bitChat :isOpen="isOpen" ref="bitChatRef"></bitChat>
