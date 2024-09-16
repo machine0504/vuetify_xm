@@ -2678,7 +2678,6 @@ export default {
       
       //铜陵电子签名签章流程
       if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
-
         let showSign = false
         if(this.btnType&&this.btnType.btns){
           this.btnType.btns.forEach(item=>{
@@ -2691,11 +2690,11 @@ export default {
         }
         if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
             this.btnType.btns =  this.btnType.btns.filter(item=>{
-                return item.str!='下一步'&&item.str!='提交管理部门'
+                return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
               })
               this.btnType.btns.push(
               {
-                str: `开始电子签章`,
+                str: `电子签名(章)`,
                 color: '#FF9652',
                 fn: async () => {
                   await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
@@ -2719,23 +2718,36 @@ export default {
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
           }
-          this.btnType.btns = [(
+          this.btnType.btns = [
             {
-              str: `请等待电子签章完成！`,
+              str: `刷新`,
               color: '#FF9652',
               fn: async () => {
-                
+                this.init()
+              }
+            },
+            {
+              str: `分享电子签名(章)二维码`,
+              color: '#FF9652',
+              fn: async () => {
+                let shareConfig = {
+                  config1: `前往签字确认页面:`,
+                  config2: '有待签署的文件',
+                  config11: '业务编号:',
+                  config22: this.ywbh,
+                  config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
+                }
+                this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
-          )]
+          ]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
-          
           this.btnType.btns =  this.btnType.btns.filter(item=>{
-            return item.str!='下一步'&&item.str!='提交管理部门'
+            return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
           })
-          this.btnType.btns.push(
+          this.btnType.btns.unshift(
             {
-              str: `开始电子签名`,
+              str: `电子签名(章)`,
               color: '#FF9652',
               fn: async () => {
                 this.$loading.show()
@@ -2743,24 +2755,16 @@ export default {
                 this.$loading.show()
                 let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 this.$loading.show()
-                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:this.qianziobj.flowId})
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
                 this.$loading.show()
                 await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
-                let name = []
-                  try{
-                    qianziobj.signUrlData.forEach(item=>{name.push(item.userName)})
-                    name = name.toString()
-                  }catch(e){}
-                  let shareConfig = {
-                    config1: `前往签字确认页面:`,
-                    config2: '有待签署的文件',
-                    config11: '业务编号:',
-                    config22: qianziywbh,
-                    config3: `请${name}扫码签字`
+                this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
+                  text: '知道了', onPress: async () => {
+                     this.$bit.router.replace('/list_history');
                   }
-                  this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${qianziywbh}&signusertype=1`, false )
+                }])
 
               }
             }
@@ -2774,18 +2778,34 @@ export default {
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
           }
-          this.btnType.btns = [(
+          this.btnType.btns = [
             {
-              str: `请等待电子签名完成！`,
+              str: `刷新`,
               color: '#FF9652',
               fn: async () => {
-                
+                this.init()
+              }
+            },
+            {
+              str: `分享电子签名(章)二维码`,
+              color: '#FF9652',
+              fn: async () => {
+                let shareConfig = {
+                  config1: `前往签字确认页面:`,
+                  config2: '有待签署的文件',
+                  config11: '业务编号:',
+                  config22: this.ywbh,
+                  config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
+                }
+                this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
-          )]
+          ]
         }
       }
-     
+      if(this.ywdy.hddy.sjywmc=='存量房抵押变更'&&this.confirmData.jd_qlrsfty == '同意'){
+        this.stepperIndex = 3
+      }
       if(this.confirmData.yd_qlrsfty == '同意'&&this.confirmData.jd_qlrsfty == '同意'){
         this.stepperIndex = 4
         if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){

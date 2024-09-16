@@ -352,18 +352,26 @@ export default {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		this.qianZiScan=false
-
+       
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
-
+			this.ywxh = this.$route.query.ywxh;
+			this.ywbh = this.$route.query.ywbh;
+			try {
+				if(this.versionType.indexOf('铜陵')>=0){
+					let token = localStorage.getItem('isToken') 
+			        this.$http.get(`/chat/addToYwChatGroup?ywbh=${this.ywbh}&token=${token}`)
+				}
+				
+			} catch (error) {
+				
+			}
+			
 			if(this.versionType.indexOf('铜陵')>=0){
 				let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
 				if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
 				   this.tlqzzt = '是'
 				}
 			}
-
-			this.ywxh = this.$route.query.ywxh;
-			this.ywbh = this.$route.query.ywbh;
 			this.autofill = this.$route.query.autofill?this.$route.query.autofill:'';
 			await this.init();
 		}else{
@@ -734,7 +742,7 @@ export default {
 							this.stepperIndex =1
 						}
 						if(this.confirmData.jd_qlrsfty == '同意'){
-							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'){
+							if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
 								this.stepperIndex =3
 							}
 						}
