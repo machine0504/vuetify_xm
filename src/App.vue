@@ -1,6 +1,6 @@
 <template>
   <div style="height:100%">
-    <v-app v-if='!isHanZhong'  :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="width: 100%;height: 100%;">
+    <v-app   :class=" isSuxiaodeng? 'suxiaodeng':class_bar" style="position: relative;;width: 100%;height: 100%;">
       <template v-if="appShow">
 
         <!-- <suxiaodengtab v-if="$store.state.tabload.tabload.show&&isShowSuxiaodeng"></suxiaodengtab> -->
@@ -169,33 +169,7 @@
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
         <!-- 聊天IM -->
-        <div v-if="$route.path!='/login'" class='ALL-icon'>
-           <div class="button-box">
-            <div class="button-box-icon" >
-              <v-img
-                @click="messageClick"
-								width="30"
-								height="30"
-								:src="require('./assets/message.svg')"
-								lazy-src="./assets/loading.gif"
-							></v-img>
-            </div>
-            <div class='button-box-text'>消息</div>
-           </div>
-           <div class="button-box-line"></div>
-           <div class="button-box">
-            <div class="button-box-icon" >
-              <v-img
-                @click="argsClick"
-								width="30"
-								height="30"
-								:src="require('./assets/book.svg')"
-								lazy-src="./assets/loading.gif"
-							></v-img>
-            </div>
-            <div class='button-box-text'>rag</div>
-           </div>
-        </div>
+        
         <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
@@ -310,9 +284,36 @@
           </v-card-actions>
           </v-card>
         
-        </v-dialog>
+      </v-dialog>
+      <div v-if="$route.path!='/login'" class='ALL-icon'>
+           <div class="button-box">
+            <div class="button-box-icon" >
+              <v-img
+                @click="messageClick"
+								width="30"
+								height="30"
+								:src="require('./assets/message.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+            </div>
+            <div class='button-box-text'>消息</div>
+           </div>
+           <div class="button-box-line"></div>
+           <div class="button-box">
+            <div class="button-box-icon" >
+              <v-img
+                @click="argsClick"
+								width="30"
+								height="30"
+								:src="require('./assets/book.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+            </div>
+            <div class='button-box-text'>rag</div>
+           </div>
+      </div>
     </v-app>
-    <!-- 汉中需要全新的布局 -->
+ 
 
  
   </div>
@@ -346,7 +347,6 @@ export default {
       class_grqch: 'otherCity_grqch',
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       isBeiHai: window.baseConfig.versionType.indexOf('北海') != -1,
-      isHanZhong: window.baseConfig.versionType.indexOf('汉中') != -1,
       isTongLing:window.baseConfig.versionType.indexOf('铜陵') != -1,
       hiddenLoad: false,
       //导航抽屉
@@ -545,10 +545,10 @@ export default {
     //     this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
     // },
     messageClick(){
-      this.isOpen = true
+      this.isOpen = 'true'
     },
     CloseOpen(){
-      this.isOpen = false
+      this.isOpen = 'false'
     },
     async argsClick(){
       this.$loading.show()
@@ -1824,7 +1824,6 @@ export default {
 }
 .ALL-icon{
   position: fixed;
-	right: 0;
 	bottom: 120px;
   right: 10px;
 	z-index: 999;

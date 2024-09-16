@@ -2678,7 +2678,6 @@ export default {
       
       //铜陵电子签名签章流程
       if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
-
         let showSign = false
         if(this.btnType&&this.btnType.btns){
           this.btnType.btns.forEach(item=>{
@@ -2691,7 +2690,7 @@ export default {
         }
         if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
             this.btnType.btns =  this.btnType.btns.filter(item=>{
-                return item.str!='下一步'&&item.str!='提交管理部门'
+                return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
               })
               this.btnType.btns.push(
               {
@@ -2721,17 +2720,23 @@ export default {
           }
           this.btnType.btns = [(
             {
-              str: `请等待电子签章完成！`,
+              str: `分享电子签名(章)二维码`,
               color: '#FF9652',
               fn: async () => {
-                
+                let shareConfig = {
+                  config1: `前往签字确认页面:`,
+                  config2: '有待签署的文件',
+                  config11: '业务编号:',
+                  config22: this.ywbh,
+                  config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
+                }
+                this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
           )]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
-          
           this.btnType.btns =  this.btnType.btns.filter(item=>{
-            return item.str!='下一步'&&item.str!='提交管理部门'
+            return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
           })
           this.btnType.btns.unshift(
             {
@@ -2768,10 +2773,17 @@ export default {
           }
           this.btnType.btns = [(
             {
-              str: `请等待电子签名完成！`,
+              str: `分享电子签名(章)二维码`,
               color: '#FF9652',
               fn: async () => {
-                
+                let shareConfig = {
+                  config1: `前往签字确认页面:`,
+                  config2: '有待签署的文件',
+                  config11: '业务编号:',
+                  config22: this.ywbh,
+                  config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
+                }
+                this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
           )]

@@ -35,10 +35,10 @@ export default {
   },
   watch:{
 	'isOpen'(nVal){
-		if(nVal){
+		if(nVal == 'true'){
 			this.bitChatLogin()
 		}else{
-			this.Open = !this.Open
+			this.Open = false
 		}
 	},
   },
@@ -85,7 +85,7 @@ export default {
 			  useProfanityFilterPlugin: false,
 			  framework: "vue2",
 			});
-			this.Open=!this.Open
+			this.Open=true
 		},
     //打开 对话框
     openFn() {
