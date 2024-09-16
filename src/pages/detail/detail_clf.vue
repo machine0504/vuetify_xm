@@ -2718,7 +2718,14 @@ export default {
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
           }
-          this.btnType.btns = [(
+          this.btnType.btns = [
+            {
+              str: `刷新`,
+              color: '#FF9652',
+              fn: async () => {
+                this.init()
+              }
+            },
             {
               str: `分享电子签名(章)二维码`,
               color: '#FF9652',
@@ -2733,7 +2740,7 @@ export default {
                 this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
-          )]
+          ]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
           this.btnType.btns =  this.btnType.btns.filter(item=>{
             return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
@@ -2771,7 +2778,14 @@ export default {
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
           }
-          this.btnType.btns = [(
+          this.btnType.btns = [
+            {
+              str: `刷新`,
+              color: '#FF9652',
+              fn: async () => {
+                this.init()
+              }
+            },
             {
               str: `分享电子签名(章)二维码`,
               color: '#FF9652',
@@ -2786,7 +2800,7 @@ export default {
                 this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
               }
             }
-          )]
+          ]
         }
       }
       if(this.ywdy.hddy.sjywmc=='存量房抵押变更'&&this.confirmData.jd_qlrsfty == '同意'){
