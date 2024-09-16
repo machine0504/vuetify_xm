@@ -2726,6 +2726,11 @@ export default {
       if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 2
       }
+      if(this.confirmData.jd_qlrsfty == '同意'){
+        if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
+          this.stepperIndex =3
+        }
+      }
       if(this.btnType&&this.btnType.btns){
         this.btnType.btns.forEach(item=>{
           if(item.str=='提交管理部门'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
@@ -2850,7 +2855,6 @@ export default {
               fn: async () => {
                 let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                 this.qzxx = res.signUrlData
-                this.qzxx = [...this.qzxx,...res.signUrlData]
                 this.showQzlj = false
                 this.showQzlj = true
               }
