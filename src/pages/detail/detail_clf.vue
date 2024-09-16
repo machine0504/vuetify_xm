@@ -266,11 +266,59 @@
       </template>
 
     </v-tabs>
-
+    
     <!-- 按钮 -->
     <scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
     <btn v-show="versionType.indexOf('重庆')<0" ref="btn" :btnType="btnType"></btn>
-
+    <!-- 铜陵电子签字弹窗 -->
+      <!-- rag弹窗 -->
+      <v-dialog class='qzxx-box' v-model="showQzlj" style="height: 600px!important;overflow: hidden!important;"  max-width="600" >
+        <v-card class='qzxx-box-content'  max-width="600" >
+          <v-card-title>
+            <span class="text-h6 font-weight-bold">签字链接</span>
+          </v-card-title>
+          <v-card-text  >
+            <span>请您确认与此业务相关所有人，如果有谁没有收到e签宝的短信而无法完成电子签署的，请将下面该人员对应的签字链接点“复制”按钮，或直接选全该链接复制下来，发给该人员（此签署网址需用浏览器打开）</span>
+          </v-card-text>
+          <v-card-text  v-for='(item,index) in qzxx' :key="index+'i'"  >
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">姓名:</span></v-col>
+                  <v-col cols="7" class="text-right">{{item.userName}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">签字链接:</span></v-col>
+                  <v-col cols="7" class="text-right">
+                    <v-textarea
+                      solo
+                      name="input-7-4"
+                      label="Solo textarea"
+                      :value="item.signUrl"
+                      :id="'signUrl'+index"
+                    ></v-textarea>
+                  </v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">操作:</span></v-col>
+                  <v-col cols="7" class="text-right"><v-btn
+                    color="green"
+                    class='qz-btn'
+                    @click="copy(index)"
+                  >
+                    复制
+                  </v-btn></v-col>
+              </v-row>
+          </v-card-text>
+         
+        </v-card>
+        <v-card>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 l0" color="primary"  @click="showQzlj=!showQzlj" >
+              关闭
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
   </div>
 </template>
 <script>
@@ -340,7 +388,9 @@ export default {
       QianZiZhuangTai:{},
       stepperIndex:1,
 
-      tlqzzt:'否'
+      tlqzzt:'否',
+      showQzlj:false,
+      qzxx:[]
     };
   },
   async activated() {
@@ -417,6 +467,13 @@ export default {
     },
   },
   methods: {
+    async copy(index){
+      let id = 'signUrl' + index
+      var copycode = document.getElementById(id);
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+    },
     exportWord(index) {
       this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`
       this.allurl = this.allurl + index
@@ -501,21 +558,22 @@ export default {
             let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh=' + this.ywbh)
             this.sfzx = zxjy.isPass
           }
-          await this.getPageConfigFn(async () => {
-            await this.getDetailDataFn(async () => {
-              await this.btnShowPass()
-              await this.getRightHolderConfirmData(async () => {
-                await this.getHtFn(async () => {
-                  await this.getZjlbFn(async () => {
-                    //铜陵添加签章签字流程
-                    this.newQianZiZhang(async()=>{
-                      await this.btnTypeFn();
-                    })
-                  });
-                })
-              });
+          //铜陵添加签章签字流程
+          await this.newQianZiZhang(async ()=>{
+            await this.getPageConfigFn(async () => {
+              await this.getDetailDataFn(async () => {
+                await this.btnShowPass()
+                await this.getRightHolderConfirmData(async () => {
+                  await this.getHtFn(async () => {
+                    await this.getZjlbFn(async () => {
+                      
+                        await this.btnTypeFn();
+                    });
+                  })
+                });
+              })
             })
-          });
+          })
         });
       } else {
         await this.$loading.hide();
@@ -2762,7 +2820,7 @@ export default {
                 await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
                 this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
                   text: '知道了', onPress: async () => {
-                     this.$bit.router.replace('/list_history');
+                    this.init()
                   }
                 }])
 
@@ -2787,17 +2845,14 @@ export default {
               }
             },
             {
-              str: `分享电子签名(章)二维码`,
+              str: `分享电子签名(章)链接`,
               color: '#FF9652',
               fn: async () => {
-                let shareConfig = {
-                  config1: `前往签字确认页面:`,
-                  config2: '有待签署的文件',
-                  config11: '业务编号:',
-                  config22: this.ywbh,
-                  config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
-                }
-                this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
+                let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                this.qzxx = res.signUrlData
+                this.qzxx = [...this.qzxx,...res.signUrlData]
+                this.showQzlj = false
+                this.showQzlj = true
               }
             }
           ]
@@ -2951,5 +3006,26 @@ export default {
 }
 .steper{
   height: 50px;
+}
+.qz-btn{
+  color: #fff;
+}
+.qzxx-box{
+  z-index: 1000;
+  height: 600px ;
+  overflow: hidden;
+}
+.qzxx-box-conten{
+  overflow: scroll !important;
+  height: 500px !important;
+}
+
+::v-deep .v-dialog{
+  height: 550px!important;
+  overflow: hidden!important;
+}
+::v-deep .v-card{
+  overflow: scroll !important;
+  height: 500px !important;
 }
 </style>
