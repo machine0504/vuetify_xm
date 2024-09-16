@@ -189,9 +189,9 @@
                 <span style="font-size: 16px">多合一查询</span>
               </v-btn>
             </div>
-            <up-load v-if="up.wjmc!='视频询问'"  :filelist="zjlistData" @refresh="refresh" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
-            <videoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
-            <bjvideoupload ref="videoupload" v-if="up.wjmc=='视频询问'&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
+            <up-load v-if="up.wjmc.indexOf('视频询问')==-1"  :filelist="zjlistData" @refresh="refresh" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList" :carmerShow="carmerShow" :modulesData="modulesData" :zjchange="zjchange" :sfuploadsfz="sfzupload" :xczuploadxcz="xczupload"></up-load>
+            <videoupload ref="videoupload" v-if="up.wjmc.indexOf('视频询问')!=-1&&versionType.indexOf('宝鸡') == -1" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="up.wjxh" :wjmc="up.wjmc" :imgdata="up.uploadList"></videoupload>
+            <bjvideoupload ref="videoupload" v-if="up.wjmc.indexOf('视频询问')!=-1&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>
         </div>
         <template v-if="captureDeviceTlShow">
