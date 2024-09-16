@@ -27,9 +27,9 @@ export default {
 	components:{chatIm},
     props: {
 	isOpen:{
-		type: Boolean,
+		type: String,
 		default: () => {
-			return false;
+			return '';
 		}
 	}
   },
@@ -146,7 +146,7 @@ export default {
 	top: 80px;
 	right: 1px;
 	bottom: 80px;
-	z-index: 999;
+	z-index: 9999;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;

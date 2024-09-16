@@ -1,7 +1,7 @@
 <template>
   <div class="home-TUIKit-main">
     <div :class="isMobile ? 'conversation-h5' : 'conversation'" v-show="!isMobile || !currentConversationID">
-      <!-- <TUISearch search-type="global" /> -->
+      <TUISearch search-type="global" />
       <TUIConversation class="conversation" />
       <TUIContact display-type="selectFriend" />
     </div>

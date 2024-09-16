@@ -168,9 +168,6 @@
         </div>
         <!-- 外设 -->
         <externalDevices ref="externalDevices" v-show="dqCity.indexOf('重庆')==-1&&$bit.deviceType=='PC'&&$route.path!='/websocket'&&$route.path!='/govlogin'&&$route.path!='/govlogintuser'&&$route.path.indexOf('/govlogintext')==-1"></externalDevices>
-        <!-- 聊天IM -->
-        
-        <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
 			</template>
       <!-- app升级 -->
       <template v-if="!appShow && !updateData.await">
@@ -285,6 +282,8 @@
           </v-card>
         
       </v-dialog>
+      <!-- 聊天IM -->
+      <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
       <div v-if="$route.path!='/login'" class='ALL-icon'>
            <div class="button-box">
             <div class="button-box-icon" >
@@ -397,7 +396,7 @@ export default {
       //
       shzt:'',
       ywmcxh:0,
-      isOpen:false,
+      isOpen:'false',
 
       ragText:'',
       showRag:false,
@@ -545,6 +544,7 @@ export default {
     //     this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
     // },
     messageClick(){
+      this.isOpen = 'false'
       this.isOpen = 'true'
     },
     CloseOpen(){
