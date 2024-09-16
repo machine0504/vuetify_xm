@@ -268,7 +268,7 @@
     </v-tabs>
 
     <!-- 按钮 -->
-    <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
+    <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" :ifChangePage="'clf'" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
     <btn ref="btn" :btnType="btnType"></btn>
 
   </div>
