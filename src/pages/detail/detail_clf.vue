@@ -2805,10 +2805,8 @@ export default {
             }
           ]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
-          this.btnType.btns =  this.btnType.btns.filter(item=>{
-            return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
-          })
-          this.btnType.btns.unshift(
+         
+          this.btnType.btns = [
             {
               str: `电子签名(章)`,
               color: '#FF9652',
@@ -2831,7 +2829,7 @@ export default {
 
               }
             }
-          )
+          ]
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
@@ -2843,13 +2841,6 @@ export default {
           }
           this.btnType.btns = [
             {
-              str: `刷新`,
-              color: '#FF9652',
-              fn: async () => {
-                this.init()
-              }
-            },
-            {
               str: `分享电子签名(章)链接`,
               color: '#FF9652',
               fn: async () => {
@@ -2857,6 +2848,34 @@ export default {
                 this.qzxx = res.signUrlData
                 this.showQzlj = false
                 this.showQzlj = true
+              }
+            },
+            {
+              str: `下一步`,
+              color: '#FF9652',
+              fn: async () => {
+                this.$loading.show()
+                let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+                                       this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+                  if(resArr[0].isExist&&resArr[1].type=='fail'){
+                      if(resArr[0].signData.isFinish){ 
+                          await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                          await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                      }
+                  }
+                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                if(this.QianZiZhuangTai.status==2){
+                  this.$loading.hide()
+                  this.init()
+                }else{
+                  this.$loading.hide()
+                  this.$confirm(`电子签名(章)未完成，请等待!`, [{
+                    text: '知道了', onPress: async () => {
+                      this.init()
+                    }
+                  }])
+                }
+                
               }
             }
           ]
