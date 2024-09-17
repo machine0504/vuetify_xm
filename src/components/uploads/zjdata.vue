@@ -2205,7 +2205,7 @@ export default {
         "身份证",
         "户口簿"
       ];
-      if (wjmcList.indexOf(wjmc) !== -1) {
+      if (wjmcList.indexOf(wjmc) !== -1||(wjmc.indexOf('身份证')!==-1)) {
         return true;
       } else {
         return false;
@@ -2214,31 +2214,35 @@ export default {
     //传递参数名称
     zjName(wjmc) {
       if (this.versionType.indexOf('铜陵') != -1) {
-        switch (wjmc) {
-          case "婚姻证明":
-            return "婚姻登记电子证照";
-          case "营业执照":
-            return "营业执照";
-          case "建设工程规划许可证":
-            return "建设工程规划许可证";
-          case "开发企业资质证书":
-            return "中华人民共和国房地产开发企业资质证书";
-          case "建设工程施工许可证":
-            return "中华人民共和国建筑工程施工许可证";
-          case "土地使用权证书":
-            return "不动产权证书";
-          case "不动产权证":
-            return "不动产权证书";
-          case "身份证":
-            return "中华人民共和国居民身份证";
-          case "户口簿":
-            return "居民户口簿"
-          case "不动产登记证明":
-            return "不动产登记证明"
-          case "出生医学证明":
-            return "出生医学证明"
-          case "中华人民共和国离婚证":
-            return "中华人民共和国离婚证"
+        if(wjmc.indexOf("身份证")!==-1){
+          return "中华人民共和国居民身份证";
+        }else{
+          switch (wjmc) {
+            case "婚姻证明":
+              return "婚姻登记电子证照";
+            case "营业执照":
+              return "营业执照";
+            case "建设工程规划许可证":
+              return "建设工程规划许可证";
+            case "开发企业资质证书":
+              return "中华人民共和国房地产开发企业资质证书";
+            case "建设工程施工许可证":
+              return "中华人民共和国建筑工程施工许可证";
+            case "土地使用权证书":
+              return "不动产权证书";
+            case "不动产权证":
+              return "不动产权证书";
+            case "身份证":
+              return "中华人民共和国居民身份证";
+            case "户口簿":
+              return "居民户口簿"
+            case "不动产登记证明":
+              return "不动产登记证明"
+            case "出生医学证明":
+              return "出生医学证明"
+            case "中华人民共和国离婚证":
+              return "中华人民共和国离婚证"
+          }
         }
       } else {
         switch (wjmc) {

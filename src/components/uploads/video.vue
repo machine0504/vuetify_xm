@@ -5,7 +5,7 @@
           <div style="width:320px;height:320px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
               <video-player :options="videoOptions"/>
               <div style="margin-top:16px">
-                  <button style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg($event)">删除</button>
+                  <button style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg">删除</button>
                   <button style="color: #fff;background: #4CAF50;border-radius: 6px;width: 70px;height:30px;margin-left:24px" @click="stopRecord">确定</button>
               </div>
           </div>
@@ -15,7 +15,9 @@
       <input ref="inputVideo" type="file" accept="video/*" @change="uploadMp4($event)" title style="display:none"/>
       <v-row align="center">
         <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
-            <img src="../../assets/mp4.png" width="100" height="100" class="content" @click="playVideo(item1,index1)"/>
+          <div style="width:100px;height:100px"  @click="playVideo(item1,index1)">
+            <img src="../../assets/mp4.png" width="100" height="100" class="content"/>
+          </div>
           <!-- <img src="../../assets/delete.png" v-if="uploadAble" style="
               cursor: pointer;
               position: absolute;
@@ -145,6 +147,7 @@ export default {
                                             that.videolist=res
                                             if(that.videolist){
                                                 that.videoOptions.sources[0].src=that.videolist.zjlj
+                                                that.videoWjxh=res.wjxh
                                                 that.hasVideo=true
                                             }
                                         });
@@ -229,6 +232,7 @@ export default {
             that.uoloadList.push(res);
             that.$refs.inputVideo.value = "";
             that.videoOptions.sources[0].src=res.zjlj
+            that.videoWjxh=res.wjxh
             that.hasVideo=true
             that.$previewRefresh();
           });
@@ -260,16 +264,14 @@ export default {
       this.hasVideo=false
     },
     //删除视频
-    deleteImg(e) {
+    deleteImg() {
       this.$confirm('确定删除视频?',[{
         text:'取消'
       },{
         text:'确定',
         onPress:()=>{
-                    //阻止冒泡
-          e.stopPropagation();
+          this.hasVideo=false
           this.$http.get(`/file/delete?id=${this.videoWjxh}`).then((res) => {
-            this.hasVideo=false
             this.uoloadList.splice(
               this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === this.videoWjxh),
               1

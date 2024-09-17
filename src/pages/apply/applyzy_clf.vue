@@ -1394,20 +1394,39 @@ export default {
               this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns: [
+                    {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                    },
                   {
                     str: `分享二维码给${this.configName.jdStr}`,
                     color: '#FF9652',
                     fn: async () => {
                       if (this.formValidateFn()) {
-                        await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
-                          await this.$loading.show();
-                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                            await this.$loading.hide();
-                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
-                          }).catch(async err => {
-                            await this.$loading.hide();
+                            await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                            await this.$loading.show();
+                            await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                              await this.$loading.hide();
+                              // await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '抵押权', grlb: '抵押人' }).then(async res4 => {
+                              //   this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                              // })
+                               this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`);
+                            }).catch(async err => {
+                              await this.$loading.hide();
+                            })
                           })
-                        })
                       }
                     }
                   }

@@ -19,7 +19,8 @@
               <span style="white-space: normal; word-break: break-all;display:block;font-size:18px;text-align: center;font-weight: 400;"
                 >{{scanTitle}}</span
               >
-              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">请签字确认以后在关闭二维码</span>
+              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">请签字确认以后再关闭二维码</span>
+              <span v-if="!isFQR" style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">并请及时通知业务申请人,你已完成信息采集</span>
             </div>
           </div>
         </template>
@@ -52,7 +53,8 @@ export default {
   data() {
     return {
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
-      scanTitle:'请使用APP扫码签字'
+      scanTitle:'请使用APP扫码签字',
+      isFQR:false
     };
   },
   props: {
@@ -86,6 +88,11 @@ export default {
   },
   created() {
     this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码签字`
+    if(this.confirm.isFQR){
+      if(this.confirm.isFQR=='是'){
+        this.isFQR=true
+      }
+    }
   },
   mounted: function () {
     this.$nextTick(function () {

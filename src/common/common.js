@@ -2635,18 +2635,18 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						}
 					}
 					if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
-						// getYwDetail(ywbh).then(response=>{
-						// 	let grjs=false
-						// 	if(response.yd_gr.length>0){
-						// 		response.yd_gr.map(v=>{
-						// 			if(v.grlb=='出让方'||v.grlb=='抵押人'){
-						// 				if(v.zjhm==grInfo.zjhm){
-						// 					grjs=true
-						// 					return
-						// 				}
-						// 			}
-						// 		})
-						// 	}
+						getYwDetail(ywbh).then(response=>{
+							let grjs=false
+							if(response.yd_gr.length>0){
+								response.yd_gr.map(v=>{
+									if(v.grlb=='出让方'||v.grlb=='抵押人'){
+										if(v.zjhm==grInfo.zjhm){
+											grjs=true
+											return
+										}
+									}
+								})
+							}
 							if(v.wjmc.indexOf('视频询问')!=-1){
 								bjspxwupload=true
 								spxwwjxh = v.wjxh;
@@ -2659,7 +2659,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 									} )
 								}
 							}
-						// })
+						})
 					}
 				} )
 				//为false则需要上传身份证

@@ -446,7 +446,8 @@ export default {
 		//新增
 		close(data){
 			this.qianZiScan=data;
-			this.$bit.router.replace('/list_history');
+			// this.$bit.router.replace('/list_history');
+			this.$bit.router.push(`/detail_clf?ywbh=${this.ywbh}&ywxh=${this.ywxh}`)
 		},
 		//初始化tab
 		initTabFn(refTab){
