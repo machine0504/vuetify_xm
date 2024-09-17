@@ -2956,7 +2956,7 @@ export default {
         let showSign = false
         if(this.btnType&&this.btnType.btns){
           this.btnType.btns.forEach(item=>{
-            if(item.str == '下一步'||item.str.indexOf('提交管理部门')>=0 ){
+            if(item.str.indexOf('提交管理部门')>=0 ){
               showSign = true
             }
           })
