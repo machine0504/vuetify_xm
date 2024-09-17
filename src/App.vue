@@ -308,7 +308,7 @@
 								lazy-src="./assets/loading.gif"
 							></v-img>
             </div>
-            <div class='button-box-text'>rag</div>
+            <div class='button-box-text'>知识</div>
            </div>
       </div>
     </v-app>
