@@ -551,10 +551,11 @@ export default {
       this.isOpen = 'false'
     },
     async argsClick(){
-      this.$loading.show()
+      
       this.ragText = ''
       this.ragTitle = ''
       if(this.$route&&this.$route.query&&this.$route.query.ywxh){
+        this.$loading.show()
         let ywdy = await this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh})
         let ragflowId = ''
         let grInfo =  JSON.parse(this.$bit.storage.getItem('_userinfo'))

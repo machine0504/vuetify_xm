@@ -272,6 +272,53 @@
 		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 		<btn ref="btn" :btnType="btnType"></btn>
 		
+		<v-dialog class='qzxx-box' v-model="showQzlj" style="height: 600px!important;overflow: hidden!important;"  max-width="600" >
+			<v-card class='qzxx-box-content'  max-width="600" >
+			<v-card-title>
+				<span class="text-h6 font-weight-bold">签字链接</span>
+			</v-card-title>
+			<v-card-text  >
+				<span>请您确认与此业务相关所有人，如果有谁没有收到e签宝的短信而无法完成电子签署的，请将下面该人员对应的签字链接点“复制”按钮，或直接选全该链接复制下来，发给该人员（此签署网址需用浏览器打开）</span>
+			</v-card-text>
+			<v-card-text  v-for='(item,index) in qzxx' :key="index+'i'"  >
+				<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+					<v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">姓名:</span></v-col>
+					<v-col cols="7" class="text-right">{{item.userName}}</v-col>
+				</v-row>
+				<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+					<v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">签字链接:</span></v-col>
+					<v-col cols="7" class="text-right">
+						<v-textarea
+						solo
+						name="input-7-4"
+						label="Solo textarea"
+						:value="item.signUrl"
+						:id="'signUrl'+index"
+						></v-textarea>
+					</v-col>
+				</v-row>
+				<v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+					<v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">操作:</span></v-col>
+					<v-col cols="7" class="text-right"><v-btn
+						color="green"
+						class='qz-btn'
+						@click="copy(index)"
+					>
+						复制
+					</v-btn></v-col>
+				</v-row>
+			</v-card-text>
+			
+			</v-card>
+			<v-card>
+			<v-card-actions>
+				<v-spacer></v-spacer>
+				<v-btn class="ml-1 l0" color="primary"  @click="showQzlj=!showQzlj" >
+				关闭
+				</v-btn>
+			</v-card-actions>
+			</v-card>
+		</v-dialog>
 	</div>
 </template>
 <script>
@@ -327,6 +374,12 @@ export default {
 
 			qianzi:{},
 			dyzlData:{},
+            
+			tlqzzt:'否',
+			qianZhangObj:{},
+            QianZiZhuangTai:{},
+			showQzlj:false,
+            qzxx:[]
 		};
 	},
 	async activated() {
@@ -334,6 +387,9 @@ export default {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
 		this.grInfo = grInfo;
 		this.qianZiScan=false
+		if(this.versionType.indexOf('铜陵')>=0){
+		    this.$eventBus.$on("dzqzqz", this.changeDzqz)
+		}
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
@@ -369,6 +425,62 @@ export default {
 			}
 			return '';
 		},
+		async copy(index){
+		    let id = 'signUrl' + index
+		    var copycode = document.getElementById(id);
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+		},
+		changeDzqz(e){
+			if(e == '是'||e == '远程签名'){
+				this.tlqzzt = '是'
+				this.btnTypeFn();
+			}
+			if(e == '否'){
+				this.tlqzzt = '否'
+				this.btnTypeFn();
+			}
+		},
+		async newQianZiZhang(callback){
+			if(this.versionType.indexOf('铜陵')<0||this.tlqzzt != '是'||window.baseConfig.lb.indexOf('测试') == -1){
+				if(callback){
+					callback()
+				}
+				return false
+			}
+		    //铜陵签字状态
+			if(this.versionType.indexOf('铜陵')>=0){
+				let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+					if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+					this.tlqzzt = '是'
+					}
+			}
+			
+			let qianzhang =  await this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh})
+			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
+				if(qianzhang.signData.isFinish){ 
+				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+				}
+			}
+			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
+			if(this.qianZhangObj.status=='2'){
+				let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+									this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+			if(resArr[0].isExist&&resArr[1].type=='fail'){
+				if(resArr[0].signData.isFinish){ 
+					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+					await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+				}
+			}
+			this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+		}
+		if(callback){
+			callback()
+		}
+		},
 		//初始化
 		async init() {
 			if (this.ywxh&&this.ywbh) {
@@ -394,19 +506,21 @@ export default {
 					}
 					
 					await this.$loading.show();
-					await this.getPageConfigFn(async () => {
-						await this.getDetailDataFn(async ()=>{
-							await this.getRightHolderConfirmData(async ()=>{
-								await this.getSSYWBH(async()=>{
-									await this.getHtFn(async ()=>{
-										await this.getZjlbFn(async ()=>{
-											this.btnTypeFn();
-										});
-									})
-								})	
-							});
+					await this.newQianZiZhang(async ()=>{
+						await this.getPageConfigFn(async () => {
+							await this.getDetailDataFn(async ()=>{
+								await this.getRightHolderConfirmData(async ()=>{
+									await this.getSSYWBH(async()=>{
+										await this.getHtFn(async ()=>{
+											await this.getZjlbFn(async ()=>{
+												this.btnTypeFn();
+											});
+										})
+									})	
+								});
+							})
+								
 						})
-							
 					});
 				});
 			} else {
@@ -2521,6 +2635,133 @@ export default {
 					}
 			    }catch(e){}
 
+			}
+
+			//铜陵添加电子签章按钮
+			  //铜陵电子签名签章流程
+			if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'&&window.baseConfig.lb.indexOf('测试') != -1){
+				let showSign = false
+				if(this.btnType&&this.btnType.btns){
+					this.btnType.btns.forEach(item=>{
+						if(item.str == '下一步'||item.str.indexOf('提交管理部门')>=0 ){
+						showSign = true
+						}
+					})
+				}else{
+				    showSign = true
+				}
+				if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
+					this.btnType.btns =  this.btnType.btns.filter(item=>{
+						return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
+					})
+					this.btnType.btns.push(
+						{
+							str: `电子签名(章)`,
+							color: '#FF9652',
+							fn: async () => {
+							await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+							await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+							await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+								this.$loading.show()
+								if(res.type=='fail'){
+									this.$loading.hide()
+									this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+								}
+							})
+							}
+						}
+					)
+					
+				}else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
+					this.btnType.btns = [
+						{
+						str: `刷新`,
+						color: '#FF9652',
+						fn: async () => {
+							this.init()
+						}
+						},
+						{
+						str: `分享电子签名(章)二维码`,
+						color: '#FF9652',
+						fn: async () => {
+							let shareConfig = {
+							config1: `前往签字确认页面:`,
+							config2: '有待签署的文件',
+							config11: '业务编号:',
+							config22: this.ywbh,
+							config3: `请使用皖事通(铜陵市)内的不动产服务一体化平台的扫一扫`
+							}
+							this.$bit.shareCodeFn( shareConfig, '/qianziiframe', `ywbh=${this.ywbh}&signusertype=1`, false )
+						}
+						}
+					]
+				}else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
+					this.btnType.btns = [
+						{
+						str: `电子签名(章)`,
+						color: '#FF9652',
+						fn: async () => {
+							this.$loading.show()
+							await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+							this.$loading.show()
+							let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+							this.$loading.show()
+							await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
+							this.$loading.show()
+							await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+							this.$loading.show()
+							await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+							this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
+							text: '知道了', onPress: async () => {
+								this.init()
+							}
+							}])
+
+						}
+						}
+					]
+				}else if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
+					this.btnType.btns = [
+						{
+							str: `分享电子签名(章)链接`,
+							color: '#FF9652',
+							fn: async () => {
+								let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+								this.qzxx = res.signUrlData
+								this.showQzlj = false
+								this.showQzlj = true
+							}
+						},
+						{
+							str: `下一步`,
+							color: '#FF9652',
+							fn: async () => {
+								this.$loading.show()
+								let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+													this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+								if(resArr[0].isExist&&resArr[1].type=='fail'){
+									if(resArr[0].signData.isFinish){ 
+										await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+										await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+									}
+								}
+								this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+								if(this.QianZiZhuangTai.status==2){
+									this.$loading.hide()
+									this.init()
+								}else{
+									this.$loading.hide()
+									this.$confirm(`电子签名(章)未完成，请等待!`, [{
+										text: '知道了', onPress: async () => {
+										this.init()
+										}
+									}])
+								}
+							}
+						}
+					]
+				}
 			}
 			console.log(this.btnType.btns)
 			this.isLoad = false;

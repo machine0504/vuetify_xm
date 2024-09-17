@@ -85,6 +85,12 @@ export default {
         return '';
       },
     },
+    ifChangePage: {
+      type: String,
+      default: () => {
+        return '';
+      },
+    },
   },
   created() {
     this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码签字`
@@ -134,6 +140,10 @@ export default {
       });
     },
     close() {
+      if(this.ifChangePage == 'clf'){
+        this.$router.replace({path:"/detail_clf",query:{ywbh:this.ywbh,ywxh:this.ywxh}})
+        return false
+      }
       this.$emit("closeSan", false);
     },
   },

@@ -8,7 +8,7 @@
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
       <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="1"></bitstepper>
     </div>
-    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
+    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs page-bottom" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
       <!-- 业务 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -268,7 +268,7 @@
     </v-tabs>
 
     <!-- 按钮 -->
-    <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
+    <scan :ywbh="this.ywbh" :ywxh="this.ywxh" v-if="qianZiScan" :ifChangePage="'clf'" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
     <btn ref="btn" :btnType="btnType"></btn>
 
   </div>
@@ -2071,5 +2071,8 @@ export default {
 }
 .steper{
   height: 50px;
+}
+.page-bottom{
+  padding-bottom: 60px !important;
 }
 </style>
