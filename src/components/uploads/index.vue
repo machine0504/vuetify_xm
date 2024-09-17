@@ -1376,5 +1376,5 @@ export default {
   z-index: 500;
 }
 /* 图片无法点击的时候就加入这个参数 */
-/* img{ pointer-events: auto !important; } */
+img{ pointer-events: auto !important; }
 </style>
