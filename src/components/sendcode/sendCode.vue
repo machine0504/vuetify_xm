@@ -207,4 +207,5 @@ export default {
   outline: none;
   border-radius: 5px;
 }
+img{ pointer-events: auto !important; }
 </style>
