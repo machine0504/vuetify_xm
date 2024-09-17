@@ -11,7 +11,7 @@
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
-			class="bit-tabs"
+			class="bit-tabs page-bottom"
 			dark
 			center-active
 			:centered="false"
@@ -1286,5 +1286,8 @@ export default {
 }
 .steper{
   height: 50px;
+}
+.page-bottom{
+  padding-bottom: 60px !important;
 }
 </style>

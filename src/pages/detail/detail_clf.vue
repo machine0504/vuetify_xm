@@ -1,5 +1,5 @@
 <template>
-  <div class="page-detail" ref="pageDetail" v-if="!isLoad">
+  <div class="page-detail"  ref="pageDetail" v-if="!isLoad">
     <!-- 滚动提示 -->
     <!-- <template v-if="ywdy.hddy.hdwzh=='首活动'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
@@ -8,7 +8,7 @@
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
       <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
     </div>
-    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
+    <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs page-bottom" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
       <!-- 业务 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
@@ -2891,9 +2891,27 @@ export default {
       }
       if(this.modulesData.hd.hdmc!='申请'){
         this.stepperIndex = 4
+        if(this.tlqzzt == '是'){
+          this.stepperIndex = 5
+        }
       }
 
-
+      //铜陵添加去除加人按钮
+      if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
+        let showSign = false
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns.forEach(item=>{
+            if(item.str == '下一步'||item.str.indexOf('提交管理部门')>=0 ){
+              showSign = true
+            }
+          })
+        }
+        if(showSign){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('提交管理部门')>=0
+          })
+        }
+      }
 
       this.isLoad = false;
       //动态设置高度
@@ -3026,6 +3044,8 @@ export default {
   top: 60px;
   left: 0;
 }
+
+
 .steper{
   height: 50px;
 }
@@ -3049,5 +3069,8 @@ export default {
 ::v-deep .v-card{
   overflow: scroll !important;
   height: 500px !important;
+}
+.page-bottom{
+  padding-bottom: 60px !important;
 }
 </style>
