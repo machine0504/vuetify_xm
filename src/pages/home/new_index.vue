@@ -71,7 +71,7 @@
                           height="60px"
                           class="cont_col"
                           :class="item1.spanShow?'animate_cont':''"
-                          :title="item1.hdbgdnr&&item1.hdbgdnr.indexOf('转移')>=0?'（卖方先发起申请）':''"
+                          :title="item1.hdbgdnr&&item1.hdbgdnr.indexOf('转移')>=0 ? item.hdczqllb.indexOf('所有')>=0? '由卖方先发起':  item.hdczqllb.indexOf('所有')>=0? '由抵押方先发起': '':''"
                           style="
                             display: flex;
                             align-items: center;
