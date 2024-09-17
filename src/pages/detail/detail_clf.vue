@@ -404,14 +404,6 @@ export default {
     if (this.$route.query.ywbh && this.$route.query.ywxh) {
       this.ywxh = this.$route.query.ywxh;
       this.ywbh = this.$route.query.ywbh;
-      //铜陵签字状态
-      if(this.versionType.indexOf('铜陵')>=0){
-        let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
-        if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
-          this.tlqzzt = '是'
-        }
-      }
-      
       this.init();
     } else {
       await this.$confirm('参数错误!', [
@@ -586,7 +578,14 @@ export default {
     },
     //铜陵添加签章签字流程
     async newQianZiZhang(callback){
-      if(this.versionType.indexOf('铜陵')<0){
+      //铜陵签字状态
+      if(this.versionType.indexOf('铜陵')>=0){
+        let qzqz = await this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh })
+        if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
+          this.tlqzzt = '是'
+        }
+      }
+      if(this.versionType.indexOf('铜陵')<0||this.tlqzzt != '是'){
         if(callback){
             callback()
         }
