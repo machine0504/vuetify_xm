@@ -3,7 +3,7 @@
     <v-form>
       <v-row align="center">
         <v-col  v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
-          <v-img v-if="
+          <img v-if="
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
@@ -1375,4 +1375,6 @@ export default {
 .img-index{
   z-index: 500;
 }
+/* 图片无法点击的时候就加入这个参数 */
+img{ pointer-events: auto !important; }
 </style>
