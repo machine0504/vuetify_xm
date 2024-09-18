@@ -179,7 +179,7 @@
   width: 200px;
   height: 200px;
   position: absolute; /* 添加绝对定位，以便于拖拽操作 */
-  pointer-events: none; /* 禁止事件触发到下方的元素 */
+  pointer-events: none !important; /* 禁止事件触发到下方的元素 */
 }
 .canvas {
   width: 1200px;

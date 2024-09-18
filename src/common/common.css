@@ -1,6 +1,9 @@
 @charset "utf-8";
 
 /*stylelint-disable*/
+img{
+	pointer-events: auto !important;
+}
 html,
 body {
 	width: 100%;
