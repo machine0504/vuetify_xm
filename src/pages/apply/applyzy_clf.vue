@@ -496,6 +496,11 @@ export default {
           await this.getPageConfigFn(async () => {
             if (this.paramData.ywbh) {
               this.ywbh = this.paramData.ywbh;
+              //铜陵这里直接进入detail页面
+              if(this.versionType.indexOf('铜陵')>=0){
+                this.$router.replace({path:"/detail_clf",query:{ywbh:this.paramData.ywbh,ywxh:this.ywxh}})
+                return false
+              }
               await this.getDetailDataFn(async () => {
                 await this.btnShowPass()
                 await this.getRightHolderConfirmData(async () => {
