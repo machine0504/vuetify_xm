@@ -172,20 +172,13 @@ export default {
                 if(res.id){
                     this.ragflowId=res.id
                     localStorage.setItem('ragflowid',this.ragflowId)
-                    this.web_select.push({
-                        question:'',
-                        answer:res.message[0].content
-                    })
                     let quesition= this.ywdy.ywxl[0].llywmc + '-' + this.ywdy.ywxl[0].hdmc + '-' + this.ywdy.ywxl[0].hdzsmc
                     let quearr=this.$route.query.quearr
-                    console.log(quearr,quesition)
-					this.text =  this.web_select[0].answer.replace(/\n/g, '<br>')
                     if(quearr=='false'){
                         this.$http.post('/adiAllPost/ragflow_getanswer',{
                             id:this.ragflowId,
                             question:quesition
                         }).then(res1=>{
-                            console.log(res1)
                             this.web_select.push({
                                 question:res1.adi_trackValue,
                                 answer:res1.answer
