@@ -443,6 +443,8 @@ export default {
 			}
 		},
 		async newQianZiZhang(callback){
+			callback()
+			return false
 			if(this.versionType.indexOf('铜陵')<0||this.tlqzzt != '是'||window.baseConfig.lb.indexOf('测试') == -1){
 				if(callback){
 					callback()
@@ -2639,7 +2641,7 @@ export default {
 
 			//铜陵添加电子签章按钮
 			  //铜陵电子签名签章流程
-			if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'&&window.baseConfig.lb.indexOf('测试') != -1){
+			if(false&&this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'&&window.baseConfig.lb.indexOf('测试') != -1){
 				let showSign = false
 				if(this.btnType&&this.btnType.btns){
 					this.btnType.btns.forEach(item=>{
