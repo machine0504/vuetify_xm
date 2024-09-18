@@ -172,7 +172,7 @@ export default {
   created() { 
     //存量房更物
     if(!this.isGW){
-      if(this.data.jd_f.zhlist&&this.data.jd_f.zhlist.length>0){
+      if(this.data.jd_f.zhlist&&this.data.jd_f.zhlist[0].hlist){
         this.data.jd_ql=this.data.yd_ql
         this.data.jd_gr=this.data.yd_gr
       }else{

@@ -36,7 +36,12 @@ export default {
                     await this.$bit
                       .ywConfirm(this.ywbh, JSON.parse(this.$route.query.grType))
                       .then(async (res4) => {
-                        this.$router.replace("/index");
+                          await this.$confirm('确认成功!',[{
+                            text:'知道了',
+                            onPress:()=>{
+                              this.$router.replace("/index");
+                            }
+                          }])
                       });
                   }
                   // }

@@ -292,6 +292,24 @@ export default {
         } else {
           this.cols = 6
         }
+        if(this.versionType.indexOf('铜陵')!=-1){
+          if(!sessionStorage.getItem('firstLogin')){
+            sessionStorage.setItem('firstLogin','1')
+            let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
+            this.$confirm('是否查看业务进度?',[{
+              text:'否'
+            },{
+              text:'是',
+              onPress:()=>{
+                if(grInfo.dqdwlb=='有房家庭'){
+                    this.$router.push('/list_history')
+                }else{
+                    this.$router.push('list_history?cxqxlb=dw')
+                }
+              }
+            }])
+          }
+        }
         //苏服办
         let ua = navigator.userAgent
         if(ua.indexOf('hanweb')!=-1){

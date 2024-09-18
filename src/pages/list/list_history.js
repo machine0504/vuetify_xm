@@ -102,6 +102,14 @@ export default {
 				_this.listData = [..._this.listData,...res.rows.filter(val=>{val.uuid = _this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val})];
 			}
 			console.log(_this.listData)
+			if(res.rows.length<1){
+				Vue.prototype.$confirm('未查询到有办理过的业务',[{
+					text:'知道了',
+					onPress:()=>{
+						Vue.prototype.$bit.router.push('/index')
+					}
+				}])
+			}
 			_this.isLoad = false;
 			_this.listLoad = false;
 			await _this.$loading.hide();
