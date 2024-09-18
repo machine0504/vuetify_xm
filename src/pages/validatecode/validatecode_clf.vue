@@ -675,7 +675,7 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+				config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
 				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig2={
@@ -683,7 +683,7 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+				config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
 				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			let shareConfig3={
@@ -691,7 +691,7 @@ export default {
 				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
 				config11: '业务编号:',
 				config22: this.ywbh,
-				config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+				config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
 				config4:`业务类型:${this.ywdy.hddy.sjywmc}`
 			}
 			console.log('同意状态:',this.confirmData)

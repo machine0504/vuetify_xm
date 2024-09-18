@@ -212,7 +212,8 @@ export default {
         grqch: '',
         dqdwlb: '',
         zjhm: '',
-        zl: ''
+        zl: '',
+        hdjdydm:''
       },
       btnType: {},
       zjrData: {},
@@ -497,12 +498,6 @@ export default {
           await this.$message.warning('请输入证件号码');
           return false;
         }
-				if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
-          if(!this.searchData.hdjdydm){
-            await this.$message.warning('请输入不动产单元号');
-            return false;
-          }
-        }
 				if(this.versionType.indexOf('邢台')!=-1){
 					if (!this.searchData.hdjdydm) {
 					  await this.$message.warning('请输入28位不动产单元号');
@@ -520,6 +515,20 @@ export default {
         //   return false;
         // }
       }
+      if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
+          // if(!this.searchData.hdjdydm){
+          //   await this.$message.warning('请输入不动产单元号');
+          //   return false;
+          // }
+        if (!this.searchData.grqch) {
+          await this.$message.warning('请输入全称');
+          return false;
+        }
+        if (!this.searchData.zjhm) {
+          await this.$message.warning('请输入证件号码');
+          return false;
+        }
+        }
       if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
         if (!this.searchData.grqch) {
           await this.$message.warning('请输入全称');

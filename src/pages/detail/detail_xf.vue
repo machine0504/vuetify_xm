@@ -541,21 +541,21 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
       };
       let shareConfig2 = {
         config1: '坐落:',
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
       };
       let shareConfig3 = {
         config1: '坐落:',
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
       };
       let isCA = this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是' ? true : false;
       console.log('同意状态:', this.confirmData, isCA);
@@ -1138,7 +1138,7 @@ export default {
                                   config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                                   config11: '业务编号:',
                                   config22: res.ywbh,
-                                  config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+                                  config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
                                 },
                                 '/validatecode_xf',
                                 `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`
@@ -1196,7 +1196,7 @@ export default {
                                           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                                           config11: '业务编号:',
                                           config22: res.ywbh,
-                                          config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+                                          config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
                                         },
                                         '/validatecode_xf',
                                         `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`
@@ -1274,7 +1274,7 @@ export default {
                                       config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                                       config11: '业务编号:',
                                       config22: res.ywbh,
-                                      config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+                                      config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
                                     },
                                     '/validatecode_xf',
                                     `ywbh=${res.ywbh}&ywxh=${res.ywxh}&autofill=jd_dyq`
@@ -1760,7 +1760,7 @@ export default {
                           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
                           config11: '业务编号:',
                           config22: this.ywbh,
-                          config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+                          config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
                         },
                         '/validatecode_xf',
                         `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_dyq`
@@ -2008,7 +2008,7 @@ export default {
           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
           config11: '业务编号:',
           config22: this.ywbh,
-          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
         };
         if (isRevoke || (this.$route.query.type && this.$route.query.type === 'revoke')) {
           this.modulesData.hd.type = 'revoke';

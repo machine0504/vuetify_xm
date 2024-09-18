@@ -926,7 +926,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig2 = {
@@ -934,7 +934,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig3 = {
@@ -942,7 +942,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
@@ -951,9 +951,60 @@ export default {
       // 存量房
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         //所有权转移
-        if (this.ywdy.hddy.hdczqllb == '所有权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物')  && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //存量房 已登发起
-          if (this.confirmData.isYD == '是') {
+          if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1){
+              this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns: [
+                  {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                  },
+                  {
+                        str: `提交管理部门审核`,
+                        color: '#FF9652',
+                        fn: async () => {
+                          if (this.formValidateFn()) {
+                            if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                              this.qianZiScan = true
+                              this.signType = 1
+                            }
+                            else {
+                              await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                                await this.$loading.show();
+                                //更新輸出
+                                await updateWdTb(this.ywbh);
+                                await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                  await this.$loading.hide();
+                                  await this.$confirm('提交成功!', [{
+                                    text: '知道了', onPress: async () => {
+                                      await this.$bit.router.replace('/list_history');
+                                    }
+                                  }
+                              ]);
+                            })
+                          })
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+          }else{
+           if (this.confirmData.isYD == '是') {
             if (this.confirmData.isFQR == '是') {
               // 已登发起
               if (this.confirmData.yd_qlrsfty == '同意') {
@@ -1259,6 +1310,7 @@ export default {
                 }
               }
             }
+          }
           }
         }
         //抵押权转移 目前已登发起

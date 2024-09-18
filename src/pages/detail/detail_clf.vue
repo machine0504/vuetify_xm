@@ -102,7 +102,7 @@
       <!-- 将登人 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
-          <template v-if="sort.module == 'jd_gr'&&modulesData.jd_gr.length>0">
+          <template v-if="(sort.module == 'jd_gr'&&(modulesData.jd_gr.length>0||ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1))">
             <v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
               <span>{{configName.group_jd_gr_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
@@ -803,7 +803,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+        config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig2 = {
@@ -811,7 +811,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`,
+        config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
         config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let shareConfig3 = {
@@ -819,7 +819,7 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
       console.log('同意状态:', this.confirmData)
@@ -1201,7 +1201,7 @@ export default {
 
             }
           }
-          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1){
+          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1){
               this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns: [
@@ -1225,7 +1225,7 @@ export default {
                         str: `提交管理部门审核`,
                         color: '#FF9652',
                         fn: async () => {
-                          if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+                          if (this.formValidateFn()) {
                             if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
                               this.qianZiScan = true
                               this.signType = 1
@@ -2575,7 +2575,7 @@ export default {
           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
           config11: '业务编号:',
           config22: this.ywbh,
-          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码`
+          config3: `请${this.configName.ydStr}/${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
         }
         if (isRevoke || (this.$route.query.type && this.$route.query.type === 'revoke')) {
           this.modulesData.hd.type = 'revoke';

@@ -3,7 +3,7 @@
   <div>
     <div class="modules-div" v-show="!scanShow">
       <v-form ref="form_jd_gr2" lazy-validation>
-        <div class="bit-title">
+        <div class="bit-title" v-if="!notitle">
           <bit-title :title="title">
             <template slot="btn">
               <!-- 代理人模式 所有权-->
@@ -268,7 +268,26 @@
                 </v-card>
               </div>
             </template>
-
+            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&gr.qllb=='所有权'">
+              <div class="modules-content" :key="'index_jd_gr' + index">
+                <v-card outlined>
+                  <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0">
+                      <!-- 权利人 -->
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select label="证件名称" v-model="gr.zjlb" item-text="dickey" item-value="dickey" :items="$selectList.zjzl_ty"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
+              </div>
+            </template>
           </template>
           <!-- 代理人 -->
           <template v-if="data.zjr.length>0&&!changedlr">
@@ -543,7 +562,16 @@ export default {
         }
       })
     }
-   
+    if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
+      if(this.data.jd_gr&&this.data.jd_gr.length>0){
+        this.data.jd_ql=this.data.yd_ql
+        this.data.jd_f=this.data.yd_f
+      }else{
+        this.data.jd_gr=JSON.parse(JSON.stringify(this.data.yd_gr))
+        this.data.jd_ql=this.data.yd_ql
+        this.data.jd_f=this.data.yd_f
+      }
+    }
   },
   watch: {
     data: {

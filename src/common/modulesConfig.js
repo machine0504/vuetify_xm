@@ -1860,17 +1860,12 @@ const modulesConfig = [
 		},
 		{
 			"module": "jd_gr",
-			"showName": "新名转出方",
-			"qllb": "所有权"
-		},
-		{
-			"module": "jd_ql",
-			"showName": "新所有权",
+			"showName": "新转出方",
 			"qllb": "所有权"
 		},
 		{
 			"module": "yd_gr",
-			"showName": "老名转出方",
+			"showName": "老转出方",
 			"qllb": "所有权"
 		},
 		{
@@ -4071,17 +4066,12 @@ const modulesConfig_jy = [{
 	},
 	{
 		"module": "jd_gr",
-		"showName": "新名转出方",
-		"qllb": "所有权"
-	},
-	{
-		"module": "jd_ql",
-		"showName": "新所有权",
+		"showName": "新转出方",
 		"qllb": "所有权"
 	},
 	{
 		"module": "yd_gr",
-		"showName": "老名转出方",
+		"showName": "老转出方",
 		"qllb": "所有权"
 	},
 	{
