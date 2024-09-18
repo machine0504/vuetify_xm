@@ -71,7 +71,7 @@
                           height="60px"
                           class="cont_col"
                           :class="item1.spanShow?'animate_cont':''"
-                          :title="item1.hdbgdnr&&item1.hdbgdnr.indexOf('转移')>=0?'（卖方先发起申请）':''"
+                          :title="item1.title?item1.title:''"
                           style="
                             display: flex;
                             align-items: center;
@@ -207,6 +207,7 @@ export default {
       isFirstEnter:false,
       scrollTop:'',
       ywcount:0,
+     
       
     }
   },
@@ -473,6 +474,23 @@ export default {
                 //   }
                 // })
               }
+              this.menusGroup.forEach(item=>{
+                try {
+                  item.children.forEach(cd=>{
+                    if(cd.sjywmc == '存量房转移（买卖）'){
+                      cd.title = '转出方发起申请'
+                    }
+                    if(cd.sjywmc == '存量房抵押'||cd.sjywmc == '存量房最高额抵押'||cd.sjywmc == '存量房抵押变更'){
+                      cd.title = '抵押人发起申请'
+                    }
+                    if(cd.sjywmc == '补证换证'){
+                      cd.title = '产权人发起申请'
+                    }
+                  })
+                } catch (error) {
+                  
+                }
+              })
           })
           //跑马灯效果
           this.$nextTick(()=>{
