@@ -17,7 +17,30 @@
         </template>
         <template v-if="data.yd_gr.length > 0">
           <template v-for="(gr, index) in data.yd_gr">
-            <div class="modules-content" v-if="(gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1)||gr.grlb.indexOf('代理')>=0" :key="'index_yd_gr' + index">
+            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&gr.qllb=='所有权'">
+              <div class="modules-content" :key="'index_yd_gr' + index">
+              <v-card outlined>
+                <v-card-text class="pa-1 pb-3 pt-1">
+                  <v-row class="pa-0 ma-0">
+                    <!-- 权利人 -->
+                    <template>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="true" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="true" auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="true" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          </v-col>
+                    </template>
+                  </v-row>
+                </v-card-text>
+              </v-card>
+            </div>
+            </template>
+            <template v-else>
+              <div class="modules-content" v-if="(gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1)||gr.grlb.indexOf('代理')>=0" :key="'index_yd_gr' + index">
               <v-card outlined>
                 <div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
                   <template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
@@ -152,6 +175,7 @@
                 </v-card-text>
               </v-card>
             </div>
+            </template>
           </template>
           <!-- 代理人 -->
           <template v-if="data.zjr.length>0">

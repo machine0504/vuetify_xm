@@ -199,7 +199,11 @@ const showGH = (hddy)=>{
 	if(versionType.indexOf('济源')!=-1){
 		return false;
 	}else if((hddy.llywmc.indexOf('存量房')!=-1||(hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&hddy.hdczqllb.indexOf('所有权')!=-1&&hddy.hdbgdnr.indexOf('转移')!=-1){
-		return true;
+		if(hddy.sjywmc.indexOf('存量房主更名')==-1){
+			return true;
+		}else{
+			return false
+		}
 	}else{
 		return false;
 	}

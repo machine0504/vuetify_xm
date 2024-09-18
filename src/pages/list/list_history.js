@@ -102,7 +102,7 @@ export default {
 				_this.listData = [..._this.listData,...res.rows.filter(val=>{val.uuid = _this.$bit.uuid();val.isFQR = this.isFQRFn(val); return val})];
 			}
 			console.log(_this.listData)
-			if(res.rows.length<1){
+			if(res.rows.length<1&&_this.tablePageData.currPageNo==1){
 				Vue.prototype.$confirm('未查询到有办理过的业务',[{
 					text:'知道了',
 					onPress:()=>{

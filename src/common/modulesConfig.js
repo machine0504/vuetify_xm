@@ -1909,11 +1909,6 @@ const modulesConfig = [
 			"module": "yd_ql",
 			"showName": "老所有权",
 			"qllb": "所有权"
-		},
-		{
-			"module": "jd_ql",
-			"showName": "新所有权",
-			"qllb": "所有权"
 		}
 		],
 		"needShare": "否"
@@ -4114,11 +4109,6 @@ const modulesConfig_jy = [{
 	{
 		"module": "yd_ql",
 		"showName": "老所有权",
-		"qllb": "所有权"
-	},
-	{
-		"module": "jd_ql",
-		"showName": "新所有权",
 		"qllb": "所有权"
 	}
 	],
