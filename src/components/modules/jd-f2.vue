@@ -8,7 +8,7 @@
       <!-- 宗地 -->
       <template>
         <div class="modules-content" v-if="!isGW">
-          <v-card outlined>
+          <!-- <v-card outlined>
             <v-card-text class="pa-1 pb-3 pt-1">
               <v-row class="pa-0 ma-0">
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -19,11 +19,58 @@
                 </v-col>
               </v-row>
             </v-card-text>
-          </v-card>
+          </v-card> -->
+        <template v-if="data.jd_f.zhlist&&data.jd_f.zhlist.length>0">
+        <div class="modules-content" v-for="(zh,index) in data.jd_f.zhlist" :key="'index_zh'+index">
+          <template v-if="zh.hlist&&zh.hlist.length>0">
+            <v-card outlined>
+              <v-card-text class="pa-1 pb-3 pt-1" v-for="(f,index) in zh.hlist" :key="'index_yd_f'+index">
+                <v-row class="pa-0 ma-0">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input disabled auto-grow label="不动产单元号" v-model="f.hdjdydm"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="坐落" v-model="f.zl"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <bit-input auto-grow label="建筑结构" v-model="f.jzjg"></bit-input> -->
+                    <bit-select label="建筑结构" v-model="f.jzjg"  item-text="dickey" item-value="dickey"
+                    :items="$selectList.jzjg"></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <bit-input auto-grow label="规划用途" v-model="f.ghyt"></bit-input> -->
+                    <bit-select label="规划用途" v-model="f.ghyt"  item-text="dickey" item-value="dickey"
+                    :items="$selectList.fwghyt_ty"></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <bit-input auto-grow label="房屋类型" v-model="f.fwlx"></bit-input> -->
+                    <bit-select label="房屋类型" v-model="f.fwlx"  item-text="dickey" item-value="dickey"
+                    :items="$selectList.fwlx"></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <!-- <bit-input auto-grow label="户型结构" v-model="f.hxjg"></bit-input> -->
+                    <bit-select label="户型结构" v-model="f.hxjg"  item-text="dickey" item-value="dickey"
+                    :items="$selectList.hxjg"></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="建筑面积" suffix="㎡" v-model="f.jzmj"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="套内建筑面积" suffix="㎡" v-model="f.tnjzmj"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input  auto-grow label="所在层" v-model="f.qsc"></bit-input>
+                  </v-col>
+                </v-row>
+              </v-card-text>
+            </v-card>
+          </template>
+        </div>
+      </template>
         </div>
       </template>
       <!-- 幢 -->
-      <template v-if="data.jd_f.zhlist&&data.jd_f.zhlist.length>0">
+      <template v-if="data.jd_f.zhlist&&data.jd_f.zhlist.length>0&&isGW">
         <div class="modules-content" v-for="(zh,index) in data.jd_f.zhlist" :key="'index_zh'+index">
           <template v-if="zh.hlist&&zh.hlist.length>0">
             <v-card outlined>
@@ -122,7 +169,14 @@ export default {
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy)
     };
   },
-  created() { },
+  created() { 
+    //存量房更物
+    if(!this.isGW){
+      this.data.jd_f=this.data.yd_f
+      // this.data.jd_ql=this.data.yd_ql
+      // this.data.jd_gr=this.data.yd_gr
+    }
+  },
   watch: {},
   mounted() { },
   methods: {

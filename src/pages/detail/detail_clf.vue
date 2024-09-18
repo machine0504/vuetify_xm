@@ -855,7 +855,7 @@ export default {
       // 存量房
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         //所有权转移
-        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销') && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是' && this.confirmData.isStaff == '是') {
@@ -1200,7 +1200,59 @@ export default {
               }
 
             }
-          }else if (this.confirmData.isFQR == '是') {
+          }
+          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1){
+              this.btnType = {
+                tip: `请确认以上信息,如实无误!`,
+                btns: [
+                  {
+                      str: `保存`,
+                      color: '#FF9652',
+                      fn: async () => {
+                        if (this.formValidateFn()) {
+                          await this.$loading.show();
+                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                          }).catch(async err => {
+                            await this.$loading.hide();
+                            await this.$confirm('保存失败!', [{ text: '知道了' }])
+                          })
+                        }
+                      }
+                  },
+                  {
+                        str: `提交管理部门审核`,
+                        color: '#FF9652',
+                        fn: async () => {
+                          if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+                            if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                              this.qianZiScan = true
+                              this.signType = 1
+                            }
+                            else {
+                              await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                                await this.$loading.show();
+                                //更新輸出
+                                await updateWdTb(this.ywbh);
+                                await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                  await this.$loading.hide();
+                                  await this.$confirm('提交成功!', [{
+                                    text: '知道了', onPress: async () => {
+                                      await this.$bit.router.replace('/list_history');
+                                    }
+                                  }
+                              ]);
+                            })
+                          })
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+          }
+          else if (this.confirmData.isFQR == '是') {
             //判决
             if (this.modulesData.hd.ywxlxh == '17819' || this.modulesData.hd.ywxlxh == '18283' || this.modulesData.hd.ywxlxh == '18200') {
               if (isCA) {
@@ -1916,7 +1968,7 @@ export default {
               }
 
             }
-          } else if (this.confirmData.isFQR == '是' && this.confirmData.isYD == '是') {
+          }else if (this.confirmData.isFQR == '是' && this.confirmData.isYD == '是') {
             if (this.confirmData.jdQlrLen == 0 || this.confirmData.jd_hasty != '是') {
               console.log('9')
               this.btnType = {
