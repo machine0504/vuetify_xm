@@ -285,6 +285,46 @@
       <!-- 聊天IM -->
       <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
       <div v-if="$route.path!='/login'" class='ALL-icon'>
+          <div class="button-box">
+            <div class="button-box-icon" >
+              <div  v-if="$bit.deviceType == 'Mobile'" >
+              
+                <v-img
+                @click="fnScan"
+								width="30"
+								height="30"
+								:src="require('./assets/index_send.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+              </div>
+              <div v-if="$bit.deviceType == 'PC'" >
+                <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
+                <v-img
+                @change="handleFiles($event)"
+								width="30"
+								height="30"
+								:src="require('./assets/index_send.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+              </div>
+              
+            </div>
+            <div class='button-box-text'>扫码</div>
+           </div>
+           <div class="button-box-line"></div>
+            <div class="button-box">
+            <div class="button-box-icon" >
+              <v-img
+                @click="list_History"
+								width="30"
+								height="30"
+								:src="require('./assets/index_list.svg')"
+								lazy-src="./assets/loading.gif"
+							></v-img>
+            </div>
+            <div class='button-box-text'>查件</div>
+           </div>
+           <div class="button-box-line"></div>
            <div class="button-box">
             <div class="button-box-icon" >
               <v-img
@@ -323,6 +363,7 @@ import Vue from 'vue';
 import externalDevices from '@/components/externalDevices/externalDevices.vue';
 //import suxiaodengtab from '@/components/suxiaodengtab/suxiaodengtab.vue';
 import bitChat from '@/components/bitChat/bitChat.vue';
+import list_history from './pages/list/list_history';
 // import ChineseHelper from '@/common/ChineseHelper.js'
 export default {
   name: 'App',
@@ -436,6 +477,7 @@ export default {
     // }
   },
   watch: {
+  
     dqCity(nval) {
       if (nval.indexOf('盐城') != -1 || nval.indexOf('铜陵') != -1) {
         this.helpDoc = true
@@ -543,6 +585,9 @@ export default {
     //     // 我给状态栏字体色为白色的路由都设置了一个路由元meta,属性statusBgc为1
     //     this.$route.meta.statusBgc ? StatusBar.styleLightContent() : StatusBar.styleDefault()
     // },
+    list_History(){
+      this.$router.push('/list_history')
+    },
     messageClick(){
       this.isOpen = 'false'
       this.isOpen = 'true'
@@ -1826,15 +1871,15 @@ export default {
 .ALL-icon{
   position: fixed;
 	bottom: 120px;
-  right: 10px;
+  right: 5px;
 	z-index: 999;
-	height: 128px;
-  width: 50px;
+	height: 231px;
+  width: 40px;
   background-color: #1976d2;
   border-radius: 5px;
   box-shadow:0 4px 5px -2px rgba(0,0,0,.2),0 7px 10px 1px rgba(0,0,0,.14),0 2px 16px 1px rgba(0,0,0,.12)!important;
   border-color: #1976d2;
-  padding: 10px;
+  padding: 5px;
   box-sizing: border-box;
   .button-box-icon{
     width: 30px;
@@ -1855,7 +1900,7 @@ export default {
   }
   .button-box-line{
     border-bottom: 1px solid #eff0f1;
-    margin-top: 10px;
+    margin-top: 5px;
     margin-bottom: 5px;
    
   }
