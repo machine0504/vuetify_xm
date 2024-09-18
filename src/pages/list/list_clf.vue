@@ -516,10 +516,10 @@ export default {
         // }
       }
       if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
-          // if(!this.searchData.hdjdydm){
-          //   await this.$message.warning('请输入不动产单元号');
-          //   return false;
-          // }
+          if(!this.searchData.hdjdydm){
+            await this.$message.warning('请输入不动产单元号');
+            return false;
+          }
         if (!this.searchData.grqch) {
           await this.$message.warning('请输入全称');
           return false;
