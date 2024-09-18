@@ -3169,14 +3169,14 @@ export default {
   height: 500px !important;
 }
 
-::v-deep .v-dialog{
-  height: 550px!important;
-  overflow: hidden!important;
-}
-::v-deep .v-card{
-  overflow: scroll !important;
-  height: 500px !important;
-}
+// ::v-deep .v-dialog{
+//   height: 550px!important;
+//   overflow: hidden!important;
+// }
+// ::v-deep .v-card{
+//   overflow: scroll !important;
+//   height: 500px !important;
+// }
 .page-bottom{
   padding-bottom: 60px !important;
 }

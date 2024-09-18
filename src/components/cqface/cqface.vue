@@ -4,7 +4,7 @@
       <div class="message" style="position: relative">
         请使用微信扫描此二维码
       </div>
-      <img
+      <v-img
         src="../../assets/close.png"
         alt=""
         width="24"

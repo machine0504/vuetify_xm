@@ -1601,4 +1601,5 @@ export default {
     }
   }
 }
+img{ pointer-events: auto !important; }
 </style>

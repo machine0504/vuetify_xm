@@ -2,7 +2,7 @@
   <v-container>
     <v-form>
       <v-row align="center">
-        <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
+        <v-col  v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
           <img v-if="
               $bit
                 .returnImgUrl(item1)
@@ -13,10 +13,10 @@
               $bit
                 .returnImgUrl(item1)
                 .substring($bit.returnImgUrl(item1).length - 3) != 'dwg'  
-            " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100" class="content" @click="priviewImg(item1)" />
-          <img v-else-if="$bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" src="../../assets/cad.png" width="100" height="100" class="content" />
-          <img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
-          <img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm)||!xtdelete" style="
+            " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100"  @click="priviewImg(item1)" />
+          <!-- <img v-else-if="$bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" src="../../assets/cad.png" width="100" height="100" class="content" /> -->
+          <v-img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
+          <v-img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm)||!xtdelete" style="
               cursor: pointer;
               position: absolute;
               top: 15px;
@@ -470,6 +470,9 @@ export default {
     this.$previewRefresh()
   },
   methods: {
+    changetest(){
+      this.$message.success('成果')
+    },
     //放大展示图片
     priviewImg(item) {
       let imglist = []
@@ -1369,4 +1372,9 @@ export default {
   margin: 0;
   background-color: black;
 }
+.img-index{
+  z-index: 500;
+}
+/* 图片无法点击的时候就加入这个参数 */
+img{ pointer-events: auto !important; }
 </style>
