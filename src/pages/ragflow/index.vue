@@ -174,7 +174,6 @@ export default {
                     localStorage.setItem('ragflowid',this.ragflowId)
                     let quesition= this.ywdy.ywxl[0].llywmc + '-' + this.ywdy.ywxl[0].hdmc + '-' + this.ywdy.ywxl[0].hdzsmc
                     let quearr=this.$route.query.quearr
-					this.text =  this.web_select[0].answer.replace(/\n/g, '<br>')
                     if(quearr=='false'){
                         this.$http.post('/adiAllPost/ragflow_getanswer',{
                             id:this.ragflowId,
