@@ -288,7 +288,6 @@
           <div class="button-box">
             <div class="button-box-icon" >
               <div  v-if="$bit.deviceType == 'Mobile'" >
-              
                 <v-img
                 @click="fnScan"
 								width="30"
@@ -297,7 +296,7 @@
 								lazy-src="./assets/loading.gif"
 							></v-img>
               </div>
-              <div v-if="$bit.deviceType == 'PC'" >
+              <div v-if="$bit.deviceType == 'PC'" style="position: relative;"">
                 <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
                 <v-img
                 @change="handleFiles($event)"
@@ -1888,6 +1887,7 @@ export default {
     align-items: center;
     color: #0d0f17;
     cursor: pointer;
+    position: relative;
   }
   .button-box-text{
     width: 30px;
