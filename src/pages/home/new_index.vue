@@ -689,7 +689,6 @@ export default {
               ragObj={
                 show:true,
                 quesition: item.ywdyxh,
-                quearr:true
                 
               }
               return ragObj  
