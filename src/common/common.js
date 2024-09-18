@@ -2641,15 +2641,14 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							//宝鸡视频询问
 							if(bjspxwupload&&grjs){
 								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
-									bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-										if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){//没有城市需要取消签名 暂时用xxx代替
-											Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-												ywbh:ywbh
-											}).then(response=>{
-												if(response.ywsfxyqz == '是'){
-													//铜陵 开启电子签章则不需要系统签字了
-													resolve('1')
-												}else{
+										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+											ywbh:ywbh
+										}).then(response=>{
+											if(response.ywsfxyqz == '是'){
+												//铜陵 开启电子签章则不需要系统签字了
+												resolve('1')
+											}else{
+												bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
 													Vue.prototype.$signature( {
 														ywbh: ywbh,
 														hddy: hddy
@@ -2677,21 +2676,19 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 														Vue.prototype.$loading.hide( );
 														reject( err );
 													} );
-												}
-											})
-										}
-									} )
+												} )
+											}
+										})
 								})
 							}else{
-								bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-									if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){//没有城市需要取消签名 暂时用xxx代替
-										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-											ywbh:ywbh
-										}).then(response=>{
-											if(response.ywsfxyqz == '是'){
-												//铜陵 开启电子签章则不需要系统签字了
-												resolve('1')
-											}else{
+									Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+										ywbh:ywbh
+									}).then(response=>{
+										if(response.ywsfxyqz == '是'){
+											//铜陵 开启电子签章则不需要系统签字了
+											resolve('1')
+										}else{
+											bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
 												Vue.prototype.$signature( {
 													ywbh: ywbh,
 													hddy: hddy
@@ -2719,10 +2716,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 													Vue.prototype.$loading.hide( );
 													reject( err );
 												} );
-											}
-										})
-									}
-								} )
+											} )
+										}
+									})
 							}
 						} else {
 							Vue.prototype.$loading.hide( );
@@ -2737,7 +2733,6 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							console.log(523,bjspxwupload)
 							if(bjspxwupload&&grjs){
 								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(res2=>{
-									if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 											ywbh:ywbh
 										}).then(response=>{
@@ -2767,10 +2762,8 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 												} );
 											}
 										})
-									}
 								})
 							}else{
-								if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){//没有城市需要取消签名 暂时用xxx代替
 									Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 										ywbh:ywbh
 									}).then(response=>{
@@ -2800,7 +2793,6 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 											} );
 										}
 									})
-								}
 							}
 						
 					}
@@ -2849,38 +2841,9 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							}
 						}
 					}
-					if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
-						getYwDetail(ywbh).then(response=>{
-							console.log(94562365,response)
-							let grjs=false
-							if(response.yd_gr.length>0){
-								response.yd_gr.map(v=>{
-									if(v.grlb=='出让方'||v.grlb=='抵押人'){
-										if(v.zjhm==grInfo.zjhm){
-											grjs=true
-											return
-										}
-									}
-								})
-							}
-							if(v.wjmc.indexOf('视频询问')!=-1){
-								console.log(5523366223)
-								bjspxwupload=true
-								spxwwjxh = v.wjxh;
-								spxwwjmc = v.wjmc;
-								if ( v.uploadList.length > 0 ) {
-									v.uploadList.forEach( m => {
-										if ( m.czztdm == grInfo.zjhm ) {
-											bjspxwupload = false
-										}
-									} )
-								}
-							}
-						})
-					}
 				} )
 				//为false则需要上传身份证
-				if ( uploadState &&window.baseConfig.versionType.indexOf( '铜陵' ) == -1) {
+				if ( uploadState) {
 					//铜陵不在这里上传身份证
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
@@ -4046,6 +4009,7 @@ const tdhzjgcfFn = async ( modulesData, hddy, callback ) => {
 //20220406 新增提交节流 避免二次提交
 let throttleMark = 0;
 const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
+	let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
 	await document.activeElement.blur( );
 	await fileCheck(ywbh,modulesData)
 	if ( window.baseConfig.versionType.indexOf( '北海' ) <0){

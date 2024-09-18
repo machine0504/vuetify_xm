@@ -308,8 +308,11 @@ export default {
       grInfo:JSON.parse(localStorage.getItem('_userinfo'))
     };
   },
-  created() { },
-  watch: {},
+  created() { 
+    
+  },
+  watch: {
+  },
   async mounted() {
     await this.gethouseinfo()
     this.data.yd_f.zhlist.forEach(val => {

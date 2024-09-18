@@ -23,7 +23,105 @@ export default {
           .bitFaceSignUpload(this.ywbh, this.ywdy.hddy)
           .then(async (res1) => {
             await this.$loading.hide();
-            await this.$confirm("签名成功!", [
+            if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){//没有城市需要取消签名 暂时用xxx代替
+                await this.$http.post('/jgdzqz/hqywqzzt', {
+                  ywbh:this.ywbh
+                }).then(async response=>{
+                  if(response.ywsfxyqz == '是'){
+                    //铜陵 开启电子签章则不需要系统签字了
+                    if (this.$route.query.signType == 0) {
+                    // if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1){
+                    //   this.$router.replace('/index')
+                    // }else{
+                    await this.$bit
+                      .ywConfirm(this.ywbh, JSON.parse(this.$route.query.grType))
+                      .then(async (res4) => {
+                        this.$router.replace("/index");
+                      });
+                  }
+                  // }
+                  //提交管理部门
+                  else if (this.$route.query.signType == 1) {
+                    if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
+                      await updateContractContentTb(this.ywbh)
+                    }
+                    await this.$loading.show();
+                    await this.$bit
+                      .submitFn(
+                        this.modulesData,
+                        this.ywxh,
+                        this.ywbh,
+                        this.ywdy.hddy
+                      )
+                      .then(async (res4) => {
+                        await this.$loading.hide();
+                        await this.$confirm("提交成功!", [
+                          {
+                            text: "知道了",
+                            onPress: async () => {
+                              await this.$router.replace("/list_history");
+                            },
+                          },
+                        ]);
+                      });
+                  }
+                  //工作人员办理
+                  else if (this.$route.query.signType == 2) {
+                    this.$router.replace("/index");
+                  }
+                  }else{
+                    await this.$confirm("签名成功!", [
+                      {
+                        text: "知道了",
+                        onPress: async () => {
+                          //签字确认
+                          if (this.$route.query.signType == 0) {
+                            // if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1){
+                            //   this.$router.replace('/index')
+                            // }else{
+                            await this.$bit
+                              .ywConfirm(this.ywbh, JSON.parse(this.$route.query.grType))
+                              .then(async (res4) => {
+                                this.$router.replace("/index");
+                              });
+                          }
+                          // }
+                          //提交管理部门
+                          else if (this.$route.query.signType == 1) {
+                            if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
+                              await updateContractContentTb(this.ywbh)
+                            }
+                            await this.$loading.show();
+                            await this.$bit
+                              .submitFn(
+                                this.modulesData,
+                                this.ywxh,
+                                this.ywbh,
+                                this.ywdy.hddy
+                              )
+                              .then(async (res4) => {
+                                await this.$loading.hide();
+                                await this.$confirm("提交成功!", [
+                                  {
+                                    text: "知道了",
+                                    onPress: async () => {
+                                      await this.$router.replace("/list_history");
+                                    },
+                                  },
+                                ]);
+                              });
+                          }
+                          //工作人员办理
+                          else if (this.$route.query.signType == 2) {
+                            this.$router.replace("/index");
+                          }
+                        },
+                      },
+                    ]);
+                  }
+                })
+            }else{
+              await this.$confirm("签名成功!", [
               {
                 text: "知道了",
                 onPress: async () => {
@@ -71,6 +169,7 @@ export default {
                 },
               },
             ]);
+            }
           }).catch(err=>{
             this.$router.replace('/index')
           });
