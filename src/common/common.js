@@ -4042,7 +4042,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			await DianZiQianZi( ywbh )
 			Vue.prototype.$loading.show( )
 		}
-		if (  hddy.sjywmc.indexOf( '存量房' ) != -1 ) {
+		if (  hddy.sjywmc.indexOf( '存量房' ) != -1&& hddy.sjywmc.indexOf('存量房主更物')<0&& hddy.sjywmc.indexOf('存量房主更名')<0) {
 			if(grInfo.dqdwlb.indexOf('有房家庭')<0||(hddy.sjywmc != '存量房转移（买卖）'&&hddy.sjywmc != '存量房抵押'&&hddy.sjywmc != '存量房最高额抵押'&&hddy.sjywmc != '存量房抵押变更')){
 				await DianZiQianZi( ywbh )
 			}

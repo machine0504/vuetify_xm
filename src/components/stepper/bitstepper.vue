@@ -69,7 +69,7 @@ export default {
                     {text:'转出方信息采集',value:1},
                     {text:'转入方信息采集',value:2},
                     {text:'提交',value:3},
-                    {text:'缴纳税费',value:4},
+                    {text:'收到短信缴纳税费',value:4},
                 ]
             }
             if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
@@ -89,7 +89,7 @@ export default {
                         {text:'转入方信息采集',value:2},
                         {text:'电子签署',value:3},
                         {text:'提交',value:4},
-                        {text:'缴纳税费',value:5},
+                        {text:'收到短信缴纳税费',value:5},
                     ]
                 }
                 if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){

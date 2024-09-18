@@ -249,7 +249,7 @@
                   </v-col>
                 </template>
               </template>
-              <v-col v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.llywmc.indexOf('补证换证') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.llywmc.indexOf('补证换证') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更物') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更名') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -369,7 +369,7 @@ export default {
       }
     }
     if(this.versionType.indexOf('铜陵')>=0){
-      this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
+      //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
     //北海 存量房 带押交易 
     if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1){
