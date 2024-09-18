@@ -369,7 +369,7 @@ export default {
       }
     }
     if(this.versionType.indexOf('铜陵')>=0){
-      this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
+      //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
     //北海 存量房 带押交易 
     if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1){
