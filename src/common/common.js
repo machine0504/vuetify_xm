@@ -2631,16 +2631,59 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 						})
 					}
 					if(hddy.sfsmrz == 1){
-						if ( deviceType == 'Mobile' ) {
-							let opts;
-							if ( options == void 0 ) {
-								opts = {};
-							} else {
-								opts = options;
-							}
-							//宝鸡视频询问
-							if(bjspxwupload&&grjs){
-								Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
+						Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+							ywbh:ywbh
+						}).then(response=>{
+							if ( deviceType == 'Mobile'|| response.ywsfxyqz=='是') {
+								let opts;
+								if ( options == void 0 ) {
+									opts = {};
+								} else {
+									opts = options;
+								}
+								//宝鸡视频询问
+								if(bjspxwupload&&grjs){
+									Vue.prototype.$videoUpload(ywbh,grInfo,spxwwjxh,spxwwjmc).then(response=>{
+											Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
+												ywbh:ywbh
+											}).then(response=>{
+												if(response.ywsfxyqz == '是'){
+													//铜陵 开启电子签章则不需要系统签字了
+													resolve('1')
+												}else{
+													bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
+														Vue.prototype.$signature( {
+															ywbh: ywbh,
+															hddy: hddy
+														} ).then( async base64 => {
+															await Vue.prototype.$loading.show( );
+															let arr = [ {
+																zjmc: '电子签名',
+																czzt: grInfo.grqch,
+																czztdm: grInfo.zjhm,
+																suffix: 'png',
+																imgdata: base64.split( ',' )[ 1 ]
+															} ]
+															if ( res1.cameraImage ) {
+																arr.unshift( {
+																	zjmc: '现场照',
+																	czzt: grInfo.grqch,
+																	czztdm: grInfo.zjhm,
+																	imgdata: res1.cameraImage
+																} )
+															}
+															await autoUpLoadFn( arr, ywbh ).then( res2 => {
+																resolve( res2 );
+															} )
+														} ).catch( err => {
+															Vue.prototype.$loading.hide( );
+															reject( err );
+														} );
+													} )
+												}
+											})
+									})
+								}else{
 										Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 											ywbh:ywbh
 										}).then(response=>{
@@ -2679,56 +2722,17 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 												} )
 											}
 										})
-								})
-							}else{
-									Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
-										ywbh:ywbh
-									}).then(response=>{
-										if(response.ywsfxyqz == '是'){
-											//铜陵 开启电子签章则不需要系统签字了
-											resolve('1')
-										}else{
-											bitFaceFn( grInfo, opts, signType, grType, async ( res1 ) => {
-												Vue.prototype.$signature( {
-													ywbh: ywbh,
-													hddy: hddy
-												} ).then( async base64 => {
-													await Vue.prototype.$loading.show( );
-													let arr = [ {
-														zjmc: '电子签名',
-														czzt: grInfo.grqch,
-														czztdm: grInfo.zjhm,
-														suffix: 'png',
-														imgdata: base64.split( ',' )[ 1 ]
-													} ]
-													if ( res1.cameraImage ) {
-														arr.unshift( {
-															zjmc: '现场照',
-															czzt: grInfo.grqch,
-															czztdm: grInfo.zjhm,
-															imgdata: res1.cameraImage
-														} )
-													}
-													await autoUpLoadFn( arr, ywbh ).then( res2 => {
-														resolve( res2 );
-													} )
-												} ).catch( err => {
-													Vue.prototype.$loading.hide( );
-													reject( err );
-												} );
-											} )
-										}
-									})
-							}
-						} else {
-							Vue.prototype.$loading.hide( );
-							Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
-								text: '知道了',
-								onPress: ( ) => {
-									reject( );
 								}
-							} ] )
-						}
+							} else {
+								Vue.prototype.$loading.hide( );
+								Vue.prototype.$confirm( '请在移动设备上完成人脸识别!004WXT', [ {
+									text: '知道了',
+									onPress: ( ) => {
+										reject( );
+									}
+								} ] )
+							}
+						})
 					}else {
 							console.log(523,bjspxwupload)
 							if(bjspxwupload&&grjs){

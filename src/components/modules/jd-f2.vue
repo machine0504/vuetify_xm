@@ -172,9 +172,14 @@ export default {
   created() { 
     //存量房更物
     if(!this.isGW){
-      this.data.jd_f=JSON.parse(JSON.stringify(this.data.yd_f))
-      this.data.jd_ql=this.data.yd_ql
-      this.data.jd_gr=this.data.yd_gr
+      if(this.data.jd_f.zhlist&&this.data.jd_f.zhlist.length>0){
+        this.data.jd_ql=this.data.yd_ql
+        this.data.jd_gr=this.data.yd_gr
+      }else{
+        this.data.jd_f=JSON.parse(JSON.stringify(this.data.yd_f))
+        this.data.jd_ql=this.data.yd_ql
+        this.data.jd_gr=this.data.yd_gr
+      }
     }
   },
   watch: {},

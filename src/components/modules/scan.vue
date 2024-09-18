@@ -19,7 +19,7 @@
               <span style="white-space: normal; word-break: break-all;display:block;font-size:18px;text-align: center;font-weight: 400;"
                 >{{scanTitle}}</span
               >
-              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">请签字确认以后再关闭二维码</span>
+              <span style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">{{scanTitle1}}</span>
               <span v-if="!isFQR" style="white-space: normal; word-break: break-all;font-size:14px;color:#F0AD4E;display: block;text-align: center;">并请及时通知业务申请人,你已完成信息采集</span>
             </div>
           </div>
@@ -54,6 +54,7 @@ export default {
     return {
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       scanTitle:'请使用APP扫码签字',
+      scanTitle1:'请签字确认以后再关闭二维码',
       isFQR:false
     };
   },
@@ -94,6 +95,12 @@ export default {
   },
   created() {
     this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码签字`
+    this.$http.post( '/jgdzqz/hqywqzzt', {ywbh:this.ywbh}).then(res=>{
+      if(res.ywsfxyqz=='是'){
+        this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码录像或签字`
+        this.scanTitle1='操作完成确认以后再关闭二维码'
+      }
+    })
     if(this.confirm.isFQR){
       if(this.confirm.isFQR=='是'){
         this.isFQR=true
