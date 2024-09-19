@@ -832,7 +832,14 @@ export default {
               str: `提交管理部门审核`,
               color: '#FF9652',
               fn: async () => {
+               
                 if (this.formValidateFn()) {
+                  if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                    this.qianZiScan = true
+                    this.signType = 1
+                    this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                    return false
+                  }
                   await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                     await this.$loading.show();
                     //更新輸出
@@ -1226,6 +1233,12 @@ export default {
                         color: '#FF9652',
                         fn: async () => {
                           if (this.formValidateFn()) {
+                            if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                              this.qianZiScan = true
+                              this.signType = 1
+                              this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                            }
+                            else {
                               await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                                 await this.$loading.show();
                                 //更新輸出
@@ -1240,7 +1253,7 @@ export default {
                               ]);
                             })
                           })
-                        
+                        }
                       }
                     }
                   }
