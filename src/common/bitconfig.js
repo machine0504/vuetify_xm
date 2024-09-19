@@ -64,7 +64,7 @@ const containVersionTypeFn = (list,nolist)=>{
 //住房套次
 const showZFTC = (hddy)=>{
 	let versionType = window.baseConfig.versionType;
-	if((hddy.hdczqllb=='所有权'||hddy.hdczqllb=='抵押权')&&hddy.hdbgdnr.indexOf('转移')!=-1){	
+	if((hddy.hdczqllb=='所有权'||hddy.hdczqllb=='抵押权')&&hddy.hdbgdnr.indexOf('转移')!=-1&&hddy.sjywmc!=-'补证换证'){	
 		if(containVersionTypeFn(ZFTC_LIST,ZFTC_LIST_NO)){
 			return true;
 		}else{
