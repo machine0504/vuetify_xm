@@ -824,7 +824,7 @@ export default {
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
       console.log('同意状态:', this.confirmData)
       //补证换证
-      if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1) {
+      if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
         this.btnType = {
           tip: `请确认以上信息,如实无误!`,
           btns: [
