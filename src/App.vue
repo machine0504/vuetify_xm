@@ -299,7 +299,6 @@
               <div v-if="$bit.deviceType == 'PC'" style="position: relative;"">
                 <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
                 <v-img
-                @change="handleFiles($event)"
 								width="30"
 								height="30"
 								:src="require('./assets/index_send.svg')"

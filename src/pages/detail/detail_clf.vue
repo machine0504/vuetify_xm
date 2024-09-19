@@ -1226,11 +1226,6 @@ export default {
                         color: '#FF9652',
                         fn: async () => {
                           if (this.formValidateFn()) {
-                            if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
-                              this.qianZiScan = true
-                              this.signType = 1
-                            }
-                            else {
                               await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                                 await this.$loading.show();
                                 //更新輸出
@@ -1245,7 +1240,7 @@ export default {
                               ]);
                             })
                           })
-                        }
+                        
                       }
                     }
                   }
