@@ -175,6 +175,54 @@
             </p>
             </v-card-text>
         </template>
+        <template v-if="name=='clfgm'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                产权人搜索房产进行申请-->填写信息和上传材料-->发起人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；
+            </p>
+            <p style="text-indent: 28px">
+                2、申请人身份证（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产权证书（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                4、变更证明材料；
+            </p>
+            </v-card-text>
+        </template>
+        <template v-if="name=='clfgw'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                产权人选择房产进行申请-->填写信息和上传材料-->发起人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、不动产登记申请书（在线电子签署可自动生成）；
+            </p>
+            <p style="text-indent: 28px">
+                2、申请人身份证（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                3、不动产权证书（可支持获取安徽省内电子证照）；
+            </p>
+            <p style="text-indent: 28px">
+                4、变更证明材料；
+            </p>
+            </v-card-text>
+        </template>
         <v-card-title>
           <span class="text-h5">本人已阅读上述《办理须知》，知悉并同意须知内容，自愿使用在线申请服务，承担相应风险和法律责任。</span>
         </v-card-title>
