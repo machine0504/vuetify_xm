@@ -103,11 +103,8 @@ export default {
 			}
 			console.log(_this.listData)
 			if(res.rows.length<1&&_this.tablePageData.currPageNo==1){
-				Vue.prototype.$confirm('未查询到有办理过的业务',[{
+				Vue.prototype.$confirm('未查询到正在办理中的业务',[{
 					text:'知道了',
-					onPress:()=>{
-						Vue.prototype.$bit.router.push('/index')
-					}
 				}])
 			}
 			_this.isLoad = false;
