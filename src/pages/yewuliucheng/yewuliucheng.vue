@@ -657,9 +657,9 @@ export default {
       if(this.versionType.indexOf('邢台')){
         search.dyqr = true
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
-        search.jgyhqc = this.grInfo.dwinfo.dwqch
-      }
+      // if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
+      //   search.jgyhqc = this.grInfo.dwinfo.dwqch
+      // }
       this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
         this.$loading.hide()
         this.c = []
@@ -688,9 +688,9 @@ export default {
         if(this.versionType.indexOf('邢台')){
           search.dyqr = true
         }
-        if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
-          search.jgyhqc = this.grInfo.dwinfo.dwqch
-        }
+        // if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
+        //   search.jgyhqc = this.grInfo.dwinfo.dwqch
+        // }
         this.$http.post('/bms/search/pageSearch', {  ...search}).then(res => {
           this.$loading.hide()
           this.listLoad = false
