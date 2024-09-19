@@ -2,10 +2,11 @@
   <div></div>
 </template>
 <script>
-import { updateContractContentTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
+import { updateContractContentTb, updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
   data() {
     return {
+	  updateWdTb,
       updateContractContentTb,
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       ywdy: null,
@@ -50,6 +51,9 @@ export default {
                     if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
                       await updateContractContentTb(this.ywbh)
                     }
+					if(this.ywdy.hddy.sjywmc.indexOf('补证换证')!=-1 || this.ywdy.hddy.sjywmc.indexOf('存量房主更')!=-1){
+						await updateWdTb(this.ywbh);
+					}
                     await this.$loading.show();
                     await this.$bit
                       .submitFn(
@@ -96,6 +100,9 @@ export default {
                             if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
                               await updateContractContentTb(this.ywbh)
                             }
+							if(this.ywdy.hddy.sjywmc.indexOf('补证换证')!=-1 || this.ywdy.hddy.sjywmc.indexOf('存量房主更')!=-1){
+								await updateWdTb(this.ywbh);
+							}
                             await this.$loading.show();
                             await this.$bit
                               .submitFn(
@@ -147,6 +154,9 @@ export default {
                     if(this.ywdy.hddy.sjywmc.indexOf('现房买卖抵')!=-1||this.ywdy.hddy.sjywmc.indexOf('现房买卖')!=-1){
                       await updateContractContentTb(this.ywbh)
                     }
+					if(this.ywdy.hddy.sjywmc.indexOf('补证换证')!=-1 || this.ywdy.hddy.sjywmc.indexOf('存量房主更')!=-1){
+						await updateWdTb(this.ywbh);
+					}
                     await this.$loading.show();
                     await this.$bit
                       .submitFn(
