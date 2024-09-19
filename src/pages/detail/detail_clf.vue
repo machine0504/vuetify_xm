@@ -835,24 +835,28 @@ export default {
                
                 if (this.formValidateFn()) {
                   if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
-                    this.qianZiScan = true
-                    this.signType = 1
-                    this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
-                    return false
-                  }
-                  await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                     await this.$loading.show();
-                    //更新輸出
-                    await updateWdTb(this.ywbh);
-                    await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res=>{
                       await this.$loading.hide();
-                      await this.$confirm(`提交成功!`, [{
-                        text: '知道了', onPress: async () => {
-                          await this.$bit.router.replace('/list_history');
-                        }
-                      }])
+                      this.qianZiScan = true
+                      this.signType = 1
+                      this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
                     })
-                  })
+                  }else{
+                    await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                      await this.$loading.show();
+                      //更新輸出
+                      await updateWdTb(this.ywbh);
+                      await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                        await this.$loading.hide();
+                        await this.$confirm(`提交成功!`, [{
+                          text: '知道了', onPress: async () => {
+                            await this.$bit.router.replace('/list_history');
+                          }
+                        }])
+                      })
+                    })
+                  }
                 }
               }
             }
@@ -1234,9 +1238,14 @@ export default {
                         fn: async () => {
                           if (this.formValidateFn()) {
                             if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
-                              this.qianZiScan = true
-                              this.signType = 1
-                              this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                              await this.$loading.show();
+                              await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res=>{
+                                await this.$loading.hide();
+                                this.qianZiScan = true
+                                this.signType = 1
+                                this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                              })
+                             
                             }
                             else {
                               await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
