@@ -2460,7 +2460,7 @@ const bitFaceFn = async ( grInfo, opts, signType, grType, callBack ) => {
 						}
 					}
 				} ).catch( async err => {
-					if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1) {
+					if ( deviceType == 'Mobile' && window.baseConfig.versionType.indexOf( '盐城' ) == -1 && window.baseConfig.versionType.indexOf( '北海' ) == -1) {
 						await Vue.prototype.$popPanel( '人脸识别未通过,您可以重新识别或补录现场照后可继续！', ( res ) => {
 							if ( callBack ) {
 								callBack( {
