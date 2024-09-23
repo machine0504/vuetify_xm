@@ -87,7 +87,7 @@ Vue.use(VueTouch, {name: 'v-touch'})
 import animate from 'animate.css'
 Vue.use(animate)
 export default {
-    name:'detail_chxj',
+    name:'upload_excel',
     data(){
         return{
             fileFirstName:'',
