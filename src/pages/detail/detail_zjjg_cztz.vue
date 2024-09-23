@@ -502,7 +502,7 @@ export default {
             this.data.tzxx.push({})
         },
         moveList(index){
-            this.data.tzxx = this.data.tzxx.splice(index, 1)
+            this.data.tzxx.splice(index, 1)
         },
     }
 }

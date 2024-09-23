@@ -65,7 +65,7 @@
                         <v-row class="pa-0 ma-0">
                           <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
-                                label="区县" v-model="ywData.zh.qzh.qhxh"></bit-select>
+                                label="区县" v-model="ywData.zh.qzh.qx"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="路/街/巷" v-model="ywData.zh.qzh.ljx"></bit-input>
@@ -205,7 +205,7 @@
                           <v-row class="pa-0 ma-0">
                             <v-col  v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-select :items="xzqh" item-text="dickey" item-value="dicvalue" disabled auto-grow
-                                label="区县" v-model="ywData.zh.xzh.qhxh"></bit-select>
+                                label="区县" v-model="ywData.zh.xzh.qx"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                               <bit-input disabled auto-grow label="路/街/巷" v-model="ywData.zh.xzh.ljx"></bit-input>
