@@ -621,6 +621,15 @@ export default [
 		}
 	},
 	{
+		path: '/detail_xjch',
+		name: 'detail_xjch',
+		component: () => import('@/pages/detail/detail_xjch'),
+		meta: {
+
+			auth: true
+		}
+	},
+	{
 		path: '/detail_chxjsl',
 		name: 'detail_chxjsl',
 		component: () => import('@/pages/detail/detail_chxjsl'),
