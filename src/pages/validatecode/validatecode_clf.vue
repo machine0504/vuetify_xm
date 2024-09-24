@@ -908,46 +908,47 @@ export default {
 												fn: async () => {
 													if(this.formValidateFn()){
 														//pc下签字
-														console.log(2042,this.modulesData)
-														if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
-															await this.$loading.show();
-															this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																await this.$loading.hide();
-																this.qianZiScan=true
-																this.signType=0
-																this.grType={sfyd,qllb,grlb}
-															})
-														}
-														else{
-															// if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
-															// 	//重庆移动端 
-															// 	await this.saveDataFn();
-															// 	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-															// 		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
-															// 	})
-															// }else{
-																await this.saveDataFn();
-																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-																	await this.$loading.show();
-																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
-																			await this.$loading.hide();
-																			if(this.versionType.indexOf('铜陵')>=0){
-																				if(this.ywdy.hddy.hdczqllb == '所有权'){
-																					this.$confirm(`请告知卖方，您已同意此合同，然后由卖方发起电子签名任务，【易签宝】会向您发送电子签名链接!`,[{text:'知道了',onPress: ()=>{
-																						this.$bit.router.replace('/list_history');
-																					}}])
+														this.kyFn(async ()=>{
+															if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
+																await this.$loading.show();
+																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																	await this.$loading.hide();
+																	this.qianZiScan=true
+																	this.signType=0
+																	this.grType={sfyd,qllb,grlb}
+																})
+															}
+															else{
+																// if(this.$bit.deviceType!='PC'&&this.versionType.indexOf('重庆')!=-1){
+																// 	//重庆移动端 
+																// 	await this.saveDataFn();
+																// 	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																// 		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy,this.signType=0,this.grType={sfyd,qllb,grlb}).then(async res1=>{})
+																// 	})
+																// }else{
+																	await this.saveDataFn();
+																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																		await this.$loading.show();
+																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																			await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																				await this.$loading.hide();
+																				if(this.versionType.indexOf('铜陵')>=0){
+																					if(this.ywdy.hddy.hdczqllb == '所有权'){
+																						this.$confirm(`请告知卖方，您已同意此合同，然后由卖方发起电子签名任务，【易签宝】会向您发送电子签名链接!`,[{text:'知道了',onPress: ()=>{
+																							this.$bit.router.replace('/list_history');
+																						}}])
+																					}else{
+																						this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+																					}
 																				}else{
 																					this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
 																				}
-																			}else{
-																				this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
-																			}
+																			})
 																		})
 																	})
-																})
-															// }
-														}
+																// }
+															}
+                                                        })
 													}	
 												}
 											}
@@ -1147,7 +1148,135 @@ export default {
 				this.hiddenLoadFn(false);
 			}
 		},
-		
+			//20230201 邢台期房康养添加弹框
+		kyFn(callbac){
+			if(this.versionType.indexOf('邢台')!=-1){
+				let showky = 1
+				let addressIsTrue = false
+                //判断地点
+				
+				if(this.grInfo.zjhm.substr(0, 2) == '11'||this.grInfo.zjhm.substr(0, 2) == '44'||this.grInfo.zjhm.substr(0, 2) == '13'){
+					addressIsTrue = true
+				}
+				//判断性别
+				const sexInfo = parseInt(this.grInfo.zjhm.charAt(16), 10);
+				let sex =''
+				if (sexInfo % 2 === 0) {
+					sex = 1; // 女性
+				} else {
+					sex = 2; // 男性
+				}
+
+				//计算年龄
+				const today = new Date();
+				const birthDateString = this.grInfo.zjhm.substring(6, 14); // 提取出生日期字符串
+				const birthDate = new Date(
+					birthDateString.substring(0, 4), // 年
+					parseInt(birthDateString.substring(4, 6)) - 1, // 月（月份从0开始计数）
+					birthDateString.substring(6, 8) // 日
+				);
+				let age = today.getFullYear() - birthDate.getFullYear();
+				// 获取今年的“生日”
+				const thisYearBirthday = new Date(
+					today.getFullYear(),
+					birthDate.getMonth(),
+					birthDate.getDate()
+				);
+				// 如果今天的日期还没过今年的生日，则年龄减1
+				if (today < thisYearBirthday) {
+					age--;
+				}
+
+				if(sex == 1 && age>55&&addressIsTrue){
+					showky = 2
+				}
+				if(sex == 2 && age>60&&addressIsTrue){
+					showky = 2
+				}
+				if(sex == 1 && age<=55&&addressIsTrue){
+					showky = 3
+				}
+				if(sex == 2 && age<=60&&addressIsTrue){
+					showky = 3
+				}
+				if(this.modulesData.jd_ql&&this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq.length&&this.modulesData.jd_ql.syq.length>0){
+					if(this.modulesData.jd_ql.syq[0].gfmd!=''&&this.modulesData.jd_ql.syq[0].gfmd!=null&&this.modulesData.jd_ql.syq[0].gfmd!=undefined){
+                        showky = 1
+					}
+				}
+                if(this.ywdy.hddy.sjywmc.indexOf('注销')==-1&&this.ywdy.hddy.sjywmc.indexOf('存量房')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
+					if(showky == 1){
+						if(callbac){callbac()}
+					}
+					if(showky == 2){
+                        this.$confirm('购房目的是否为康养!', [
+						    {
+								text: '否',
+								onPress: async () => {
+									try {
+										this.modulesData.jd_ql.syq.forEach(item=>{
+											item.gfmd = 2
+										})
+										if(callbac){callbac()}
+									} catch (error) {
+										if(callbac){callbac()}
+									}
+								}
+							},
+							{
+								text: '是',
+								onPress: async () => {
+									try {
+										this.modulesData.jd_ql.syq.forEach(item=>{
+											item.gfmd = 1
+										})
+										if(callbac){callbac()}
+									} catch (error) {
+										if(callbac){callbac()}
+									}
+								
+								}
+							}
+						])
+					}
+					if(showky==3){
+						this.$confirm('购房目的是否为父母康养!', [
+						    {
+								text: '否',
+								onPress: async () => {
+									try {
+										this.modulesData.jd_ql.syq.forEach(item=>{
+											item.gfmd = 2
+										})
+										if(callbac){callbac()}
+									} catch (error) {
+										if(callbac){callbac()}
+									}
+								}
+							},
+							{
+								text: '是',
+								onPress: async () => {
+									try {
+										this.modulesData.jd_ql.syq.forEach(item=>{
+											item.gfmd = 1
+										})
+										if(callbac){callbac()}
+									} catch (error) {
+										if(callbac){callbac()}
+									}
+								}
+							}
+						])
+					}
+                
+				}else{
+					if(callbac){callbac()}
+				}
+			}else{
+				if(callbac){callbac()}
+			}
+		},
 		//添加当前人
 		autofillFn(modulesData,hddy){
 			let returnData = modulesData;
