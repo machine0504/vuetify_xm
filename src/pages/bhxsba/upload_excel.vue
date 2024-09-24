@@ -81,9 +81,6 @@
 </template>
 
 <script>
-import Vue from 'vue';
-
-
 export default {
     name:'upload_excel',
     data(){
