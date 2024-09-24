@@ -1306,7 +1306,10 @@ export default {
                                             iclassVal = iclassVal.replace("color-blue","color-red");
                                             inputDom.setAttribute("class",iclassVal );
                                             //console.info('inputDomCfg',inputDomCfg)
-                                            inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+											inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+											if(window.baseConfig.versionType.indexOf('邢台') !== -1){
+												inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT
+											}
                                             inputDomCfg.value=''
                                             this.inputCfgInfo[inputId] = inputDomCfg
                                             inputCfgInfoList[inputId]=inputDomCfg
