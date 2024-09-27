@@ -239,7 +239,8 @@ export default {
 			jfjfz:false
 		};
 	},
-	created() {},
+	created() {
+	},
 	watch: {},
 	async mounted() {
     this.searchData = this.$getSearch('list_xf')
@@ -304,6 +305,12 @@ export default {
 							this.searchData.grqch = this.grInfo.grqch;
 							this.searchData.zjhm = this.grInfo.zjhm;
 							this.searchData.hdjdydm = '';
+							//苏服办
+							let ua = navigator.userAgent
+							if(ua.indexOf('hanweb')!=-1){
+								this.searchData.grqch=this.$bit.desensitizeName(this.searchData.grqch)
+								this.searchData.zjhm=this.searchData.zjhm.replace(/^(.{6})(?:\w+)(.{4})$/,'\$1******\$2')
+							}
 						}else{
 							this.searchData.grqch = '';
 							this.searchData.zjhm = '';

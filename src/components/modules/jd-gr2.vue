@@ -3,7 +3,7 @@
   <div>
     <div class="modules-div" v-show="!scanShow">
       <v-form ref="form_jd_gr2" lazy-validation>
-        <div class="bit-title" v-if="!notitle">
+        <div class="bit-title">
           <bit-title :title="title">
             <template slot="btn">
               <!-- 代理人模式 所有权-->
