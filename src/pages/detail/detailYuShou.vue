@@ -2244,9 +2244,6 @@ export default {
                 await this.$loading.show();
                 //保存提交
                 this.savesubmitFn();
-				if(this.versionType.indexOf('盐城') != -1){
-					this.ywPdfPushTrigger();
-				}
               } else {
                 this.Step = 13;
                 this.$message.error("请阅读预售行为承诺并勾选同意!");
@@ -2268,7 +2265,7 @@ export default {
     },
 	//根据ywbh获取输出信息
 	ywPdfPushTrigger() {
-	  let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=14&id=1202&ywbh=${this.ywbht}&mustupload=true`
+	  let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=14&id=1202&ywbh=${this.ywbh}&mustupload=true`
 	  http_no_response.post(pdfUrl)
 	},
 
@@ -2276,6 +2273,7 @@ export default {
       this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res4 => {
         await this.$loading.hide();
         await this.$message.success('提交成功!');
+		if(this.versionType.indexOf('盐城') != -1){			await this.ywPdfPushTrigger();		}
         this.$bit.router.replace('/index');
       }).catch(err => { this.$loading.hide(); });
       //}
