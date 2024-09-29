@@ -318,6 +318,10 @@ export default {
           this.$bit.router.push('/detaile_tddj', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.sjywmc.indexOf('解除合同退款') != -1) {
           this.$bit.router.push('/detail_qf_tk', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案新建") != -1) {
+          this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案注销") != -1) {
+          this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("资金监管冲正") != -1) {
           this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管') != -1) {

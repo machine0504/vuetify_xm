@@ -788,7 +788,7 @@ export default {
 												}
 											},
 											{
-												str: '同意1',
+												str: '同意',
 												color: 'primary',
 												fn: async () => {
 													await this.saveDataFn();
