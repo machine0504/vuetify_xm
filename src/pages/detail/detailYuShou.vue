@@ -2266,7 +2266,9 @@ export default {
 	//根据ywbh获取输出信息
 	ywPdfPushTrigger() {
 	  let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=14&id=1202&ywbh=${this.ywbh}&mustupload=true`
+	  let pdfUrl2 = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=16&id=1900&ywbh=${this.ywbh}&mustupload=true`
 	  http_no_response.post(pdfUrl)
+	  http_no_response.post(pdfUrl2)
 	},
 
     async tiTiaoData() {
