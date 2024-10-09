@@ -195,7 +195,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-autocomplete
-															:disabled="!canEditFn()"
+															:disabled="!canEditFn('jljg')"
 															label="监理企业全称"
 															v-model="gr.dwqch"
 															auto-grow
@@ -207,13 +207,13 @@
 														></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -229,7 +229,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-autocomplete
-															:disabled="!canEditFn()"
+															:disabled="!canEditFn('sgjg')"
 															label="施工企业全称"
 															v-model="gr.dwqch"
 															auto-grow
@@ -241,13 +241,13 @@
 														></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -1496,7 +1496,7 @@ export default {
 				return false;
 			}else if(this.ywdy.hddy.llywmc.indexOf('变更')!=-1){
 				 
-				if(this.versionType.indexOf('北海')>=0&&zd&&(zd=='jgzhkhh'||zd=='ajdk'||zd=='jgzjzje'||'kfdk')){
+				if(this.versionType.indexOf('北海')>=0&&zd&&(zd=='jgzhkhh'||zd=='ajdk'||zd=='jgzjzje'||'kfdk'||'jljg'||'sgjg')){
 					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
 						return true;
 					}else{

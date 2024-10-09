@@ -189,6 +189,9 @@
               <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length>0">
                 <bit-title title="新幢">
                   <template slot="btn">
+                    <v-btn styl="margin-left:10px" @click="exportExcel" depressed small color="primary">
+                      导出测绘文件
+                    </v-btn>
                     <div v-if="ywdy.hddy.hdmc=='申请'" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
                       <input title="" type="file" @change="uploadFileExcel($event)" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; " accept=".xlsx,.xls" />
                       <span style="color:#1976d2;">重新匹配</span>
@@ -542,9 +545,6 @@
             <span class="bit-hidden">{{ initTabFn(`tab_fj_0`) }}</span>
           </v-tab>
           <v-tab-item :eager="false" :value="`tab_fj_0`" :key="`tab_fj_0`">
-            <v-btn styl="margin-left:10px" @click="exportExcel" depressed small color="primary">
-              导出测绘文件
-            </v-btn>
             <div class="info-box-item" v-for="(scwj, index) in bgfj" :key="index + 'scwj'">
             <div class="info-title"><span></span>已上传新测绘数据</div>
             <div class="info-file">
