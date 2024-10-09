@@ -44,6 +44,15 @@
 								搜索
 							</v-btn>
 						</template>
+						<template v-if="pageSetData.searchArea.keywordArr.length==0">
+							<template v-if="ywdy.hddy.sjywmc == '期转现新建'&&this.versionType.indexOf('济源')>=0">
+                                <bit-autocomplete class="search-input" required  label="项目名称" v-model="searchData.xmmc" select :items="xmQuery" :text="xmInfo.xmmc"       @change='autoXmChange'      item-text="xmmc"  item-value="xmmc"   auto-grow></bit-autocomplete>
+							</template>
+							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+								搜索
+							</v-btn>
+						</template>
 					</div>
 				</div>
 			    </v-form>
@@ -155,7 +164,10 @@ export default {
 			ywxh:'',
 			expanded:[],
 			singleExpand:true,
-			hasDy:false
+			hasDy:false,
+
+			autoXmList:[],
+			xmInfo:{},
 		};
 	},
 	async mounted() {
@@ -167,6 +179,21 @@ export default {
 		}
 	},
 	methods: {
+		//搜索
+		autoXmChange(e){
+		    this.autoXmList.then(res=>{
+				res.forEach(item=>{
+					if(item.dwxh == e) {
+						this.xmInfo = item
+					}
+				})
+			})
+		},
+		async xmQuery(v){
+			let data =  await this.$http.post("/query/business/queryXmmc ", {xmmc: v,dwqch:this.searchData.grqch})
+			this.autoXmList = data.dataList
+			return this.autoXmList
+		},
 		//上拉加载
 		async pullLoadingFn(){
 			if(!this.listLoad){
@@ -280,6 +307,9 @@ export default {
 					required:true,
 					rules:'NOEmpty'
 				})
+			}
+			if(this.ywdy.hddy.sjywmc == '期转现新建'&&this.versionType.indexOf('济源')>=0){
+				this.pageSetData.searchArea.keywordArr = []
 			}
 		},
 		//页面区域高度设置
