@@ -1081,7 +1081,7 @@
           });
       },
       async printQzxdyb() {
-        let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1280&ywbh=${this.ywbh}`;
+        let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1290&ywbh=${this.ywbh}`;
         const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl);
         this.$router.push(allUrl);
       },
