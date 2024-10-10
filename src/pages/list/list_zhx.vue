@@ -306,7 +306,7 @@ export default {
 					]
 				}
 			}
-			if(this.ywxh == '15926'){
+			if(this.ywxh == '15926'||this.ywxh == '16196'){
 				this.pageSetData.searchArea = {
 					show:true,
 					keywordArr:[
