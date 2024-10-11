@@ -189,7 +189,7 @@
               <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length>0">
                 <bit-title title="新幢">
                   <template slot="btn">
-                    <v-btn styl="margin-left:10px" @click="exportExcel" depressed small color="primary">
+                    <v-btn styl="margin-right:10px" @click="exportExcel" depressed small color="primary">
                       导出测绘文件
                     </v-btn>
                     <div v-if="ywdy.hddy.hdmc=='申请'" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;height: 36px;">
@@ -1081,7 +1081,7 @@
           });
       },
       async printQzxdyb() {
-        let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1290&ywbh=${this.ywbh}`;
+        let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?id=1280&ywbh=${this.ywbh}`;
         const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl);
         this.$router.push(allUrl);
       },
