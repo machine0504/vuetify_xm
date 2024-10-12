@@ -25,7 +25,7 @@
 								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 								搜索
 							</v-btn>
-							<v-btn v-if="ywxh == '15926'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
+							<v-btn v-if="ywxh == '15926'||ywxh == '16196'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
 								
 								重置
 							</v-btn>
@@ -306,7 +306,7 @@ export default {
 					]
 				}
 			}
-			if(this.ywxh == '15926'){
+			if(this.ywxh == '15926'||this.ywxh == '16196'){
 				this.pageSetData.searchArea = {
 					show:true,
 					keywordArr:[
@@ -386,7 +386,7 @@ export default {
 				{ text: '操作人', align: 'center', value: 'cjrmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
-			if(this.ywxh == '15926'){
+			if(this.ywxh == '15926'||this.ywxh == '16196'){
 				
 				this.headers = [
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },

@@ -195,7 +195,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-autocomplete
-															:disabled="!canEditFn()"
+															:disabled="!canEditFn('jljg')"
 															label="监理企业全称"
 															v-model="gr.dwqch"
 															auto-grow
@@ -207,13 +207,13 @@
 														></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn('jljg')" auto-grow label="监理企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -229,7 +229,7 @@
 												<v-row class="pa-0 ma-0">
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 														<bit-autocomplete
-															:disabled="!canEditFn()"
+															:disabled="!canEditFn('sgjg')"
 															label="施工企业全称"
 															v-model="gr.dwqch"
 															auto-grow
@@ -241,13 +241,13 @@
 														></bit-autocomplete>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业信用代码" v-model="gr.zjhm"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业地址" v-model="gr.dz"></bit-input>
 													</v-col>
 													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input :disabled="!canEditFn()" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
+														<bit-input :disabled="!canEditFn('sgjg')" auto-grow label="施工企业电话" v-model="gr.lxdh"></bit-input>
 													</v-col>
 												</v-row>
 											</v-card-text>
@@ -333,7 +333,7 @@
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账户名称" v-model="ywData.yd_f.jgzhmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('盐城')!=-1||versionType.indexOf('济源')!=-1||versionType.indexOf('北海')!=-1">
-												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管账户开户行" v-model="ywData.yd_f.jgzhkhh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												<bit-input :disabled="!canEditFn('jgzhkhh')" :required="canEditFn('jgzhkhh')" auto-grow label="项目监管账户开户行" v-model="ywData.yd_f.jgzhkhh" :rules="canEditFn('jgzhkhh')?formRules.NOEmpty:[]"></bit-input>
 											</v-col>
 											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目监管资金账号" v-model="ywData.yd_f.jgzjzh" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
@@ -367,7 +367,7 @@
 								
 								<div class="bit-title">
 									<bit-title title="开发贷款银行">
-										<template slot="btn" v-if="canEditFn()">
+										<template slot="btn" v-if="canEditFn('kfdk')">
 											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="kfdkyhAddFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -392,7 +392,7 @@
 														noDefault
 													></bit-select> -->
 													<bit-autocomplete
-														:disabled="!canEditFn()"
+														:disabled="!canEditFn('kfdk')"
 														label="开发贷款银行全称"
 														auto-grow
 														v-model="dkyh.dwqch"
@@ -403,11 +403,11 @@
 														></bit-autocomplete>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input :disabled="!canEditFn()" uppercase auto-grow label="开发贷款金额" suffix="元" v-model="dkyh.cjjg"></bit-input>
+													<bit-input :disabled="!canEditFn('kfdk')" uppercase auto-grow label="开发贷款金额" suffix="元" v-model="dkyh.cjjg"></bit-input>
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
-														:disabled="!canEditFn()"
+														:disabled="!canEditFn('kfdk')"
 														date
 														:today="false"
 														auto-grow
@@ -418,7 +418,7 @@
 												</v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-date
-														:disabled="!canEditFn()"
+														:disabled="!canEditFn('kfdk')"
 														date
 														:today="false"
 														auto-grow
@@ -434,7 +434,7 @@
 								
 								<div class="bit-title">
 									<bit-title title="按揭贷款银行">
-										<template slot="btn" v-if="canEditFn()">
+										<template slot="btn" v-if="canEditFn('ajdk')">
 											<v-btn title="添加" class="add-btn px-0 " depressed text color="primary" @click="ajdkyhAddFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
 										</template>
 									</bit-title>
@@ -459,7 +459,7 @@
 														noDefault
 													></bit-select> -->
 													<bit-autocomplete
-														:disabled="!canEditFn()"
+														:disabled="!canEditFn('ajdk')"
 														label="按揭贷款银行全称"
 														auto-grow
 														v-model="dkyh.dwqch"
@@ -486,7 +486,7 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<template v-if="versionType.indexOf('北海')!=-1||versionType.indexOf('息县')!=-1">
-														<bit-input :disabled="!canEditFn()" :required="canEditFn()" @change="jgzjzjeChangeFn1" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+														<bit-input :disabled="!canEditFn('jgzjzje')" :required="canEditFn('jgzjzje')" @change="jgzjzjeChangeFn1" uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje" :rules="canEditFn('jgzjzje')?formRules.NOEmpty:[]"></bit-input>
 													</template>
 													<template v-if="versionType.indexOf('北海')==-1&&versionType.indexOf('息县')==-1">
 														<bit-input disabled uppercase auto-grow label="幢重点监管资金" suffix="元" v-model="zh.jgzjzje"></bit-input>
@@ -1494,10 +1494,21 @@ export default {
 		canEditFn(zd) {
 			if(this.isBlsc&&zd!='jgjg'){
 				return false;
+			}else if(this.ywdy.hddy.llywmc.indexOf('变更')!=-1){
+				 
+				if(this.versionType.indexOf('北海')>=0&&zd&&(zd=='jgzhkhh'||zd=='ajdk'||zd=='jgzjzje'||'kfdk'||'jljg'||'sgjg')){
+					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
+						return true;
+					}else{
+						return false;
+					}
+				}else{
+					return false;
+				}
+              
 			}else if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 				if(zd&&zd=='zxyy'){
 					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
-						console.log(111111)
 						return true;
 					}else{
 						return false;
