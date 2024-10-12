@@ -245,19 +245,6 @@
 								></v-text-field>
 								<template>
 									<v-text-field
-										v-if="suffix"
-										v-model="code"
-										placeholder="请输入短信验证码"
-										prepend-inner-icon="mdi-android-messages"
-										filled
-										rounded
-										dense
-										color="#3B94FF"
-										background-color="#F6F7F9"
-										:suffix="codeText"
-									></v-text-field>
-									<v-text-field
-										v-else
 										v-model="code"
 										placeholder="请输入短信验证码"
 										prepend-inner-icon="mdi-android-messages"
@@ -350,7 +337,6 @@ export default {
             coderules: [v => !!v || "验证码不能为空"],
             code:'',
             uuid: '',
-            suffix:false,
             codeText:'',
             timer:null,
 			dialog:false
@@ -418,29 +404,31 @@ export default {
 		//发送验证码
         sendCode(){
             //倒计时
-            let num = 120;
-            this.codeText = num + "秒";
-            this.suffix=true
-            this.timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-                let numStr = num > 9 ? num + "" : "0" + num;
-                this.codeText = numStr + "秒";
-            } else {
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            }
-            }, 1000);
+            // let num = 120;
+            // this.codeText = num + "秒";
+            // this.suffix=true
+            // this.timer = setInterval(() => {
+            // --num;
+            // if (num > 0) {
+            //     let numStr = num > 9 ? num + "" : "0" + num;
+            //     this.codeText = numStr + "秒";
+            // } else {
+            //     clearInterval(this.timer);
+            //     this.codeText = "";
+            //     this.suffix=false
+            // }
+            // }, 1000);
             this.$http.post("/v1/user/sendVerificationCode", {
                 phone: this.mobile,
-                type: "wjmm"
+                type: "wjmm",
+				isTimeValid:false
             }).then(res => {
+				this.$message.success('短信发送成功')
                 this.uuid = res;
             }).catch(err=>{
                 clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
+                // this.codeText = "";
+                // this.suffix=false
             });
         },
 		//新增

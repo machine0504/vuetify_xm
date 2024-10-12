@@ -2630,7 +2630,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 							}
 						})
 					}
-					if(hddy.sfsmrz == 1){
+					if(hddy.sfsmrz == 0){
 						Vue.prototype.$http.post( '/jgdzqz/hqywqzzt', {
 							ywbh:ywbh
 						}).then(response=>{
@@ -2851,7 +2851,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 					//铜陵不在这里上传身份证
 					Vue.prototype.$idcardUpload( ywbh, res.total, grInfo, wjxh, wjmc ).then( res0 => {
 						if ( res0 ) {
-							if ( hddy.sfsmrz == 1) {
+							if ( hddy.sfsmrz == 0) {
 								if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
 									let opts;
 									if ( options == void 0 ) {
@@ -3001,7 +3001,7 @@ const bitFaceSignUpload = async ( ywbh, hddy, signType = null, grType = null, gr
 					})
 				} else {
 					//添加一个重庆人脸识别判断
-					if ( hddy.sfsmrz == 1 ) {
+					if ( hddy.sfsmrz == 0 ) {
 						if ( deviceType == 'Mobile' || window.baseConfig.versionType.indexOf( '重庆' ) != -1 ) { //重庆 PC端 人脸识别
 							let opts;
 							if ( options == void 0 ) {

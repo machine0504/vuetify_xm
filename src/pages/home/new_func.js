@@ -457,7 +457,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'公积金提取',
         sjywmc:'公积金提取',
         fn:()=>{
-            window.location.href = 'http://61.177.252.162:80/mobileApp/weixin/clound/myycfund.jsp';
+            window.location.href = 'https://weixin.ycgjj.yancheng.gov.cn/mobileApp/weixin/clound/myycfund.jsp';
         },
         hdtb:'通用.png',
         xtmc:'一体化',
