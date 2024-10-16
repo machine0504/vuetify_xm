@@ -300,13 +300,10 @@ import btn from '@/components/modules/btn';
 // import { Table, TableColumn } from 'element-ui'
 import { nameExit } from '@/pages/apply/name';
 //VueTouch鼠標滑動
-import VueTouch from 'vue-touch'
-Vue.use(VueTouch, { name: 'v-touch' })
 
-//animate动画
-import animate from 'animate.css'
-import { inherits } from 'util';
-Vue.use(animate)
+
+
+
 export default {
   components: { btn },
   data() {
