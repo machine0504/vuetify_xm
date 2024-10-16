@@ -39,7 +39,11 @@
       </v-btn>
     </v-col>
     <template v-if="listShow">
-      <add-ress  :edit="true" @areaChange="areaChangeFn"></add-ress>
+      <v-col cols="12" sm="6"  @click="openDialog">
+        <!-- <add-ress  :edit="true" @areaChange="areaChangeFn"></add-ress> -->
+        <bit-select :noDefault='true' label="行政区划"  readonly  v-model="xzqhxh" :items="allXzqh"
+					item-text="dickey" item-value="dicvalue"  :rules="rules"></bit-select>
+      </v-col>
       <v-col cols="12" sm="6">
         <v-text-field
           dense
@@ -115,6 +119,7 @@
         ></v-text-field>
       </v-col>
     </template>
+    <bit-res-xzqh :ifEdit="true" @getXzqh="getXzqhdw" :dialog="dia"></bit-res-xzqh>
   </v-row>
 </template>
 <script>
@@ -124,6 +129,9 @@ import {formRules} from '@/common/validate-rules.js';
 export default {
   data() {
     return {
+      dia:{
+        text:false
+      },
 			formRules,
       rules: [(v) => !!v || "不能为空"],
       unitrules: [(v) => !!v || "单位名称不能为空"],
@@ -157,17 +165,30 @@ export default {
       wtdlrlxdh: "",
       //
       listShow: false,
-      xzqhxh:''
+      xzqhxh:'',
+      allXzqh:[]
     };
   },
   components: {addRess},
-  created() {
+  async created() {
     let _userinfo = JSON.parse(localStorage.getItem("_userinfo"));
     this.wtdlrqc = _userinfo.grqch;
     this.wtdlrzjhm = _userinfo.zjhm;
     this.wtdlrlxdh = _userinfo.lxdh;
+    await this.$http.post("/queryBusinesszy/getAllXzqh", {}).then(res=>{
+				this.allXzqh=res
+			})
   },
   methods: {
+    getXzqhdw(xzqh) {
+				console.log(xzqh)
+				this.xzqhxh = xzqh.lxqx;
+				this.$forceUpdate();
+    },
+    openDialog(){
+      console.log(568)
+      this.dia.text=!this.dia.text
+    },
     areaChangeFn(data){
       this.xzqhxh = data.qx;
     },

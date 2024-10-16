@@ -41,7 +41,7 @@ export default {
 			shi: '',
 			qx: '',
 			isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
-			isBeihai: window.baseConfig.versionType.indexOf('北海') != -1
+			isBeihai: window.baseConfig.versionType.indexOf('北海') != -1,
 		};
 	},
 	props: {
@@ -111,7 +111,7 @@ export default {
 			}
 			this.selectProvince(this.sheng);
 		}
-		console.log(this.sheng, this.shi, this.qx);
+		console.log(5523,this.sheng, this.shi, this.qx);
 	},
 	methods: {
 		selectProvince(provinceValue) {
