@@ -107,17 +107,12 @@
 </template>
 
 <script>
-	import Vue from 'vue'
 	import {
 		zy_querylpb
 	} from '@/apis/ctt-yw/zy.js'
 	//VueTouch鼠標滑動
-	import VueTouch from 'vue-touch'
-	Vue.use(VueTouch, {name: 'v-touch'})
 	//animate动画
-	import animate from 'animate.css'
-	import { inherits } from 'util';
-	Vue.use(animate)
+
 	export default {
 		data() {
 			return {
