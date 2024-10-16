@@ -333,6 +333,9 @@
               <!-- 未上传excel -->
               <div class="r" style="flex: 1;margin-left: 5px;" v-if="ywData.zh.xf.length<=0">
                 <bit-title title="新幢"></bit-title>
+                <v-btn styl="margin-right:10px" @click="exportExcel" depressed small color="primary">
+                      导出测绘文件
+                    </v-btn>
                 <div class="modules-div" style="display: flex;justify-content: center;align-items: center;">
                   <div class="upload-file" style="position: relative;z-index: 1;display: flex;justify-content: center;align-items: center;flex-direction: column;width: 125px;height: 150px;margin-top: 80px;">
                     <input title="" type="file" @change="uploadFileExcel($event)" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;opacity: 0;z-index: 2;width: 100%;height: 100%;cursor: pointer; " accept=".xlsx,.xls" />

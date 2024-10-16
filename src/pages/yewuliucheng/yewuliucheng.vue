@@ -1204,13 +1204,14 @@ export default {
         }
         //这里判断价格会商二审的意见是否未通过 如果为未通过则不需要签章签字
         if (this.ywxh == '21418') {
-          let ywlc = await this.$http.get('/workflow/status/v2?ywbh=' + item.ywbh)
-          let ershen = ywlc.ywrz.filter(item => {
-            return item.hdmc == '二审'
-          })
-          if (ershen[0].yjnr.indexOf('未通过') != -1) {
-            this.ShowTiJiao = true
-          }
+          // let ywlc = await this.$http.get('/workflow/status/v2?ywbh=' + item.ywbh)
+          // let ershen = ywlc.ywrz.filter(item => {
+          //   return item.hdmc == '二审'
+          // })
+          // if (ershen[0].yjnr.indexOf('未通过') != -1) {
+          //   this.ShowTiJiao = true
+          // }
+          this.ShowTiJiao = false
         }
         if (this.ywxh == '80039') {
           let ywlc = await this.$http.get('/workflow/status/v2?ywbh=' + item.ywbh)
