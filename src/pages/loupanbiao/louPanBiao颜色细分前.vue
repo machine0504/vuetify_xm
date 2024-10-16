@@ -136,14 +136,7 @@
 import Vue from 'vue';
 import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
-//VueTouch鼠標滑動
-import VueTouch from 'vue-touch'
-Vue.use(VueTouch, {name: 'v-touch'})
 
-//animate动画
-import animate from 'animate.css'
-import { inherits } from 'util';
-Vue.use(animate)
 export default {
   components: {btn},
   data() {
