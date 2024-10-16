@@ -102,7 +102,7 @@ export default {
     }
     if (localStorage["isToken"] !== undefined) {
       let res = JSON.parse(localStorage.getItem("_userinfo"));
-      this.grqch = his.$bit.desensitizeName(res.grqch);
+      this.grqch = this.$bit.desensitizeName(res.grqch);
       this.dqjs =
         res.dqdwlb.indexOf("消费者") !== -1
           ? "游客"

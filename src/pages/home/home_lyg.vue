@@ -140,7 +140,7 @@
                   <span class="icon-text banjian">{{item.name}}</span>
               </v-col>
             </template>
-            <v-col :cols="cols" align="center" justify="center" md="2" @click="seeHome" v-if="grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='有房单位')">
+            <!-- <v-col :cols="cols" align="center" justify="center" md="2" @click="seeHome" v-if="grInfo.dwinfo &&(grInfo.dwinfo.dwlb=='有房家庭'||grInfo.dwinfo.dwlb=='有房单位')">
                 <v-img
                     width="40"
                     height="40"
@@ -148,7 +148,7 @@
                     lazy-src="../../assets/loading.gif"
                 ></v-img>
                 <span class="icon-text banjian">个人房产查询</span>
-            </v-col>
+            </v-col> -->
                 <v-col :cols="cols" align="center" justify="center" md="2" @click="golist">
                     <v-img width="40" height="40" src="../../assets/办件查询.svg" lazy-src="../../assets/loading.gif"></v-img>
                     <span class="icon-text banjian">办件查询</span>
