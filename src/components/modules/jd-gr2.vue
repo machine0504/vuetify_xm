@@ -576,6 +576,7 @@ export default {
   watch: {
     data: {
       handler() {
+        console.log('3333')
         this.jd_length = 0
         this.data.jd_gr.forEach(item => {
           if (item.qllb == this.ywdy.hddy.hdczqllb) {

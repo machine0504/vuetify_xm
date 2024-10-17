@@ -79,11 +79,7 @@
 </template>
 
 <script>
-import Vue from 'vue';
-import VueTouch from 'vue-touch'
-Vue.use(VueTouch, {name: 'v-touch'})
-import animate from 'animate.css'
-Vue.use(animate)
+
 export default {
     name:'chsc',
     data(){

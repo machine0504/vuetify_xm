@@ -26,6 +26,10 @@
           <v-icon size="18">mdi-refresh</v-icon>
           <span style="line-height: 20px;">刷新</span>
         </v-btn>
+        <v-btn depressed text color="primary" @click="pullLoadingFn">
+          <v-icon size="18">mdi-plus</v-icon>
+          <span style="line-height: 20px;">更多</span>
+        </v-btn>
       </template>
     </bit-title>
     <!-- 单选处理模式 -->
