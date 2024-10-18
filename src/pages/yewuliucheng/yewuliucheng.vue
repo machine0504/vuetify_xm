@@ -1252,7 +1252,9 @@ export default {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('首次登记') != -1) {
 		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
+      } else if (item.llywmc.indexOf('测绘成果备案变更') != -1) {
+        this.$bit.router.push('/detail_chbg', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }  else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh, zt: this.zt })

@@ -1417,7 +1417,6 @@ export default {
           };
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
-        console.log('3333');
         if (this.confirmData.jdQlrLen > 0) {
           this.btnType = {
             tip: `请确认以上信息,如实无误!`,
