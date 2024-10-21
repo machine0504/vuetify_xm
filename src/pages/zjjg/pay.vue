@@ -1044,9 +1044,14 @@ export default {
 				return false
 			}
 			//console.log(this.zhuang[index])
-			if(this.ywData.yd_f.zhlist[index].zdSqzcjy<v){
-				this.$message.error('本次申请支付金额超出可支付金额上限')
+			try {
+				if(parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)<parseFloat(v)){
+					this.$message.error('本次申请支付金额超出可支付金额上限')
+				}
+			} catch (error) {
+				
 			}
+			
 			this.$nextTick(() => {
 				this.ywData.yd_f.zhlist[index].zdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdBqzcfs)*10000000)/10000000;
 				if (isNaN(this.ywData.yd_f.zhlist[index].zdBqzcjy)) {
