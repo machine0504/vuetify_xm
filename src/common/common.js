@@ -6068,6 +6068,15 @@ const fileCheck = (ywbh,data)=>{
 				isPass:true,
 				fileName:[]
 			}
+			if(window.baseConfig.versionType.indexOf( '盐城' ) >=0){
+				if(data.businessinfo.fwxzqhdm&&data.businessinfo.fwxzqhdm == '320982'){
+					file.total.forEach(item=>{
+						if(item.wjmc=='购房凭证'){
+                            item.sfbc = 1
+						}
+					})
+				}
+			}
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
 					file.total.forEach(item=>{
