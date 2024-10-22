@@ -266,7 +266,7 @@
               </v-col>
 
               <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否黄海明珠人才" v-model="data.businessinfo.sfhhmzrc" :items="$selectList.boolean" itemText="text"  itemValue="value"></v-select>
+                <v-select :disabled="!canEdit()" prefix="是否黄海明珠人才" v-model="data.businessinfo.sfhhmzrc" :items="$selectList.boolean" itemText="dickey"  itemValue="dicvalue"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-input :disabled="!canEdit()" prefix="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></v-input>
