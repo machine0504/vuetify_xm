@@ -1336,16 +1336,26 @@ export default {
 				
 				//item.jgzjzje = item.jgzjzje*10000
 				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
-                    if(item.zdSqzcjy<item.zdBqzcfs){
-                        jinEYanZheng = true
-				    }
-					item.zdFkyt = item.fkyt
+					try {
+						if(parseFloat(item.zdSqzcjy)<parseFloat(item.zdBqzcfs)){
+							jinEYanZheng = true
+						}
+						item.zdFkyt = item.fkyt
+					} catch (error) {
+						
+					}
+                   
 				}
 				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
-					if(item.fzdSqzcjy<item.fzdBqzcfs){
-                        jinEYanZheng = true
-				    }
-					item.fzdFkyt = item.fkyt
+					try {
+						if(parseFloat(item.fzdSqzcjy)<parseFloat(item.fzdBqzcfs)){
+							jinEYanZheng = true
+						}
+						item.fzdFkyt = item.fkyt
+					} catch (error) {
+						
+					}
+					
 				}
 			})
 			if(jinEYanZheng){
