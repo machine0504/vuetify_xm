@@ -266,10 +266,10 @@
               </v-col>
 
               <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否黄海明珠人才" v-model="data.businessinfo.sfhhmzrc" :items="$selectList.boolean" itemText="dickey"  itemValue="dicvalue"></v-select>
+                <bit-select noDefault :disabled="!canEdit()" label="是否黄海明珠人才" v-model="data.businessinfo.sfhhmzrc" :items="shifou" itemText="text"  itemValue="value"></bit-select>
               </v-col>
-              <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc==1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-input :disabled="!canEdit()" prefix="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></v-input>
+              <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="canEdit()?sfkRules('元'):[]"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('邢台')>=0&&ywdy.hddy.sjywmc.indexOf('注销')<0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="京津老年人本人购房" value="1"></v-checkbox>
@@ -354,6 +354,7 @@ export default {
 
       sfqzqzvalue: '',
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
       //租赁业务 租赁月月
       zl_month:0
     };
