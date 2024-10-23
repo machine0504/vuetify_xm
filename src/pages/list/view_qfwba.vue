@@ -5,7 +5,7 @@
                 <div class="r">
 					<template>
 						<bit-input class="search-input" v-model="searchData.ydrmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
-            <bit-input class="search-input" v-model="searchData.ydrzjhm" auto-grow label="出卖人证件号" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.ydrzjhm" auto-grow label="出卖人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jdrmc" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jdrzjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
 						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
@@ -20,20 +20,36 @@
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
 							重置
 						</v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="nextFn" v-if="versionType.indexOf('北海')!=-1&&showStep">
+						<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="nextFn" v-if="versionType.indexOf('北海')!=-1&&showStep">
 							<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-arrow-left</v-icon>
 							上一步
 						</v-btn>
 					</template>
                 </div>   
 				<div class="r">
-          	<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
-						<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
-						<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
-						<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
-				</div> 
-            </div>
+				<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
+							<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
+							<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
+							<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+							<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+					</div> 
+				</div>
+				<template v-if="versionType.indexOf('北海')!=-1">
+				  <div ref="selectDiv" class="select-div">
+					  <v-row class="pa-0 ma-0">
+						  <v-col class="pa-0 px-2" >
+							  <v-switch class="bit-list-switch" v-model="searchData.mode_qf" label="期房备案" @change="switchFn"></v-switch>
+						  </v-col> 
+						  <v-col class="pa-0 px-2" >
+							  <v-switch class="bit-list-switch" v-model="searchData.mode_xf" label="现房备案" @change="switchFn"></v-switch>
+						  </v-col>
+						  <v-col class="pa-0 px-2" >
+							  <v-switch class="bit-list-switch" v-model="searchData.mode_clf" label="存量房转移" @change="switchFn"></v-switch>
+						  </v-col>
+					  </v-row>
+				  </div>
+				</template>
+			
         </div>
         <bit-title :title="'总条数：'+ total">
          
@@ -397,12 +413,15 @@
 			pageEnd:0,
 			searchData:{
 				ydrmc:'',
-        ydrzjhm:'',
+				ydrzjhm:'',
 				jdrmc:'',
 				jdrzjhm:'',
 				zl:'',
 				jyywzmzshm:'',
-				ywbh:''
+				ywbh:'',
+				mode_qf:true,
+				mode_xf:true,
+				mode_clf:true
 			},
 			xhPos:0,
 			listData: [],
@@ -691,14 +710,21 @@
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  let copyData={
-          ydrmc:'',
-          ydrzjhm:'',
-          jdrmc:'',
-          jdrzjhm:'',
-          zl:'',
-          jyywzmzshm:'',
-          ywbh:''
-			}
+				  ydrmc:'',
+				  ydrzjhm:'',
+				  jdrmc:'',
+				  jdrzjhm:'',
+				  zl:'',
+				  jyywzmzshm:'',
+				  ywbh:'',
+				  mode_qf:true,
+				  mode_xf:true,
+				  mode_clf:true 
+			 }
+			 this.searchData.mode_qf=true,
+			 this.searchData.mode_xf=true,
+			 this.searchData.mode_clf=true,
+				
 			  this.pageInfo={
 			      currPageNo : 1,
 			      pageSize : 20,
@@ -709,27 +735,30 @@
 			  this.searchFn(copyData)
       },
 			//重置-保留搜索条件
-			async resetFn() {
-        this.showStep=false
+		async resetFn() {
+			  this.showStep=false
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  this.searchData={
-          ydrmc:'',
-          ydrzjhm:'',
-          jdrmc:'',
-          jdrzjhm:'',
-          zl:'',
-          jyywzmzshm:'',
-          ywbh:''
-			},
-			  this.pageInfo={
-			      currPageNo : 1,
-			      pageSize : 20,
+				  ydrmc:'',
+				  ydrzjhm:'',
+				  jdrmc:'',
+				  jdrzjhm:'',
+				  zl:'',
+				  jyywzmzshm:'',
+				  ywbh:'',
+				  mode_qf:true,
+				  mode_xf:true,
+				  mode_clf:true 
 			  },
-			  this.pageFrom = 0,
-			  this.pageEnd = 0,
-			  this.xhPos = 0,
-			  this.searchFn()
+				  this.pageInfo={
+					  currPageNo : 1,
+					  pageSize : 20,
+				  },
+				  this.pageFrom = 0,
+				  this.pageEnd = 0,
+				  this.xhPos = 0,
+				  this.searchFn()
 			},
             //滚动时列表查询
             pullLoadingFn(){
@@ -767,6 +796,9 @@
 					})
                 }
             },
+			async switchFn(){
+				this.searchDataFn();
+			},
             //初始化
 			async searchFn(copyData=''){
 				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":copyData?copyData:this.searchData};
