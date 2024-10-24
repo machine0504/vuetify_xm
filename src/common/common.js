@@ -6291,7 +6291,7 @@ const  gyfejy = (data)=>{
 			Vue.prototype.$message.error('共有情况异常无法提交审核!')
 			return false
 		}
-		if(data.jd_ql.syq.length == 1&&(data.jd_ql.syq[0].gyqk!='单独所有'||data.jd_ql.syq[0].gyqk!='其他共有')){
+		if(data.jd_ql.syq.length == 1&&(data.jd_ql.syq[0].gyqk!='单独所有'&&data.jd_ql.syq[0].gyqk!='其他共有')){
 			Vue.prototype.$loading.hide()
 			Vue.prototype.$message.error('共有情况异常无法提交审核!')
 			return false
