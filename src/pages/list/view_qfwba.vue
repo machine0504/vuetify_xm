@@ -4,10 +4,12 @@
              <div class='search'  ref='search'>
                 <div class="r">
 					<template>
-						<bit-input class="search-input" v-model="searchData.ydrmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.mc" auto-grow label="名称" placeholder="请输入名称"></bit-input>
+						<bit-input class="search-input" v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+						<!-- <bit-input class="search-input" v-model="searchData.ydrmc" auto-grow label="出卖人" placeholder="请输入名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.ydrzjhm" auto-grow label="出卖人证件号" placeholder="请输入证件号码"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jdrmc" auto-grow label="买受人" placeholder="请输入名称"></bit-input>
-						<bit-input class="search-input" v-model="searchData.jdrzjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input>
+						<bit-input class="search-input" v-model="searchData.jdrzjhm" auto-grow label="买受人证件号" placeholder="请输入证件号码"></bit-input> -->
 						<!-- <bit-input class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
 						<bit-input class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
 						<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
@@ -412,10 +414,12 @@
 			pageFrom: 0,
 			pageEnd:0,
 			searchData:{
-				ydrmc:'',
+				mc:'',
+				zjhm:'',
+				/* ydrmc:'',
 				ydrzjhm:'',
 				jdrmc:'',
-				jdrzjhm:'',
+				jdrzjhm:'', */
 				zl:'',
 				jyywzmzshm:'',
 				ywbh:'',
@@ -710,10 +714,12 @@
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  let copyData={
-				  ydrmc:'',
+				  mc:'',
+				  zjhm:'',
+				  /* ydrmc:'',
 				  ydrzjhm:'',
 				  jdrmc:'',
-				  jdrzjhm:'',
+				  jdrzjhm:'', */
 				  zl:'',
 				  jyywzmzshm:'',
 				  ywbh:'',
@@ -740,10 +746,12 @@
 			  console.log(this.searchData)
 			  await this.$loading.show()
 			  this.searchData={
-				  ydrmc:'',
+				  mc:'',
+				  zjhm:'',
+				  /* ydrmc:'',
 				  ydrzjhm:'',
 				  jdrmc:'',
-				  jdrzjhm:'',
+				  jdrzjhm:'', */
 				  zl:'',
 				  jyywzmzshm:'',
 				  ywbh:'',
