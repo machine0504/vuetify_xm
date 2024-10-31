@@ -498,6 +498,7 @@ export default {
     },
 	fileCheck(){
 	    return new Promise(res=>{
+			console.log('键入校验========')
 	        let fileCheck = {
 	            isPass:true,
 	            fileName:[]
@@ -508,6 +509,7 @@ export default {
 	                fileCheck.fileName.push(item.wjmc)
 	            }
 	        })
+			console.log('校验结果========',fileCheck.isPass)
 	        if(fileCheck.isPass){
 	            res()
 	        }else{
@@ -550,6 +552,7 @@ export default {
               color: '#FF9652',
               fn: async () => {
                 if (this.formValidateFn()) {
+				  console.log('准备校验========')
 				  await this.fileCheck();
                   await this.$loading.show();
                   await this.saveDataFn(async res1 => {
