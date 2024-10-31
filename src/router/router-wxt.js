@@ -1315,4 +1315,9 @@ export default [
 		name: 'refresh_es',
 		component: () => import('@/pages/log/refresh_es')
 	},
+	{
+		path: '/wxzj_s_list',
+		name: 'wxzj_s_list',
+		component: () => import('@/pages/wxzj/wxzj_s_list.vue')
+	},
 ]

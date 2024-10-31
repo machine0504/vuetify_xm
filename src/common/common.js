@@ -6068,6 +6068,15 @@ const fileCheck = (ywbh,data)=>{
 				isPass:true,
 				fileName:[]
 			}
+			if(window.baseConfig.versionType.indexOf( '盐城' ) >=0){
+				if(data.businessinfo.fwxzqhdm&&data.businessinfo.fwxzqhdm == '320982'&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc == 1){
+					file.total.forEach(item=>{
+						if(item.wjmc=='购房凭证'){
+                            item.sfbc = 1
+						}
+					})
+				}
+			}
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
 					file.total.forEach(item=>{
@@ -6279,6 +6288,11 @@ const  gyfejy = (data)=>{
 	return new Promise(ressolve=>{
 		if(data.jd_ql.syq.length>1&&data.jd_ql.syq[0].gyqk=='单独所有'){
             Vue.prototype.$loading.hide()
+			Vue.prototype.$message.error('共有情况异常无法提交审核!')
+			return false
+		}
+		if(data.jd_ql.syq.length == 1&&(data.jd_ql.syq[0].gyqk!='单独所有'&&data.jd_ql.syq[0].gyqk!='其他共有')){
+			Vue.prototype.$loading.hide()
 			Vue.prototype.$message.error('共有情况异常无法提交审核!')
 			return false
 		}

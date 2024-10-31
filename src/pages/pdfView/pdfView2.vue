@@ -22,7 +22,6 @@ export default {
         responseType: 'arraybuffer'
       })
       .then(res => {
-        console.log('3333')
         this.pdfh5 = new Pdfh5('#demo', {
           data: res.data
         });

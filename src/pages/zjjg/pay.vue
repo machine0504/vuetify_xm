@@ -1044,9 +1044,14 @@ export default {
 				return false
 			}
 			//console.log(this.zhuang[index])
-			if(this.ywData.yd_f.zhlist[index].zdSqzcjy<v){
-				this.$message.error('本次申请支付金额超出可支付金额上限')
+			try {
+				if(parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)<parseFloat(v)){
+					this.$message.error('本次申请支付金额超出可支付金额上限')
+				}
+			} catch (error) {
+				
 			}
+			
 			this.$nextTick(() => {
 				this.ywData.yd_f.zhlist[index].zdBqzcjy = (parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy)*10000000 - parseFloat(this.ywData.yd_f.zhlist[index].zdBqzcfs)*10000000)/10000000;
 				if (isNaN(this.ywData.yd_f.zhlist[index].zdBqzcjy)) {
@@ -1331,16 +1336,26 @@ export default {
 				
 				//item.jgzjzje = item.jgzjzje*10000
 				if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
-                    if(item.zdSqzcjy<item.zdBqzcfs){
-                        jinEYanZheng = true
-				    }
-					item.zdFkyt = item.fkyt
+					try {
+						if(parseFloat(item.zdSqzcjy)<parseFloat(item.zdBqzcfs)){
+							jinEYanZheng = true
+						}
+						item.zdFkyt = item.fkyt
+					} catch (error) {
+						
+					}
+                   
 				}
 				if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
-					if(item.fzdSqzcjy<item.fzdBqzcfs){
-                        jinEYanZheng = true
-				    }
-					item.fzdFkyt = item.fkyt
+					try {
+						if(parseFloat(item.fzdSqzcjy)<parseFloat(item.fzdBqzcfs)){
+							jinEYanZheng = true
+						}
+						item.fzdFkyt = item.fkyt
+					} catch (error) {
+						
+					}
+					
 				}
 			})
 			if(jinEYanZheng){
