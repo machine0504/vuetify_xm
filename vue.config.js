@@ -30,7 +30,7 @@ module.exports = defineConfig({
 	devServer: {
 		open: true,
 		https: false,
-		//hotOnly:false,
+		hotOnly:false,
 		proxy: {
 			// 配置跨域
 			'/api': {

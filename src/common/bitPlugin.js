@@ -926,7 +926,7 @@ const pluginsFn = (versionType) => {
 											console.log(returnCode)
 											if(returnCode=='000000'){
 												returnObj.msg='活体核验成功'
-												resolve(data1)
+												resolve(returnObj)
 											}else{
 												reject('活体检测失败!')
 											}
