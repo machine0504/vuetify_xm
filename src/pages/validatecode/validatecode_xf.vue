@@ -937,11 +937,11 @@ export default {
 				if(sex == 2 && age<=60&&addressIsTrue){
 					showky = 3
 				}
-				if(this.modulesData.jd_ql&&this.modulesData.jd_ql.syq&&this.modulesData.jd_ql.syq.length&&this.modulesData.jd_ql.syq.length>0){
-					if(this.modulesData.jd_ql.syq[0].gfmd!=''&&this.modulesData.jd_ql.syq[0].gfmd!=null&&this.modulesData.jd_ql.syq[0].gfmd!=undefined){
-                        showky = 1
-					}
+				
+				if(this.modulesData.hd.gfmd!=''&&this.modulesData.hd.gfmd!=null&&this.modulesData.hd.gfmd!=undefined){
+					showky = 1
 				}
+				
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')==-1&&this.ywdy.hddy.sjywmc.indexOf('现房')!=-1&&this.ywdy.hddy.hdczqllb=='所有权'){
 					if(showky == 1){
 						if(callbac){callbac()}
@@ -952,9 +952,7 @@ export default {
 								text: '否',
 								onPress: async () => {
 									try {
-										this.modulesData.jd_ql.syq.forEach(item=>{
-											item.gfmd = 2
-										})
+										this.modulesData.hd.gfmd = 2
 										if(callbac){callbac()}
 									} catch (error) {
 										if(callbac){callbac()}
@@ -965,9 +963,7 @@ export default {
 								text: '是',
 								onPress: async () => {
 									try {
-										this.modulesData.jd_ql.syq.forEach(item=>{
-											item.gfmd = 1
-										})
+										this.modulesData.hd.gfmd = 1
 										if(callbac){callbac()}
 									} catch (error) {
 										if(callbac){callbac()}
@@ -983,9 +979,7 @@ export default {
 								text: '否',
 								onPress: async () => {
 									try {
-										this.modulesData.jd_ql.syq.forEach(item=>{
-											item.gfmd = 2
-										})
+										this.modulesData.hd.gfmd = 2
 										if(callbac){callbac()}
 									} catch (error) {
 										if(callbac){callbac()}
@@ -996,9 +990,7 @@ export default {
 								text: '是',
 								onPress: async () => {
 									try {
-										this.modulesData.jd_ql.syq.forEach(item=>{
-											item.gfmd = 1
-										})
+										this.modulesData.hd.gfmd = 1
 										if(callbac){callbac()}
 									} catch (error) {
 										if(callbac){callbac()}
