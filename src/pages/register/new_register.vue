@@ -289,23 +289,23 @@ export default {
         this.tab=1
         if(window.__wxjs_environment != 'miniprogram'){
             //不是小程序环境
-            await this.$api.getYwdy({ywmcxh: 16217},{ bitload: false }).then(async res => {
-                this.sfsmrz = res.hddy.sfsmrz;
-                if(!window.cordova&&this.sfsmrz==1){
-                    this.$confirm('请使用app进行人脸识别注册!',[{
-                        text:'暂不注册',
-                        onPress:()=>{
-                            this.$router.back()
-                        }
-                    },{
-                        text:'下载安卓app',
-                        onPress:()=>{
-                            this.$router.back()
-                            this.$refs.downurl.click();
-                        }
-                    }])
-                }
-            })
+            // await this.$api.getYwdy({ywmcxh: 16217},{ bitload: false }).then(async res => {
+            //     this.sfsmrz = res.hddy.sfsmrz;
+            //     if(!window.cordova&&this.sfsmrz==1){
+            //         this.$confirm('请使用app进行人脸识别注册!',[{
+            //             text:'暂不注册',
+            //             onPress:()=>{
+            //                 this.$router.back()
+            //             }
+            //         },{
+            //             text:'下载安卓app',
+            //             onPress:()=>{
+            //                 this.$router.back()
+            //                 this.$refs.downurl.click();
+            //             }
+            //         }])
+            //     }
+            // })
             await this.$loading.hide()
         }
     },
