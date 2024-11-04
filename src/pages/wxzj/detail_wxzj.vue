@@ -43,7 +43,8 @@
                 </v-tab-item>
 
                 <v-tab href="#zijin" key="zijin">
-                    <span>维修资金付款信息</span>
+                    <span  v-if="ywdy.hddy.sjywmc == '维修资金付款'">维修资金付款信息</span>
+                    <span  v-if="ywdy.hddy.sjywmc == '维修资金收款'">维修资金收款信息</span>
                 </v-tab>
                 <v-tab-item :eager='false' value="zijin" key="zijin">
                     <v-card  outlined>
@@ -64,37 +65,47 @@
                                       
                                     ></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
                                         auto-grow 
                                         :label="'小区维修资金账户'"  
                                       
                                     ></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                </v-col> -->
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
                                         auto-grow 
                                         uppercase
                                         :label="'上期结余维修资金'"  
                                       
                                     ></bit-input>
-                                </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                </v-col> -->
+                                <v-col v-if="ywdy.hddy.sjywmc == '维修资金付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
+                                       
                                         auto-grow 
                                         uppercase
-                                        :label="'本次拨付金额'"  
-                                     
+                                        :label="'本期拨付金额'"  
+                                        v-model="AddMoney"
                                     ></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                <v-col v-if="ywdy.hddy.sjywmc == '维修资金收款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                    <bit-input 
+                                       @input="watchSrje($event, indext)"
+                                        auto-grow 
+                                        uppercase
+                                        :label="'本期收入总金额'"  
+                                        v-model="AddMoney"
+                                    ></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
                                         auto-grow 
                                         uppercase
                                         :label="'本期结余金额'"  
                                       
                                     ></bit-input>
-                                </v-col>
+                                </v-col> -->
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -154,14 +165,14 @@
                       label="户号"
                     ></v-text-field>
                     <v-text-field
+                      v-if="ywdy.hddy.sjywmc == '维修资金付款'"
                       label="本期使用"
-                      v-model="editedItem.cc"
-                      
+                      v-model="editedItem.wxzjfk"
                     ></v-text-field>
                     <v-text-field
-                      label="本期使用结余"
-                      v-model="editedItem.bb"
-                      disabled
+                      v-if="ywdy.hddy.sjywmc == '维修资金收款'"
+                      label="本期使用"
+                      v-model="editedItem.wxzjsk"
                     ></v-text-field>
               </v-container>
             </v-card-text>
@@ -197,20 +208,7 @@ export default {
             ywmc:'维修资金付款',
             tab:null,
             ywbh:'2023082800001',
-            headers: [
-                { text: '幢号', value: 'calories' },
-                { text: '单元', value: 'dy' },
-                { text: '所在层', value: 'mylc' },
-                { text: '房号', value: 'fh' },
-                { text: '房屋性质', value: 'fwxz' },
-                { text: '房屋用途', value: 'ghyt' },
-                { text: '上期结余资金',value: 'wxzjye' },
-                { text: '本期使用' ,value: 'wxzjfk' },
-                { text: '本期结余',value: '' },
-                { text: '建筑面积',value: 'tnjzmj' },
-                { text: '户维修资金账号',value: 'wxzjzh' },
-                { text: '编辑', value: 'actions', sortable: false },
-            ],
+            headers: [],
             editedItem:{
                 
             },
@@ -223,6 +221,7 @@ export default {
             ywbh:'',
             ywxh:'',
             ywdy:{},
+            AddMoney:0,
         }
     },
     async mounted(){
@@ -232,16 +231,50 @@ export default {
         
         this.$loading.show()
         this.ywdy = await this.getYwdy()
+        this.initHeader()
         this.init()
     },
     methods:{
+        initHeader(){
+            this.headers = [
+                { text: '幢号', value: 'calories' },
+                { text: '单元', value: 'dy' },
+                { text: '所在层', value: 'mylc' },
+                { text: '房号', value: 'fh' },
+                { text: '房屋性质', value: 'fwxz' },
+                { text: '房屋用途', value: 'ghyt' },
+                { text: '剩余维修资金金额',value: 'wxzjye' },
+                { text: '本期使用金额' ,value: 'wxzjfk' },
+                { text: '建筑面积',value: 'tnjzmj' },
+                { text: '户维修资金账号',value: 'wxzjzh' },
+                { text: '编辑', value: 'actions', sortable: false },
+            ]
+            if(this.ywdy.hddy.sjywmc == '维修资金收款'){
+                this.headers = [
+                    { text: '幢号', value: 'calories' },
+                    { text: '单元', value: 'dy' },
+                    { text: '所在层', value: 'mylc' },
+                    { text: '房号', value: 'fh' },
+                    { text: '房屋性质', value: 'fwxz' },
+                    { text: '房屋用途', value: 'ghyt' },
+                    { text: '剩余维修资金金额',value: 'wxzjye' },
+                    { text: '本期收入金额' ,value: 'wxzjsk' },
+                    { text: '建筑面积',value: 'tnjzmj' },
+                    { text: '户维修资金账号',value: 'wxzjzh' },
+                    { text: '编辑', value: 'actions', sortable: false },
+                ]
+            }
+        },
         getYwdy(){
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
         editItem (item) {
-           
+           this.editedItem = item
+           this.dialog =true
         },
         close(){  
+            this.editedItem.wxzjsk = 0
+            this.editedItem.wxzjfk = 0
             this.dialog = false
         },
         init(){
@@ -252,7 +285,7 @@ export default {
             })
         },
         save () {
-            this.close()
+            this.dialog = false
         },
         btnTypeFn(){
             this.btnType = {backFn:'否',btns:[
@@ -261,7 +294,8 @@ export default {
             ]}
             this.$loading.hide()
             this.isLoad = false
-        }
+        },
+        watchSrje(){}
     }
 }
 </script>
