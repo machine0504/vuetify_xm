@@ -414,22 +414,22 @@
                                     <v-card-text class="pa-1 pb-3 pt-1">
                                       <v-row class="pa-0 ma-0">
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                          <bit-input disabled auto-grow label="房号" v-model="qf.fh"></bit-input>
-                                        </v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                          <bit-input disabled auto-grow label="不动产单元号" v-model="qf.hdjdydm"></bit-input>
-                                        </v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                          <bit-input disabled auto-grow label="户型" v-model="qf.hx"></bit-input>
-                                        </v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                          <bit-input disabled auto-grow label="名义层" v-model="qf.mylc"></bit-input>
-                                        </v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                           <bit-input disabled auto-grow label="起始层" v-model="qf.qsc"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                           <bit-input disabled auto-grow label="终止层" v-model="qf.zhzhc"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="单元" v-model="qf.dy"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房号" v-model="qf.fh"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+                                          <bit-input disabled auto-grow label="房屋坐落" v-model="qf.zl"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="名义层" v-model="qf.mylc"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                           <bit-input disabled auto-grow label="建筑面积" v-model="qf.jzmj"></bit-input>
@@ -438,14 +438,48 @@
                                           <bit-input disabled auto-grow label="套内面积" v-model="qf.tnjzmj"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="分摊面积" v-model="qf.ftjzmj"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                           <bit-input disabled auto-grow label="规划用途" v-model="qf.ghyt"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房屋类型" v-model="qf.fwlx"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房屋性质" v-model="qf.fwxz"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
                                           <bit-input disabled auto-grow label="建筑结构" v-model="qf.jzjg"></bit-input>
                                         </v-col>
-                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-                                          <bit-input disabled auto-grow label="坐落" v-model="qf.zl"></bit-input>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="户型" v-model="qf.hx"></bit-input>
                                         </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="装修水平" v-model="qf.zxsp"></bit-input>
+                                        </v-col>
+
+                                        <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="土地起始日期" v-model="qf.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="土地终止日期" v-model="qf.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="封闭阳台数" v-model="qf.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="非封闭阳台数" v-model="qf.zxsp"></bit-input>
+                                        </v-col> -->
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="朝向" v-model="qf.chx"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="层高" v-model="qf.cg"></bit-input>
+                                        </v-col>
+
+                                       
+                                       
                                       </v-row>
                                     </v-card-text>
                                   </v-card>
@@ -468,38 +502,69 @@
                                   <v-card-text class="pa-1 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="房号" v-model="item.fh"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="不动产单元号" v-model="item.hdjdydm"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="户型" v-model="item.hx"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="名义层" v-model="item.mylc"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="起始层" v-model="item.qsc"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="终止层" v-model="item.zhzhc"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑面积" v-model="item.jzmj"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="套内面积" v-model="item.tnjzmj"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="规划用途" v-model="item.ghyt"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="建筑结构" v-model="item.jzjg"></bit-input>
-                                      </v-col>
-                                      <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
-                                        <bit-input :disabled="!canEditFn()" auto-grow label="坐落" v-model="item.zl"></bit-input>
-                                      </v-col>
+                                          <bit-input disabled auto-grow label="起始层" v-model="item.qsc"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="终止层" v-model="item.zhzhc"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="单元" v-model="item.dy"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房号" v-model="item.fh"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+                                          <bit-input disabled auto-grow label="房屋坐落" v-model="item.zl"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="名义层" v-model="item.mylc"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="建筑面积" v-model="item.jzmj"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="套内面积" v-model="item.tnjzmj"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="分摊面积" v-model="item.ftjzmj"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="规划用途" v-model="item.ghyt"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房屋类型" v-model="item.fwlx"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="房屋性质" v-model="item.fwxz"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="建筑结构" v-model="item.jzjg"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="户型" v-model="item.hx"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="装修水平" v-model="item.zxsp"></bit-input>
+                                        </v-col>
+
+                                        <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="土地起始日期" v-model="item.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="土地终止日期" v-model="item.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="封闭阳台数" v-model="item.zxsp"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="非封闭阳台数" v-model="item.zxsp"></bit-input>
+                                        </v-col> -->
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="朝向" v-model="item.chx"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="6">
+                                          <bit-input disabled auto-grow label="层高" v-model="item.cg"></bit-input>
+                                        </v-col>
                                     </v-row>
                                   </v-card-text>
                                 </v-card>
