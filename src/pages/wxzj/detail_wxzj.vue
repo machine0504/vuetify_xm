@@ -99,6 +99,7 @@
                                         :disabled="!canEditFn()"
                                         auto-grow 
                                         uppercase
+                                        @input="watchSrje($event)"
                                         :label="'本期拨付金额'"  
                                         v-model="AddMoney"
                                     ></bit-input>
@@ -410,7 +411,7 @@ export default {
                 zh.hlist.forEach(h=>{
                     if(this.ywdy.hddy.sjywmc == '维修资金付款'){
                         h.wxzjfk = new Decimal(h.jzmj).mul(new Decimal(dj)).toNumber()
-                        h.wxzjfk = parseFloat(h.wxzjsk.toFixed(2))
+                        h.wxzjfk = parseFloat(h.wxzjfk.toFixed(2))
                     }
                     if(this.ywdy.hddy.sjywmc == '维修资金收款'){
                         h.wxzjsk = new Decimal(h.jzmj).mul(new Decimal(dj)).toNumber()
