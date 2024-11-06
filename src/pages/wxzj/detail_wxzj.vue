@@ -1,5 +1,6 @@
 <template>
     <div class="page" v-if="!isLoad">
+        <v-form ref="submitform" lazy-validation>
         <div  class="page-content-two"  >
             <v-tabs
                 ref="bitTabs"
@@ -50,19 +51,32 @@
                     <v-card  outlined>
                         <v-card-text class="pa-1 pb-3 pt-1">
                             <v-row class="pa-0 ma-0">
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
                                         auto-grow 
                                         uppercase
                                         :label="'收款单位全称'"  
-                                      
+                                        v-model="infoData.hd.wxzjdwqch"
+                                        :rules="formRules.NOEmpty"
+                                        required
+                                        :disabled="!canEditFn()"
                                     ></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+
+                                <v-col v-if="ywdy.hddy.sjywmc == '维修资金收款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
                                         auto-grow 
-                                        :label="'本期使用原因'"  
-                                      
+                                        :label="'维修资金收款原因'"  
+                                        v-model="infoData.hd.wxzjyy"
+                                        :disabled="!canEditFn()"
+                                    ></bit-input>
+                                </v-col>
+                                <v-col v-if="ywdy.hddy.sjywmc == '维修资金付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+                                    <bit-input 
+                                        auto-grow 
+                                        :label="'维修资金付款原因'"  
+                                        v-model="infoData.hd.wxzjyy"
+                                        :disabled="!canEditFn()"
                                     ></bit-input>
                                 </v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -82,7 +96,7 @@
                                 </v-col> -->
                                 <v-col v-if="ywdy.hddy.sjywmc == '维修资金付款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
-                                       
+                                        :disabled="!canEditFn()"
                                         auto-grow 
                                         uppercase
                                         :label="'本期拨付金额'"  
@@ -91,11 +105,12 @@
                                 </v-col>
                                 <v-col v-if="ywdy.hddy.sjywmc == '维修资金收款'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
                                     <bit-input 
-                                       @input="watchSrje($event, indext)"
+                                       @input="watchSrje($event)"
                                         auto-grow 
                                         uppercase
                                         :label="'本期收入总金额'"  
                                         v-model="AddMoney"
+                                        :disabled="!canEditFn()"
                                     ></bit-input>
                                 </v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
@@ -118,6 +133,7 @@
                             hide-default-footer
                         >
                         <template v-slot:item.actions="{ item }">
+                            编辑
                             <v-icon
                                 small
                                 class="mr-2"
@@ -142,17 +158,7 @@
           v-model="dialog"
           max-width="500px"
         >
-          <template v-slot:activator="{ on, attrs }">
-            <v-btn
-              color="primary"
-              dark
-              class="mb-2"
-              v-bind="attrs"
-              v-on="on"
-            >
-              New Item
-            </v-btn>
-          </template>
+       
           <v-card>
             <v-card-title>
               <span class="text-h5">维修资金使用</span>
@@ -167,12 +173,12 @@
                     <v-text-field
                       v-if="ywdy.hddy.sjywmc == '维修资金付款'"
                       label="本期使用"
-                      v-model="editedItem.wxzjfk"
+                      v-model="editedItem.xgje"
                     ></v-text-field>
                     <v-text-field
                       v-if="ywdy.hddy.sjywmc == '维修资金收款'"
                       label="本期使用"
-                      v-model="editedItem.wxzjsk"
+                      v-model="editedItem.xgje"
                     ></v-text-field>
               </v-container>
             </v-card-text>
@@ -189,17 +195,20 @@
                 :key="'index_btn'+index"
                 class="bit-button mx-2" 
                 x-large min-width="90" 
+                @click="btnClick(index)"
                 dark :color="btn.color ? btn.color : '#FF9652'">
                     {{ btn.str }}
                 </v-btn>
             </div>
         </div>
-        
+        </v-form>
     </div>
 </template>
 
 <script>
 import btn from '@/components/modules/btn';
+import Decimal from 'decimal.js';
+import { formRules } from '@/common/validate-rules.js';
 export default {
     comments:{btn},
     name:'detail_wxzj',
@@ -212,6 +221,7 @@ export default {
             editedItem:{
                 
             },
+            formRules,
             editedIndex:0,
             dialog:false,
            
@@ -222,6 +232,7 @@ export default {
             ywxh:'',
             ywdy:{},
             AddMoney:0,
+            infoData:{},
         }
     },
     async mounted(){
@@ -245,7 +256,7 @@ export default {
                 { text: '房屋用途', value: 'ghyt' },
                 { text: '剩余维修资金金额',value: 'wxzjye' },
                 { text: '本期使用金额' ,value: 'wxzjfk' },
-                { text: '建筑面积',value: 'tnjzmj' },
+                { text: '建筑面积',value: 'jzmj' },
                 { text: '户维修资金账号',value: 'wxzjzh' },
                 { text: '编辑', value: 'actions', sortable: false },
             ]
@@ -259,7 +270,7 @@ export default {
                     { text: '房屋用途', value: 'ghyt' },
                     { text: '剩余维修资金金额',value: 'wxzjye' },
                     { text: '本期收入金额' ,value: 'wxzjsk' },
-                    { text: '建筑面积',value: 'tnjzmj' },
+                    { text: '建筑面积',value: 'jzmj' },
                     { text: '户维修资金账号',value: 'wxzjzh' },
                     { text: '编辑', value: 'actions', sortable: false },
                 ]
@@ -269,33 +280,154 @@ export default {
 			return this.$api.getYwdy({ ywmcxh: this.ywxh })
 		},
         editItem (item) {
-           this.editedItem = item
-           this.dialog =true
+            if(this.ywdy.hddy.hdwzh === '首活动' && this.infoData.hd.hdwzh === '首活动'){
+                this.editedItem = item
+                this.editedItem.xgje = 0
+                this.dialog =true
+            }
         },
-        close(){  
-            this.editedItem.wxzjsk = 0
-            this.editedItem.wxzjfk = 0
-            this.dialog = false
-        },
+       
         init(){
             this.isLoad = true
+            this.AddMoney = 0
             this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
                 this.infoData = res
+                this.infoData.yd_f.zhlist.forEach(zh=>{
+                    zh.hlist.forEach(h=>{
+                        if(this.ywdy.hddy.sjywmc == '维修资金收款'){
+                            if(h.wxzjsk!=''&&h.wxzjsk!=undefined&&h.wxzjsk!=null){
+                                try {
+                                    this.AddMoney =  +    new Decimal(parseFloat(this.AddMoney)).add(parseFloat(h.wxzjsk)).toNumber()
+                                } catch (error) {
+                                    this.AddMoney = ''
+                                }
+                                
+                            }
+                        }
+                        if(this.ywdy.hddy.sjywmc == '维修资金付款'){
+                            if(h.wxzjfk!=''&&h.wxzjfk!=undefined&&h.wxzjfk!=null){
+                                try {
+                                    this.AddMoney =    new Decimal(parseFloat(this.AddMoney)).add(parseFloat(h.wxzjfk)).toNumber()
+                                   
+                                } catch (error) {
+                                    this.AddMoney = ''
+                                }
+                                
+                            }
+                        }
+                        
+                        
+                    })
+                })
+                
                 this.btnTypeFn()
             })
         },
+        close(){  
+            this.editedItem.xgje = 0
+            this.dialog = false
+        },
         save () {
+            this.AddMoney = 0
+            if(this.ywdy.hddy.sjywmc == '维修资金收款'){
+                this.editedItem.wxzjsk = this.editedItem.xgje
+            }
+            if(this.ywdy.hddy.sjywmc == '维修资金付款'){
+                this.editedItem.wxzjfk = this.editedItem.xgje
+            }
+            this.infoData.yd_f.zhlist.forEach(zh=>{
+                zh.hlist.forEach(h=>{
+                    if(this.ywdy.hddy.sjywmc == '维修资金收款'){
+                        if(h.wxzjsk!=''&&h.wxzjsk!=undefined&&h.wxzjsk!=null){
+                            try {
+                                this.AddMoney =  +    new Decimal(parseFloat(this.AddMoney)).add(parseFloat(h.wxzjsk)).toNumber()
+                               
+                            } catch (error) {
+                                this.AddMoney = ''
+                            }
+                        }
+                    }
+                    if(this.ywdy.hddy.sjywmc == '维修资金付款'){
+                        if(h.wxzjfk!=''&&h.wxzjfk!=undefined&&h.wxzjfk!=null){
+                            try {
+                                this.AddMoney =  +    new Decimal(parseFloat(this.AddMoney)).add(parseFloat(h.wxzjfk)).toNumber()
+                            } catch (error) {
+                                this.AddMoney = ''
+                            }
+                            
+                        }
+                    }
+                })
+            })
             this.dialog = false
         },
         btnTypeFn(){
-            this.btnType = {backFn:'否',btns:[
-                {str: `保存`,color: '#1976d2',fn: async () =>{}},
-                {str: `提交管理部门`,color: '#1976d2',fn: async () =>{}}
-            ]}
+            if(this.ywdy.hddy.hdwzh === '首活动' && this.infoData.hd.hdwzh === '首活动'){
+                this.btnType = {backFn:'否',btns:[
+                    {str: `保存`,color: '#1976d2',fn: async () =>{
+                        this.$loading.show()
+                        await this.$api.saveData(this.infoData)
+                        this.init()
+
+                    }},
+                    {str: `提交管理部门`,color: '#1976d2',fn: async () =>{
+                        if(!this.$refs.submitform.validate()){
+                            this.$message.error('请将信息填写完整或正确')
+                            return false
+                        }
+                        this.$loading.show()
+                        await this.$api.saveData(this.infoData)
+                        this.$loading.show()
+                        await this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.ywxh})
+                        this.$message.success('提交业务成功')
+                        this.$router.replace({path:"/index",query:{ywbh:this.ywbh}})
+                    }}
+                ]}
+            }
             this.$loading.hide()
             this.isLoad = false
         },
-        watchSrje(){}
+        btnClick(index){
+            this.btnType.btns[index].fn();
+        },
+        watchSrje(){
+            let zmj = 0
+            let dj = 0
+            try {
+                this.infoData.yd_f.zhlist.forEach(zh => {
+                    zh.hlist.forEach(h=>{
+                        zmj = zmj + h.jzmj
+                    })
+                });
+                dj =  new Decimal(this.AddMoney).div(new Decimal(zmj)).toNumber()
+                dj =  parseFloat(dj.toFixed(2))
+            } catch (error) {
+                dj = 0
+            }
+           
+
+            this.infoData.yd_f.zhlist.forEach(zh => {
+                zh.hlist.forEach(h=>{
+                    if(this.ywdy.hddy.sjywmc == '维修资金付款'){
+                        h.wxzjfk = new Decimal(h.jzmj).mul(new Decimal(dj)).toNumber()
+                        h.wxzjfk = parseFloat(h.wxzjsk.toFixed(2))
+                    }
+                    if(this.ywdy.hddy.sjywmc == '维修资金收款'){
+                        h.wxzjsk = new Decimal(h.jzmj).mul(new Decimal(dj)).toNumber()
+                        h.wxzjsk = parseFloat(h.wxzjsk.toFixed(2))
+                    }
+                })
+            });
+           
+        },
+        //是否可编辑
+		canEditFn() {
+			if (this.ywdy.hddy.hdwzh === '首活动' && this.infoData.hd.hdwzh === '首活动') {
+				return true;
+			} else {
+				return false;
+			}
+		},
     }
 }
 </script>
