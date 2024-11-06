@@ -220,9 +220,9 @@
       </v-col>
     </v-row>
   </v-container>
-    <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'" v-if="jszw_show">
-        <div class="bottom_content_text">苏服办</div>
-        <div class="bottom_content_text">连云港市政务服务管理办公室</div>
+    <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'">
+        <div class="bottom_content_text" v-if="jszw_show">苏服办</div>
+        <div class="bottom_content_text">本服务由连云港市政务服务管理办公室提供</div>
     </div>
   </div>
 </template>
@@ -779,7 +779,8 @@ export default {
       await this.getoffset()
     },
     getoffset(){
-      if(this.$refs.searchText.offsetHeight>this.$refs.searchWrap.offsetHeight){
+      if(this.$refs.searchText.offsetHeight>this.$refs.searchWrap.offsetHeight-70){
+        console.log(this.$refs.searchText.offsetHeight,this.$refs.searchWrap.offsetHeight)
         this.offsetclass=true
       }
     },
@@ -901,7 +902,7 @@ export default {
 }
 .bottom_content_fixed{
   position: fixed;
-  bottom: 0px;
+  bottom: 70px;
   width:100%;
   height:50px;
   background-color: rgb(245, 245, 245);
