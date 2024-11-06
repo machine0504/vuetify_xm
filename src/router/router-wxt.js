@@ -249,7 +249,7 @@ export default [
 	}, {
 		path: '/detail_wxzj',
 		name: 'detail_wxzj',
-		component: () => import('@/pages/cq_clf/detail_wxzj.vue'),
+		component: () => import('@/pages/wxzj/detail_wxzj.vue'),
 		meta: {
 			auth: true
 		}
@@ -1316,8 +1316,8 @@ export default [
 		component: () => import('@/pages/log/refresh_es')
 	},
 	{
-		path: '/wxzj_s_list',
-		name: 'wxzj_s_list',
-		component: () => import('@/pages/wxzj/wxzj_s_list.vue')
+		path: '/wxzj_s_f',
+		name: 'wxzj_s_f',
+		component: () => import('@/pages/wxzj/wxzj_s_f.vue')
 	},
 ]

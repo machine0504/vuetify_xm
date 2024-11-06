@@ -1246,6 +1246,8 @@ export default {
 		  }  
       } else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('维修资金') != -1) {
+        this.$bit.router.push('/detail_wxzj', { ywbh: item.ywbh, ywxh: item.hddyxh })
       }else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
