@@ -222,7 +222,7 @@
   </v-container>
     <div :class="!offsetclass?'bottom_content_fixed':'bottom_content'">
         <div class="bottom_content_text" v-if="jszw_show">苏服办</div>
-        <div class="bottom_content_text">本服务由连云港市政务服务管理办公室提供</div>
+        <div class="bottom_content_text">本服务由连云港市数据局提供</div>
     </div>
   </div>
 </template>
