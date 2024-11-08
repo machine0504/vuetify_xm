@@ -816,6 +816,15 @@ export default [
 			auth: true
 		}
 	},
+	//存量房资金监管报表
+	{
+		path: '/report_menu_ky',
+		name: 'report_menu_ky',
+		component: () => import('@/pages/report_menu/report_menu_ky'),
+		meta: {
+			auth: true
+		}
+	},
 	//存量房资金监管买卖合同
 	{
 		path: '/fund_supervision',
