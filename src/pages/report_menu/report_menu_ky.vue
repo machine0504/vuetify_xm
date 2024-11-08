@@ -65,9 +65,6 @@
   </template>
   
   <script>
-  import { province } from '../../apis/ctt-xzqh'
-  // import bitSelect from '../../components/ui/bit-select/bit-select.vue'
-  
   export default {
     // components: { bitSelect },
     data() {
@@ -84,7 +81,7 @@
         dialog_xiazai:false,
         allurl:'',
         systemJudge:"PC",
-        // link: "http://yancheng.bit-service.com:8082/ii-ui/export/downloadTableFile?parameter=",
+   
         link: `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=`,
         qxList: [],
         versionType: window.baseConfig.versionType,
@@ -98,12 +95,32 @@
   
     mounted() {
       this.qxList = JSON.parse(localStorage.getItem('allXZQH'))[9].shiList[8].qxList
+      this.init()
    
     },
     methods: {
         async init(){
         
-          
+            if (!MobileBoolean) {
+                console.log('PC端');
+                //pc端------------
+                this.systemJudge='PC';
+            }else {
+                console.log('移动端');
+                //移动端------
+                let u = navigator.userAgent;
+                let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+                let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+                if(isAndroid){
+                    //这个是安卓操作系统
+                    this.systemJudge='Android';
+                }
+                if(isIOS){
+                //这个是ios操作系统
+                this.systemJudge='IOS';
+                }
+                
+            }
           
         },
         output(param) {
