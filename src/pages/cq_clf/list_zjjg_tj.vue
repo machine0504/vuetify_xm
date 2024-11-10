@@ -39,6 +39,7 @@
 						<v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
 						<v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
 						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn>
+						<v-btn @click='testExportExcel' style="margin-left:5px"  color="primary">住建部日报报表</v-btn>
 					</v-col>
 				</v-row>
 			</div>
@@ -170,6 +171,18 @@
 					}
 					console.log('dayDate', dayDate)
 					this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadTableFile?parameter=${id}_datamonth:${dayDate}`;
+					console.log('allurl', this.allurl)
+					this.systemJudge();
+				}else{
+					this.$message.error("请先选择日期!");
+				}
+			},
+			testExportExcel(){
+				if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
+					let kssj = this.searchInfo.kssj.toString();
+					let dayDate=kssj.substring(0,10);
+					console.log('dayDate', dayDate)
+					this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadRbExcelFile?parameter=${dayDate}`;
 					console.log('allurl', this.allurl)
 					this.systemJudge();
 				}else{
