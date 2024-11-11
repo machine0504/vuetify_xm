@@ -37,8 +37,8 @@
 					</v-col>
 					<v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
 						<v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
-						<v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
-						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn>
+						<!-- <v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
+						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn> -->
 						<v-btn @click='testExportExcel' style="margin-left:5px"  color="primary">住建部日报报表</v-btn>
 					</v-col>
 				</v-row>
