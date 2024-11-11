@@ -36,7 +36,7 @@
 						<bit-date label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
 					</v-col>
 					<v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
-						<v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+						<v-btn @click='resetButton' style="margin-left:5px"  color="primary">重置</v-btn>
 						<!-- <v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
 						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn> -->
 						<v-btn @click='testExportExcel' style="margin-left:5px"  color="primary">住建部日报报表</v-btn>
@@ -90,6 +90,7 @@
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             resultRefH:0,
             xzqharr:[],
+			newWindow: null,
             pageInfo:{
                 currPageNo : 1,
             },
@@ -137,6 +138,9 @@
                     
                 })
             },
+			resetButton(){
+				this.searchInfo.kssj=null;
+			},
             searchFn(){
                 let searchInfoFn = {
                     kssj:'2000-01-01',
@@ -215,7 +219,7 @@
 					 this.$message.error('请先查询信息')
 				}
             },
-			systemJudge() {
+			async systemJudge() {
 			  function checkMobile() {
 			    var pda_user_agent_list = new Array("2.0 MMP", "240320", "AvantGo", "BlackBerry", "Blazer",
 			      "Cellphone", "Danger", "DoCoMo", "Elaine/3.0", "EudoraWeb", "hiptop", "IEMobile", "KYOCERA/WX310K", "LG/U990",
@@ -254,7 +258,23 @@
 			    }
 			  } else {
 			    //pc端------------
-			    window.open(this.allurl);
+			      //window.open(this.allurl);
+				  this.$loading.show();
+				  this.newWindow = window.open(this.allurl,'_blank');
+			 
+				  // 使用 Promise 和 setInterval 来模拟请求完成
+				  const checkWindowLoaded = new Promise((resolve) => {
+					const intervalId = setInterval(() => {
+					  if (this.newWindow && this.newWindow.closed ) {
+						clearInterval(intervalId);
+						resolve();
+					  }
+					}, 1000); // 每秒检查一次
+				  });
+			 
+				  // 等待检查完成
+				  await checkWindowLoaded;
+				  this.$loading.hide();
 			  }
 			},
         }
@@ -304,7 +324,6 @@ table{width: 100% !important;}
 .table-div::-webkit-scrollbar {
   display: none;
 }
-
 
 .tijiaoanniu{
 	background:#1d87d1 !important;
