@@ -37,8 +37,8 @@
 					</v-col>
 					<v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
 						<v-btn @click='resetButton' style="margin-left:5px"  color="primary">重置</v-btn>
-						<!-- <v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
-						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn> -->
+						<v-btn @click='exportDayandMonthExcel(0)' style="margin-left:5px"  color="primary">日报表导出</v-btn>
+						<v-btn @click='exportDayandMonthExcel(1)' style="margin-left:5px"  color="primary">月报表导出</v-btn>
 						<v-btn @click='testExportExcel' style="margin-left:5px"  color="primary">住建部日报报表</v-btn>
 					</v-col>
 				</v-row>
@@ -186,9 +186,16 @@
 					let kssj = this.searchInfo.kssj.toString();
 					let dayDate=kssj.substring(0,10);
 					console.log('dayDate', dayDate)
-					this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadRbExcelFile?parameter=${dayDate}`;
+					http_no_response.post('/export/preExcel',{ dayDate: dayDate }).then(res=>{
+					    this.html = res.data.htmlStr
+					    this.fileInfo  ={ 
+					        fileuuid : res.data.fileuuid
+					    }
+					    
+					})
+					/* this.allurl = `${window.baseConfig.baseUrl.replace("ii/#", "ii-ui")}/export/downloadRbExcelFile?parameter=${dayDate}`;
 					console.log('allurl', this.allurl)
-					this.systemJudge();
+					this.systemJudge(); */
 				}else{
 					this.$message.error("请先选择日期!");
 				}
