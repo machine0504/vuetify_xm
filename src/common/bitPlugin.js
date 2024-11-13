@@ -1197,7 +1197,7 @@ const pluginsFn = (versionType) => {
 									resolve({ text: res.data.scanString, result: res.data.scanString });
 								} else {
 									// 失败
-									reject('二维码解析失败,请扫码重试');
+									reject(`二维码解析失败,请扫码重试:${JSON.stringify(res)}`);
 								}
 							});
 						} else {
