@@ -486,6 +486,12 @@ export default [
 	
 	},
 	{
+		path: '/xt_zjrb',
+		name: 'xt_zjrb',
+		component: ( ) => import( '@/pages/list/xt_zjrb_mx.vue' ),
+	
+	},
+	{
 		path: '/list_zjjg_cx',
 		name: 'list_zjjg_cx',
 		component: ( ) => import( '@/pages/cq_clf/list_zjjg_cx.vue' ),

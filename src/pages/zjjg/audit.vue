@@ -188,7 +188,7 @@
                                                         v-model='zh.fkjd'
                                                     ></bit-select>
 													 <bit-select
-													    v-else
+													    v-else-if="ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'"
                                                         :disabled="!canEditFn()"
                                                         label="付款节点"
                                                         :items="zh.fkjdlist"
@@ -196,6 +196,18 @@
                                                         itemValue="dicvalue"
 														clearable
 														@change="selectfkjd(indext)"
+                                                        returnItem
+                                                        noDefault
+                                                        v-model='zh.fkjd'
+                                                    ></bit-select>
+													<bit-select
+													    v-else
+                                                        :disabled="!canEditFn()"
+                                                        label="付款节点"
+                                                        :items="zh.fkjdlist"
+                                                        itemText="dickey"
+                                                        itemValue="dicvalue"
+														clearable
                                                         returnItem
                                                         noDefault
                                                         v-model='zh.fkjd'
