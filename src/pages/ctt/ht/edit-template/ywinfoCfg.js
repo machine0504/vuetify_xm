@@ -1433,8 +1433,10 @@ let translateBaseData = (data,htlx) => {
 			ydqResult.fkfs=""
 		}
 	}else{
+		console.log('即将付款方式判断========',JSON.stringify(ydqResult.fkfs))
 		if(ydqResult.fkfs.indexOf('贷款') !== -1||sjywmc.indexOf('买卖抵') !== -1 || (ydqResult.ssywmc && ydqResult.ssywmc.indexOf('买卖抵') !== -1)){
-		        ydqResult.fkfs="3"
+		       console.log('进入贷款付款方式判断========',JSON.stringify(ydqResult.fkfs))
+				ydqResult.fkfs="3"
 		        ydqResult.sfkje_dkfk=ydqResult.sfkje
 		        ydqResult.sfkjedx_dkfk=ydqResult.sfkjedx
 		        if(ydqResult.sfkje&&ydqResult.cjjg){

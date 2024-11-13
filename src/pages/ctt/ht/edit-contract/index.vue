@@ -1013,7 +1013,7 @@ export default {
                 if (!onlyYwInfo) {
                     if (checkbokDom) {
                         if (this.history && this.history.publicData && this.history.publicData[checkboxId]
-                            && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
+                            && this.htlx.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
                             let cktext = this.history.publicData[checkboxId]
                             if (cktext instanceof Array) {
                                 //按照时间排序
@@ -1040,7 +1040,8 @@ export default {
 				
 				//20240624北海租赁合同中抵押情况复选框勾选判断
 				if (checkbokDom && window.baseConfig.versionType.indexOf('北海') !== -1) {
-					if(this.wdlb.indexOf("-ZLHT-QBFW")==-1 || this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1){
+					console.log('进入北海合同判断===',this.htlx);
+					if(this.htlx.indexOf("-ZLHT-QBFW")==-1 || this.htlx.indexOf("-MMHT-XFFW")==-1 || this.htlx.indexOf("-MMHT-CLFW")==-1){
 						let checkbokDom = document.getElementById(checkboxId)
 						///抵押情况复选框
 						if(ywInfo.zlbaxx.zlqyqk || ywInfo.ydq.fwdyqk ){
@@ -1069,7 +1070,7 @@ export default {
 							}
 						}
 				    }
-					if(this.wdlb.indexOf("-MMHT-XFFW")==-1 || this.wdlb.indexOf("-MMHT-CLFW")==-1){
+					if(this.htlx.indexOf("-MMHT-XFFW")==-1 || this.htlx.indexOf("-MMHT-CLFW")==-1){
 						let checkbokDom = document.getElementById(checkboxId)
 						///租赁情况复选框
 						if(ywInfo.ydq.zlbaqk){
@@ -1341,7 +1342,7 @@ export default {
                             continue
                         }
                         if (!inputDomCfg.value && this.history && this.history.publicData && this.history.publicData[inputId]
-                          && this.wdlb.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
+                          && this.htlx.indexOf("HTMB-MMHT-CLFW")==-1 && this.wdmc.indexOf("【")==-1) {
                             let text = this.history.publicData[inputId]
                             if (text instanceof Array) {
                                 //按照时间排序
