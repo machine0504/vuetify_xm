@@ -47,6 +47,11 @@
                     <bit-select :disabled="!zxyyCanEdit()" label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
                 </template>
+                <template v-else-if="(ywdy.hddy.sjywmc == '现房买卖注销'||ywdy.hddy.sjywmc == '存量房买卖合同注销')&&versionType.indexOf('北海')!=-1">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                  </v-col>
+                </template>
                 <template v-else-if="(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')&&versionType.indexOf('北海')!=-1">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="公积金支付购房首付款确认金额" v-model="data.businessinfo.gjjtqje" suffix="元" :rules="canEdit()?formRules.NOEmpty:[]"></bit-input>

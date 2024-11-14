@@ -604,13 +604,13 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 		addObj = {}
 	};
 	let reg = /\d/;
-	data.forEach(item=>{
-		try {
-			item.qsc = parseInt(item.qsc)
-		} catch (error) {
+	// data.forEach(item=>{
+	// 	try {
+	// 		item.qsc = parseInt(item.qsc)
+	// 	} catch (error) {
 			
-		}
-	})
+	// 	}
+	// })
 	//去重
 	let unique = function( arr ) {
 		for ( let j = 0, len = arr.length; j < len; j++ ) {
