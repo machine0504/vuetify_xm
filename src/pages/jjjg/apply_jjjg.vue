@@ -157,7 +157,7 @@ export default {
                                     //这里添加业务序号
                                     this.$loading.show()
                                     this.$http.post("/v2/business/saveJjjgbaData", {...this.saveObj }, { bitload: false }).then(res=>{
-                                        this.$bit.router.replace('/detail_jjjg',{ywbh:res,ywxh:data.ywxh})
+                                        this.$bit.router.replace('/detail_jjjg',{ywbh:res,ywxh:this.ywxh})
                                     })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')

@@ -1248,7 +1248,9 @@ export default {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('维修资金') != -1) {
         this.$bit.router.push('/detail_wxzj', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      }else if (item.llywmc.indexOf('标注') != -1) {
+      }else if (item.llywmc.indexOf('经纪机构备案新建') != -1) {
+        this.$bit.router.push('/detail_jjjg', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('资金名录关联') != -1) {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
