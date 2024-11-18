@@ -83,7 +83,7 @@
 				}
 			},
             searchFn(){
-				if(this.searchInfo.bblx=='120'){
+				if(this.searchInfo.bblx=='120' || this.searchInfo.bblx=='121' || this.searchInfo.bblx=='123'){
 					if(!this.$refs.form_dtyq.validate()){
 					    this.$message.error('请先选择查询信息')
 					}else{
@@ -92,6 +92,9 @@
 					    this.showhtml = false
 						let kssj = this.searchInfo.kssj.toString();
 						let dayDate=kssj.substring(0,10);
+						if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='123'){//月报
+							dayDate = kssj.substring(0,7);
+						}
 					    http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx }).then(res=>{
 					        this.html = ''
 					        this.showhtml = true
