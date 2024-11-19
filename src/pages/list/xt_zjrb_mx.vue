@@ -11,8 +11,8 @@
 						item-value="dicvalue" @change="bblxchange"></bit-select>
 					</v-col>
 					<v-col v-if="isShow" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-select :rules="formRules.NOEmpty" label="区县" :noDefault='true'  v-model="searchInfo.qxdm"   item-text="dickey"
-						 item-value="dicvalue"  :items="xzqhdmArr"></bit-select>
+						<bit-select :rules="formRules.NOEmpty" label="区县" :noDefault='true'  v-model="searchInfo.qxmc"   item-text="dickey"
+						 item-value="dickey"  :items="xzqhdmArr"></bit-select>
 					</v-col>
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
@@ -20,7 +20,7 @@
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
                         <v-btn @click='searchFndata'  style="margin-left:5px"  color="primary">重置</v-btn>
-                        <v-btn @click='exportfile' style="margin-left:5px"  color="primary">导出住建部日报报表</v-btn>
+                        <v-btn @click='exportfile' style="margin-left:5px"  color="primary">导出报表</v-btn>
                     </v-col>
                 </v-row>
             </v-form>
@@ -79,11 +79,11 @@
 					this.isShow=true;
 				}else{
 					this.isShow=false;
-					this.searchInfo.qxdm='';
+					this.searchInfo.qxmc='130500';
 				}
 			},
             searchFn(){
-				if(this.searchInfo.bblx=='120' || this.searchInfo.bblx=='121' || this.searchInfo.bblx=='123'){
+				if(this.searchInfo.bblx=='120' || this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126'){
 					if(!this.$refs.form_dtyq.validate()){
 					    this.$message.error('请先选择查询信息')
 					}else{
@@ -92,10 +92,10 @@
 					    this.showhtml = false
 						let kssj = this.searchInfo.kssj.toString();
 						let dayDate=kssj.substring(0,10);
-						if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='123'){//月报
+						if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='126'){//月报
 							dayDate = kssj.substring(0,7);
 						}
-					    http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx }).then(res=>{
+					    http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc }).then(res=>{
 					        this.html = ''
 					        this.showhtml = true
 					        this.html = res.data.htmlStr
