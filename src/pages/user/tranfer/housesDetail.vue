@@ -113,9 +113,9 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="权利类型" v-model="ql.qllx"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
-                        </v-col>
+                        </v-col> -->
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
                         </v-col>
