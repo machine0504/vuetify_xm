@@ -519,6 +519,8 @@ export default {
 		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('维修资金') != -1) {
         this.$bit.router.push('/detail_wxzj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      }else if (item.llywmc.indexOf('经纪机构备案新建') != -1) {
+        this.$bit.router.push('/detail_jjjg', { ywbh: item.ywbh, ywxh: item.hddyxh })
       }  else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {

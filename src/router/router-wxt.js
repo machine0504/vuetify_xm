@@ -254,6 +254,20 @@ export default [
 			auth: true
 		}
 	}, {
+		path: '/detail_jjjg',
+		name: 'detail_jjjg',
+		component: () => import('@/pages/jjjg/detail_jjjg.vue'),
+		meta: {
+			auth: true
+		}
+	},{
+		path: '/apply_jjjg',
+		name: 'apply_jjjg',
+		component: () => import('@/pages/jjjg/apply_jjjg.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/list_bz',
 		name: 'list_bz',
 		component: () => import('@/pages/list/list_bz.vue'),

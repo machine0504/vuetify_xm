@@ -6,13 +6,21 @@
 				  <bit-title title="日|月报表"></bit-title>
 				</div>
                 <v-row >
-					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-date label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
+					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					    <bit-select :rules="formRules.NOEmpty" label="报表类型" :noDefault='true'  v-model="searchInfo.bblx" :items="mxlx" item-text="dickey" 
+						item-value="dicvalue" @change="bblxchange"></bit-select>
+					</v-col>
+					<v-col v-if="isShow" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-select :rules="formRules.NOEmpty" label="区县" :noDefault='true'  v-model="searchInfo.qxmc"   item-text="dickey"
+						 item-value="dickey"  :items="xzqhdmArr"></bit-select>
+					</v-col>
+					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
 					</v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
                         <v-btn @click='searchFndata'  style="margin-left:5px"  color="primary">重置</v-btn>
-                        <v-btn @click='exportfile' style="margin-left:5px"  color="primary">导出住建部日报报表</v-btn>
+                        <v-btn @click='exportfile' style="margin-left:5px"  color="primary">导出报表</v-btn>
                     </v-col>
                 </v-row>
             </v-form>
@@ -37,12 +45,21 @@
             resultRefH:0,
             searchInfo:{},
             html:'',
+			xzqhdmArr:[],
+			mxlx:[{dickey:'住建部日报报表',dicvalue:'120'},
+			      {dickey:'住建部月报报表',dicvalue:'121'},
+			      {dickey:'住建部日报月表',dicvalue:'122'},
+			      {dickey:'住建部日报各区县月表',dicvalue:'123'},
+			      {dickey:'住建部日报年表',dicvalue:'124'},
+			      {dickey:'区县日报报表',dicvalue:'125'},
+				  {dickey:'区县月报报表',dicvalue:'126'}],
             showhtml:true,
             fileInfo:{},
+			isShow:false
             }
 		},
 		async created() {
-            
+           this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
 		   this.searchFndata()
 		},
         async mounted(){
@@ -57,31 +74,45 @@
                 this.fileInfo = {}
                 this.searchInfo = {}
             },
-            searchFn(){
-                if(this.searchInfo.kssj!=''&&this.searchInfo.kssj!=null&&this.searchInfo.kssj!=undefined){
-                    this.$loading.show()
-                    let url = '/export/preExcel'
-                    this.showhtml = false
-					let kssj = this.searchInfo.kssj.toString();
-					let dayDate=kssj.substring(0,10);
-					let tempid='120';
-                    http_no_response.post(url,{ dayDate: dayDate,tempid:tempid }).then(res=>{
-                        this.html = ''
-                        this.showhtml = true
-                        this.html = res.data.htmlStr
-                        this.fileInfo ={fileuuid:res.data.fileuuid} 
-                        this.$loading.hide()
-                    })
-                }else{
-					this.$message.error("请先选择日期!");
+			bblxchange(){
+				if(this.searchInfo.bblx && (this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126') ){
+					this.isShow=true;
+				}else{
+					this.isShow=false;
+					this.searchInfo.qxmc='130500';
 				}
+			},
+            searchFn(){
+				if(this.searchInfo.bblx=='120' || this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126'){
+					if(!this.$refs.form_dtyq.validate()){
+					    this.$message.error('请先选择查询信息')
+					}else{
+					    this.$loading.show()
+					    let url = '/export/preExcel'
+					    this.showhtml = false
+						let kssj = this.searchInfo.kssj.toString();
+						let dayDate=kssj.substring(0,10);
+						if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='126'){//月报
+							dayDate = kssj.substring(0,7);
+						}
+					    http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc }).then(res=>{
+					        this.html = ''
+					        this.showhtml = true
+					        this.html = res.data.htmlStr
+					        this.fileInfo ={fileuuid:res.data.fileuuid} 
+					        this.$loading.hide()
+					    })
+					}
+				}else{
+					this.$message.error("此类型报表正在开发中...");
+				}
+                
             },
             
             exportfile(){
                 if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
                     this.$loading.show()
-					let tempid='120';
-                    http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${tempid}`,{responseType: 'arraybuffer'}).then(res=>{
+                    http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
                         let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                         let objectUrl = URL.createObjectURL(blob);
                         let aLink =  document.createElement('a');//新添加的  尝试

@@ -25,7 +25,7 @@
                                         auto-grow 
                                         uppercase
                                         :label="'业务名称'"  
-                                        v-model="ywmc"
+                                        v-model="ywdy.hddy.sjywmc"
                                       
                                         disabled
                                     ></bit-input>
@@ -215,7 +215,7 @@ export default {
     name:'detail_wxzj',
     data(){
         return{
-            ywmc:'维修资金付款',
+           
             tab:null,
             ywbh:'2023082800001',
             headers: [],

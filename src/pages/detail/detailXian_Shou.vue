@@ -1433,14 +1433,17 @@ export default {
     //区域联动
     areaChangeFn(data) {
       console.log(data)
+      const odlQx = this.jsxmData.qx
       this.jsxmData.sheng = data.sheng;
       this.jsxmData.shi = data.shi;
       this.jsxmData.qx = data.qx;
       if (this.versionType.indexOf('盐城') != -1) {
         this.jdbData = []
         this.pqData = []
-        this.jsxmData.xzjdb = ''
-        this.jsxmData.pq = ''
+        if (odlQx != data.qx) {
+          this.jsxmData.xzjdb = ''
+          this.jsxmData.pq = ''
+        }
         this.$http.post("/queryBusinesszy/getAllXzjdb", {
           qxdm: data.qx
         })
@@ -1471,6 +1474,7 @@ export default {
           this.jsxmData.shi = res.sh2dm ? res.sh2dm : '';
           this.jsxmData.qx = res.qxdm ? res.qxdm : '';
         }
+		
       }).catch(err => {
 
       })
