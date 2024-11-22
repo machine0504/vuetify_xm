@@ -211,11 +211,8 @@ export default {
                 ywbh:this.ywbh
             }).then(res=>{
             //先判断是否已经做过选择，做过选择则不弹出提示是否启用电子签章
-                // this.$http.post('/jgdzqz/hqywqzzt',{
-                //   ywbh:this.ywbh
-                // }).then(res=>{
                   //存在则不再弹窗
-                  if(res.isdw){
+                  if(res.isexist){
                     this.src = this.$refs.canvasF.toDataURL("image/png");
                     this.closeFn(null, this.src);
                   }else{
@@ -249,34 +246,33 @@ export default {
                       }
                     ])
                   }
-                // })
             })
           }else{
-            this.$api.getAdi('dsj-dzyq-sfqydzqz',{ 
-              ywbh:this.ywbh
-            } ).then(res=>{
-              console.log(Number(res.sfqydzqz))
-              if(!Number(res.sfqydzqz)){
-              //调用张永胜记录是否签章状态-8.24
-                this.$http.post('/jgdzqz/bcywsfxyqz',{
-                  ywbh:this.ywbh,
-                  ywsfxyqz:'是',
-                  type:'gr'
-                }).then(res1=>{
-                  this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
-                      tyshxydm: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
-                      ywbh: this.ywbh,
-                      certinfo: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
-                    }).then(res2=>{
-                      this.src = this.$refs.canvasF.toDataURL("image/png");
-                      this.closeFn(null, this.src);
-                    })
-                })
-              }else{
+            // this.$api.getAdi('dsj-dzyq-sfqydzqz',{ 
+            //   ywbh:this.ywbh
+            // } ).then(res=>{
+            //   console.log(Number(res.sfqydzqz))
+            //   if(!Number(res.sfqydzqz)){
+            //   //调用张永胜记录是否签章状态-8.24
+            //     this.$http.post('/jgdzqz/bcywsfxyqz',{
+            //       ywbh:this.ywbh,
+            //       ywsfxyqz:'是',
+            //       type:'gr'
+            //     }).then(res1=>{
+            //       this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
+            //           tyshxydm: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
+            //           ywbh: this.ywbh,
+            //           certinfo: JSON.parse(localStorage.getItem('_userinfo')).zjhm,
+            //         }).then(res2=>{
+            //           this.src = this.$refs.canvasF.toDataURL("image/png");
+            //           this.closeFn(null, this.src);
+            //         })
+            //     })
+            //   }else{
                   this.src = this.$refs.canvasF.toDataURL("image/png");
                   this.closeFn(null, this.src);
-              }
-            })
+            //   }
+            // })
           }
         }else if( window.baseConfig.versionType.indexOf("铜陵") !== -1&&window.baseConfig.lb=='II测试服务器'){
             this.$http.post('/jgdzqz/hqywqzzt',{
