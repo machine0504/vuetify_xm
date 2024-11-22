@@ -6096,6 +6096,14 @@ const fileCheck = (ywbh,data)=>{
 						}
 					})
 				}
+				if(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.zzhye&&data.zjjg.jgxx.zzhye>0&&data.hd.sjywmc == '存量房买卖合同注销'){
+					file.total.forEach(item=>{
+						if(item.wjmc=='转入方银行卡'){
+                            item.sfbc = 1
+						}
+						
+					})
+				}
 				if(data.businessinfo&&data.businessinfo.gjjtqje&&data.businessinfo.gjjtqje>0){
 					file.total.forEach(item=>{
 						if(item.wjmc=='公积金支付购房首付款确认表'){

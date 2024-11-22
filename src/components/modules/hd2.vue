@@ -250,7 +250,7 @@
                     </v-col>
                   </template>
                   <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="限制注销原因/说明" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    <bit-input :disabled="!zxyyCanEdit('yy')" required auto-grow label="限制注销原因/说明" v-model="data.yd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                   </v-col>
                 </template>
               </template>
@@ -267,7 +267,7 @@
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('宝鸡')>=0&&ywdy.hddy.sjywmc=='存量房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>
+                <bit-input :disabled="!zxyyCanEdit('zh')" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
 
               <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -519,6 +519,11 @@ export default {
     },
     //注销原因是否可编辑
     zxyyCanEdit() {
+      if(this.versionType.indexOf('宝鸡')>=0&&this.ywdy.hddy.sjywmc == '存量房限制注销'){
+        if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' ){
+          return true
+        }
+      }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return false;
       } else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
