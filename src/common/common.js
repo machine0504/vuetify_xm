@@ -5651,6 +5651,14 @@ const DianZiQianZi = ( ywbh ) => {
 				if(QianZiZhuangTai.status=='0'||QianZiZhuangTai.status=='1'){
                     //上传需要电子签字的文件
 					let res = await Vue.prototype.$http.post( '/adiAllPost/dsj-dzyq-scqzwj', {ywbh: qianziywbh,signusertype: 1} )
+					if(window.baseConfig.lb.indexOf('测试') != -1&& window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+						this.$loading.show()
+						let signData = res.signUrlData
+						signData.forEach(item=>{
+						  item.signUrl = ''
+						})
+						await this.$http.post('/jgdzqz/tlBcMediaFlowId',{signUrlData:signData,ywbh:ywbh,flowId:res.flowId})
+					  }
 					await Vue.prototype.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:ywbh,flowId:res.flowId})
 					await Vue.prototype.$http.post('/jgdzqz/saveGrKey',{ywbh:ywbh})
 					let name = []
