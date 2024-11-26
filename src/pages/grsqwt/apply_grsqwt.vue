@@ -10,17 +10,15 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input v-model='saveObj.hd.sjywmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="业务名称" ></bit-input>
                         </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input v-model='saveObj.hd.bz'     auto-grow label="备注" ></bit-input>
+                        </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>
             <v-card outlined >
                 <bit-title :title="'录入授权人信息'">
-                    <template slot="btn">
-                        <!-- 代理人模式 所有权-->
-                        <template >
-                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-                        </template>
-                    </template>
+                   
                 </bit-title>
                 <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
                 <v-card-text class="pa-1 pb-3 pt-1"  >
@@ -39,9 +37,9 @@
                                 <bit-input v-model='gr.lxdh' required :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.dz' required :rules="formRules.mobileRules" auto-grow label="联系地址"></bit-input>
+                                <bit-input v-model='gr.dz' required :rules="formRules.NOEmpty" auto-grow label="联系地址"></bit-input>
                             </v-col>
-
+                             
                          
                           
                         </v-row>
@@ -61,7 +59,7 @@
 import btn from '@/components/modules/btn';
 import { formRules } from '@/common/validate-rules.js';
 export default {
-    name:'detail_sglr',
+    name:'apply_grsqwt',
     components:{
         btn
     },
@@ -74,7 +72,8 @@ export default {
                     grlb:'受让方',
                     
                 }],
-                yd_gr:[]
+                yd_gr:[],
+                yd_f:{}
             },
            
             formRules:formRules,
@@ -99,11 +98,17 @@ export default {
         this.ywdy =  await this.getYwdy()
 
         
-        
+        this.saveObj.ywxh = this.ywxh
         this.saveObj.hd.sjywmc = this.ywdy.hddy.sjywmc
         this.saveObj.hd.llywmc = this.ywdy.hddy.llywmc
         this.saveObj.yd_gr.push({
-            
+            grqch:this.grInfo.grqch,
+            zjhm:this.grInfo.zjhm,
+            zjlb:this.grInfo.zjlb,
+            lxdh:this.grInfo.lxdh,
+            wxno:this.grInfo.wxno,
+            dz:this.grInfo.dz,
+            grlb:'出让方',
         })
 
         this.btnTypeFn()
@@ -126,8 +131,11 @@ export default {
                                 if(this.$refs.submitform.validate()){
                                     //这里添加业务序号
                                     this.$loading.show()
-                                    this.$http.post("/v2/business/saveJjjgbaData", {...this.saveObj }, { bitload: false }).then(res=>{
-                                        this.$bit.router.replace('/detail_jjjg',{ywbh:res,ywxh:this.ywxh})
+                                    this.$api.saveData({...this.saveObj }).then(res=>{
+                                        this.$bit.router.replace("/detail_grsqwt", {
+                                            ywbh: res,
+                                            ywxh: this.ywxh,
+                                        });
                                     })
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')
