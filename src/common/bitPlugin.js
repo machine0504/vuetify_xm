@@ -1074,6 +1074,7 @@ const pluginsFn = (versionType) => {
 							appId: '9defdb75a1504f7390ff07c5ac180915', // 在统一 APP 开放平台服务器申请的 appId
 							initCode
 						});
+						sc.ready(()=>{
 						//人脸识别
 						plugins.bitKyc = async (kycObj) => {
 							let Base64 = require('js-base64').Base64
@@ -1275,6 +1276,10 @@ const pluginsFn = (versionType) => {
 								}
 							})
 						}
+						})
+						sc.error(response => {
+							Vue.prototype.$message.error(response)
+						});
 					})
 					.catch(err => {
 						Vue.prototype.$confirm('config获取出错,请稍后在试', [
