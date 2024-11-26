@@ -52,7 +52,13 @@
 			      {dickey:'住建部日报各区县月表',dicvalue:'123'},
 			      {dickey:'住建部日报年表',dicvalue:'124'},
 			      {dickey:'区县日报报表',dicvalue:'125'},
-				  {dickey:'区县月报报表',dicvalue:'126'}],
+				  {dickey:'区县月报报表',dicvalue:'126'},
+				  {dickey:'主城区及区县日报报表',dicvalue:'127'},
+				  {dickey:'主城区及区县日报月表',dicvalue:'128'},
+				  {dickey:'各区县日报报表',dicvalue:'129'},
+				  {dickey:'各区县日报月表',dicvalue:'130'}
+				  
+				  ],
             showhtml:true,
             fileInfo:{},
 			isShow:false
@@ -75,7 +81,7 @@
                 this.searchInfo = {}
             },
 			bblxchange(){
-				if(this.searchInfo.bblx && (this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126') ){
+				if(this.searchInfo.bblx && (this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126' || this.searchInfo.bblx=='129' || this.searchInfo.bblx=='130') ){
 					this.isShow=true;
 				}else{
 					this.isShow=false;
@@ -83,30 +89,26 @@
 				}
 			},
             searchFn(){
-				if(this.searchInfo.bblx=='120' || this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126'){
-					if(!this.$refs.form_dtyq.validate()){
-					    this.$message.error('请先选择查询信息')
-					}else{
-					    this.$loading.show()
-					    let url = '/export/preExcel'
-					    this.showhtml = false
-						let kssj = this.searchInfo.kssj.toString();
-						let dayDate=kssj.substring(0,10);
-						if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' || this.searchInfo.bblx=='126'){//月报
-							dayDate = kssj.substring(0,7);
-						}
-					    http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc }).then(res=>{
-					        this.html = ''
-					        this.showhtml = true
-					        this.html = res.data.htmlStr
-					        this.fileInfo ={fileuuid:res.data.fileuuid} 
-					        this.$loading.hide()
-					    })
-					}
+				if(!this.$refs.form_dtyq.validate()){
+					this.$message.error('请先选择查询信息')
 				}else{
-					this.$message.error("此类型报表正在开发中...");
+					this.$loading.show()
+					let url = '/export/preExcel'
+					this.showhtml = false
+					let kssj = this.searchInfo.kssj.toString();
+					let dayDate=kssj.substring(0,10);
+					if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' 
+					|| this.searchInfo.bblx=='124' || this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130'){//月报
+						dayDate = kssj.substring(0,7);
+					}
+					http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc }).then(res=>{
+						this.html = ''
+						this.showhtml = true
+						this.html = res.data.htmlStr
+						this.fileInfo ={fileuuid:res.data.fileuuid} 
+						this.$loading.hide()
+					})
 				}
-                
             },
             
             exportfile(){

@@ -1434,7 +1434,8 @@ export default {
 				"<span class='color-red iconfont icon-checkbox' id='ht-checkbox-1' onclick='__ht_template_checkbox_click_handler('ht-checkbox-1')' contenteditable='true'>")
 				this.checkboxClickEventHandler('ht-checkbox-1')
 			}
-			if(ywInfo.ysxx.sfjfjfz && '1' == ywInfo.ysxx.sfjfjfz){
+			
+			if(window.baseConfig.versionType.indexOf('盐城') !== -1 && ywInfo.ysxx.sfjfjfz && '1' == ywInfo.ysxx.sfjfjfz){
 				this.checkboxClickEventHandler('ht-checkbox-19')
 			}
 
