@@ -1248,6 +1248,8 @@ export default {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('维修资金') != -1) {
         this.$bit.router.push('/detail_wxzj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      }else if (item.llywmc.indexOf('授权委托') != -1) {
+        this.$bit.router.push('/detail_grsqwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
       }else if (item.llywmc.indexOf('经纪机构备案新建') != -1) {
         this.$bit.router.push('/detail_jjjg', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('标注') != -1) {

@@ -276,6 +276,18 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.fwxzqhdm == '320982'&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
+              <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                  <template  v-for="(item,index) in data.jd_gr" >
+                    <v-btn styl="margin-left:10px" @click="uploadVideo(item)" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
+                      获取{{item.grqch}}认证视频
+                    </v-btn>
+                  </template>
+                  <template  v-for="(item,index) in data.yd_gr" >
+                    <v-btn styl="margin-left:10px" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
+                      获取{{item.grqch}}认证视频
+                    </v-btn>
+                  </template>
+              </v-col> -->
               <!-- <v-col v-if="versionType.indexOf('邢台')>=0&&ywdy.hddy.sjywmc.indexOf('注销')<0&&(ywdy.hddy.sjywmc.indexOf( '期房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '现房买卖' ) != -1||ywdy.hddy.sjywmc.indexOf( '存量房转移' ) != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="京津老年人本人购房" value="1"></v-checkbox>
                   <v-checkbox :disabled="!canEdit()" v-model="data.hd.lnrgf" label="子女（亲属）购房供京津老年人居住" value="2"></v-checkbox>
@@ -434,6 +446,9 @@ export default {
   watch: {},
   mounted() { },
   methods: {
+    uploadVideo(item){
+      this.$http.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh})
+    },
     //计算月数
     getMonthDifference(startDate, endDate) {
       const startYear = startDate.getFullYear();

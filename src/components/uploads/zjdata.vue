@@ -2,16 +2,19 @@
 <template>
   <div>
     <v-form ref="form_upload" lazy-validation>
-      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('抵押') != -1)">
+      <v-btn style="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('邢台')>=0&&(data.hd .llywmc.indexOf('抵押') != -1)">
         获取签署文件
       </v-btn>
-      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&grInfo.dqdwlb.indexOf('有房家庭') == -1">
+      <v-btn style="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&grInfo.dqdwlb.indexOf('有房家庭') == -1">
         获取签署文件
       </v-btn>
-      <v-btn styl="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-else-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&ywdy&&ywdy.hddy&&showqzyw.indexOf(ywdy.hddy.sjywmc)<0">
+      <v-btn style="margin-left:10px" @click="gxqzqzwj" depressed small color="primary" v-else-if="shenqing&&versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'&&ywdy&&ywdy.hddy&&showqzyw.indexOf(ywdy.hddy.sjywmc)<0">
         获取签署文件
       </v-btn>
-      <v-btn styl="margin-left:10px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
+      <v-btn style="margin-left:10px" @click="uploadVideo" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+        获取视频认证文件
+      </v-btn>
+      <v-btn style="margin-left:5px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
         获取电子证照
       </v-btn>
       <div v-if="!uploadState || !uploadEdit">
@@ -503,6 +506,52 @@
           </v-card-actions>
         </v-card>
       </v-dialog>
+
+      <!-- 铜陵新增视频认证链接 -->
+      <v-dialog class='qzxx-box' v-model="showVideolist" style="height: 600px!important;overflow: hidden!important;"  max-width="600" >
+        <v-card class='qzxx-box-content'  max-width="600" >
+          <v-card-title>
+            <span class="text-h6 font-weight-bold">签字链接</span>
+          </v-card-title>
+          <v-card-text  v-for='(item,index) in VideoList' :key="index+'i'"  >
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">姓名:</span></v-col>
+                  <v-col cols="7" class="text-right">{{item.name}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">视频认证链接:</span></v-col>
+                  <v-col cols="7" class="text-right">
+                    <v-textarea
+                      solo
+                      name="input-7-4"
+                      label="Solo textarea"
+                      :value="item.url"
+                      :id="'signUrl'+index"
+                    ></v-textarea>
+                  </v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">操作:</span></v-col>
+                  <v-col cols="7" class="text-right"><v-btn
+                    color="green"
+                    class='qz-btn'
+                    @click="copy(index)"
+                  >
+                    复制
+                  </v-btn></v-col>
+              </v-row>
+          </v-card-text>
+         
+        </v-card>
+        <v-card>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 l0" color="primary"  @click="showVideolist=!showVideolist" >
+              关闭
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </v-form>
   </div>
 </template>
@@ -593,7 +642,9 @@ export default {
       staffUserIndex: 'undefined',
       staffUserList: [],
 
-      showqzyw:['存量房转移（买卖）','存量房抵押', '存量房最高额抵押', '存量房抵押变更' ]
+      showqzyw:['存量房转移（买卖）','存量房抵押', '存量房最高额抵押', '存量房抵押变更' ],
+      showVideolist:false,
+      VideoList:[]
     };
   },
   props: {
@@ -670,6 +721,7 @@ export default {
     if ((this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('延安') >= 0) && this.$bit.deviceType == 'PC') {
       this.getDHYitems()
     }
+ 
     //铜陵添加监听事件
     this.$eventBus.$on("dzqzqz", this.dzqsxg)
     if (this.versionType.indexOf('铜陵') >= 0) {
@@ -835,6 +887,27 @@ export default {
     },
   },
   methods: {
+    uploadVideo(item){
+      this.$http.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh}).then(res=>{
+        try {
+          res.data.forEach(item=>{
+            let VideoObj = {name:item.username,url:item.willData.faceVideoUrl}
+            this.VideoList.push(VideoObj)
+          })
+          this.showVideolist = true
+        } catch (error) {
+          this.$message.error('数据异常!')
+        }
+        
+      })
+    },
+    async copy(index){
+      let id = 'signUrl' + index
+      var copycode = document.getElementById(id);
+			copycode.select(); // 选择对象
+			document.execCommand("Copy"); // 执行浏览器复制命令
+			this.$message.success("链接复制成功!");
+    },
     //查看完税证明参考示例
     seeWszmSl() {
       this.$hevueImgPreview({
