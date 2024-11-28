@@ -51,7 +51,7 @@
 						<v-form ref="tab_gr_1" lazy-validation>
 							<template v-for="(gr, index) in ywData.jd_gr">
 								<!-- 开发企业 -->
-								<div v-if="gr.js === '出让方'" :key="index">
+								<div v-if="gr.qllb === ywdy.hddy.hdczqllb" :key="index">
 									<div class="bit-title"><bit-title title="权利人"></bit-title></div>
 									<div class="modules-content">
 										<v-card outlined>
