@@ -952,6 +952,12 @@ export default [
 		name: 'ptcz_log',
 		component: () => import('@/pages/log/ptcz_log')
 	},
+	// 2024-11-27 新增系统登录时间控制
+	{
+		path: '/control_login',
+		name: 'control_login',
+		component: () => import('@/pages/log/control_login')
+	},
 	// 2022-4-20 新增收缴证件查看界面
 	{
 		path: '/certificate_collection',
