@@ -31,10 +31,10 @@
                                         <bit-input v-model='saveObj.hd.bz' :disabled="!canEditFn()"     auto-grow label="授权原因" ></bit-input>
                                     </v-col>
                                     <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date label="授权开始时间" v-model="startTime" :today="false"></bit-date>
+                                        <bit-date label="授权开始时间"  :today="false"></bit-date>
                                     </v-col>
                                     <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date label="授权结束时间" v-model="startTime" :today="false"></bit-date>
+                                        <bit-date label="授权结束时间"  :today="false"></bit-date>
                                     </v-col>
                                     <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <v-select  prefix="是否开启电子签名签章" v-model="tlqzzt" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
@@ -202,55 +202,35 @@ export default {
                 this.$confirm('确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
                 {
                     text: '取消', onPress: async () => {
-                    this.sfqzqzvalue = '是'
+                    this.tlqzzt = '是'
                     }
                 },
                 {
                     text: '确定', onPress: async () => {
                     this.$loading.show()
-                    this.data.hd.tlsfqzsj = ''
-                    this.$api.saveData(this.data)
+                    this.tlqzzt = '否'
                     await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
                     await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '否' })
+                    this.init()
                     this.$loading.hide()
                     }
                 },
                 ])
-            }else if(e == '远程签名'){
-                this.$confirm('确认需要开启远程签名？', [
-                {
-                    text: '取消', onPress: async () => {
-                    this.sfqzqzvalue = '否'
-                    }
-                },
-                {
-                    text: '确定', onPress: async () => {
-                    this.$loading.show()
-                    await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
-                    await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
-                    this.data.hd.tlsfqzsj = '远程签名'
-                    this.$api.saveData(this.data)
-                    await this.$http.post('/jgdzqz/tlskipqyqz', { ywbh: this.ywbh })
-                    this.$loading.hide()
-                    }
-                },
-                ])
-            
-            }
-            else {
+            }else {
                 this.$confirm('确认需要开启电子签名签章？', [
                 {
                     text: '取消', onPress: async () => {
-                    this.sfqzqzvalue = '否'
+                    this.tlqzzt = '否'
                     }
                 },
                 {
                     text: '确定', onPress: async () => {
                     this.$loading.show()
-                    this.data.hd.tlsfqzsj = ''
-                    this.$api.saveData(this.data)
+                    this.tlqzzt = '是'
+                    this.$api.saveData(this.saveObj)
                     await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
                     await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+                    this.init()
                     this.$loading.hide()
                     }
                 },
@@ -337,34 +317,53 @@ export default {
                 if(this.tlqzzt=='是'&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0){
                     this.btnType.btns = [
                         {
-                        str: `电子签名(章)`,
-                        color: '#FF9652',
-                        fn: async () => {
-                            this.$loading.show()
-                            await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-                            this.$loading.show()
-                            let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-                            this.$loading.show()
-                            await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
-                            this.$loading.show()
-                            await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
-                            this.$loading.show()
-                            await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
-                            this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
-                            text: '知道了', onPress: async () => {
-                                this.init()
+                            str: `保存`,
+                            color: '#1976d2',
+                            fn: async () => {
+                                if(this.$refs.submitform.validate()){
+                                
+                                    //这里添加业务序号
+                                    this.$loading.show()
+                                    this.$api.saveData({...this.saveObj }).then(res=>{
+                                        this.$loading.hide()
+                                        this.$message.success('保存数据成功')
+                                    })
+                                }else{
+                                    this.$message.error('必填信息未填写完整，或格式错误')
+                                }
+                            
                             }
-                            }])
+                        },
+                        {
+                            str: `电子签名(章)`,
+                            color: '#1976d2',
+                            fn: async () => {
+                                this.$loading.show()
+                                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                                this.$loading.show()
+                                let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                                this.$loading.show()
+                                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
+                                this.$loading.show()
+                                await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+                                this.$loading.show()
+                                await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                                this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
+                                text: '知道了', onPress: async () => {
+                                    this.init()
+                                }
+                                }])
 
-                        }
-                        }
+                            }
+                        },
+                        
                     ]
                 }
-                if(this.tlqzzt=='是'&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
+                if(this.tlqzzt=='是'&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1){
                     this.btnType.btns = [
                         {
                         str: `分享电子签名(章)链接`,
-                        color: '#FF9652',
+                        color: '#1976d2',
                         fn: async () => {
                             let res = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
                             this.qzxx = res.signUrlData
@@ -373,34 +372,63 @@ export default {
                         }
                         },
                         {
-                        str: `下一步`,
-                        color: '#FF9652',
-                        fn: async () => {
-                            this.$loading.show()
-                            let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
-                                                this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
-                            if(resArr[0].isExist&&resArr[1].type=='fail'){
-                                if(resArr[0].signData.isFinish){ 
-                                    await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-                                    await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                            str: `下一步`,
+                            color: '#1976d2',
+                            fn: async () => {
+                                this.$loading.show()
+                                let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
+                                                    this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+                                if(resArr[0].isExist&&resArr[1].type=='fail'){
+                                    if(resArr[0].signData.isFinish){ 
+                                        await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
+                                        await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+                                    }
                                 }
-                            }
-                            this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
-                            if(this.QianZiZhuangTai.status==2){
-                            this.$loading.hide()
-                            this.init()
-                            }else{
-                            this.$loading.hide()
-                            this.$confirm(`电子签名(章)未完成，请等待!`, [{
-                                text: '知道了', onPress: async () => {
-                                this.init()
+                                this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                                if(this.QianZiZhuangTai.status==2){
+                                    this.$loading.hide()
+                                    this.init()
+                                }else{
+                                    this.$loading.hide()
+                                    this.$confirm(`电子签名(章)未完成，请等待!`, [{
+                                        text: '知道了', onPress: async () => {
+                                        this.init()
+                                        }
+                                    }])
                                 }
-                            }])
+                                
                             }
-                            
-                        }
                         }
                     ]
+                }
+                if(this.tlqzzt=='是'&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==2){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `提交`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.$refs.submitform.validate()){
+                                    
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData({...this.saveObj }).then(res=>{
+                                            this.$loading.show()
+                                            this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then(res=>{
+                                                this.$loading.hide()
+                                                this.$message.success('提交业务成功')
+                                                this.$router.replace({path:"/index",query:{ywbh:this.ywbh}})
+                                            })
+                                        })
+                                    }else{
+                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
+                                
+                                }
+                            }
+                        ]
+                }
                 }
             }
             this.isLoad = false;
