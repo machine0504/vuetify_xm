@@ -2978,14 +2978,6 @@ export default {
                 await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
                 this.$loading.show()
                 let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
-                if(window.baseConfig.lb.indexOf('测试') != -1){
-                  this.$loading.show()
-                  let signData = qianziobj.signUrlData
-                  signData.forEach(item=>{
-                    item.signUrl = ''
-                  })
-                  await this.$http.post('/jgdzqz/tlBcMediaFlowId',{signUrlData:signData,ywbh:this.ywbh,flowId:qianziobj.flowId})
-                }
                 this.$loading.show()
                 await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
                 this.$loading.show()

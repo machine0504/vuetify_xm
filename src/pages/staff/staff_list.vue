@@ -2080,6 +2080,12 @@ export default {
               await this.getListDataQFFn({
                 xmmc: this.xmmc
               });
+            }else if(this.ywdy.hddy.sjywmc.indexOf("现房限制新建") != -1){
+              this.xmmc = keyWord;
+              this.pageData.currPageNo = 1;
+              await this.getListDataXFFn({
+               ...this.searchData
+              });
             } else {
               await this.$message.warning("未查询到数据,请更换关键词!");
             }
