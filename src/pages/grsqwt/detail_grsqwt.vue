@@ -104,6 +104,7 @@
 import btn from '@/components/modules/btn';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
@@ -114,6 +115,7 @@ export default {
     data(){
         return {
             versionType: window.baseConfig.versionType,
+			updateWdTb,
             saveObj:{
                 hd:{},
                 jd_gr:[{
@@ -281,6 +283,8 @@ export default {
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData({...this.saveObj }).then(res=>{
+											//更新輸出
+											updateWdTb(this.ywbh);
                                             this.$loading.hide()
                                             this.$message.success('保存数据成功')
                                         })
@@ -325,6 +329,8 @@ export default {
                                     //这里添加业务序号
                                     this.$loading.show()
                                     this.$api.saveData({...this.saveObj }).then(res=>{
+										//更新輸出
+										updateWdTb(this.ywbh);
                                         this.$loading.hide()
                                         this.$message.success('保存数据成功')
                                     })
