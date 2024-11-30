@@ -540,6 +540,7 @@ import axios from "axios";
 import { formRules } from '@/common/validate-rules.js';
 import { getZjList } from "@/common/getZjList";
 import VideoPlayer from '../videoupload/components/videoplayer.vue'
+import {http_no_response} from '@/common/http'
 import { getYwdy } from "@/apis/halfDayNews";
 export default {
   name: "uploads",
@@ -730,12 +731,17 @@ export default {
           this.sfqzqzvalue = '是'
         }
         if(this.sfqzqzvalue = '是'){
-          this.$http.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh}).then(res=>{
-            if(res&&res.list&&res.list.length&&res.list.length>0){
-              this.VideoList = res.list
-            }else{
+          http_no_response.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh}).then(res=>{
+            try {
+              if(res&&res.list&&res.list.length&&res.list.length>0){
+                this.VideoList = res.list
+              }else{
+                this.VideoLis = []
+              }
+            } catch (error) {
               this.VideoLis = []
             }
+           
             
           })
         }
