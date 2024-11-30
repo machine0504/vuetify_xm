@@ -29,7 +29,7 @@
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <v-select
-                                                label="授权原因"
+                                                label="授权事项"
                                                 v-model="saveObj.hd.bz"
                                                 :rules="formRules.NOEmpty"
                                                 :disabled="!canEditFn()"
@@ -38,7 +38,7 @@
                                                 itemValue="dicvalue"
                                                 :noDefault='true'
                                                 :multiple = 'true'
-                                                hint="授权原因可多选"
+                                                hint="授权事项可多选"
                                                 class="bit-required-dtyq"
                                                 persistent-hint
                                             ></v-select>
