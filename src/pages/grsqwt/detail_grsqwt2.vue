@@ -28,13 +28,26 @@
                                         <bit-input v-model='saveObj.hd.sjywmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="业务名称" ></bit-input>
                                     </v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='saveObj.hd.bz' :disabled="!canEditFn()"     auto-grow label="授权原因" ></bit-input>
+                                        <v-select
+                                                label="授权原因"
+                                                v-model="saveObj.hd.bz"
+                                                :rules="formRules.NOEmpty"
+                                                :disabled="!canEditFn()"
+                                                :items="tempSelectList.sqwtsx"
+                                                itemText="dickey"
+                                                itemValue="dicvalue"
+                                                :noDefault='true'
+                                                :multiple = 'true'
+                                                hint="授权原因可多选"
+                                                class="bit-required-dtyq"
+                                                persistent-hint
+                                            ></v-select>
                                     </v-col>
                                     <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date label="授权开始时间"  :today="false"></bit-date>
+                                        <bit-date v-model='saveObj.hd.kssj' label="授权开始时间" required :disabled="!canEditFn()" :rules="formRules.NOEmpty" noDefault auto-grow  :today="false"></bit-date>
                                     </v-col>
                                     <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date label="授权结束时间"  :today="false"></bit-date>
+                                        <bit-date v-model='saveObj.hd.jssj' label="授权结束时间"  required :disabled="!canEditFn()" :rules="formRules.NOEmpty"  noDefault auto-grow :today="false"></bit-date>
                                     </v-col>
                                     <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <v-select  prefix="是否开启电子签名签章" v-model="tlqzzt" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
@@ -42,8 +55,8 @@
                                 </v-row>
                             </v-card-text>
                         </v-card>
-                        <v-card outlined >
-                            <bit-title :title="'录入授权人信息'">
+                        <v-card outlined style="margin-top: 5px;" >
+                            <bit-title :title="'录入受托人信息'">
                             
                             </bit-title>
                             <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
@@ -67,6 +80,19 @@
                                         </v-col>
                                     </v-row>
                                 </div>
+                            </v-card-text>
+                        </v-card>
+                        <v-card outlined style="margin-top: 5px;" >
+                            <bit-title :title="'录入房产信息'">
+                            
+                            </bit-title>
+                            <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
+                            <v-card-text class="pa-1 pb-3 pt-1"  >
+                                <v-row class="pa-0 ma-0"  >
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='saveObj.hd.fwxx' :disabled="!canEditFn()"    auto-grow label="授权的房产信息" ></bit-input>
+                                    </v-col>
+                                </v-row>
                             </v-card-text>
                         </v-card>
         
@@ -96,6 +122,54 @@
             </v-tabs>
         </div>
         <btn ref="btn" v-if="ywdy.hddy.hdwzh=='首活动'" :btnType="btnType"></btn>
+
+        <v-dialog class='qzxx-box' v-model="showQzlj" style="height: 600px!important;overflow: hidden!important;"  max-width="600" >
+        <v-card class='qzxx-box-content'  max-width="600" >
+          <v-card-title>
+            <span class="text-h6 font-weight-bold">签字链接</span>
+          </v-card-title>
+          <v-card-text  >
+            <span>请您确认与此业务相关所有人，如果有谁没有收到e签宝的短信而无法完成电子签署的，请将下面该人员对应的签字链接点“复制”按钮，或直接选全该链接复制下来，发给该人员（此签署网址需用浏览器打开）</span>
+          </v-card-text>
+          <v-card-text  v-for='(item,index) in qzxx' :key="index+'i'"  >
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">姓名:</span></v-col>
+                  <v-col cols="7" class="text-right">{{item.userName}}</v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">签字链接:</span></v-col>
+                  <v-col cols="7" class="text-right">
+                    <v-textarea
+                      solo
+                      name="input-7-4"
+                      label="Solo textarea"
+                      :value="item.signUrl"
+                      :id="'signUrl'+index"
+                    ></v-textarea>
+                  </v-col>
+              </v-row>
+              <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                  <v-col cols="5" class="text-left"><span style="font-weight: bold;color: #000;">操作:</span></v-col>
+                  <v-col cols="7" class="text-right"><v-btn
+                    color="green"
+                    class='qz-btn'
+                    @click="copy(index)"
+                  >
+                    复制
+                  </v-btn></v-col>
+              </v-row>
+          </v-card-text>
+         
+        </v-card>
+        <v-card>
+          <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn class="ml-1 l0" color="primary"  @click="showQzlj=!showQzlj" >
+              关闭
+            </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
     </div>
  
 </template>
@@ -104,7 +178,7 @@
 import btn from '@/components/modules/btn';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
-
+import {http_no_response} from '@/common/http'
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
     name:'detail_grsqwt',
@@ -123,7 +197,7 @@ export default {
                 yd_gr:[],
                 yd_f:{}
             },
-           
+            tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
             formRules:formRules,
             
             ywbh:'',
@@ -140,8 +214,23 @@ export default {
             ywxlxh:null,
             htwh:[],
             sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+            sqyy: [{ text: '因交税需要，申请复印相关资料或摘抄证明', value: "因交税需要，申请复印相关资料或摘抄证明" }, 
+                   { text: '因贷款需要，申请复印相关资料或摘抄证明', value: "因贷款需要，申请复印相关资料或摘抄证明" },
+                   { text: '因拆迁安置，申请查询名下住房登记信息', value: "因拆迁安置，申请查询名下住房登记信息" },
+                   { text: '因公证需要，申请复印相关资料或摘抄证明', value: "因公证需要，申请复印相关资料或摘抄证明" },
+                   { text: '因迁户口需要，申请复印相关资料或摘抄证明', value: "因迁户口需要，申请复印相关资料或摘抄证明" },
+                   { text: '因异地购房需要，申请查询名下住房登记信息', value: "因异地购房需要，申请查询名下住房登记信息" },
+                   { text: '因子女入学需要，申请查询名下住房登记信息或摘抄证明', value: "因子女入学需要，申请查询名下住房登记信息或摘抄证明" },
+                   { text: '不动产灭失注销登记', value: "不动产灭失注销登记" },
+                   { text: '不动产证换证', value: "不动产证换证" },
+                   { text: '遗失补证', value: "遗失补证" },
+                   { text: '不动产预告登记', value: "不动产预告登记" },
+                ],
             tlqzzt:'否',
             QianZiZhuangTai:{},
+            showQzlj:false,
+            qzxx:[],
+            tab:null,
         }
     },
     async mounted(){
@@ -151,6 +240,9 @@ export default {
         await this.initHT()
         this.getFileList()
         this.saveObj = await this.$api.queryDetailData({ ywbh: this.ywbh })
+        if(this.saveObj.hd.bz == ''||this.saveObj.hd.bz == null||this.saveObj.hd.bz == undefined){
+            this.saveObj.hd.bz = []
+        }
         this.newQianZiZhang(()=>{
             this.btnTypeFn()
         })
@@ -164,6 +256,13 @@ export default {
             this.newQianZiZhang(()=>{
                 this.btnTypeFn()
             })
+        },
+        async copy(index){
+            let id = 'signUrl' + index
+            var copycode = document.getElementById(id);
+                    copycode.select(); // 选择对象
+                    document.execCommand("Copy"); // 执行浏览器复制命令
+                    this.$message.success("链接复制成功!");
         },
           //铜陵添加签章签字流程
         async newQianZiZhang(callback){
@@ -339,6 +438,8 @@ export default {
                             color: '#1976d2',
                             fn: async () => {
                                 this.$loading.show()
+                                await this.ywPdfPushTrigger()
+                                this.$loading.show()
                                 await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
                                 this.$loading.show()
                                 let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
@@ -435,12 +536,16 @@ export default {
 		    this.$loading.hide()
 			
 		},
+        ywPdfPushTrigger() {
+		    let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=1650&id=68&ywbh=${this.ywbh}&mustupload=true`
+		    return http_no_response.post(pdfUrl)
+		},
     }
     
 }
 </script>
 
-<style scoped >
+<style lang="scss" scoped >
 .page{
 	box-sizing: border-box;
 	width: 100%;
@@ -470,5 +575,13 @@ export default {
 }
 ::v-deep .v-window__container{
    
+}
+.bit-required-dtyq{
+    color: #ff5252 !important;
+    font-weight: 700;
+	label{
+        padding-bottom: 4px;
+    }
+  
 }
 </style>

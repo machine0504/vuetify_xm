@@ -110,8 +110,15 @@ export default {
             dz:this.grInfo.dz,
             grlb:'出让方',
         })
-
-        this.btnTypeFn()
+        this.$confirm(`受托人在其权限范围内依法作出的一切行为,委托人均予以承认.委托人与受托人保证以上委托关系真实、合法、有效,否则愿意承担一切法律责任`,[
+            {text:'取消',onPress:async ()=>{
+                this.$router.replace({path:"/index"})
+            }},
+            {text:'确定',onPress:async ()=>{
+                this.btnTypeFn()
+            }},
+        ])
+       
        
       
     },
