@@ -732,9 +732,10 @@ export default {
         }
         if(this.sfqzqzvalue = '是'){
           http_no_response.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh}).then(res=>{
+            console.log(res)
             try {
-              if(res&&res.list&&res.list.length&&res.list.length>0){
-                this.VideoList = res.list
+              if(res.data.data&&res.data.data.list&&res.data.data.list.length&&res.data.data.list.length>0){
+                this.VideoList = res.data.data.list
               }else{
                 this.VideoLis = []
               }
