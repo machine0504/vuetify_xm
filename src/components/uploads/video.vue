@@ -5,7 +5,7 @@
           <div style="width:320px;height:320px;position: relative;display:flex;justify-content: center;align-items:center;background:#fff;border-radius:10px;flex-direction: column;">
               <video-player :options="videoOptions"/>
               <div style="margin-top:16px">
-                  <button style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg">删除</button>
+                  <button v-if='showDelete' style="color: #fff;background: #E91E63;border-radius: 6px;width: 70px;height:30px;" @click="deleteImg">删除</button>
                   <button style="color: #fff;background: #4CAF50;border-radius: 6px;width: 70px;height:30px;margin-left:24px" @click="stopRecord">确定</button>
               </div>
           </div>
@@ -98,6 +98,10 @@ export default {
       type: String,
       required: true,
     },
+    showDelete:{
+      type:Boolean,
+      default: true,
+    }
   },
   watch: {
     imgdata(val) {

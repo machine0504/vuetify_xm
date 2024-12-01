@@ -34,10 +34,9 @@
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
                 
-					<v-btn     class="ml-1 l0" color="primary" >
-					    下载
-					<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+                    <v-btn @click='detail(item)' v-if='zt==0' class="ml-1 l0"  color="primary" >
+                        详情
+                    </v-btn>
 				</template>
 
 				<!-- 未获取到或匹配到数据 -->
@@ -109,7 +108,9 @@
 		},
 		methods: {
        
-          
+            detail(item){
+                this.$router.push({path:'detail_grsqwt',query:{ywbh:item.dh,ywxh:item.ywmcxh}})
+            },
             getfilelist(){
                 this.$http.post('/query/querySqwtYwxx',{ywbh:this.ywbh}).then(res=>{
                     this.listData = res.rows

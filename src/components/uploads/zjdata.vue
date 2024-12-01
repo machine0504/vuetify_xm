@@ -14,9 +14,9 @@
       <!-- <v-btn style="margin-left:10px" @click="uploadVideo" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
         获取视频认证文件
       </v-btn> -->
-      <v-btn v-for="(item,index) in VideoList" :key="'111'+index" style="margin-left:5px;margin-top:5px" @click="uploadVideo(item)" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
+      <!-- <v-btn v-for="(item,index) in VideoList" :key="'111'+index" style="margin-left:5px;margin-top:5px" @click="uploadVideo(item)" depressed small color="primary" v-if="versionType.indexOf('铜陵')>=0&&sfqzqzvalue=='是'">
         查看{{item.userName}}认证视频
-      </v-btn>
+      </v-btn> -->
       <v-btn style="margin-left:5px;margin-top:5px" @click="TLMultipleDzzzDialog = true" depressed small color="primary" v-if="shenqing&&versionType.indexOf('铜陵')>=0">
         获取电子证照
       </v-btn>
@@ -80,6 +80,14 @@
             <span>扫码上传</span>
           </v-tooltip>
         </template>
+        <div class="modules-content pt-3" >
+          <div class="zj-title" style="display: flex; align-items: center">
+            <span>视频认证:</span>
+          </div>
+          <template v-if="VideoList.length>0">
+            <videoupload ref="videoupload2" :showDelete="false" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="'dzqz'" :wjmc="'视频名称'" :imgdata="VideoList"></videoupload>
+          </template>
+        </div>
         <div class="modules-content pt-3" v-for="(up, index) in zjlistData" :key="index">
           <!-- 2022-8-26 邢台房屋权属证明查询显示文件上传说明 -->
           <template v-if="ywxlxh=='ownershipSearch'&&up.wjmc !== '电子签名'">
@@ -200,6 +208,7 @@
             <bjvideoupload ref="videoupload" v-if="up.wjmc.indexOf('视频询问')!=-1&&versionType.indexOf('宝鸡') != -1" :imgdata="up.uploadList"></bjvideoupload>
           </template>
         </div>
+        
         <template v-if="captureDeviceTlShow">
           <capture-device-tl :data="zjlistData" :ywbh="ywbh" @upload="captureUploadFn" @hide="hideFn"></capture-device-tl>
         </template>
@@ -736,6 +745,9 @@ export default {
             try {
               if(res.data.data&&res.data.data.list&&res.data.data.list.length&&res.data.data.list.length>0){
                 this.VideoList = res.data.data.list
+                this.VideoList.forEach(item=>{
+                  item.zjlj = item.videoUrl
+                })
               }else{
                 this.VideoLis = []
               }

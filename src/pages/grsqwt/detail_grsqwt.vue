@@ -92,12 +92,13 @@
                                                     :noDefault='true'
                                                     :multiple = 'true'
                                                     hint="权事项可多选，选其它时请手工添加事项。选项中新建商品房转移登记、预购商品房预告登记转房屋所有权登记、和所有各类的不动产转移登记，其授权委托仅限转入方授权且转入方为单独所有或共同共有的情形"
+                                                    @change="changeSqsx"
                                                     class="bit-required-dtyq"
                                                     persistent-hint
                                                 ></v-select>
                                         </v-col>
                                         <v-col v-if="saveObj.hd.sqsx&&saveObj.hd.sqsx.indexOf('其它')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input :disabled="!canEditFn()" v-model="saveObj.hd.sqsxqt" required   :rules="formRules.NOEmpty" auto-grow label="授权事项（其它）"></bit-input>
+                                            <bit-input :disabled="!canEditFn()" v-model="saveObj.hd.sqsxqt" required  :rules="formRules.NOEmpty" auto-grow label="授权事项（其它）"></bit-input>
                                         </v-col>
                                       
                                         <v-col cols="12" sm="12" md="6" lg="4">
@@ -263,6 +264,7 @@ export default {
             tab:null,
         }
     },
+   
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
@@ -281,6 +283,11 @@ export default {
       
     },
     methods:{
+        changeSqsx(){
+            this.$nextTick(()=>{
+                this.$forceUpdate()
+            })
+        },
         init(){
             this.isLoad = true
             this.newQianZiZhang(()=>{
