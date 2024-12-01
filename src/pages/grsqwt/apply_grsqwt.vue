@@ -10,14 +10,34 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input v-model='saveObj.hd.sjywmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="业务名称" ></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='saveObj.hd.bz'     auto-grow label="备注" ></bit-input>
-                        </v-col>
                     </v-row>
                 </v-card-text>
             </v-card>
             <v-card outlined >
-                <bit-title :title="'录入授权人信息'">
+                <bit-title :title="'录入委托人信息'"></bit-title>
+                <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
+                <v-card-text class="pa-1 pb-3 pt-1"  >
+                        <v-row class="pa-0 ma-0"  >
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled v-model='saveObj.yd_gr[0].grqch'   :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select disabled  noDefault auto-grow v-model='saveObj.yd_gr[0].zjlb'   label="证件名称"  :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled v-model='saveObj.yd_gr[0].zjhm'    auto-grow label="证件号码" ></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input disabled v-model='saveObj.yd_gr[0].lxdh'   auto-grow label="电话号码"></bit-input>
+                            </v-col>
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-input v-model='saveObj.yd_gr[0].dz' required   :rules="formRules.NOEmpty" auto-grow label="联系地址"></bit-input>
+                            </v-col>
+                        </v-row>
+                </v-card-text>
+            </v-card>
+            <v-card outlined >
+                <bit-title :title="'录入受托人信息'">
                    
                 </bit-title>
                 <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
@@ -39,9 +59,6 @@
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-model='gr.dz' required :rules="formRules.NOEmpty" auto-grow label="联系地址"></bit-input>
                             </v-col>
-                             
-                         
-                          
                         </v-row>
                    
                         
@@ -132,7 +149,7 @@ export default {
 					backFn:'否',
 					btns:[
 						{
-							str: `生成授权委托业务`,
+							str: `下一步`,
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){

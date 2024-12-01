@@ -27,28 +27,6 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='saveObj.hd.sjywmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="业务名称" ></bit-input>
                                     </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <v-select
-                                                label="授权事项"
-                                                v-model="saveObj.hd.bz"
-                                                :rules="formRules.NOEmpty"
-                                                :disabled="!canEditFn()"
-                                                :items="tempSelectList.sqwtsx"
-                                                itemText="dickey"
-                                                itemValue="dicvalue"
-                                                :noDefault='true'
-                                                :multiple = 'true'
-                                                hint="授权事项可多选"
-                                                class="bit-required-dtyq"
-                                                persistent-hint
-                                            ></v-select>
-                                    </v-col>
-                                    <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date v-model='saveObj.hd.kssj' label="授权开始时间" required :disabled="!canEditFn()" :rules="formRules.NOEmpty" noDefault auto-grow  :today="false"></bit-date>
-                                    </v-col>
-                                    <v-col cols="12" sm="12" md="6" lg="4">
-                                        <bit-date v-model='saveObj.hd.jssj' label="授权结束时间"  required :disabled="!canEditFn()" :rules="formRules.NOEmpty"  noDefault auto-grow :today="false"></bit-date>
-                                    </v-col>
                                     <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <v-select  prefix="是否开启电子签名签章" v-model="tlqzzt" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
                                     </v-col>
@@ -56,7 +34,31 @@
                             </v-card-text>
                         </v-card>
                         <v-card outlined style="margin-top: 5px;" >
-                            <bit-title :title="'录入受托人信息'">
+                            <bit-title :title="'委托人信息'"></bit-title>
+                            <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
+                            <v-card-text class="pa-1 pb-3 pt-1"  >
+                                    <v-row class="pa-0 ma-0"  >
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input disabled v-model='saveObj.yd_gr[0].grqch'   :rules="formRules.NOEmpty"  auto-grow label="委托人姓名" ></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-select disabled  noDefault auto-grow v-model='saveObj.yd_gr[0].zjlb'   label="委托人证件名称"  :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input disabled v-model='saveObj.yd_gr[0].zjhm'    auto-grow label="委托人证件号码" ></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input disabled v-model='saveObj.yd_gr[0].lxdh'   auto-grow label="委托人电话号码"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input disabled v-model='saveObj.yd_gr[0].dz' required   :rules="formRules.NOEmpty" auto-grow label="委托人联系地址"></bit-input>
+                                        </v-col>
+                                        
+                                    </v-row>
+                            </v-card-text>
+                        </v-card>
+                        <v-card outlined style="margin-top: 5px;" >
+                            <bit-title :title="'受托人信息'">
                             
                             </bit-title>
                             <!-- <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span> -->
@@ -64,19 +66,45 @@
                                 <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
                                     <v-row class="pa-0 ma-0"  >
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='gr.grqch' :disabled="!canEditFn()" required :rules="formRules.NOEmpty"  auto-grow label="被授权人姓名" ></bit-input>
+                                            <bit-input v-model='gr.grqch' disabled required :rules="formRules.NOEmpty"  auto-grow label="受托人姓名" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-select   noDefault auto-grow required :disabled="!canEditFn()"  label="被授权人证件种类"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                                            <bit-select   noDefault auto-grow required disabled  label="受托人证件种类"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='gr.zjhm' required :disabled="!canEditFn()" :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="被授权人证件号码" ></bit-input>
+                                            <bit-input v-model='gr.zjhm' required disabled :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="受托人证件号码" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='gr.lxdh' required :disabled="!canEditFn()" :rules="formRules.mobileRules" auto-grow label="被授权人电话号码"></bit-input>
+                                            <bit-input v-model='gr.lxdh' required disabled :rules="formRules.mobileRules" auto-grow label="受托人电话号码"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='gr.dz' required :disabled="!canEditFn()" :rules="formRules.NOEmpty" auto-grow label="被授权人联系地址"></bit-input>
+                                            <bit-input v-model='gr.dz' required disabled :rules="formRules.NOEmpty" auto-grow label="受托人联系地址"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <v-select
+                                                    label="授权事项"
+                                                    v-model="saveObj.hd.sqsx"
+                                                    :rules="formRules.NOEmpty"
+                                                    :disabled="!canEditFn()"
+                                                    :items="tempSelectList.sqwtsx"
+                                                    itemText="dickey"
+                                                    itemValue="dicvalue"
+                                                    :noDefault='true'
+                                                    :multiple = 'true'
+                                                    hint="权事项可多选，选其它时请手工添加事项。选项中新建商品房转移登记、预购商品房预告登记转房屋所有权登记、和所有各类的不动产转移登记，其授权委托仅限转入方授权且转入方为单独所有或共同共有的情形"
+                                                    class="bit-required-dtyq"
+                                                    persistent-hint
+                                                ></v-select>
+                                        </v-col>
+                                        <v-col v-if="saveObj.hd.sqsx&&saveObj.hd.sqsx.indexOf('其它')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input :disabled="!canEditFn()" v-model="saveObj.hd.sqsxqt" required   :rules="formRules.NOEmpty" auto-grow label="授权事项（其它）"></bit-input>
+                                        </v-col>
+                                      
+                                        <v-col cols="12" sm="12" md="6" lg="4">
+                                            <bit-date v-model='saveObj.hd.kssj' label="授权开始时间" required :disabled="!canEditFn()" :rules="formRules.NOEmpty" noDefault auto-grow  :today="false"></bit-date>
+                                        </v-col>
+                                        <v-col cols="12" sm="12" md="6" lg="4">
+                                            <bit-date v-model='saveObj.hd.jssj' label="授权结束时间"  required :disabled="!canEditFn()" :rules="formRules.NOEmpty"  noDefault auto-grow :today="false"></bit-date>
                                         </v-col>
                                     </v-row>
                                 </div>
@@ -242,8 +270,8 @@ export default {
         await this.initHT()
         this.getFileList()
         this.saveObj = await this.$api.queryDetailData({ ywbh: this.ywbh })
-        if(this.saveObj.hd.bz == ''||this.saveObj.hd.bz == null||this.saveObj.hd.bz == undefined){
-            this.saveObj.hd.bz = []
+        if(this.saveObj.hd.sqsx == ''||this.saveObj.hd.sqsx == null||this.saveObj.hd.sqsx == undefined){
+            this.saveObj.hd.sqsx = []
         }
         this.newQianZiZhang(()=>{
             this.btnTypeFn()
@@ -589,5 +617,11 @@ export default {
         padding-bottom: 4px;
     }
   
+}
+::v-deep.v-text-field .v-label{
+    color: #ff5252 !important;
+}
+::v-deep .v-messages__message{
+    color: #ff5252 !important;
 }
 </style>
