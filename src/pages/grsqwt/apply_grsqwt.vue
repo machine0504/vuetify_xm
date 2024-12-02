@@ -155,7 +155,11 @@ export default {
                                 if(this.$refs.submitform.validate()){
                                     //这里添加业务序号
                                     this.$loading.show()
-                                    this.$api.saveData({...this.saveObj }).then(res=>{
+                                    this.$api.saveData({...this.saveObj }).then(async res=>{
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: res })
+                                        this.$loading.show()
+                                        await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: res, ywsfxyqz: '是' })
                                         this.$bit.router.replace("/detail_grsqwt", {
                                             ywbh: res,
                                             ywxh: this.ywxh,

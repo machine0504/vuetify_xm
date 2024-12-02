@@ -27,9 +27,9 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='saveObj.hd.sjywmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="业务名称" ></bit-input>
                                     </v-col>
-                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <!-- <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <v-select  prefix="是否开启电子签名签章" v-model="tlqzzt" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
-                                    </v-col>
+                                    </v-col> -->
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -119,7 +119,7 @@
                             <v-card-text class="pa-1 pb-3 pt-1"  >
                                 <v-row class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='saveObj.hd.fwxx' :disabled="!canEditFn()"    auto-grow label="授权的房产信息" ></bit-input>
+                                        <bit-input v-model='saveObj.hd.fwxx' :disabled="!canEditFn()"    auto-grow label="授权的房产坐落名称" ></bit-input>
                                     </v-col>
                                 </v-row>
                             </v-card-text>
@@ -520,12 +520,14 @@ export default {
                                 this.$loading.show()
                                 let resArr = await Promise.all([this.$http.post('/adiAllPost/dsj-dzyq-getSignTask',{ywbh:this.ywbh}),
                                                     this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
+                                this.$loading.show()
                                 if(resArr[0].isExist&&resArr[1].type=='fail'){
                                     if(resArr[0].signData.isFinish){ 
                                         await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
                                         await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
                                     }
                                 }
+                                this.$loading.show()
                                 this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
                                 if(this.QianZiZhuangTai.status==2){
                                     this.$loading.hide()
