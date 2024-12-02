@@ -843,7 +843,7 @@ export default {
     zjlbData(nVal, oVal) {
       this.zjlistData = nVal;
     },
-    zjlistData(nVal, oVal) {
+    async zjlistData(nVal, oVal) {
       if (this.isgetList) {
         if (this.modulesData.hd && this.modulesData.hd.ywxlxh == "18297" || this.ywxlxh == "18297") {
           nVal.forEach((v) => {
@@ -864,13 +864,19 @@ export default {
       //     })
       //   }
       // })
-      this.TLDzzzListData.push(
-        { "uploadList": [], "sfbc": null, "wjzssxh": 1, "wjxh": 1316, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "出生医学证明", "wjlb": null }
-      )
-      this.TLDzzzListData.push(
-        { "uploadList": [], "sfbc": null, "wjzssxh": 2, "wjxh": 1315, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "中华人民共和国离婚证", "wjlb": null }
-      )
-      console.log(256,this.TLDzzzListData)
+      console.log(566622,this.ywdy)
+      await this.$api.getYwdy({ ywmcxh: this.modulesData.ywxh }).then(async res => {
+        console.log(59662,res)
+        if(res.hddy.sjywmc!='授权委托'){
+              this.TLDzzzListData.push(
+                { "uploadList": [], "sfbc": null, "wjzssxh": 1, "wjxh": 1316, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "出生医学证明", "wjlb": null }
+              )
+              this.TLDzzzListData.push(
+                { "uploadList": [], "sfbc": null, "wjzssxh": 2, "wjxh": 1315, "jzlb": "纸质原件", "lb": "全部", "picnum": 0, "wjmc": "中华人民共和国离婚证", "wjlb": null }
+              )
+        }
+              console.log(256,this.TLDzzzListData)
+      })
     },
   },
   directives: {
