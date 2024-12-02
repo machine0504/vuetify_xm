@@ -743,7 +743,7 @@ export default {
         if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
         }
-        if(this.sfqzqzvalue = '是'){
+        if(this.sfqzqzvalue == '是'){
           http_no_response.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh}).then(res=>{
             console.log(res)
             try {
