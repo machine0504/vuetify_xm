@@ -196,6 +196,10 @@
                   </v-radio-group>
                 </template>
               </template>
+              <!-- 授权委托-上传身份证增加提示 -->
+              <template  v-if="versionType.indexOf('铜陵') !== -1&&up.wjmc=='身份证'&&modulesData.ywxh=='24011'">
+                <span>请上传委托双方的身份证照片</span>
+              </template>
               <v-btn class="add-btn" depressed text color="primary" @click="getDataList(up.wjmc, up.wjxh, index)" v-if="up.wjmc=='其他涉税资料'&&versionType.indexOf('铜陵') !== -1">
                 <span style="font-size: 16px">拉取资料</span>
               </v-btn>
