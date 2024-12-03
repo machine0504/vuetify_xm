@@ -1687,6 +1687,12 @@ export default {
           return false;
         }
       }
+      if (this.ywdy.hddy.sjywmc.indexOf("限制") <0 && item.sfcf == '是'){
+        this.$loading.hide()
+        this.$message.error('房屋存在限制,无法申请业务!')
+        return false
+
+      }
       if (this.ywdy.hddy.sjywmc.indexOf("抵押") != -1 && item.sfdy == '是') {
         this.$confirm('该房屋有抵押，请确认是否继续办理业务？', [
           {
