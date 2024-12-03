@@ -91,7 +91,7 @@
                                                     itemValue="dicvalue"
                                                     :noDefault='true'
                                                     :multiple = 'true'
-                                                    hint="权事项可多选，选其它时请手工添加事项。选项中新建商品房转移登记、预购商品房预告登记转房屋所有权登记、和所有各类的不动产转移登记，其授权委托仅限转入方授权且转入方为单独所有或共同共有的情形"
+                                                    hint="授权事项可多选，选其它时请手工添加事项。选项中新建商品房转移登记、预购商品房预告登记转房屋所有权登记、和所有各类的不动产转移登记，其授权委托仅限转入方授权且转入方为单独所有或共同共有的情形"
                                                     @change="changeSqsx"
                                                     class="bit-required-dtyq"
                                                     persistent-hint
@@ -531,7 +531,7 @@ export default {
                                 this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
                                 if(this.QianZiZhuangTai.status==2){
                                     this.$loading.hide()
-                                    this.init()
+                                    window.location.reload()
                                 }else{
                                     this.$loading.hide()
                                     this.$confirm(`电子签名(章)未完成，请等待!`, [{
