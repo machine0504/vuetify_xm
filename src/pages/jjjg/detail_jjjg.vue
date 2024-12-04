@@ -68,7 +68,7 @@
             </v-card>
             <v-card outlined >
                 <v-card-text class="pa-1 pb-3 pt-1"  >
-                    <up-load :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
+                    <up-load :ywbh="ywbh" :needGetwszm="false" :jjjg="'是'" :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
                 </v-card-text>
                
             </v-card>
@@ -154,7 +154,7 @@ export default {
         },
          //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
-            if(this.ywdy.hddy.hdwzh=='首活动'&&this.saveObj.hd.hdwzh=='首活动'){
+            if(this.ywdy.hddy.hdwzh=='首活动'){
                 this.canEdit = true
                 this.btnType = {
                         backFn:'否',

@@ -728,6 +728,10 @@ export default {
     zjchange: {
       type: String,
       default: "",
+    },
+    jjjg: {
+      type: String,
+      default: "否",
     }
   },
   async created() {
@@ -783,6 +787,9 @@ export default {
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
       }
+    }
+    if(this.jjjg == '是'){
+      this.modulesData = await this.$http.post("/v2/business/queryJjjgbaData", {ywbh:this.ywbh }, { bitload: false })
     }
     if (this.data.hd && this.data.hd.hdmc == '申请') {
       this.shenqing = true
