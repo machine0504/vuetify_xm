@@ -80,11 +80,11 @@
             <span>扫码上传</span>
           </v-tooltip>
         </template>
-        <div class="modules-content pt-3" >
+        <div v-if="VideoList.length>0" class="modules-content pt-3" >
           <div class="zj-title" style="display: flex; align-items: center">
             <span>视频认证:</span>
           </div>
-          <template v-if="VideoList.length>0">
+          <template >
             <videoupload ref="videoupload2" :showDelete="false" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="'dzqz'" :wjmc="'视频名称'" :imgdata="VideoList"></videoupload>
           </template>
         </div>
