@@ -54,7 +54,6 @@
 					disable-sort
 					v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
-				 
 					<!-- 未获取到或匹配到数据 -->
 					<template v-slot:no-data>
 						<bit-empty tip=""></bit-empty>
@@ -246,7 +245,7 @@ export default {
 		            let aLink =  document.createElement('a');//新添加的  尝试
 		            let evt = document.createEvent("HTMLEvents");
 		            evt.initEvent("click",true,true);
-		            aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
+		            aLink.download = this.fileInfo.fileuuid;
 		            aLink.href= objectUrl;
 		            aLink.click() 
 		            this.$loading.hide()
