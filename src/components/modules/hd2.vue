@@ -183,7 +183,7 @@
                       <bit-select :disabled="!canEdit()" :required="canEdit()" noDefault label="是否为购房贷款" v-model="data.hd.sfgfdk" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemText="dickey" itemValue="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
                   </template>
-                  <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+                  <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1&&data.yd_ql.dyq&&data.yd_ql.dyq.length&&data.yd_ql.dyq.length>0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.dyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
