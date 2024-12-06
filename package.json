@@ -9,8 +9,8 @@
   },
   "dependencies": {
     "@jiaminghi/data-view": "2.7.3",
-    "@tencentcloud/chat-uikit-vue2": "^0.1.5",
     "@tencentcloud/chat": "^3.2.3",
+    "@tencentcloud/chat-uikit-vue2": "^0.1.5",
     "address-parse": "^1.2.7",
     "animate.css": "^4.1.0",
     "axios": "^0.19.2",
