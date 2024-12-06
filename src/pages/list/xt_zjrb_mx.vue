@@ -14,8 +14,12 @@
 						<bit-select :rules="formRules.NOEmpty" label="区县" :noDefault='true'  v-model="searchInfo.qxmc"   item-text="dickey"
 						 item-value="dickey"  :items="xzqhdmArr"></bit-select>
 					</v-col>
+					<v-col v-if="isShowJd" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					    <bit-select :rules="formRules.NOEmpty" label="季度" :noDefault='true'  v-model="searchInfo.jd" :items="jdlx" item-text="dickey" 
+						item-value="dicvalue"></bit-select>
+					</v-col>
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月报表导出:可选择到某月的任意一天,系统自动按月筛选" :today="false"></bit-date>
+						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月/年报表导出:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
 					</v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
@@ -56,12 +60,19 @@
 				  {dickey:'主城区及区县日报报表',dicvalue:'127'},
 				  {dickey:'主城区及区县日报月表',dicvalue:'128'},
 				  {dickey:'各区县日报报表',dicvalue:'129'},
-				  {dickey:'各区县日报月表',dicvalue:'130'}
-				  
+				  {dickey:'各区县日报月表',dicvalue:'130'},
+				  {dickey:'商品住房月同环比报表',dicvalue:'131'},
+				  {dickey:'商品住房季同环比报表',dicvalue:'132'},
+				  {dickey:'商品住房年同环比报表',dicvalue:'133'}
 				  ],
+			jdlx:[{dickey:'第一季度',dicvalue:'1'},
+			      {dickey:'第二季度',dicvalue:'2'},
+			      {dickey:'第三季度',dicvalue:'3'},
+			      {dickey:'第四季度',dicvalue:'4'}],
             showhtml:true,
             fileInfo:{},
-			isShow:false
+			isShow:false,
+			isShowJd:false
             }
 		},
 		async created() {
@@ -83,9 +94,15 @@
 			bblxchange(){
 				if(this.searchInfo.bblx && (this.searchInfo.bblx=='125' || this.searchInfo.bblx=='126' || this.searchInfo.bblx=='129' || this.searchInfo.bblx=='130') ){
 					this.isShow=true;
+					this.isShowJd=false;
+				}else if(this.searchInfo.bblx=='132'){
+					this.isShowJd=true;
+					this.isShow=false;
 				}else{
 					this.isShow=false;
+					this.isShowJd=false;
 					this.searchInfo.qxmc='130500';
+					this.searchInfo.jd='';
 				}
 			},
             searchFn(){
@@ -97,11 +114,13 @@
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
 					let dayDate=kssj.substring(0,10);
-					if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' 
-					|| this.searchInfo.bblx=='124' || this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130'){//月报
+					if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124' 
+					|| this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130' || this.searchInfo.bblx=='131'){//月报
 						dayDate = kssj.substring(0,7);
+					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){
+						dayDate = kssj.substring(0,4);
 					}
-					http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc }).then(res=>{
+					http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc,jd:this.searchInfo.jd }).then(res=>{
 						this.html = ''
 						this.showhtml = true
 						this.html = res.data.htmlStr
