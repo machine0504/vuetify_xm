@@ -66,7 +66,10 @@
 				  {dickey:'商品住房年同环比报表',dicvalue:'133'},
 				  {dickey:'商品住房批准预售同环比报表',dicvalue:'134'},
 				  {dickey:'商品住房网签面积月同环比报表',dicvalue:'135'},
-				  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'}
+				  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
+				  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
+				  {dickey:'去化周期月报表',dicvalue:'138'},
+				  {dickey:'省厅月报表',dicvalue:'139'}
 				  ],
 			jdlx:[{dickey:'第1季度',dicvalue:'1'},
 			      {dickey:'第2季度',dicvalue:'2'},
@@ -119,7 +122,8 @@
 					let dayDate=kssj.substring(0,10);
 					if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124'  
 					|| this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130' || this.searchInfo.bblx=='131' 
-					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136'){//月报
+					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
+					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139'){//月报
 						dayDate = kssj.substring(0,7);
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){
 						dayDate = kssj.substring(0,4);
