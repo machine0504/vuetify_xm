@@ -1268,7 +1268,7 @@ export default {
     async getHInfoAndHistoryFn(h) {
 	  let ywxh = ''
 	  if(this.$route.query.ywxh){
-		  this.ywxh = this.$route.query.ywxh;
+		  ywxh = this.$route.query.ywxh;
 	  }
       let jzhwzht = ''
       if(h.jzhwzht){
