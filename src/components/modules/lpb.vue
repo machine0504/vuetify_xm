@@ -1273,7 +1273,7 @@ export default {
         jzhwzht = this.jzhwzht
       }
       await this.$loading.show();
-      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm, llywmc:hddy.llywmc}, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm,llywmc:hddy.llywmc }, { bitload: false })]).then(async res => {
+      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm}, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
         console.log(res)
         this.tab = 'tab_fwxx';
         this.dialogInfoHistory.show = true;
