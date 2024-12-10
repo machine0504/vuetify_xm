@@ -561,6 +561,7 @@ export default {
       hxt_wjxh: '',
       hxt_zjlj: '',
       pdf_allurl: '',
+	  ywxh: '',
       //户的房编码 目前 仅户型图上传使用
       colorToolH: 0,
       canClick: true,
@@ -1266,6 +1267,12 @@ export default {
     },
     //获取房屋的信息和历史
     async getHInfoAndHistoryFn(h) {
+		 console.log(this.$route)
+		 console.log(this.$route.query)
+		 console.log(this.$route.query.ywxh)
+		 if (this.$route.query.ywxh) {
+		     this.ywxh = this.$route.query.ywxh;
+		 }
       let jzhwzht = ''
       if(h.jzhwzht){
         jzhwzht = h.jzhwzht
@@ -1273,7 +1280,7 @@ export default {
         jzhwzht = this.jzhwzht
       }
       await this.$loading.show();
-      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm}, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
+      this.$http.all([this.$http.post('/v2/business/getTransactionInfo', { hdjdydm: h.hdjdydm, fbm: h.fbm, ywxh:ywxh}, { bitload: false }), this.$http.post('/businesslpb/getlpbfwxx', {jzhwzht:jzhwzht, fbm: h.fbm, hdjdydm: h.hdjdydm }, { bitload: false })]).then(async res => {
         console.log(res)
         this.tab = 'tab_fwxx';
         this.dialogInfoHistory.show = true;
