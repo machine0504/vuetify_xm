@@ -275,6 +275,13 @@ export default [
 			auth: true
 		}
 	},{
+		path: '/sqwt_cxtj',
+		name: 'sqwt_cxtj',
+		component: () => import('@/pages/grsqwt/sqwt_cxtj.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/detail_jjjg',
 		name: 'detail_jjjg',
 		component: () => import('@/pages/jjjg/detail_jjjg.vue'),

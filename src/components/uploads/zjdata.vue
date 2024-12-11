@@ -80,11 +80,11 @@
             <span>扫码上传</span>
           </v-tooltip>
         </template>
-        <div class="modules-content pt-3" >
+        <div v-if="VideoList.length>0" class="modules-content pt-3" >
           <div class="zj-title" style="display: flex; align-items: center">
             <span>视频认证:</span>
           </div>
-          <template v-if="VideoList.length>0">
+          <template >
             <videoupload ref="videoupload2" :showDelete="false" :uploadAble="uploadEdit" :ywbh="ywbh" :wjxh="'dzqz'" :wjmc="'视频名称'" :imgdata="VideoList"></videoupload>
           </template>
         </div>
@@ -728,6 +728,10 @@ export default {
     zjchange: {
       type: String,
       default: "",
+    },
+    jjjg: {
+      type: String,
+      default: "否",
     }
   },
   async created() {
@@ -783,6 +787,9 @@ export default {
       if (this.modulesData.hd.sfjnwszm) {
         this.sfjnqs = this.modulesData.hd.sfjnwszm
       }
+    }
+    if(this.jjjg == '是'){
+      this.modulesData = await this.$http.post("/v2/business/queryJjjgbaData", {ywbh:this.ywbh }, { bitload: false })
     }
     if (this.data.hd && this.data.hd.hdmc == '申请') {
       this.shenqing = true

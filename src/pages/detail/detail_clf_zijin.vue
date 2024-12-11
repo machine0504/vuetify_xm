@@ -1239,6 +1239,13 @@ export default {
                 }
             }
 
+
+            if(this.ywdy.hddy.hdwzh == "首活动" &&this.ywdy.hddy.sjywmc == '存量房资金监管'&&this.versionType.indexOf('北海')>=0){
+                this.btnType = {
+                    tip: `请等待不动产登簿`,
+                    btns:[]
+                }
+            }
             
             
             this.$loading.hide()

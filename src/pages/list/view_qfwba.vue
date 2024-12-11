@@ -523,7 +523,7 @@
 			listData: function () {
 				this.listData.forEach(item=>{
 					if(this.versionType.indexOf('北海') !=-1){
-						if((item.hdmc=='办结' || item.hdmc=='出证')  && item.zt==1 ){
+						if((item.hdmc=='办结' || item.hdmc=='出证' || item.hdmc=='归档')  && item.zt==1 ){
 							item.htzt='已备案';
 							item.htbasj = item.wcsj;
 						}else{
