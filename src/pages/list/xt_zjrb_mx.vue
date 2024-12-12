@@ -31,18 +31,22 @@
         </div>
         
         <div class='scroll' v-if='showhtml' v-html='html'></div>
+		
+		<ProgressBar v-if="progressBarVisible" />
 	</div>
 </template>
 
 <script>
     import {http_no_response} from '@/common/http'
     import { formRules } from "@/common/validate-rules.js";
+	import ProgressBar from '@/components/ExportProgress/ExportProgress.vue';
+	
 	export default {
         name:'xt_zjrb_mx',
-		components: {
-		},
+		components: { ProgressBar},
 		data(){
             return {
+			progressBarVisible: false,
             formRules:formRules,
 			versionType:window.baseConfig.versionType,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -115,7 +119,8 @@
 				if(!this.$refs.form_dtyq.validate()){
 					this.$message.error('请先选择查询信息')
 				}else{
-					this.$loading.show()
+					this.$loading.show();
+					this.progressBarVisible = true;
 					let url = '/export/preExcel'
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
@@ -133,14 +138,16 @@
 						this.showhtml = true
 						this.html = res.data.htmlStr
 						this.fileInfo ={fileuuid:res.data.fileuuid} 
-						this.$loading.hide()
+						this.$loading.hide();
+						this.progressBarVisible = false;
 					})
 				}
             },
             
             exportfile(){
                 if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
-                    this.$loading.show()
+					this.$loading.show();
+                    this.progressBarVisible = true;
                     http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
                         let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                         let objectUrl = URL.createObjectURL(blob);
@@ -150,7 +157,8 @@
                         aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
                         aLink.href= objectUrl;
                         aLink.click() 
-                        this.$loading.hide()
+						this.$loading.hide();
+                        this.progressBarVisible = false;
                     })
                 }else{
                      this.$message.error('请先查询信息')
