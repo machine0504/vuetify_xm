@@ -602,7 +602,7 @@
             </template>
             <template v-if="ywData.zh.xzh&&ywData.zh.xzh.lpb">
               <!-- 楼盘表 -->
-              <lpb :hddy="ywdy.hddy" :jzhwzht="'3'" :zl="ywData.zh.xzh.zl" :data="ywData.zh.xzh.lpb" ref="lpb" viewOnly></lpb>
+              <lpb :hddy="ywdy.hddy" :jzhwzht="'3'" :zl="ywData.zh.xzh.zl" :data="showLpb" ref="lpb" viewOnly></lpb>
             </template>
           </v-tab-item>
         </template>
@@ -792,7 +792,8 @@
             this.switchExpandFn( this.qfDialog.item)
             this.qfDialog.show = false;
           }
-        }
+        },
+        showLpb:[]
       };
     },
     async mounted() {
@@ -944,8 +945,35 @@
                     }
                 })
             })
-            }
-      
+          }
+          //添加所有房屋信息展示
+          try {
+            this.xzhlist = []
+            let obh = {
+                xmmc: this.ywData.zh.qzh.xmmc,
+                xq: this.ywData.zh.qzh.xq,
+                xqyh: this.ywData.zh.qzh.xqyh,
+                lh: this.ywData.zh.qzh.lh,
+                ywxh: this.ywxh,
+                grqch: this.ywData.kfqy.dwqch,
+                zhdjdydm: this.ywData.zh.qzh.xqyh + this.ywData.zh.qzh.lh ,
+                zjhm:this.ywData.kfqy.zjhm,
+                jzhwzht:2,
+                llywmc:this.ywdy.hddy.llywmc
+              }
+              let queryLpb = await this.$http.post("/businesslpb/getlpb", { ...obh })
+              this.ywData.zh.xf.forEach(h=>{
+                queryLpb.lpb.forEach(f=>{
+                  if (f.fbm == h.fbm) {
+                      f.sfyx = '1'
+                    }
+                })
+              })
+              this.showLpb = this.$bit.housesGroupFn(queryLpb.lpb, this.ywdy.hddy);
+          } catch (error) {
+            
+          }
+       
           if (callback) {
             callback();
           }
