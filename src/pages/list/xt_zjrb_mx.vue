@@ -3,7 +3,7 @@
         <div class="search-area"  ref="searchRef">
             <v-form ref="form_dtyq" lazy-validation >
 				<div class="bit-title">
-				  <bit-title title="日|月报表"></bit-title>
+				  <bit-title title="日|月统计报表"></bit-title>
 				</div>
                 <v-row >
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -19,7 +19,7 @@
 						item-value="dicvalue"></bit-select>
 					</v-col>
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月/年报表导出:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
+						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="涉及月/年报表:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
 					</v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
@@ -54,27 +54,7 @@
             searchInfo:{},
             html:'',
 			xzqhdmArr:[],
-			mxlx:[{dickey:'住建部日报报表',dicvalue:'120'},
-			      {dickey:'住建部月报报表',dicvalue:'121'},
-			      {dickey:'住建部日报月表',dicvalue:'122'},
-			      {dickey:'住建部日报各区县月表',dicvalue:'123'},
-			      {dickey:'住建部日报年表',dicvalue:'124'},
-			      {dickey:'区县日报报表',dicvalue:'125'},
-				  {dickey:'区县月报报表',dicvalue:'126'},
-				  {dickey:'主城区及区县日报报表',dicvalue:'127'},
-				  {dickey:'主城区及区县日报月表',dicvalue:'128'},
-				  {dickey:'各区县日报报表',dicvalue:'129'},
-				  {dickey:'各区县日报月表',dicvalue:'130'},
-				  {dickey:'商品住房月同环比报表',dicvalue:'131'},
-				  {dickey:'商品住房季同环比报表',dicvalue:'132'},
-				  {dickey:'商品住房年同环比报表',dicvalue:'133'},
-				  {dickey:'商品住房批准预售同环比报表',dicvalue:'134'},
-				  {dickey:'商品住房网签面积月同环比报表',dicvalue:'135'},
-				  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
-				  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
-				  {dickey:'去化周期月报表',dicvalue:'138'},
-				  {dickey:'省厅月报表',dicvalue:'139'}
-				  ],
+			mxlx:[],
 			jdlx:[{dickey:'第1季度',dicvalue:'1'},
 			      {dickey:'第2季度',dicvalue:'2'},
 			      {dickey:'第3季度',dicvalue:'3'},
@@ -86,7 +66,36 @@
             }
 		},
 		async created() {
-           this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
+			if(this.versionType.indexOf('邢台') != -1){
+				this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
+				this.mxlx=[{dickey:'住建部日报报表',dicvalue:'120'},
+				      {dickey:'住建部月报报表',dicvalue:'121'},
+				      {dickey:'住建部日报月表',dicvalue:'122'},
+				      {dickey:'住建部日报各区县月表',dicvalue:'123'},
+				      {dickey:'住建部日报年表',dicvalue:'124'},
+				      {dickey:'区县日报报表',dicvalue:'125'},
+					  {dickey:'区县月报报表',dicvalue:'126'},
+					  {dickey:'主城区及区县日报报表',dicvalue:'127'},
+					  {dickey:'主城区及区县日报月表',dicvalue:'128'},
+					  {dickey:'各区县日报报表',dicvalue:'129'},
+					  {dickey:'各区县日报月表',dicvalue:'130'},
+					  {dickey:'商品住房月同环比报表',dicvalue:'131'},
+					  {dickey:'商品住房季同环比报表',dicvalue:'132'},
+					  {dickey:'商品住房年同环比报表',dicvalue:'133'},
+					  {dickey:'商品住房批准预售同环比报表',dicvalue:'134'},
+					  {dickey:'商品住房网签面积月同环比报表',dicvalue:'135'},
+					  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
+					  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
+					  {dickey:'去化周期月报表',dicvalue:'138'},
+					  {dickey:'省厅月报表',dicvalue:'139'}]
+			}else if(this.versionType.indexOf('北海') != -1){
+				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
+				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'121'},
+				      {dickey:'月末累计可售情况',dicvalue:'121'},
+				      {dickey:'新建商品房交易情况',dicvalue:'122'},
+				      {dickey:'二手房网签情况',dicvalue:'123'},
+				      {dickey:'商品房项目情况表',dicvalue:'124'}]
+			}
 		   this.searchFndata()
 		},
         async mounted(){
