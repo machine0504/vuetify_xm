@@ -1024,7 +1024,7 @@ export default {
     sureMember(i, grxh, roleid, grdwj, grqch) {
       console.log(i, grxh, roleid, grdwj, grqch, this.grlb)
       this.grqch = grqch;
-      if (this.grlb.indexOf('法定代表人') != -1 || this.grlb.indexOf('单位负责人') != -1) {
+      if (this.grlb.indexOf('法定代表人') != -1|| this.grlb.indexOf('单位负责人') != -1) {
         if (this.index !== i && grdwj !== '法定代表人' && grdwj !== '单位负责人') {
           this.disabled = false;
           this.index = i;
