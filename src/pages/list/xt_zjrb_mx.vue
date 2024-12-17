@@ -92,8 +92,7 @@
 					  {dickey:'月31号网签统计(面积排名)',dicvalue:'141'},
 					  {dickey:'月31号网签统计(套数排名)',dicvalue:'142'},
 					  {dickey:'月26号网签统计(新建住宅售价)',dicvalue:'143'},
-					  {dickey:'月26号网签统计(二手住宅售价)',dicvalue:'144'},
-					  ]
+					  {dickey:'月26号网签统计(二手住宅售价)',dicvalue:'144'}]
 			}else if(this.versionType.indexOf('北海') != -1){
 				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
 				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'121'},
@@ -104,11 +103,6 @@
 			}
 		   this.searchFndata()
 		},
-        async mounted(){
-            // this.searchFn()
-        },
-       
-		
 		methods: {
             searchFndata(){
                 this.showhtml = false
@@ -126,7 +120,11 @@
 				}else{
 					this.isShow=false;
 					this.isShowJd=false;
-					this.searchInfo.qxmc='130500';
+					if(this.versionType.indexOf('邢台') != -1){
+						this.searchInfo.qxmc='130500';
+					}else if (this.versionType.indexOf('北海') != -1){
+						this.searchInfo.qxmc='450500';
+					}
 					this.searchInfo.jd='';
 				}
 			},
