@@ -1182,7 +1182,16 @@ export default {
 												str: `分享二维码给${this.configName.jdStr}`,
 												color: '#FF9652',
 												fn: async () => {
-													this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+													// if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+													// 	this.$message.error('需要人脸识别,请在手机上操作!')
+													// }else{
+													// 	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+													// 		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+													// 			this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
+													// 		})
+													// 	})
+													// }
+													 this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`,false);
 												}
 											}
 										]

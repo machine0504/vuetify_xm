@@ -3,7 +3,7 @@
         <div class="search-area"  ref="searchRef">
             <v-form ref="form_dtyq" lazy-validation >
 				<div class="bit-title">
-				  <bit-title title="日|月报表"></bit-title>
+				  <bit-title title="日|月统计报表"></bit-title>
 				</div>
                 <v-row >
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -19,7 +19,7 @@
 						item-value="dicvalue"></bit-select>
 					</v-col>
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="月/年报表导出:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
+						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="涉及月/年报表:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
 					</v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
@@ -31,18 +31,22 @@
         </div>
         
         <div class='scroll' v-if='showhtml' v-html='html'></div>
+		
+		<ProgressBar v-if="progressBarVisible" />
 	</div>
 </template>
 
 <script>
     import {http_no_response} from '@/common/http'
     import { formRules } from "@/common/validate-rules.js";
+	import ProgressBar from '@/components/ExportProgress/ExportProgress.vue';
+	
 	export default {
         name:'xt_zjrb_mx',
-		components: {
-		},
+		components: { ProgressBar},
 		data(){
             return {
+			progressBarVisible: false,
             formRules:formRules,
 			versionType:window.baseConfig.versionType,
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -50,27 +54,7 @@
             searchInfo:{},
             html:'',
 			xzqhdmArr:[],
-			mxlx:[{dickey:'住建部日报报表',dicvalue:'120'},
-			      {dickey:'住建部月报报表',dicvalue:'121'},
-			      {dickey:'住建部日报月表',dicvalue:'122'},
-			      {dickey:'住建部日报各区县月表',dicvalue:'123'},
-			      {dickey:'住建部日报年表',dicvalue:'124'},
-			      {dickey:'区县日报报表',dicvalue:'125'},
-				  {dickey:'区县月报报表',dicvalue:'126'},
-				  {dickey:'主城区及区县日报报表',dicvalue:'127'},
-				  {dickey:'主城区及区县日报月表',dicvalue:'128'},
-				  {dickey:'各区县日报报表',dicvalue:'129'},
-				  {dickey:'各区县日报月表',dicvalue:'130'},
-				  {dickey:'商品住房月同环比报表',dicvalue:'131'},
-				  {dickey:'商品住房季同环比报表',dicvalue:'132'},
-				  {dickey:'商品住房年同环比报表',dicvalue:'133'},
-				  {dickey:'商品住房批准预售同环比报表',dicvalue:'134'},
-				  {dickey:'商品住房网签面积月同环比报表',dicvalue:'135'},
-				  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
-				  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
-				  {dickey:'去化周期月报表',dicvalue:'138'},
-				  {dickey:'省厅月报表',dicvalue:'139'}
-				  ],
+			mxlx:[],
 			jdlx:[{dickey:'第1季度',dicvalue:'1'},
 			      {dickey:'第2季度',dicvalue:'2'},
 			      {dickey:'第3季度',dicvalue:'3'},
@@ -82,7 +66,36 @@
             }
 		},
 		async created() {
-           this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
+			if(this.versionType.indexOf('邢台') != -1){
+				this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
+				this.mxlx=[{dickey:'住建部日报报表',dicvalue:'120'},
+				      {dickey:'住建部月报报表',dicvalue:'121'},
+				      {dickey:'住建部日报月表',dicvalue:'122'},
+				      {dickey:'住建部日报各区县月表',dicvalue:'123'},
+				      {dickey:'住建部日报年表',dicvalue:'124'},
+				      {dickey:'区县日报报表',dicvalue:'125'},
+					  {dickey:'区县月报报表',dicvalue:'126'},
+					  {dickey:'主城区及区县日报报表',dicvalue:'127'},
+					  {dickey:'主城区及区县日报月表',dicvalue:'128'},
+					  {dickey:'各区县日报报表',dicvalue:'129'},
+					  {dickey:'各区县日报月表',dicvalue:'130'},
+					  {dickey:'商品住房月同环比报表',dicvalue:'131'},
+					  {dickey:'商品住房季同环比报表',dicvalue:'132'},
+					  {dickey:'商品住房年同环比报表',dicvalue:'133'},
+					  {dickey:'商品住房批准预售同环比报表',dicvalue:'134'},
+					  {dickey:'商品住房网签面积月同环比报表',dicvalue:'135'},
+					  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
+					  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
+					  {dickey:'去化周期月报表',dicvalue:'138'},
+					  {dickey:'省厅月报表',dicvalue:'139'}]
+			}else if(this.versionType.indexOf('北海') != -1){
+				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
+				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'121'},
+				      {dickey:'月末累计可售情况',dicvalue:'121'},
+				      {dickey:'新建商品房交易情况',dicvalue:'122'},
+				      {dickey:'二手房网签情况',dicvalue:'123'},
+				      {dickey:'商品房项目情况表',dicvalue:'124'}]
+			}
 		   this.searchFndata()
 		},
         async mounted(){
@@ -115,7 +128,8 @@
 				if(!this.$refs.form_dtyq.validate()){
 					this.$message.error('请先选择查询信息')
 				}else{
-					this.$loading.show()
+					this.$loading.show();
+					this.progressBarVisible = true;
 					let url = '/export/preExcel'
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
@@ -133,14 +147,16 @@
 						this.showhtml = true
 						this.html = res.data.htmlStr
 						this.fileInfo ={fileuuid:res.data.fileuuid} 
-						this.$loading.hide()
+						this.$loading.hide();
+						this.progressBarVisible = false;
 					})
 				}
             },
             
             exportfile(){
                 if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
-                    this.$loading.show()
+					this.$loading.show();
+                    this.progressBarVisible = true;
                     http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
                         let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                         let objectUrl = URL.createObjectURL(blob);
@@ -150,7 +166,8 @@
                         aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
                         aLink.href= objectUrl;
                         aLink.click() 
-                        this.$loading.hide()
+						this.$loading.hide();
+                        this.progressBarVisible = false;
                     })
                 }else{
                      this.$message.error('请先查询信息')
