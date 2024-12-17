@@ -223,8 +223,12 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿'">
+                    <bit-select required :disabled="!canEdit()" label="租后用途" v-model="data.hd.zhyt" :items="zhytItems" itemText="text" itemValue="value" :rules="formRules.NOEmpty"></bit-select>
+                    <!-- <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input> -->
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
+                    <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty" append-icon="mdi-refresh" @click:append="resetZhyt"></bit-input>
                   </v-col>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -276,6 +280,12 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.fwxzqhdm == '320982'&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
+			  <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+			    <bit-select noDefault :disabled="!canEdit()" label="是否换新购" v-model="data.businessinfo.sfhxg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+			  </v-col>
+			  <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+			    <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+			  </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
                     <v-btn styl="margin-left:10px" @click="uploadVideo(item)" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
@@ -373,7 +383,15 @@ export default {
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
       shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
       //租赁业务 租赁月月
-      zl_month:0
+      zl_month:0,
+      //租后用途
+      zhytItems:[
+        {text:'居住',value:'居住'},
+        {text:'办公',value:'办公'},
+        {text:'商业',value:'商业'},
+        {text:'民宿',value:'民宿'},
+        {text:'其它(自行填写)',value:'其它(自行填写)'},
+      ]
     };
   },
   async created() {
@@ -446,6 +464,9 @@ export default {
   watch: {},
   mounted() { },
   methods: {
+    resetZhyt(){
+      this.data.hd.zhyt='居住'
+    },
     uploadVideo(item){
       this.$http.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh})
     },
