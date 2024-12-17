@@ -87,7 +87,13 @@
 					  {dickey:'商品住房网签价格月同环比报表',dicvalue:'136'},
 					  {dickey:'商品住房1月到当前月同比报表',dicvalue:'137'},
 					  {dickey:'去化周期月报表',dicvalue:'138'},
-					  {dickey:'省厅月报表',dicvalue:'139'}]
+					  {dickey:'省厅月报表',dicvalue:'139'},
+					  {dickey:'月31号网签统计(网签明细)',dicvalue:'140'},
+					  {dickey:'月31号网签统计(面积排名)',dicvalue:'141'},
+					  {dickey:'月31号网签统计(套数排名)',dicvalue:'142'},
+					  {dickey:'月26号网签统计(新建住宅售价)',dicvalue:'143'},
+					  {dickey:'月26号网签统计(二手住宅售价)',dicvalue:'144'},
+					  ]
 			}else if(this.versionType.indexOf('北海') != -1){
 				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
 				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'121'},
@@ -133,13 +139,14 @@
 					let url = '/export/preExcel'
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
-					let dayDate=kssj.substring(0,10);
+					let dayDate=kssj.substring(0,10);//日报
 					if(this.searchInfo.bblx=='121' || this.searchInfo.bblx=='122' || this.searchInfo.bblx=='123' || this.searchInfo.bblx=='124'  
 					|| this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130' || this.searchInfo.bblx=='131' 
 					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
-					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139'){//月报
+					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139' || this.searchInfo.bblx=='140' || this.searchInfo.bblx=='141' 
+					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144'){//月报
 						dayDate = kssj.substring(0,7);
-					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){
+					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);
 					}
 					http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc,jd:this.searchInfo.jd }).then(res=>{
