@@ -377,14 +377,8 @@ export default {
 	},
 	methods: {
 		//获取签章-济源
-		async getSign(){
-			 if (this.$refs.form.validate()) {
-				this.dialog=false
-				await this.$http.post("/v1/user/validateVerificationCode", {
-					uuid: this.uuid,
-					phone: this.mobile,
-					code: this.code,
-				}).then(async res=>{
+		async getSign(type=''){
+				if(type===1){
 					var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
 					await this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
 						tyshxydm: tyshxydm,
@@ -398,8 +392,32 @@ export default {
 							}
 						}])
 					});
-				})
-			 }
+				}else{
+					if (this.$refs.form.validate()) {
+						this.dialog=false
+						await this.$http.post("/v1/user/validateVerificationCode", {
+							uuid: this.uuid,
+							phone: this.mobile,
+							code: this.code,
+						}).then(async res=>{
+							//获取标识 token不变 已经发送短信 不需要在做短信验证
+							sessionStorage.setItem('jyqz',localStorage.getItem('isToken'))
+							var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
+							await this.$http.post("/jgdzqz/tlbcdzqzQyKey", {
+								tyshxydm: tyshxydm,
+								ywbh: this.ywbh,
+								certinfo: this.mobile,
+							}).then((res) => {
+								this.$confirm('签章完毕!',[{
+									text:'知道了',
+									onPress:()=>{
+										this.$router.push('/hqqzywlb')
+									}
+								}])
+							});
+						})
+					}
+				}
 		},
 		//发送验证码
         sendCode(){
@@ -419,7 +437,7 @@ export default {
             // }
             // }, 1000);
             this.$http.post("/v1/user/sendVerificationCode", {
-                phone: this.mobile,
+                phone: '18483671471',
                 type: "wjmm",
 				isTimeValid:false
             }).then(res => {
@@ -648,7 +666,11 @@ export default {
                         color: "#FF9652",
                         fn: async () => {
 							if(this.versionType.indexOf('济源')!=-1){
-								this.dialog=true
+								if(sessionStorage.getItem('jyqz') && sessionStorage.getItem('jyqz')==localStorage.getItem('isToken')){
+									this.getSign(1)
+								}else{
+									this.dialog=true
+								}
 							}else{
 								var tyshxydm = JSON.parse(localStorage.getItem("_userinfo")).dwinfo.zjhm;
 								var ret = gxcaPKI.signPkcs1("jsgxca", 1);
