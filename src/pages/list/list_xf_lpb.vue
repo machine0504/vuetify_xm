@@ -347,7 +347,30 @@ export default {
         await this.$loading.show();
         await this.$http.post("/businesslpb/getlpb", { ...this.searchData, ywxh: this.ywxh, ...item }, { bitload: false }).then(async res => {
           if (res.lpb) {
-            item.lpb = this.$bit.housesGroupFn(res.lpb, this.ywdy.hddy);
+            //20241219zh要求添加 全部房屋能够发起业务
+            let changelpb = res.lpb
+            let sfgb = false
+            if(this.$route.query.ywxh == 15951&&this.$route.query.ywxlxh&&this.$route.query.ywxlxh=='18297'){
+              sfgb = true
+            }
+            if(this.$route.query.ywxh == 15951&&this.$route.query.ywxlxh&&this.$route.query.ywxlxh=='18298'){
+              sfgb = true
+            }
+            if(this.$route.query.ywxh == 15951&&this.$route.query.jfjfz&&this.$route.query.jfjfz=='1'){
+              sfgb = true
+            }
+            if(this.$route.query.ywxh == 17709&&this.$route.query.jfjfz&&this.$route.query.jfjfz=='1'){
+              sfgb = true
+            }
+            if(this.versionType.indexOf('延安')>=0&&sfgb){
+              changelpb.forEach(h=>{
+                h.syq = "true"
+                // h.dyq = "true"
+                // h.xzq = "true"
+                h.ywxl = '可售'
+              })
+            }
+            item.lpb = this.$bit.housesGroupFn(changelpb, this.ywdy.hddy);
             if (index != -1) {
               this.expanded.splice(index, index > -1 ? 1 : 0);
             } else {
