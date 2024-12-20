@@ -9,12 +9,9 @@
     <div class="progress-status" style="color: #ffaa00;" v-else-if="progress < 80 && progress >= 50">
       <div class="scrolling-text">正在解析数据...</div>
     </div>
-    <div class="progress-status" style="color: #28a745;" v-else-if="progress < 96 && progress >= 80">
+    <div class="progress-status" style="color: #28a745;" v-else-if="progress < 99 && progress >= 80">
       <div class="scrolling-text">即将完成，请稍候...</div>
     </div>
-    <!-- <div class="progress-status4" v-else>
-      查询完成！
-    </div> -->
   </div>
 </template>
 
