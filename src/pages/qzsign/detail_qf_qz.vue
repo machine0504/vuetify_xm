@@ -437,7 +437,7 @@ export default {
             // }
             // }, 1000);
             this.$http.post("/v1/user/sendVerificationCode", {
-                phone: '18483671471',
+                phone: this.mobile,
                 type: "wjmm",
 				isTimeValid:false
             }).then(res => {
