@@ -33,7 +33,7 @@
       </template>
     </bit-title>
     <!-- 单选处理模式 -->
-    <div v-if="(ywxh!=80050&&ywxh!=15762&&ywxh!=15763&&ywxh!=15764)||zt==1" ref='scroll' id='scrollbox' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
+    <div v-if="(ywxh!=80050&&ywxh!=15762&&ywxh!=15763&&ywxh!=15764&&!showSelecte)||zt==1" ref='scroll' id='scrollbox' @scroll="debouncewatchsrcoll" class='table-div' v-pullLoading:[listLoad]="pullLoadingFn">
       <v-card :class='{isactive:index+1==pageInfoIndex}' class="mb-6 orange lighten-5" v-for="(item,index) in listcomputed" :key="index">
         <v-card-text class="py-0">
           <v-row>
@@ -555,7 +555,10 @@ export default {
       ywbh: ''
     },
     dialog2: false,
-    jzwzt:[]
+    jzwzt:[],
+
+    //多选控制
+    showSelecte:false,
   }),
    created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
@@ -566,6 +569,9 @@ export default {
   async mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
     this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
+    if(this.versionType.indexOf('济源')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵')){
+      this.showSelecte = true
+    }
     this.searchFn()
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
