@@ -107,6 +107,8 @@
                     pageNumber : 1,
 				    pageSize : 20,
                 }
+                this.pageInfo.grxh = this.grInfo.grxh
+                this.pageInfo.dwxh = this.grInfo.dwinfo.dwxh
                 this.searchFn()
             },
             //搜索时点击的方法
