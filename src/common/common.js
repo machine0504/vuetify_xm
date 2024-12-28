@@ -6084,6 +6084,14 @@ const fileCheck = (ywbh,data)=>{
 						}
 					})
 				}
+				
+				if(data.businessinfo.sfhxg&&data.businessinfo.sfhxg == 1){
+					file.total.forEach(item=>{
+						if(item.wjmc=='换新购结算凭证'){
+                            item.sfbc = 1
+						}
+					})
+				}
 			}
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){

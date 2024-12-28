@@ -151,7 +151,7 @@
                 item-value="dicvalue" disabled></bit-select>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-select label="是否有电梯" v-model="zh.sfydt" :items="$selectList.boolean" item-text="dickey"
+              <bit-select label="是否有电梯" v-model="zh.sfydtText" :items="$selectList.boolean" item-text="dickey"
                 item-value="dicvalue" disabled></bit-select>
             </v-col>
             <!-- 为上方用地面积 -->
@@ -605,6 +605,7 @@ export default {
         this.zhlist.forEach((item) => {
           item.zhzcs = item.dscs + item.dxcs;
           item.zh_qh = (item.zhdjdydm + "").substring(0, 6);
+          item.sfydtText = item.sfydt + ''
           if (item.zh_qh + "" == "130521") {
             item.zh_qh = 130500;
           }

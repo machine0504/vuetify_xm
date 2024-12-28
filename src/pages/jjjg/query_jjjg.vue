@@ -25,8 +25,11 @@
             disable-sort
             >
             <template v-slot:item.btns="{item}">
-                <v-btn @click='apply(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="ywdy&&ywdy.hddy&&ywdy.hddy.sjywmc.indexOf('注销')>=0" @click='apply(item)'  class="ml-1 l0"  color="primary" >
                     注销
+                </v-btn>
+                <v-btn v-if="ywdy&&ywdy.hddy&&ywdy.hddy.sjywmc.indexOf('变更')>=0" @click='apply(item)'  class="ml-1 l0"  color="primary" >
+                    变更
                 </v-btn>
             </template>
             <!-- 未获取到或匹配到数据 -->
@@ -77,6 +80,7 @@
         
 		async created() {
             this.ywxh = this.$route.query.ywxh
+            this.ywdy =  await this.getYwdy()
 		    this.searchFndata()
       
 		},
@@ -86,6 +90,9 @@
         },
 		
 		methods: {
+            getYwdy(){
+                return this.$api.getYwdy({ ywmcxh: this.ywxh })
+            },
             searchFndata(){
                 this.headers=[
                     { text: '业务编号', align: 'center', value: 'ywbh' },
@@ -100,6 +107,8 @@
                     pageNumber : 1,
 				    pageSize : 20,
                 }
+                this.pageInfo.grxh = this.grInfo.grxh
+                this.pageInfo.dwxh = this.grInfo.dwinfo.dwxh
                 this.searchFn()
             },
             //搜索时点击的方法
@@ -126,15 +135,15 @@
 					this.$http.post(url,{...this.pageInfo}).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
-						if(res.rows.length<20){
+						if(res.dataList.length<20){
 							this.$message.error('已无更多数据')
-							this.listData = [...this.listData,...res.rows]
+							this.listData = [...this.listData,...res.dataList]
 							this.showLIstMore = true
 						}
 						if(this.pageInfo.pageNumber==1){
-							this.listData = res.rows
+							this.listData = res.dataList
 						}else{
-							this.listData = [...this.listData,...res.rows]
+							this.listData = [...this.listData,...res.dataList]
 						}
 					})
                 }
@@ -143,20 +152,27 @@
 			async searchFn(){
                 this.listData = []
                 this.$http.post('/v2/business/queryJjjgBaYwList',{...this.pageInfo}).then(res=>{
-                    this.listData = res.rows
+                    this.listData = res.dataList
                 })
 			},
             apply(item){
-                this.$confirm(`确认对${item.ywbh}进行收款`,[
-                    {text:'取消'},
-                    {text:'确定',onPress: ()=>{
-                        this.$loading.show()
-                        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian:'同意' }).then(res=>{
-                            this.$message.succcess('收款成功')
-                            this.searchDataFn()
-                        })
-                    }},
-                ])
+                this.$loading.show()
+                this.$http.post("/v2/business/queryJjjgbaData", {ywbh:item.ywbh }, { bitload: false }).then(res=>{
+                    let data = res
+                    data.hd.ywxh = this.ywxh
+                    data.ywbh = ''
+                    data.hd.llywmc = this.ywdy.hddy.llywmc
+                    data.hd.sjywmc = this.ywdy.hddy.sjywmc
+                    data.hd.cjrdwxh = this.grInfo.dwinfo.dwxh
+                    data.hd.cjrdwmc = this.grInfo.dwinfo.dwqch
+                    data.hd.cjrmc = this.grInfo.grqch
+                    data.hd.cjrxh = this.grInfo.grxh
+                    data.ssywbh = item.ywbh
+                    data.ywxh = this.ywxh
+                    this.$http.post("/v2/business/saveJjjgbaData", {...data }, { bitload: false }).then(res=>{
+                        this.$bit.router.replace('/detail_jjjg',{ywbh:res,ywxh:this.ywxh})
+                    })
+                })
             },
 		   
             

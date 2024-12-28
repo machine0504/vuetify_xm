@@ -75,6 +75,7 @@ export default {
   // components: { bitSelect },
   data() {
     return {
+	  
       list: [
          {
 			name: "监管协议下全部楼栋信息",
@@ -110,7 +111,7 @@ export default {
 			name: "业务统计",
 			path: "业务统计",
 			param: "",
-			show: "住建/房管,行政审批局"
+			show: "住建/房管,行政审批局,资规局"
 		},
 		{
 			name: "住建部报表",

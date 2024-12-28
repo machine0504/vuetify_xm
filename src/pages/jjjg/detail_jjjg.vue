@@ -13,6 +13,9 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty" disabled auto-grow label="企业证件号码" ></bit-input>
                         </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input :disabled="!zxcanEdit" v-model='saveObj.hd.zxyy'    auto-grow label="注销原因" ></bit-input>
+                        </v-col>
                         
                     </v-row>
                 </v-card-text>
@@ -112,6 +115,7 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
      
             canEdit:false,
+            zxcanEdit:false,
             fileList:[]
         }
     },
@@ -196,6 +200,12 @@ export default {
                                 }
                             }
                         ]
+                }
+            }
+            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+                this.canEdit = false
+                if(this.ywdy.hddy.hdwzh=='首活动'){
+                    this.zxcanEdit = true
                 }
             }
             this.isLoad = false;

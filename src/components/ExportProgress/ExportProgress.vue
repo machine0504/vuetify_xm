@@ -9,9 +9,15 @@
     <div class="progress-status" style="color: #ffaa00;" v-else-if="progress < 80 && progress >= 50">
       <div class="scrolling-text">正在解析数据...</div>
     </div>
-    <div class="progress-status" style="color: #28a745;" v-else-if="progress < 99 && progress >= 80">
+	<div class="progress-status" style="color: #79b500;" v-else-if="progress < 90 && progress >= 80">
+	  <div class="scrolling-text">努力加载中...</div>
+	</div>
+    <div class="progress-status" style="color: #208b37;" v-else-if="progress < 98 && progress >= 90">
       <div class="scrolling-text">即将完成，请稍候...</div>
     </div>
+	<div class="progress-status" style="color: #208b37;" v-else-if="progress == 98 ">
+	  <div class="scrolling-text">数据处理中，即将显示...</div>
+	</div>
   </div>
 </template>
 
@@ -33,18 +39,20 @@ export default {
       }
       this.progress = 1;
       this.timeout = setInterval(() => {
-        if (this.progress < 98) {
+        if (this.progress < 99) { // 检查是否已经达到或超过100%
           if (this.progress < 50) {
             this.progress += 25; // 这里简化了进度增加的逻辑，使其更直观
           } else if (this.progress < 80) {
             let increment = Math.round(Math.random() * 10) + 1; // 随机增加1到10的进度
             this.progress += increment;
-            if (this.progress > 80) {
-              this.progress = 80; // 确保不会超过80%
-            }
+            // 不需要再单独设置 this.progress = 80; 因为下面的检查会处理
           } else {
             let increment = Math.round(Math.random() * 5) + 1; // 随机增加1到5的进度，因为接近完成所以增加得更慢
             this.progress += increment;
+          }
+          // 在每次增加后检查是否超过100%
+          if (this.progress > 98) {
+            this.progress = 98; // 确保不会超过100%
           }
         } else {
           clearInterval(this.timeout);

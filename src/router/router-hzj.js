@@ -605,6 +605,11 @@ export default [
 		name: 'hz_zjjg_lb',
 		component: ( ) => import( '@/pages/list/hz_zjjg_lb.vue' ),
 	},
+	{
+		path: '/query_jjjg',
+		name: 'query_jjjg',
+		component: ( ) => import( '@/pages/jjjg/query_jjjg.vue' ),
+	},
 
 	
 ] 
