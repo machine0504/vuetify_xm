@@ -22,9 +22,9 @@ export default {
       if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
         // let url = encodeURIComponent(`http://60.173.22.133:8080/cadastralmap/`)
         // this.$bit.router.push('/iframe_page', { iframeUrl: url })
-        if(localStorage.getItem("_wstToken")){
+        if(localStorage.getItem("_wstToken")&&localStorage.getItem("_wstToken")!=null){
             let wstToken = localStorage.getItem("_wstToken");
-            let payUrl= `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
+            let payUrl= `https://www.tlsbdc.cn/ylbdc_web?token=${wstToken}`;
             var a=document.createElement('a')
             a.setAttribute('href',payUrl)
             document.body.appendChild(a)
@@ -38,10 +38,17 @@ export default {
       }
     } else {
       if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
-        let wstToken = localStorage.getItem("_wstToken");
-        let url = `http://60.173.22.133:8365/ylbdc_web?token=${wstToken}`;
-        window.open(url, "_blank");
-        this.$router.replace("/index");
+        if(localStorage.getItem("_wstToken")&&localStorage.getItem("_wstToken")!=null){
+          let wstToken = localStorage.getItem("_wstToken");
+          let url = `https://www.tlsbdc.cn/ylbdc_web?token=${wstToken}`;
+          window.open(url, "_blank");
+          this.$router.replace("/index");
+            // this.$refs.myLink.click()
+        }else{
+            this.$confirm('皖事通token不存在!',[{
+                text:'知道了'
+            }])
+        }
       }
     }
   },
