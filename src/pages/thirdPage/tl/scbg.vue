@@ -38,6 +38,7 @@ export default {
       }
     } else {
       if (window.baseConfig.versionType.indexOf("铜陵") != -1) {
+        
         if(localStorage.getItem("_wstToken")&&localStorage.getItem("_wstToken")!=null){
           let wstToken = localStorage.getItem("_wstToken");
           let url = `https://www.tlsbdc.cn/ylbdc_web?token=${wstToken}`;
