@@ -44,10 +44,10 @@
       <!-- <v-divider light inset></v-divider> -->
       <div style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"></div>
       <!-- 更改法定代表人 是由新法人去发起 按照正常业务逻辑 新法人注册进来就是有房家庭 所以菜单放在那里 -->
-      <v-card-actions v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb == '有房家庭'">
+      <!-- <v-card-actions v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb == '有房家庭'">
         <v-spacer></v-spacer>
         <v-btn color="#6595f4" dark @click="editfr">更改法定代表人</v-btn>
-      </v-card-actions>
+      </v-card-actions> -->
       <v-card-actions v-if="grInfo.dqdwlb == '经纪企业'&&versionType.indexOf('重庆')!=-1&& hdzt === '已审核'">
         <v-spacer></v-spacer>
         <v-btn color="#6595f4" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
@@ -116,11 +116,13 @@
       </v-card-text>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
         <v-spacer></v-spacer>
+        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
         <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')" @click="authorRity">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">移除成员</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
         <v-spacer></v-spacer>
+        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
         <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" @click="authorRity" v-if="!fjdwxh">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
       </v-card-actions>
@@ -763,7 +765,131 @@ export default {
     },
     //更改法定代表人
     async editfr() {
-      this.$router.push('/editfr');
+      // this.$router.push('/editfr');
+      let company=[
+        "开发企业",
+        "银行",
+        "经纪企业",
+        "担保企业",
+        "保证企业",
+        "测绘企业",
+        "权籍调查企业",
+        "政策性企业",
+        "设计企业",
+        "施工企业",
+        "监理企业",
+        "物管企业",
+        "装修企业",
+        "勘查企业",
+        "勘测企业",
+        "租赁企业",
+      ]
+      let goverment=[
+        "住建/房管",
+        "资规局",
+        "行政审批局",
+        "法院",
+        "牵头单位",
+        "公积金中心",
+      ]
+      if(company.indexOf(this.grInfo.dqdwlb)!=-1){
+              await this.$http.post("/adimsg/getEnterpriseInfo", {
+          name: this.grInfo.dwinfo.dwqch,
+          tyshxydm: this.grInfo.dwinfo.zjhm,
+        }).then(async res=>{
+          console.log(res)
+          if (res.type == "success" && JSON.stringify(res.data) == "{}") {
+                this.$confirm("未在市场管理监督系统查询到单位信息.014MDX", [
+                  {
+                    text: "知道了"
+                  }
+                ]);
+              } else if (res.type == "fail") {
+                this.$confirm("未在市场管理监督系统查询到单位信息.014MDX", [
+                  {
+                    text: "知道了"
+                  },
+                ]);
+              } else {
+                let dq_dwqch = res.data.YWXX.QYMC;
+                let dq_zjhm = res.data.YWXX.TYSHXYDM;
+                let dq_fr = res.data.YWXX.FDDBR;
+                if (this.grInfo.grqch == dq_fr) {
+            // await window.bitPlugins.bitKyc({
+            //     grqch: this.grInfo.grqch,//姓名
+            //     zjhm: this.grInfo.zjhm//身份证号
+            // }).then(async res=>{
+            //   if(res.msg == "活体核验成功"){
+                //人脸识别
+                await this.$http
+                  .post("/organization/updateFddbrFromDwxh", {
+                    dwqch: dq_dwqch,
+                    dwlb: this.grInfo.dqdwlb,
+                    zjhm: dq_zjhm,
+                  })
+                  .then((res2) => {
+                    this.$confirm("更改成功!", [
+                      {
+                        text: "知道了"
+                      },
+                    ]);
+                  });
+              // }
+              // }).catch(err=>{
+              //   this.$message.error(err);
+              // })
+                }else{
+                  this.$confirm("您不是该单位下的法定代表人,无法更改!", [
+                    {
+                      text: "知道了"
+                    },
+                  ]);
+                }
+              }
+        })
+      }else if(goverment.indexOf(this.grInfo.dqdwlb)!=-1){
+            await this.$http.post(`/adiAllPost/dsj-bb-sydwxzjg`, {
+                //adiAllPost/dsj-bb-xzjgxxcx 行政机关
+                //adiAllPost/dsj-bb-sydwxx 事业单位
+                //adiAllPost/dsj-bb-sydwxzjg 行政机关、事业单位统一接口
+                name: this.grInfo.dwinfo.dwqch,
+                tyshxydm: this.grInfo.dwinfo.zjhm,
+              }).then(async res => {
+              if (
+                  !res.multiThreadResponses[1].YWXX
+                  // (JSON.stringify(res.multiThreadResponses[0]) == "{}" &&JSON.stringify(res.multiThreadResponses[1]) == "{}")||((!res.multiThreadResponses[0].adi_trackValue)&&(!res.multiThreadResponses[1].adi_trackValue))
+                ) {
+                  this.$confirm("未在市场管理监督系统查询到单位信息.014MDX", [
+                    {
+                      text: "知道了"
+                    }
+                  ]);
+                } else {
+                  await res.multiThreadResponses.forEach(async (v) => {
+                    if (v.YWXX) {
+                      let dq_dwqch = v.YWXX.JGMC;
+                      let dq_zjhm = v.YWXX.TYSHXYDM;
+                      let dq_fr = v.YWXX.FZR;
+                      if (this.grInfo.grqch == dq_fr) {
+                      await this.$http
+                        .post("/organization/updateFddbrFromDwxh", {
+                          dwqch: dq_dwqch,
+                          dwlb: this.grInfo.dqdwlb,
+                          zjhm: dq_zjhm,
+                        })
+                        .then((res2) => {
+                          this.$confirm("更改成功!", [
+                            {
+                              text: "知道了"
+                            },
+                          ]);
+                        });
+                      }
+                    }
+                  });
+                }
+              })
+      }
     },
     //保存微信号、联系地址
     async saveGrData() {
