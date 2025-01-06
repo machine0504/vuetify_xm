@@ -450,7 +450,12 @@ export default {
           url = '/v2/business/bdc/house/list';
         }
         await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh=='83210'? '15991':this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc=='补证换证|收款|登记新建'? '存量房转移：网签资管备案|收款|登记新建':this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
-          this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
+          try {
+            this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
+          } catch (error) {
+            this.listDat = []
+          }
+         
           this.listLoad = false;
           if (res.length == 0) {
             this.$confirm('未查询到不动产信息,无法申请此业务!', [{

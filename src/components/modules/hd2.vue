@@ -280,7 +280,7 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.fwxzqhdm == '320982'&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
-			  <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+			  <v-col v-if="showHxg&&versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 			    <bit-select noDefault :disabled="!canEdit()" label="是否换新购" v-model="data.businessinfo.sfhxg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
 			  </v-col>
 			  <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -391,7 +391,8 @@ export default {
         {text:'商业',value:'商业'},
         {text:'民宿',value:'民宿'},
         {text:'其它(自行填写)',value:'其它(自行填写)'},
-      ]
+      ],
+      showHxg:false,
     };
   },
   async created() {
@@ -410,6 +411,14 @@ export default {
           this.zl_month=0
         }
       }
+      this.data.yd_gr.forEach(item=>{
+        if(item.dwqch.indexOf('盐城房投地产开发有限公司')>=0||item.dwqch.indexOf('盐城国辰置业有限公司')>=0){
+          this.showHxg = true
+        }
+        if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0){
+          this.showHxg = true
+        }
+      })
     }
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})

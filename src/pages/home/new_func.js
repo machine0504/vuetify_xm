@@ -188,6 +188,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业'){
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
                                     }
+                                }else if (m.llywmc.indexOf('经纪服务合同网签新')!=-1){
+                                    let shareConfig ={ config3: `请分享二维码给委托方授权`}
+                                    Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`); 
+                                    // lch 配置结束
                                 }else if (m.llywmc.indexOf('房源委托')!=-1){
                                     Vue.prototype.$bit.router.push('/list_clf_zjwt?')
                                     // lch 配置结束
