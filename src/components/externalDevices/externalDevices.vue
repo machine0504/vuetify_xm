@@ -475,6 +475,7 @@ export default {
           case "ht":
           case "zf":
           case "pbcarmer":
+          case "zjjgNotice":
           case "pnscan":
           case "tlys":
           case "pdfshow":
@@ -512,6 +513,41 @@ export default {
     */
     async pbcarmer(data){
       return new Promise((resolve,rejcet)=>{
+        if(this.deviceType == "pingban"){
+          if(!this.connectOk){
+            this.$message.warning("请先链接设备!");
+          }else{
+            //平板
+            if (!window.cordova) {
+              this.websocket.send(
+                JSON.stringify({
+                  name: data.name, //websocketServer执行事件依据
+                  uuid: data.uuid, //序号
+                })
+              );
+              //接收到消息的回调方法
+              this.websocket.onmessage = (event) => {
+                this.reset();
+                let res = this.wsAccept(event.data);
+                if (res.name == "heartOk") {
+                  return;
+                }
+                resolve(res);
+              };
+            }
+          }
+        }
+      })
+    },
+    /*pc调用平板展示放弃资金监管提示*/
+    /*二维码识别
+    参数示例:{
+      name:zjjgts,
+      uuid:xxx
+    }
+    */
+    async zjjgNotice(data){
+      return new Promise((resolve,reject)=>{
         if(this.deviceType == "pingban"){
           if(!this.connectOk){
             this.$message.warning("请先链接设备!");

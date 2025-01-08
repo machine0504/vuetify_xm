@@ -505,8 +505,8 @@ export default {
 				v => !!( v + '' ) || '不能为空',v => !!( v ) || '不能为空',v=>this.Buyers_ruler||'请输入正确的银行卡号和对应的开卡银行名称',
 				    v=>this.loding_Buyers||'正在校验中',
 				],
-				sellerCheckJszh:true,
-				buyCheckJszh:true,
+			sellerCheckJszh:true,
+			buyCheckJszh:true,
 		};
 	},
 	async created() {
@@ -766,6 +766,20 @@ export default {
 				this.$emit('giveup',false)
 			}
 			else if(e=='自愿放弃资金监管'){
+				//如果是住建/资规线下办理业务 放弃资金监管提示需要给到消费者
+				let data={
+					uuid:this.$bit.uuid(),
+					name:'zjjgNotice'
+				}
+				if((this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('合浦')!=-1)&&this.grInfo.dqdwlb.indexOf('住建')!=-1){
+					this.externalDevices.zjjgNotice(data).then(res=>{
+						if(res.agree=='1'){
+							this.btnAgree()
+						}else if(res.agree=='0'){
+							this.btnRefuse()
+						}
+					})
+				}
 				this.dialog=true
 				let timer=setInterval(() => {
 					if(this.time==0){
