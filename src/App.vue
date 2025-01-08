@@ -1184,9 +1184,12 @@ export default {
             }
           }).catch(err => {
             // this.$message.error(err);
-            this.$confirm(err,[{
-              text:'知道了'
-            }])
+            if(!this.isTongLing){
+              this.$confirm(err,[{
+                text:'知道了'
+              }])
+            }
+            
           });
         }
       }else{
