@@ -44,9 +44,9 @@
                     发起调账
                 </v-btn>
 
-                <!-- <v-btn v-if="versionType.indexOf('北海')>=0" @click='applybhcz(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="versionType.indexOf('北海')>=0" @click='applybhcz(item)'  class="ml-1 l0"  color="primary" >
                     发起冲正
-                </v-btn> -->
+                </v-btn>
                 <!-- <v-btn v-if="ywxh==820767"   class="ml-1 l0"  color="primary" >
                     发起调账
                 </v-btn> -->
@@ -238,7 +238,7 @@ import { formRules } from '@/common/validate-rules.js';
                     this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820780 });
                 })
             },
-            applybhcz(){
+            applybhcz(item){
                 let data = {
                     ywxh:820800,
                     hd:{
@@ -246,14 +246,13 @@ import { formRules } from '@/common/validate-rules.js';
                         cjrdwxh:this.grInfo.dwinfo.dwxh,
                         cjrmc:this.grInfo.grqch,
                         cjrxh:this.grInfo.grxh,
-                        ywxlxh:820775
+                        ywxlxh: 820805
                     },
                     jylsh:item.yhjylsh,
-                    tzxx:[],
 
                 }
                 this.$http.post('/spfzjjg/saveYszjjgBmkTzSq',{...data}).then(res=>{
-                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820780 });
+                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820800 });
                 })
             },
 		

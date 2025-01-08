@@ -1,7 +1,7 @@
 <template>
     <!-- 按业务进行调账 -->
     <div>
-        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')<0" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
+        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')<0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')<0" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -173,7 +173,7 @@
             </v-tabs>
 
         </div>
-        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0"> 
+        <div v-if="!ifShow&&(ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0||ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0)"> 
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -208,7 +208,8 @@
                     
                 </v-tab-item>
                 <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
-					<span>调账信息</span>
+					<span v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">调账信息</span>
+                    <span v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">冲正信息</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
                     <v-card   outlined>
@@ -221,11 +222,14 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="交易时间" v-model="data.jysj"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
+                                <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="待冲正金额" suffix="元" v-model="data.tzzje"></bit-input>
+                                </v-col>
                             </v-row>
-                            <div class="modules-content" >
+                            <div class="modules-content"  v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">
                                 <div class="bit-title">
                                     <bit-title :title="'录入调账信息'">
                                         <template slot="btn">
@@ -272,6 +276,7 @@
            
             </v-tabs>
         </div>
+        
         <btn ref="btn"  :btnType="btnType"></btn>
 
    
@@ -350,6 +355,19 @@ export default {
                 //调账详情接口
                 if(callback){
                     this.$http.post('/spfzjjg/rebackBmkTzInfo',{ywbh:this.ywbh}).then(res=>{
+                        this.data = res
+                        if(this.data.tzxx&&this.data.tzxx.length<1){
+                            this.addInfo()
+                        }
+                        callback()
+                    })
+                    
+                }
+                return false
+            }
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0){
+                if(callback){
+                    this.$http.post('/spfzjjg/rebackBmkCzInfo',{ywbh:this.ywbh}).then(res=>{
                         this.data = res
                         if(this.data.tzxx&&this.data.tzxx.length<1){
                             this.addInfo()
@@ -442,6 +460,31 @@ export default {
                                 await this.fileCheck()
                                 this.$loading.show();
                                 await  this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data})
+                                this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then( res4 => {
+                                    this.$loading.hide();
+                                    this.$confirm(`提交成功!`, [{
+                                    text: '知道了', onPress: async () => {
+                                         this.$bit.router.replace('/list_history');
+                                    }
+                                    }])
+                                })
+                            }
+                        }
+                    ]
+                }
+            }
+
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0&&this.ywdy.hddy.ywdyxh=='820800'){
+                this.btnType = {
+                    tip: `请确认以上信息,如实无误!`,
+                    btns: [
+                      
+                        {
+                            str: `提交`,
+                            color: '#FF9652',
+                            fn: async () => {
+                                await this.fileCheck()
+                                this.$loading.show();
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then( res4 => {
                                     this.$loading.hide();
                                     this.$confirm(`提交成功!`, [{
