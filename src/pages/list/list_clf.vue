@@ -577,6 +577,7 @@ export default {
       if (callback == void 0) {
         callback = false;
       }
+      
       // if (this.ywdy.hddy.sjywmc != '补证换证') {
       //   this.$loading.show()
       //   let obj = item
@@ -651,13 +652,13 @@ export default {
           if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200')) {
             //判决
             await this.createPJYWFn(item)
-          }else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
+          } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
-          } 
-          else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
+          } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
             //抵押注销
             await this.createDYZXYWFn(item)
           } else if (callback) {
+            console.log(callback)
             callback();
           } else {
             if (this.$route.query.ywxlxh) {
@@ -964,9 +965,11 @@ export default {
           }
           indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
           indexModulesData.sfcjdyyw = val.sfcjdyyw;
+          
           //获取联系信息
           console.log(111231323, indexModulesData)
           await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+            console.log('3333')
             indexModulesData = resModulesData;
             //添加当前人为中间人...
             indexModulesData.zjr.push(zjrObj);

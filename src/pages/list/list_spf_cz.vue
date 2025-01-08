@@ -252,7 +252,7 @@ import { formRules } from '@/common/validate-rules.js';
 
                 }
                 this.$http.post('/spfzjjg/saveYszjjgBmkTzSq',{...data}).then(res=>{
-                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820780 });
+                    this.$bit.router.push('/detail_zjjgcz', { ywbh: res, ywxh: 820800 });
                 })
             },
 		

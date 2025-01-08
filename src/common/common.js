@@ -2107,6 +2107,8 @@ const getLxxxFn = async ( modulesData, hddy ) => {
 							resolve( modulesData );
 						}
 					} );
+				}else{
+					resolve( modulesData );
 				}
 			} );
 		}

@@ -360,6 +360,19 @@ export default {
                 }
                 return false
             }
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0){
+                if(callback){
+                    this.$http.post('/spfzjjg/rebackBmkCzInfo',{ywbh:this.ywbh}).then(res=>{
+                        this.data = res
+                        if(this.data.tzxx&&this.data.tzxx.length<1){
+                            this.addInfo()
+                        }
+                        callback()
+                    })
+                    
+                }
+                return false
+            }
             this.$api.queryDetailData({ywbh:this.ywbh}).then(async res=>{
                 this.data = res
                 this.$http.post('/spfzjjg/getCzxx',{ jylsh:this.data.hd.jylsh}).then(res=>{
