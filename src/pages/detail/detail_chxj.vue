@@ -6,7 +6,7 @@
             <div class='info-box-item info-box-item-first'>
                 <div class='info-title'><span></span>开发企业</div>
                 <div>
-                    <v-row v-if="grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 ma-0">
+                    <v-row v-if="grInfo.dwinfo.dwlb=='住建/房管'||grInfo.dwinfo.dwlb=='资规局'" class="pa-0 ma-0">
 						<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-autocomplete required  label="开发企业" v-model="zh.kfqy" select :items="dwQuery" :text="zh.text"
 					                 @change='autocompleteChange' item-text="dwqch" item-value="dwxh"  auto-grow></bit-autocomplete>
@@ -173,7 +173,7 @@ export default {
     },
     mounted(){
         this.$loading.hide()
-        if(this.grInfo.dwinfo.dwlb!='住建/房管'){
+        if(this.grInfo.dwinfo.dwlb!='住建/房管'&&this.grInfo.dwinfo.dwlb!='资规局'){
              this.zh.kfqy = this.grInfo.dwinfo.dwxh
         }
     },
