@@ -13,7 +13,7 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty" disabled auto-grow label="企业证件号码" ></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-input :disabled="!zxcanEdit" v-model='saveObj.hd.zxyy'    auto-grow label="注销原因" ></bit-input>
                         </v-col>
                         
