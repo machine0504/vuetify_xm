@@ -111,7 +111,8 @@
         </v-card-text>
         <v-divider></v-divider>
         <v-card-actions style="display: flex;justify-content: flex-end;">
-          <v-btn v-if="btApply()" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc != '现房买卖'" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc == '现房买卖'" color="blue darken-1" text @click="xfmmApply(itemsFWXX)">申请</v-btn>
           <v-btn color="red darken-1" text @click="dialogFWXX = false">关闭</v-btn>
         </v-card-actions>
       </v-card>
@@ -138,6 +139,8 @@ export default {
       paramId: '',
       paramData: {},
       isMiddleman: false,
+      isAgent:false,
+      jfjfz: false,
       zjrData: {},
       ywdy: {},
       btnType: {},
@@ -190,6 +193,12 @@ export default {
     if (this.paramData) {
       if (this.paramData.type == 'middleman') {
         this.isMiddleman = true;
+      }
+      if (this.paramData.type == 'agent') {
+        this.isAgent = true;
+      }
+      if (+this.paramData.jfjfz == 1) {
+        this.jfjfz = true;
       }
     }
     if (this.isMiddleman) {
@@ -332,11 +341,21 @@ export default {
             return true;
           }
         }
+        //20240111 现房买卖添加功能 
+        if (this.dqCity.indexOf('盐城') != -1&&(this.ywdy.hddy.sjywmc.indexOf('现房买卖') != -1 ||this.ywdy.hddy.sjywmc.indexOf('现房买卖抵') != -1)) {
+          if(this.fwqyxxData.ywxl == '可售'){
+            return true
+          }else{
+            return false
+          }
+        }
+       
         //20230803 盐城已备案不可申请 李木20230802-003
         if (this.dqCity.indexOf('盐城') != -1) {
           if (this.fwqyxxData.ywxl.indexOf('已网签') != -1) {
             return true;
           }
+          
         }
         if (this.fwqyxxData.ywxl.indexOf('已认购') != -1 || this.fwqyxxData.ywxl.indexOf('可售') != -1) {
           return true;
@@ -755,7 +774,118 @@ export default {
       } else {
         await this.$message.warning('请先选择房屋!');
       }
-    }
+    },
+
+    
+    
+    async xfmmApply(item){
+			let zjrObj = null;
+      //判断登录人是否是将登权利人
+      if (this.isAgent) {
+        zjrObj = {
+          dwlb: this.grInfo.dwinfo.dwlb,
+          dwqch: this.grInfo.dwinfo.dwqch,
+          dwxh: this.grInfo.dwinfo.dwxh,
+          grqch: this.grInfo.grqch,
+          grxh: this.grInfo.grxh,
+          zjhm: this.grInfo.zjhm,
+          zjlb: this.grInfo.zjlb,
+          zjrlb: '代理人'
+        }
+      }
+			let yzData = {};
+			yzData.ywxh = this.ywxh;
+			yzData.fwxx = [
+				{
+					...item
+				}
+			];
+				if(this.ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1){
+					item.sfcjdyyw = '是';
+				}
+				await this.$http.post('/v2/business/validateCanDone', yzData).then(async res=>{
+          let searchData = {}
+          if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1){
+            searchData.grqch = this.grInfo.grqch;
+            searchData.zjhm = this.grInfo.zjhm;
+            searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+          }else{
+            searchData.grqch = this.grInfo.dwinfo.dwqch;
+            searchData.zjhm = this.grInfo.dwinfo.zjhm;
+            searchData.dqdwlb = this.grInfo.dwinfo.dwlb;
+          }
+          let dqdwlb = this.grInfo.dqdwlb;
+          let url = '/businesslpb/getHouseDetail'
+				  let data = {  ywxh: this.ywxh, ...item,...searchData,  ...{ dqdwlb: dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc } }
+          this.$http.post(url, data, { bitload: false }).then(async res=>{
+            let modulesData = res
+            let jdqlsyqArr = [];
+            let jdgrArr = [];
+            if (modulesData.jd_gr && modulesData.jd_gr.length > 0) {
+              modulesData.jd_gr.forEach(gr => {
+                if (gr.qllb == this.ywdy.hddy.hdczqllb && (gr.grlb == '受让方' || gr.js == '受让方')) {
+                  jdgrArr.push(gr)
+                }
+              })
+            }
+            if (modulesData.jd_ql && modulesData.jd_ql.syq && modulesData.jd_ql.syq.length > 0) {
+              modulesData.jd_ql.syq.forEach(syq => {
+                syq.fbm = modulesData.yd_f.zhlist[0].hlist[0].fbm;
+                syq.hdjdydm = modulesData.yd_f.zhlist[0].hlist[0].hdjdydm;
+                syq.zl = modulesData.yd_f.zhlist[0].hlist[0].zl;
+                jdqlsyqArr.push(syq);
+              })
+              
+            }
+            let indexModulesData = await this.$bit.modulesDataFn(res)
+            indexModulesData.jd_ql.syq = jdqlsyqArr;
+            indexModulesData.jd_gr = jdgrArr;
+            indexModulesData.ywxh = this.ywxh;
+            if (this.$route.query.ywxlxh) {
+              indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+              indexModulesData.hd.ywxlxhAbled = false;
+            } else {
+              indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+            }
+            if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
+              indexModulesData.sfcjdyyw = '是';
+            }
+             //交房即发证
+             if (+this.jfjfz) {
+                indexModulesData.hd.jfjfz = '是';
+              }
+            //获取联系信息
+            await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+                  indexModulesData = resModulesData;
+                  //添加当前人为代理人...
+                  if (this.zjrData && this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) != '是') {
+                    indexModulesData.zjr.push(zjrObj);
+                  }
+                  //添加代理人
+                  if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') == -1) {
+                    indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
+                  }
+                  //初始化快递信息
+                  indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+                  //获取房屋信息之后先保存一次,即先生成业务编号
+                  //await this.$loading.hide();
+                  console.log('初次保存的数据:', indexModulesData)
+                
+                  await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
+                    await this.$loading.hide();
+                    await this.$message.success('业务生成成功!');
+                    if (this.$bit.isStaffFn({}, this.ywdy.hddy) === '是') {
+                      await this.$bit.router.push('/detail_staff', { ywbh: res1, ywxh: this.ywxh });
+                    } else {
+                      await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
+                    }
+                  })
+                  		  
+                });
+          })
+				})	
+			
+		},
   }
 };
 </script>

@@ -284,7 +284,7 @@
       </v-dialog>
       <!-- 聊天IM -->
       <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
-      <div v-if="$route.path!='/login'&&isTongLing" class='ALL-icon'>
+      <div v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing" class='ALL-icon'>
           <div class="button-box">
             <div class="button-box-icon" >
               <div  v-if="$bit.deviceType == 'Mobile'" >
