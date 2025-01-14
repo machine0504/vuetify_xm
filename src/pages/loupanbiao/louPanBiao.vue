@@ -111,8 +111,8 @@
         </v-card-text>
         <v-divider></v-divider>
         <v-card-actions style="display: flex;justify-content: flex-end;">
-          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc != '现房买卖'" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
-          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc == '现房买卖'" color="blue darken-1" text @click="xfmmApply(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc != '现房买卖'&&ywdy.hddy.sjywmc != '现房买卖抵'" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&(ywdy.hddy.sjywmc == '现房买卖'||ywdy.hddy.sjywmc == '现房买卖抵')" color="blue darken-1" text @click="xfmmApply(itemsFWXX)">申请</v-btn>
           <v-btn color="red darken-1" text @click="dialogFWXX = false">关闭</v-btn>
         </v-card-actions>
       </v-card>
@@ -298,7 +298,7 @@ export default {
       if(this.ywdy.hddy.sjywmc == '期房限制备案新建'){
         return false
       }
-      if (this.ywdy.hddy.hdczqllb == '所有权' || this.ywdy.hddy.hdczqllb == '抵押权' || this.ywdy.hddy.hdczqllb == '用益权') {
+      if (this.ywdy.hddy.hdczqllb == '所有权抵押权' || this.ywdy.hddy.hdczqllb == '所有权' || this.ywdy.hddy.hdczqllb == '抵押权' || this.ywdy.hddy.hdczqllb == '用益权') {
         if (this.ywdy.hddy.hdczqllb == '抵押权' && this.itemsFWXX.syq === 'true') {
           return true;
         }
