@@ -95,8 +95,18 @@
             ywdy.hddy.sjywmc.indexOf('在建工程抵押') != -1 &&
             versionType.indexOf('济源') != -1
           ">
-          <bit-input class="search-input" v-model="searchData.keyWord" required auto-grow label="关键词" placeholder="请输入全称、证件号码、项目名称"></bit-input>
-          <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+          <div class="r">
+            <bit-input class="search-input" v-model="searchData.keyWord" required auto-grow label="关键词" placeholder="请输入全称、证件号码、项目名称"></bit-input>
+            <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="输入28位不动产单元号,可精确查找"></bit-input>
+          </div>
+          <div class="r">
+            <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
+            <bit-input class="search-input" v-model="searchData.fwzl" auto-grow label="坐落" placeholder="输入坐落,可精确查找"></bit-input>
+            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn3">
+              <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+          </div>
           </template>
         <template v-else-if="
             ywdy.hddy.llywmc.indexOf('现房限制') != -1 &&
