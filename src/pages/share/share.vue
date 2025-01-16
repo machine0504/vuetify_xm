@@ -97,17 +97,19 @@ export default {
 			this.shareConfig = JSON.parse(this.$bit.session.getItem(this.$route.query.shareType));
 		}
 		if(this.versionType.indexOf('铜陵')!=-1){
-			await this.$api.getRightHolderConfirmData({ ywbh: `${this.shareConfig.config22}` }).then(async res => {
-				await this.$http.get( `/v2/business/queryDetailData?ywbh=${this.shareConfig.config22}`).then(async res1 => {
-					await this.$http.get(`/ywdy/getYwdy?ywmcxh=${res1.ywxh}`).then(async res2=>{
-						this.modulesData = await this.$bit.modulesDataFn(res1);
-						this.confirmData = await this.$bit.confirmDataFn(res, this.modulesData, res2.hddy);
-						if(this.confirmData.isFQR=='是'&&this.confirmData.ydQlrLen>1&&this.confirmData.yd_brsfty == '同意'){
-							this.tlShareTitle='温馨提示:共有人扫码同意后,请关闭该二维码，然后再分享新的二维码给买方确认合同!'
-						}
+			if(this.shareConfig.config22){
+				await this.$api.getRightHolderConfirmData({ ywbh: `${this.shareConfig.config22}` }).then(async res => {
+					await this.$http.get( `/v2/business/queryDetailData?ywbh=${this.shareConfig.config22}`).then(async res1 => {
+						await this.$http.get(`/ywdy/getYwdy?ywmcxh=${res1.ywxh}`).then(async res2=>{
+							this.modulesData = await this.$bit.modulesDataFn(res1);
+							this.confirmData = await this.$bit.confirmDataFn(res, this.modulesData, res2.hddy);
+							if(this.confirmData.isFQR=='是'&&this.confirmData.ydQlrLen>1&&this.confirmData.yd_brsfty == '同意'){
+								this.tlShareTitle='温馨提示:共有人扫码同意后,请关闭该二维码，然后再分享新的二维码给买方确认合同!'
+							}
+						})
 					})
 				})
-        	})
+			}
 		}
 		try{
 			if(this.versionType.indexOf('重庆')>=0){
