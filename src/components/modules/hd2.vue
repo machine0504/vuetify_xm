@@ -411,18 +411,29 @@ export default {
           this.zl_month=0
         }
       }
-      this.data.yd_gr.forEach(item=>{
-        if(item.dwqch.indexOf('盐城房投地产开发有限公司')>=0||item.dwqch.indexOf('盐城国辰置业有限公司')>=0){
-          this.showHxg = true
-        }
-        if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0){
-          this.showHxg = true
-        }
-      })
+     
     }
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
+    try {
+      this.data.yd_gr.forEach(item=>{
+        if(item.dwqch!=''&&item.dwqch!=undefined&&item.dwqch!=null){
+          if(item.dwqch.indexOf('盐城房投地产开发有限公司')>=0||item.dwqch.indexOf('盐城国辰置业有限公司')>=0){
+            this.showHxg = true
+          }
+        }
+        if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
+          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0){
+            this.showHxg = true
+          }
+        }
+      })
+    } catch (error) {
+      console.log(error)
+      this.showHxg = false
+    }
+   
     //北海 存量房 带押交易 
     if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('邢台')!=-1){
       this.ywdy.ywxl.forEach(v=>{

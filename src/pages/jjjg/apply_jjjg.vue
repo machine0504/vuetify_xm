@@ -150,7 +150,7 @@ export default {
 					backFn:'否',
 					btns:[
 						{
-							str: `生成经纪机构备案业务`,
+							str: `生成业务`,
 							color: '#1976d2',
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){

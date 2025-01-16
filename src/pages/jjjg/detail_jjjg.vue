@@ -1,84 +1,236 @@
 <template>
-    <div class="page" v-if="!isLoad">
-        <div class='page-content'>
-            <v-form ref="submitform" lazy-validation>
-                <v-card outlined >
-                <bit-title :title="'企业信息'">
-                </bit-title>
-                <v-card-text class="pa-1 pb-3 pt-1"  >
-                    <v-row class="pa-0 ma-0"  >
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='saveObj.hd.cjrdwmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="企业全称" ></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty" disabled auto-grow label="企业证件号码" ></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!zxcanEdit" v-model='saveObj.hd.zxyy'    auto-grow label="注销原因" ></bit-input>
-                        </v-col>
-                        
-                    </v-row>
-                </v-card-text>
-            </v-card>
-            <v-card outlined >
-                <bit-title :title="'录入经纪人信息'">
-                    <template slot="btn">
-                        <!-- 代理人模式 所有权-->
-                        <template >
-                            <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
-                        </template>
-                    </template>
-                </bit-title>
-                <v-card-text class="pa-1 pb-3 pt-1"  >
-                    <div  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'">
-                        <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1&&canEdit">
-                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-                        </div>
-                        <v-row class="pa-0 ma-0"  >
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select   noDefault auto-grow required :disabled='!canEdit'  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zjhm' required :disabled='!canEdit' :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="证件号码" ></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.lxdh' required :disabled='!canEdit' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input>
-                            </v-col>
-
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zw' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
-                            </v-col>
-                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
-                            </v-col> -->
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
-                            </v-col>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
-                            </v-col>
-                            <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-                            </v-col> -->
-                        </v-row>
-                   
-                        
+     <div>
+        <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
+            <v-tabs
+                v-model="tab"
+                class="bit-tabs"
+                :class="{ vertical: $bit.deviceType == 'PC' }"
+                dark
+                center-active
+                :centered="false"
+                :vertical="$bit.deviceType == 'PC' ? true : false"
+                :grow="$bit.deviceType == 'PC' ? false : true"
+                :prev-icon="undefined"
+                :next-icon="undefined"
+		    >
+                <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
+					<span>业务</span>
+				</v-tab>
+                <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
+                    <div class="modules-content" style="margin-top: 20px;">
+                        <v-form ref="submitform" lazy-validation>
+                        <v-card outlined>
+                            <v-card-text class="pa-2 pb-3 pt-1">
+                                <v-row class="pa-0 ma-0">
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+                                    </v-col>
+                                  
+                                </v-row>
+                            </v-card-text>
+                        </v-card>
+                        </v-form>
                     </div>
-                </v-card-text>
-            </v-card>
-            <v-card outlined >
-                <v-card-text class="pa-1 pb-3 pt-1"  >
-                    <up-load :ywbh="ywbh" :needGetwszm="false" :jjjg="'是'" :uploadAble="ywdy.hddy.hdmc=='申请'" :xczupload ='false'  :sfzupload='false' :zjlbData="fileList"></up-load>
-                </v-card-text>
-               
-            </v-card>
-            </v-form>
+                </v-tab-item>
+                <v-tab href="#tab_budongchan"  key="tab_budongchan" title="不动产">
+					<span>房地产经纪机构</span>
+				</v-tab>
+                <v-tab-item  value="tab_budongchan" key="tab_budongchan">
+                    <v-card outlined >
+                        <bit-title :title="'机构信息'">
+                        </bit-title>
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty"  disabled auto-grow label="机构名称" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="统一社会信用代码" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.cdmj'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="场地面积" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.zczj'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="注册资金" ></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.grqch'  :rules="formRules.NOEmpty"  disabled auto-grow label="法定代表人姓名" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="证件号码" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.lxdh'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.bgdh'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.grqch'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="联系人姓名" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.zjhm'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="证件号码" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.lxdh'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.bgdh'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select noDefault :disabled='!canEdit' label="经纪机构是否为分支机构" v-model="saveObj.otherInfo.fzjgxx.sffzjg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+                                </v-col>
+                                <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.fzjgxx&&saveObj.otherInfo.fzjgxx.sffzjg&&saveObj.otherInfo.fzjgxx.sffzjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fzjgxx.zbjgmc'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="总部机构名称" ></bit-input>
+                                </v-col>
+                                <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.fzjgxx&&saveObj.otherInfo.fzjgxx.sffzjg&&saveObj.otherInfo.fzjgxx.sffzjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fzjgxx.zbjgzh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="总部机构备案证书编号" ></bit-input>
+                                </v-col>
+                               
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select noDefault :disabled='!canEdit' label="经纪机构是否加盟其他机构" v-model="saveObj.otherInfo.jmjgxx.sfjmjg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+                                </v-col>
+                                <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.jmjgxx&&saveObj.otherInfo.jmjgxx.sfjmjg&&saveObj.otherInfo.jmjgxx.sfjmjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.jmjgxx.jmjgmc'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="加盟的机构名称" ></bit-input>
+                                </v-col>
+                               
+                               
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </v-tab-item>
+
+                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="抵押人">
+					<span>从业人员</span>
+				</v-tab>
+                <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    <v-card outlined >
+                        <bit-title :title="'录入经纪人信息'">
+                            <template slot="btn">
+                                <!-- 代理人模式 所有权-->
+                                <template >
+                                    <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                </template>
+                            </template>
+                        </bit-title>
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <div  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'">
+                                <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1&&canEdit">
+                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                </div>
+                                <v-row class="pa-0 ma-0"  >
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select   noDefault auto-grow required :disabled='!canEdit'  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.zjhm' required :disabled='!canEdit' :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="证件号码" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.lxdh' required :disabled='!canEdit' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input>
+                                    </v-col>
+
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.zw' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
+                                    </v-col>
+                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
+                                    </v-col> -->
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
+                                    </v-col>
+                                </v-row>
+                        
+                                
+                            </div>
+                        </v-card-text>
+                    </v-card>
+                </v-tab-item>
+
+                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="抵押人">
+					<span>门店</span>
+				</v-tab>
+                <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    <v-card outlined >
+                        <bit-title :title="'录入经纪人信息'">
+                            <template slot="btn">
+                                <!-- 代理人模式 所有权-->
+                                <template >
+                                    <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                </template>
+                            </template>
+                        </bit-title>
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <div  v-for='(mendian,index) in saveObj.mdxx' :key="index+'mendian'">
+                                <div class="tool-btn-div" v-if=" saveObj.mdxx.length>1&&canEdit">
+                                        <v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                </div>
+                                <v-row class="pa-0 ma-0"  >
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='mendian.dwqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="门店名称" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='mendian.zl' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="门店地址" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='mendian.rs' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="门店规模(人数)" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='mendian.fzr' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="门店负责人" ></bit-input>
+                                    </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='mendian.lxdh' :disabled='!canEdit' required :rules="formRules.mobileRules"  auto-grow label="联系电话" ></bit-input>
+                                    </v-col>
+                                   
+                                </v-row>
+                        
+                                
+                            </div>
+                        </v-card-text>
+                    </v-card>
+
+                </v-tab-item>
+
+            </v-tabs>
+           
         </div>
-        <btn ref="btn" :btnType="btnType"></btn>
+         <btn ref="btn" :btnType="btnType"></btn>
     </div>
+   
 </template>
 
 <script>
@@ -97,14 +249,8 @@ export default {
                 hd:{},
                 cyryxx:[]
             },
-            xuele:[{text:'小学',value:'小学'},
-                    {text:'初中',value:'初中'},
-                    {text:'高中',value:'高中'},
-                    {text:'大专',value:'大专'},
-                    {text:'本科',value:'本科'},
-                    {text:'研究生',value:'研究生'},
-                    {text:'博士生',value:'博士生'},
-                ],
+        
+            shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
             formRules:formRules,
             
             ywbh:'',

@@ -289,6 +289,13 @@ export default [
 			auth: true
 		}
 	},{
+		path: '/detail_jjjgwt',
+		name: 'detail_jjjgwt',
+		component: () => import('@/pages/jjjg/detail_jjjgwt.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/apply_jjjg',
 		name: 'apply_jjjg',
 		component: () => import('@/pages/jjjg/apply_jjjg.vue'),

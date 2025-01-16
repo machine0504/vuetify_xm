@@ -108,6 +108,12 @@ export default {
 			show: "住建/房管,行政审批局"
 		},
 		{
+			name: "业务统计",
+			path: "业务统计",
+			param: "",
+			show: "住建/房管,行政审批局,资规局"
+		},
+		{
 			name: "业务明细",
 			path: "业务明细",
 			param: "",
