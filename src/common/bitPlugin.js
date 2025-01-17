@@ -1257,19 +1257,39 @@ const pluginsFn = (versionType) => {
 						plugins.uploadFile = async () => {
 							return new Promise(async (resolve, reject) => {
 								if (sc.isYCSMT()) {//我的盐城平台
-									sc.chooseImage({
-										count: 9,
-										sizeType: ['original'],
-										sourceType: ['album', 'camera']
-									},
-										function (res) {
-											if (res.data) {
-												resolve(res.data)
-											} else {
-												reject('调用失败')
+									//判断苹果还是安卓 
+									let u = navigator.userAgent;
+									let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+									let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+									if(isIOS){
+										sc.iOSChooseImage({
+											count: 9,
+											sizeType: ['original'],
+											sourceType: ['album', 'camera']
+										},
+											function (res) {
+												if (res.data) {
+													resolve(res.data)
+												} else {
+													reject('调用失败')
+												}
 											}
-										}
-									)
+										)
+									}else{
+										sc.chooseImage({
+											count: 9,
+											sizeType: ['original'],
+											sourceType: ['album', 'camera']
+										},
+											function (res) {
+												if (res.data) {
+													resolve(res.data)
+												} else {
+													reject('调用失败')
+												}
+											}
+										)
+									}
 								} else {
 									//其他平台
 									reject("请从'我的盐城APP'进入")
