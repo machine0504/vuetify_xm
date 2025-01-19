@@ -26,8 +26,12 @@
             </bit-input>
           </div>
           <div class="r" v-else>
-            <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-            <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+            <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+            <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+
+            <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled  v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+            <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+
             <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
             <bit-input v-if=" versionType.indexOf('铜陵') != -1" class="search-input" v-model="searchData.jyywzmzshm"  auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
             <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
@@ -40,8 +44,12 @@
         <template v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0">
           <div class="r" >
             <template>
-              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
-              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled v-model="searchData.grqch"  auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+
               <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
               <bit-input class="search-input" v-model="searchData.jyywzmhm" auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
               <bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="输入所有权证号,可精确查找"></bit-input>
