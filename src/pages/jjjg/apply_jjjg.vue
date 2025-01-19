@@ -61,6 +61,9 @@
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                             </v-col> -->
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                            </v-col>
                         </v-row>
                    
                         
@@ -87,7 +90,14 @@ export default {
             versionType: window.baseConfig.versionType,
             saveObj:{
                 hd:{},
-                cyryxx:[]
+                cyryxx:[],
+                mdxx:[],
+                otherInfo:{
+                    lxrxx:{},
+                    jmjgxx:{},
+                    fzjgxx :{},
+                    zyfqrxx:{}
+                }
             },
             xuele:[{text:'小学',value:'小学'},
                     {text:'初中',value:'初中'},
@@ -97,6 +107,7 @@ export default {
                     {text:'研究生',value:'研究生'},
                     {text:'博士生',value:'博士生'},
                 ],
+                rylb: [{ text: '经纪人', value: '经纪人' }, { text: '经纪人协理', value:'经纪人协理' }, { text: '其他经纪人员', value:'其他经纪人员' }],
             formRules:formRules,
             
             ywbh:'',
@@ -117,7 +128,18 @@ export default {
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywdy =  await this.getYwdy()
-
+        let dwry = await this.queryJjjgDwRy()
+        if(dwry&&dwry.length&&dwry.length>0){
+            this.saveObj.cyryxx = dwry
+        }
+        let frxx = await this.queryFddbrDwInfo()
+        try {
+            frxx
+            this.saveObj.otherInfo.fddbr = frxx.fddbr
+            this.saveObj.otherInfo.dwxx = frxx.dwxx
+        } catch (error) {
+        
+        }
         this.saveObj.hd.ywxh = this.ywxh
         this.saveObj.hd.cjrdwxh = this.grInfo.dwinfo.dwxh
         this.saveObj.hd.cjrdwmc = this.grInfo.dwinfo.dwqch
@@ -132,6 +154,14 @@ export default {
       
     },
     methods:{
+        queryJjjgDwRy(){
+            return  this.$http.post("/v2/business/queryJjjgDwRy", {dwxh:this.grInfo.dwinfo.dwxh})
+            
+		},
+        queryFddbrDwInfo(){
+            return  this.$http.post("/v2/business/queryFddbrDwInfo", {dwxh:this.grInfo.dwinfo.dwxh})
+        },
+        
         addGrFn(){
             this.saveObj.cyryxx.push({})
         },
