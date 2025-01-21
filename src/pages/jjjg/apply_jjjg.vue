@@ -62,7 +62,7 @@
                                 <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                             </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                                <bit-select noDefault  label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
                             </v-col>
                         </v-row>
                    

@@ -124,6 +124,7 @@
                             </v-row>
                         </v-card-text>
                     </v-card>
+                    <no_ywbh_fileup :ywbh="ywbh" :uoloadList="jjjg_file"></no_ywbh_fileup>
                 </v-tab-item>
 
                 <v-tab href="#tab_diyaren"  key="tab_diyaren" title="从业人员">
@@ -236,11 +237,12 @@
 <script>
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import no_ywbh_fileup from '@/components/no_ywbh_fileup/no_ywbh_fileup';
 import { formRules } from '@/common/validate-rules.js';
 export default {
     name:'detail_sglr',
     components:{
-        btn,upLoad
+        btn,upLoad,no_ywbh_fileup
     },
     data(){
         return {
@@ -265,7 +267,11 @@ export default {
            
             canEdit:false,
             zxcanEdit:false,
-            fileList:[]
+            fileList:[],
+
+            jjjg_file:[],
+            cyry_file:[],
+
         }
     },
     async mounted(){
@@ -313,6 +319,13 @@ export default {
          getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.fileList = res.total
+                this.jjjg_file = this.fileList.filter(item=>{
+                    return item.wjmc.indexOf('机构信息')>=0
+                })
+                this.cyry_file = this.fileList.filter(item=>{
+                    return item.wjmc.indexOf('从业人员')>=0
+                })
+                console.log(this.jjjg_file)
             })
         },
          //生产按钮，以及页面样式大小生成
