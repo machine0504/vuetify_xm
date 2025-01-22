@@ -124,7 +124,22 @@
                             </v-row>
                         </v-card-text>
                     </v-card>
-                    <no_ywbh_fileup :ywbh="ywbh" :uoloadList="jjjg_file"></no_ywbh_fileup>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.zyfqr'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="主要发起人姓名" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.gfbl'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="股份比例" ></bit-input>
+                                </v-col>
+                               
+                               
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                    <no_ywbh_fileup :ywbh="ywbh" :uploadAble="uploadAble" :uoloadList="jjjg_file"></no_ywbh_fileup>
                 </v-tab-item>
 
                 <v-tab href="#tab_diyaren"  key="tab_diyaren" title="从业人员">
@@ -175,7 +190,7 @@
                                         <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
                                     </v-col>
                                 </v-row>
-                        
+                                <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
                                 
                             </div>
                         </v-card-text>
@@ -271,6 +286,7 @@ export default {
 
             jjjg_file:[],
             cyry_file:[],
+            uploadAble:false,
 
         }
     },
@@ -330,7 +346,9 @@ export default {
         },
          //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            this.uploadAble = false
             if(this.ywdy.hddy.hdwzh=='首活动'){
+                this.uploadAble = true
                 this.canEdit = true
                 this.btnType = {
                         backFn:'否',
