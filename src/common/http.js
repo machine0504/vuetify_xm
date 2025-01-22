@@ -81,8 +81,9 @@ service.all = (arr)=>{
 		}))
 }
 
-var noSm2Url = ['/saveContractData','/file/upload']
-
+// var noSm2Url = ['/saveContractData','/file/upload']
+//盐城需要加密的接口 /file/downloadpdf /file/download /v2/business/bdc/house/judgefc
+var noSm2Url = ['/file/downloadpdf','/file/download','/v2/business/bdc/house/judgefc']
 //请求之前
 service.interceptors.request.use(async config => {
 	config = Object.assign({
@@ -101,7 +102,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
-		if(false&&window.baseConfig.lb.indexOf('测试')>=0&&window.baseConfig.versionType.indexOf('盐城')>=0&&noSm2Url.indexOf(config.url)<0){
+		if(window.baseConfig.lb.indexOf('测试')!=-1&&window.baseConfig.versionType.indexOf('盐城')!=-1&&noSm2Url.indexOf(config.url)!=-1){
 			if(config.method&&config.method==='post'){
 				//请求加密
 				if(config.url&&config.data){
