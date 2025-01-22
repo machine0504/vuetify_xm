@@ -23,17 +23,14 @@
                             <v-card-text class="pa-2 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-                                    </v-col>
-                                  
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.ywdy.sjywmc"></bit-input></v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
                         </v-form>
                     </div>
                 </v-tab-item>
-                <v-tab href="#tab_budongchan"  key="tab_budongchan" title="不动产">
+                <v-tab href="#tab_budongchan"  key="tab_budongchan" title="房地产经纪机构">
 					<span>房地产经纪机构</span>
 				</v-tab>
                 <v-tab-item  value="tab_budongchan" key="tab_budongchan">
@@ -127,9 +124,25 @@
                             </v-row>
                         </v-card-text>
                     </v-card>
+
+                    <v-card outlined >
+                        <v-card-text class="pa-1 pb-3 pt-1"  >
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.zyfqr'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="主要发起人姓名" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.gfbl'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="股份比例" ></bit-input>
+                                </v-col>
+                               
+                               
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                    <no_ywbh_fileup :ywbh="ywbh" :uploadAble="uploadAble" :uoloadList="jjjg_file"></no_ywbh_fileup>
                 </v-tab-item>
 
-                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="抵押人">
+                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="从业人员">
 					<span>从业人员</span>
 				</v-tab>
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
@@ -173,31 +186,34 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
                                     </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                                    </v-col>
                                 </v-row>
-                        
+                                <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
                                 
                             </div>
                         </v-card-text>
                     </v-card>
                 </v-tab-item>
 
-                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="抵押人">
+                <v-tab href="#tab_mendian"  key="tab_mendian" title="门店">
 					<span>门店</span>
 				</v-tab>
-                <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                <v-tab-item  value="tab_mendian" key="tab_mendian">
                     <v-card outlined >
-                        <bit-title :title="'录入经纪人信息'">
+                        <bit-title :title="'录入门店信息'">
                             <template slot="btn">
                                 <!-- 代理人模式 所有权-->
                                 <template >
-                                    <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                    <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" @click="addMdxx" depressed text color="primary" ><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                                 </template>
                             </template>
                         </bit-title>
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <div  v-for='(mendian,index) in saveObj.mdxx' :key="index+'mendian'">
                                 <div class="tool-btn-div" v-if=" saveObj.mdxx.length>1&&canEdit">
-                                        <v-btn title="移除" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                        <v-btn title="移除" @click="delMdxx(mendian,index)" class="del-btn" depressed text color="error"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                 </div>
                                 <v-row class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -236,33 +252,42 @@
 <script>
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import no_ywbh_fileup from '@/components/no_ywbh_fileup/no_ywbh_fileup';
 import { formRules } from '@/common/validate-rules.js';
 export default {
     name:'detail_sglr',
     components:{
-        btn,upLoad
+        btn,upLoad,no_ywbh_fileup
     },
     data(){
         return {
             versionType: window.baseConfig.versionType,
             saveObj:{
                 hd:{},
-                cyryxx:[]
+                cyryxx:[],
+                mdxx:[]
             },
-        
-            shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
+            ifShow:true,
+            shifou: [{ text: '是', value: '是' }, { text: '否', value:'否' }],
+            rylb: [{ text: '经纪人', value: '经纪人' }, { text: '经纪人协理', value:'经纪人协理' }, { text: '其他经纪人员', value:'其他经纪人员' }],
             formRules:formRules,
-            
+            tab:null,
+            showTabItem:false,
             ywbh:'',
             ywxh:'',
             ywdy:{},
             btnType:{},
             isLoad:true,
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
-     
+           
             canEdit:false,
             zxcanEdit:false,
-            fileList:[]
+            fileList:[],
+
+            jjjg_file:[],
+            cyry_file:[],
+            uploadAble:false,
+
         }
     },
     async mounted(){
@@ -273,7 +298,10 @@ export default {
         this.saveObj = await this.getDeatil()
         
         if(this.saveObj.cyryxx&&this.saveObj.cyryxx.length&&this.saveObj.cyryxx.length<1){
-            this.addGrFn()
+            this.saveObj.cyryxx = [{}]
+        }
+        if(this.saveObj.mdxx&&this.saveObj.mdxx.length&&this.saveObj.mdxx.length<1){
+            this.saveObj.mdxx = [{}]
         }
         
         this.btnTypeFn()
@@ -286,6 +314,13 @@ export default {
         },
         delGrFn(gr,index){
             this.saveObj.cyryxx.splice(index,1);
+        },
+
+        addMdxx(){
+            this.saveObj.mdxx.push({})
+        },
+        delMdxx(gr,index){
+            this.saveObj.mdxx.splice(index,1);
         },
         upload(){
             this.$refs.files.click()
@@ -300,11 +335,20 @@ export default {
          getFileList(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.fileList = res.total
+                this.jjjg_file = this.fileList.filter(item=>{
+                    return item.wjmc.indexOf('机构信息')>=0
+                })
+                this.cyry_file = this.fileList.filter(item=>{
+                    return item.wjmc.indexOf('从业人员')>=0
+                })
+                console.log(this.jjjg_file)
             })
         },
          //生产按钮，以及页面样式大小生成
 		btnTypeFn(){
+            this.uploadAble = false
             if(this.ywdy.hddy.hdwzh=='首活动'){
+                this.uploadAble = true
                 this.canEdit = true
                 this.btnType = {
                         backFn:'否',
@@ -354,6 +398,7 @@ export default {
                     this.zxcanEdit = true
                 }
             }
+            this.ifShow = false
             this.isLoad = false;
 		    this.$loading.hide()
 			
