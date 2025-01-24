@@ -250,12 +250,29 @@ export default {
 			}
 			console.log("传过来的业务编号isComponent",this.ywbh);
 			console.log('合同预览',this.allurl)
-			axios.get(this.allurl, config).then(res => {
-				console.log(res.data)
-				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-				  data: res.data
+			//盐城加密处理
+			if(window.baseConfig.versionType.indexOf('盐城') != -1&&window.baseConfig.lb.indexOf('测试')!=-1){
+				let urlObj = this.$bit.transformUrlToObj(this.allurl);
+				let paramsObj = {...urlObj};
+				let requestUrl=this.allurl.split( '?' )[ 0 ];
+				let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+					axios.get(requestUrl, config).then(res => {
+							console.log(res.data)
+							this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+							data: res.data
+						});
+					});
+				}
+			}else{
+				axios.get(this.allurl, config).then(res => {
+						console.log(res.data)
+						this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+						data: res.data
+					});
 				});
-			});
+			}
 		}else if(this.$route.query.pdfUrl){
 			console.log(this.$route.query.pdfUrl)
 			console.log('文件名称',this.$route.query.wjmc)
@@ -282,13 +299,31 @@ export default {
 			console.log(this.allurl)
 			console.log('合同预览123',this.allurl)
 			this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
-			axios.get(this.allurl, config).then(res => {
-				this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
-		        data: res.data,
-				//cMapUrl:'font_family'
-		      });
-				console.log(this.pdfh5)
-		    });
+			//盐城加密处理
+			if(window.baseConfig.versionType.indexOf('盐城') != -1&&window.baseConfig.lb.indexOf('测试')!=-1){
+				let urlObj = this.$bit.transformUrlToObj(this.allurl);
+				let paramsObj = {...urlObj};
+				let requestUrl=this.allurl.split( '?' )[ 0 ];
+				let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+					axios.get(requestUrl, config).then(res => {
+						this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+						data: res.data,
+						//cMapUrl:'font_family'
+					});
+						console.log(this.pdfh5)
+					});
+				}
+			}else{
+				axios.get(this.allurl, config).then(res => {
+					this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+					data: res.data,
+					//cMapUrl:'font_family'
+				});
+					console.log(this.pdfh5)
+				});
+			}
 		}else{
 			this.$message.error('paf路径不存在。015HZJ');
 			let timer = setTimeout(()=>{
