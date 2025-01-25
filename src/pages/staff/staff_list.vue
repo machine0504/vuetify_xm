@@ -216,7 +216,7 @@
             </template>
             <div>
               <template>
-                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="ywdy.hddy.sjywmc !== '存量房买卖合同注销'">
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
                   <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
                   读卡
                 </v-btn>

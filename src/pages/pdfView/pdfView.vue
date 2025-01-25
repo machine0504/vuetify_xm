@@ -16,7 +16,7 @@
 	  获取最新证照
 	</v-btn>
 	<v-btn v-if="isBeiHai && isAppear" @click="preViewButton" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
-	  协议预览
+	  投屏
 	</v-btn>
 	
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
@@ -218,7 +218,21 @@ export default {
 	},
 	//预览按钮
 	preViewButton(){
-		
+		//资规-住建局展示合同给用户 一体机、ipad
+            if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)&&window.baseConfig.versionType.indexOf('济源')==-1){
+                if(this.$root.$children[0].$refs.externalDevices){
+					const tpurl = '/pdf-view?pdfUrl=' + encodeURIComponent(this.allurl)
+                    let externalDevices = this.$root.$children[0].$refs.externalDevices;
+                    let data={
+                        url:tpurl,
+                        uuid:this.$bit.uuid(),
+                        name:'ht'
+                    }
+                    externalDevices.seeHtorSqb(data).then(res=>{
+                        console.log(res)
+                    })
+                }
+			}
 	}, 
 	//判断是否显示下载按钮（北海）
 	isShowDownloadBtn(){
