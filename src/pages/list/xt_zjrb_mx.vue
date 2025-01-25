@@ -92,7 +92,10 @@
 					  {dickey:'月31号网签统计(面积排名)',dicvalue:'141'},
 					  {dickey:'月31号网签统计(套数排名)',dicvalue:'142'},
 					  {dickey:'月26号网签统计(新建住宅售价)',dicvalue:'143'},
-					  {dickey:'月26号网签统计(二手住宅售价)',dicvalue:'144'}]
+					  {dickey:'月26号网签统计(二手住宅售价)',dicvalue:'144'},
+					  {dickey:'住建厅交易数据日报表',dicvalue:'145'},
+					  {dickey:'住建厅交易数据日报月表',dicvalue:'146'},
+					  {dickey:'住建厅商品房库存数据月报表',dicvalue:'147'}]
 			}else if(this.versionType.indexOf('北海') != -1){
 				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
 				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'111'},
@@ -142,7 +145,8 @@
 					|| this.searchInfo.bblx=='126' || this.searchInfo.bblx=='128' || this.searchInfo.bblx=='130' || this.searchInfo.bblx=='131' 
 					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
 					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139' || this.searchInfo.bblx=='140' || this.searchInfo.bblx=='141' 
-					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144' || this.searchInfo.bblx=='111'){//月报
+					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144' || this.searchInfo.bblx=='111'
+					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147'){//月报
 						dayDate = kssj.substring(0,7);
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);
