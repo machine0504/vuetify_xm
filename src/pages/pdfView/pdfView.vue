@@ -15,7 +15,10 @@
 	<v-btn v-if="isBaoji && isAppear" @click="freshBqcqzs" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
 	  获取最新证照
 	</v-btn>
-
+	<v-btn v-if="isBeiHai && isAppear" @click="preViewButton" class="freshBqcqzs" :style="{'top':isComponent?'110px':'68px'}" small >
+	  协议预览
+	</v-btn>
+	
     <div ref='pdfdiv' :id="`demo_${uuid}`"></div>
 
     <v-dialog
@@ -213,6 +216,10 @@ export default {
 			])
 		}
 	},
+	//预览按钮
+	preViewButton(){
+		
+	}, 
 	//判断是否显示下载按钮（北海）
 	isShowDownloadBtn(){
 		console.log("传过来的业务编号入参",this.ht_ywbh);
@@ -247,6 +254,8 @@ export default {
 			this.ht_ywbh=this.ywbh;
 			if(this.isChongQing && this.wd_mc && this.wd_mc=='买卖合同'){
 				config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
+			} else if(this.isBeiHai && this.allurl && this.allurl.indexOf('id=52125')!=-1){
+				this.isAppear = true
 			}
 			console.log("传过来的业务编号isComponent",this.ywbh);
 			console.log('合同预览',this.allurl)
@@ -479,7 +488,7 @@ export default {
   z-index: 10;
   font-family: PingFangSC;
   color:white;
-  background-color: #3f51b5 !important;
+  background-color: green !important;
 }
 .pdfjs .viewerContainer{
 	height: auto !important;
