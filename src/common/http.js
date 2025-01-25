@@ -102,7 +102,7 @@ service.interceptors.request.use(async config => {
 		Vue.prototype.$loading.show();
 	}
 	try {
-		if(window.baseConfig.lb.indexOf('测试')!=-1&&window.baseConfig.versionType.indexOf('盐城')!=-1){
+		if(window.baseConfig.versionType.indexOf('盐城')!=-1){
 			noSm2Url.forEach(v=>{
 				if(config.url.indexOf(v)!=-1){
 					if(config.method&&config.method==='post'){

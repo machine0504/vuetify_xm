@@ -251,7 +251,7 @@ export default {
 			console.log("传过来的业务编号isComponent",this.ywbh);
 			console.log('合同预览',this.allurl)
 			//盐城加密处理
-			if(window.baseConfig.versionType.indexOf('盐城') != -1&&window.baseConfig.lb.indexOf('测试')!=-1){
+			if(window.baseConfig.versionType.indexOf('盐城') != -1){
 				let urlObj = this.$bit.transformUrlToObj(this.allurl);
 				let paramsObj = {...urlObj};
 				let requestUrl=this.allurl.split( '?' )[ 0 ];
@@ -300,7 +300,7 @@ export default {
 			console.log('合同预览123',this.allurl)
 			this.pdfDownUrl = decodeURIComponent(this.$route.query.downloadurl);
 			//盐城加密处理
-			if(window.baseConfig.versionType.indexOf('盐城') != -1&&window.baseConfig.lb.indexOf('测试')!=-1){
+			if(window.baseConfig.versionType.indexOf('盐城') != -1){
 				let urlObj = this.$bit.transformUrlToObj(this.allurl);
 				let paramsObj = {...urlObj};
 				let requestUrl=this.allurl.split( '?' )[ 0 ];
