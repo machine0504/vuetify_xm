@@ -392,6 +392,17 @@ export default {
             return false;
         }
         if (checkMobile()) {
+			//盐城加密处理
+			if(window.baseConfig.versionType.indexOf('盐城') != -1){
+				let urlObj = this.$bit.transformUrlToObj(this.allurl);
+				let paramsObj = {...urlObj};
+				let requestUrl=this.allurl.split( '?' )[ 0 ];
+				let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+					this.allurl=requestUrl
+				}
+			}
             //移动端------
             let u = navigator.userAgent;
             let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
