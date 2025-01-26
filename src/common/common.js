@@ -684,7 +684,7 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 	
 	for ( let k = 0; k < data.length; k++ ) {
 		let index_dy = dyMask.indexOf( data[ k ].dy );
-		let index_c = cMask[ cMask.indexOf( data[ k ].qsc)];
+		let index_c = cMask.indexOf( data[ k ].qsc);
 		
 		if ( !zhData.dy[ index_dy ] ) {
 			zhData.dy[ index_dy ] = {
