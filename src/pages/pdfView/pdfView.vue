@@ -423,31 +423,72 @@ export default {
 			  }
             }
         }else {
-            let pdfViewer = document.querySelector('.pdfViewer')
-            //pc端------------
-            if(pdfViewer.scrollHeight>100){
-              if(this.isChongQing){
-                axios.get(this.allurl, {
-                  responseType: 'arraybuffer',
-                  headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
-                  }).then(res=>{
-                    this.$loading.hide()
-                    let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
-                    let fileNamet ='文件下载预览.pdf'
-                    var link = document.createElement('a');
-                    link.href = window.URL.createObjectURL(blob);
-                    link.download = fileNamet;
-                    link.click();               
-                    window.URL.revokeObjectURL(link.href) //释放内存
-                  })
-              }else{
-                window.open(this.allurl);
-              }
-                 
-            }else{
-                 window.open(this.allurl);
-            }
-           
+			//盐城加密处理
+			if(window.baseConfig.versionType.indexOf('盐城') != -1){
+				let urlObj = this.$bit.transformUrlToObj(this.allurl);
+				let paramsObj = {...urlObj};
+				let requestUrl=this.allurl.split( '?' )[ 0 ];
+				let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+					// axios.get(requestUrl, config).then(res => {
+					// 		console.log(res.data)
+					// 		this.pdfh5 = new Pdfh5(`#demo_${this.uuid}`, {
+					// 		data: res.data
+					// 	});
+					// });
+					this.allurl=requestUrl
+					let pdfViewer = document.querySelector('.pdfViewer')
+					//pc端------------
+					if(pdfViewer.scrollHeight>100){
+					if(this.isChongQing){
+						axios.get(this.allurl, {
+						responseType: 'arraybuffer',
+						headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+						}).then(res=>{
+							this.$loading.hide()
+							let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
+							let fileNamet ='文件下载预览.pdf'
+							var link = document.createElement('a');
+							link.href = window.URL.createObjectURL(blob);
+							link.download = fileNamet;
+							link.click();               
+							window.URL.revokeObjectURL(link.href) //释放内存
+						})
+					}else{
+						window.open(this.allurl);
+					}
+						
+					}else{
+						window.open(this.allurl);
+					}
+				}
+			}else{
+				let pdfViewer = document.querySelector('.pdfViewer')
+				//pc端------------
+				if(pdfViewer.scrollHeight>100){
+				if(this.isChongQing){
+					axios.get(this.allurl, {
+					responseType: 'arraybuffer',
+					headers : {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
+					}).then(res=>{
+						this.$loading.hide()
+						let blob = new Blob([res.data],{type: 'application/pdf;charset=UTF-8'})
+						let fileNamet ='文件下载预览.pdf'
+						var link = document.createElement('a');
+						link.href = window.URL.createObjectURL(blob);
+						link.download = fileNamet;
+						link.click();               
+						window.URL.revokeObjectURL(link.href) //释放内存
+					})
+				}else{
+					window.open(this.allurl);
+				}
+					
+				}else{
+					window.open(this.allurl);
+				}
+			}          
             // fetch(this.allurl ,{
             //   credentials: 'include',
             // }).then(res => res.blob().then(blob => {
