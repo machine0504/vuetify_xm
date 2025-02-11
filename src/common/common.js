@@ -5012,6 +5012,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 
 //是否可编辑
 const canEditJDFn = ( data, confirm ) => {
+	console.log(confirm)
 	let canEditBoolean = false;
 	if ( data.hd.hdwzh == '首活动' ) {
 		if ( ( confirm.isJDXgr == '是' && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意' ) || ( confirm.isValidatecode == true && confirm.isJD == '是' ) ) {
