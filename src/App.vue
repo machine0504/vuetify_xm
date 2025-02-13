@@ -283,7 +283,7 @@
         
       </v-dialog>
       <!-- 聊天IM -->
-      <bitChat v-if="$bit.deviceType == 'PC'" :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
+      <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
       <div v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing" class='ALL-icon'>
           <div class="button-box">
             <div class="button-box-icon" >
@@ -587,9 +587,6 @@ export default {
       this.$router.push('/list_history')
     },
     messageClick(){
-      if(this.$bit.deviceType == 'Mobile'){
-        return false
-      }
       this.isOpen = 'false'
       this.isOpen = 'true'
     },
