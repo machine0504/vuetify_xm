@@ -82,6 +82,7 @@
 				</template>
 				</v-data-table>
 			</div>
+		
 			<!-- 按钮区域 -->
 			<div class="btn-area" ref="btnRef">
 				<div class="btn-tip" v-if="pageSetData.btnArea.show">
@@ -237,12 +238,19 @@ export default {
 					show:true,
 					tip:'请先选择房屋',
 					btns:[
+					{
+							text:'加载更多',
+							fn:async ()=>{
+								await this.pullLoadingFn();
+							}
+						},
 						{
 							text:'申请',
 							fn:async ()=>{
 								await this.applyFn();
 							}
-						}
+						},
+						
 					]
 				}
 			}
@@ -566,5 +574,21 @@ export default {
 		}
 	}
 }
-
+.loading-area{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.load-more-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 20px;
+}
 </style>

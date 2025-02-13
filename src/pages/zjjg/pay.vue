@@ -613,6 +613,7 @@
 												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余重点资金余额'"  suffix="万元"></bit-input>
 												</v-col>
+
 												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付非重点金额'"  v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
 												</v-col>
@@ -644,36 +645,38 @@
 												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" 	:label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余非重点金余额'"  ></bit-input>
 												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  auto-grow label="收款企业全称"  v-model="zh.skdw[0].dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
-												</v-col>
-												<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-autocomplete
-														:disabled="!canEditFn()"
-														label="收款企业开户行"
-														placeholder='请输入收款企业开户行'
-														auto-grow
-														v-model="zh.skdw[0].khh"
-														:items="yinhang"
-														itemText="dwqch"
-														itemValue="dwqch"
-														:listheight='150'
-														></bit-autocomplete>
-												</v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												    <bit-input  :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="zh.skdw[0].yhzh" auto-grow label="收款企业账号"></bit-input>
-												</v-col>
-												<!-- <v-card v-if="versionType.indexOf('北海')>=0&&zh.zjlb=='重点'">
-													<v-orw>
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input readonly disabled auto-grow label="合同编号"></bit-input>
-														</v-col>
-														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-															<bit-input readonly  disabled auto-grow label="合同金额"></bit-input>
-														</v-col>
-													</v-orw>
-												</v-card> -->
 											</v-row>
+											<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addskdw(zh)">
+												<v-icon size="36">mdi-plus-circle</v-icon>
+											</v-btn>
+											<div v-for="(item,index) in zh.skdw" :key="index+'kfqy'">
+												<div style="margin-left: 20px;" class="tool-btn-div" v-if="canEditFn()">
+													<v-btn title="移除" class="del-btn" depressed text color="error" @click="delskdw(zh,index)">
+														<v-icon size="36">mdi-minus-circle</v-icon>
+													</v-btn>
+												</div>
+												<v-row>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input  auto-grow label="收款企业全称"  v-model="item.dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+													</v-col>
+													<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-autocomplete
+															:disabled="!canEditFn()"
+															label="收款企业开户行"
+															placeholder='请输入收款企业开户行'
+															auto-grow
+															v-model="item.khh"
+															:items="yinhang"
+															itemText="dwqch"
+															itemValue="dwqch"
+															:listheight='150'
+															></bit-autocomplete>
+													</v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input  :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="item.yhzh" auto-grow label="收款企业账号"></bit-input>
+													</v-col>
+												</v-row>
+											</div>
 										</v-card-text>
 									</v-card>
 								</div>
@@ -862,6 +865,16 @@ export default {
 	},
 	watch: {},
 	methods: {
+		addskdw(zh){
+			zh.skdw.push({
+				khh:null,
+				yhzh:'',
+				dwqch:''
+			})
+		},
+		delskdw(zh,index){
+			zh.skdw.splice(index,1)
+		},
 		//获取资金监管名录
 		getzjjgml(){
 			this.$http.post('/getZjjgMlListByJgxyh',{ywbh:this.ywbh}).then(res=>{

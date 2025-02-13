@@ -1,7 +1,7 @@
 <template>
 	<div class='yewu-box'>
         <div class="search-area" ref="searchRef">
-             <div class='search'  ref='search'>
+             <div class='search-div'  ref='search'>
                 <div class="r">
                     <bit-input class="search-input bdcdyh" v-model="search.grqch" label="个人全称" placeholder="请输入个人全称" ></bit-input>
                     <bit-input class="search-input bdcdyh" v-model="search.zjhm" label="证件号码" placeholder="请输入证件号码" ></bit-input>
@@ -233,5 +233,38 @@ import { formRules } from '@/common/validate-rules.js';
 	border-color: #f54743 !important;
 	color:#fff;
 	border-radius: 3px;
+}
+@media screen and (min-width: 960px) {
+  .search-div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-direction: column;
+
+    .r {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      padding: 0 8px;
+      margin-bottom: 10px;
+
+      .search-input {
+        flex: 2;
+        margin-right: 20px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 959px) {
+  .search-div {
+    .r {
+      text-align: right;
+    }
+  }
 }
 </style>

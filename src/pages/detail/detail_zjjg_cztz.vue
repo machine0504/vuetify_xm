@@ -267,9 +267,12 @@
                 </v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
                     
-                    <div v-if="zjlbData.length>0" class="modules-content" >
+                    <div v-if="zjlbData.length>0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')<0" class="modules-content" >
                         <!-- <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
                         <up-load  :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc == '申请'" :zjlbData="zjlbData"></up-load>
+                    </div>
+                    <div v-if="zjlbData.length>0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
+                        <no_ywbh_fileup :ywbh="ywbh" :uploadAble="ywdy.hddy.hdmc == '申请'" :uoloadList="zjlbData"></no_ywbh_fileup>
                     </div>
                 </v-tab-item>
 
@@ -290,9 +293,10 @@ import btn from '@/components/modules/btn';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
+import no_ywbh_fileup from '@/components/no_ywbh_fileup/no_ywbh_fileup';
 export default {
     name:'detail_zjjg_cztz',
-    components: { btn,upLoad},
+    components: { btn,upLoad,no_ywbh_fileup},
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
