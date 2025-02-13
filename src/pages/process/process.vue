@@ -1601,9 +1601,23 @@ export default {
     getNumPages(url) {
       let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
       let pdfUrlBazm = window.baseConfig.baseUrl + url
-      console.log("pdfUrlBazm", pdfUrlBazm)
-      this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
-      this.dialog = true;
+      //盐城加密
+      if(this.versionType.indexOf('盐城') >= 0){
+        let urlObj = this.$bit.transformUrlToObj(pdfUrlBazm);
+				let paramsObj = {...urlObj};
+				let requestUrl=pdfUrlBazm.split( '?' )[ 0 ];
+				let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+				if(urlParamsStr.indexOf('?')!=-1){
+					requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+          console.log("pdfUrlBazm", pdfUrlBazm)
+          this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(requestUrl);
+          this.dialog = true;
+				}
+      }else{
+        console.log("pdfUrlBazm", pdfUrlBazm)
+        this.allUrlBazm = viewerUrlBazm + '?file=' + window.encodeURIComponent(pdfUrlBazm);
+        this.dialog = true;
+      }
     },
     wqHeTong1() {
       // let viewerUrlBazm = window.location.href.replace(window.location.hash, '') + '/pdfjs/web/viewer.html'
