@@ -6163,10 +6163,10 @@ const fileCheck = (ywbh,data)=>{
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
 					file.total.forEach(item=>{
-						if(item.wjmc=='转出方银行卡'){
+						if(item.wjmc=='出卖人银行卡'){
                             item.sfbc = 0
 						}
-						if(item.wjmc=='转入方银行卡'){
+						if(item.wjmc=='买受人银行卡'){
 							item.sfbc = 0
 						}
 					})
