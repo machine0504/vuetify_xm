@@ -47,22 +47,22 @@
                             </v-col>
 
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zw' required :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
+                                <bit-input v-model='gr.zw'  auto-grow label="职务"></bit-input>
                             </v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
                             </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zyzc' required :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
+                                <bit-input v-model='gr.zyzc'  auto-grow label="专业职称"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input v-model='gr.zyzs' required :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
+                                <bit-input v-model='gr.zyzs'  auto-grow label="职称证书"></bit-input>
                             </v-col>
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                             </v-col> -->
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-select noDefault  label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                                <bit-select noDefault  label="人员类别"  v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
                             </v-col>
                         </v-row>
                    
