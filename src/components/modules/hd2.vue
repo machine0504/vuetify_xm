@@ -223,6 +223,9 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
                   </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select required label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
+                  </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿'">
                     <bit-select required :disabled="!canEdit()" label="租后用途" v-model="data.hd.zhyt" :items="zhytItems" itemText="text" itemValue="value" :rules="formRules.NOEmpty"></bit-select>
                     <!-- <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input> -->
@@ -392,11 +395,33 @@ export default {
         {text:'民宿',value:'民宿'},
         {text:'其它(自行填写)',value:'其它(自行填写)'},
       ],
+      //领证人
+      lzrItems:[],
       showHxg:false,
     };
   },
   async created() {
+    console.log(5554,this.data)
     if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
+      if(this.data&&this.versionType.indexOf('北海')>=0){
+      //组装领证人选择项-北海
+      //1.ydgr
+      let lzr=[]
+      this.data.yd_gr.forEach(v=>{
+        if(v.qllb=='用益权'){
+          lzr.push({grqch:v.grqch,zjhm:v.zjhm})
+        }
+      })
+      //2.jd_gr
+      if(this.data.jd_gr.length>0){
+        this.data.jd_gr.forEach(m=>{
+          if(m.qllb=='用益权'){
+            lzr.push({grqch:m.grqch,zjhm:m.zjhm})
+          }
+        })
+      }
+      this.lzrItems=lzr
+      }
       if(this.data.yd_ql.yyq[0].qlqsrq&&this.data.yd_ql.yyq[0].qljsrq){
         const startDate = new Date(this.data.yd_ql.yyq[0].qlqsrq)
         const endDate = new Date(this.data.yd_ql.yyq[0].qljsrq)
@@ -484,6 +509,9 @@ export default {
   watch: {},
   mounted() { },
   methods: {
+    lzrFn(e){
+      console.log(e)
+    },
     resetZhyt(){
       this.data.hd.zhyt='居住'
     },
