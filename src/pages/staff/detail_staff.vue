@@ -470,18 +470,18 @@ export default {
             let zr = true
             let zc = true
             this.zjlbData.forEach(item => {
-              if (item.wjmc == '转出方银行卡') {
+              if (item.wjmc == '出卖人银行卡') {
                 zc = false
               }
-              if (item.wjmc == '转入方银行卡') {
+              if (item.wjmc == '买受人银行卡') {
                 zr = false
               }
             })
             this.fileInfo.forEach(item => {
-              if (item.wjmc == '转出方银行卡' && zc == true) {
+              if (item.wjmc == '出卖人银行卡' && zc == true) {
                 this.zjlbData.unshift(item)
               }
-              if (item.wjmc == '转入方银行卡' && zr == true) {
+              if (item.wjmc == '买受人银行卡' && zr == true) {
                 this.zjlbData.unshift(item)
               }
             })
@@ -489,7 +489,7 @@ export default {
         } else {
           if (this.versionType.indexOf('北海') >= 0) {
             this.zjlbData = this.zjlbData.filter(item => {
-              return item.wjmc != '转出方银行卡' && item.wjmc != '转入方银行卡'
+              return item.wjmc != '出卖人银行卡' && item.wjmc != '买受人银行卡'
             })
           }
         }
@@ -1043,7 +1043,7 @@ export default {
             this.fileInfo = res.total
             if (!(this.modulesData.zjjg && this.modulesData.zjjg.jgxx && this.modulesData.zjjg.jgxx.cjjg)) {
               this.zjlbData = this.zjlbData.filter(item => {
-                return item.wjmc != '转出方银行卡' && item.wjmc != '转入方银行卡'
+                return item.wjmc != '出卖人银行卡' && item.wjmc != '买受人银行卡'
               })
             }
             if(this.modulesData.hd.ywxlxh=='802062'||this.modulesData.hd.ywxlxh=='802068'){

@@ -6161,6 +6161,7 @@ const fileCheck = (ywbh,data)=>{
 				}
 			}
 			if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
+				console.log(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg))
 				if(!(data.zjjg&&data.zjjg.jgxx&&data.zjjg.jgxx.cjjg)){
 					file.total.forEach(item=>{
 						if(item.wjmc=='出卖人银行卡'){
