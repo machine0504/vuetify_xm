@@ -290,7 +290,7 @@
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="是否工抵房" required v-model="data.hd.gfmd"  :rules="formRules.moneyRules"></bit-input>
+                <v-select :disabled="!canEdit()" prefix="是否工抵房"  v-model="data.hd.gfmd" :items="sfqzqzxz" itemText="text"  itemValue="value"></v-select>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
