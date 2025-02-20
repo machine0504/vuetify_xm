@@ -26,7 +26,6 @@
                         </template>
                     </template>
                 </bit-title>
-                <span style="color:red">(特别注意:必须把产权证上的权利人全部填写完整！)</span>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <div  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'">
                         <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1">
