@@ -240,7 +240,7 @@ import { formRules } from '@/common/validate-rules.js';
             },
             applybhcz(item){
                 let data = {
-                    ywxh:820800,
+                    ywxh:820810,
                     hd:{
                         cjrdwmc:this.grInfo.dwinfo.dwqch,
                         cjrdwxh:this.grInfo.dwinfo.dwxh,

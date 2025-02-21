@@ -121,7 +121,8 @@
                   </template>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                      <bit-select v-if="data.yd_ql.syq[0].fkfs == '其他方式'" :required="canEdit()" label="付款方式" disabled v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                      <bit-select v-else :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
                     <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1))">
                       <template v-if="data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1">
@@ -290,7 +291,7 @@
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否工抵房"  v-model="data.hd.gfmd" :items="sfqzqzxz" itemText="text"  itemValue="value"></v-select>
+                <v-select :disabled="!canEdit()" prefix="是否工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="sfqzqzxz" itemText="text"  itemValue="value"></v-select>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
@@ -497,6 +498,13 @@ export default {
       //   this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
       // }
     }
+    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd == '是'){
+      this.fkfsData.push({
+          dickey: "其他方式",
+          dictype: "fkfs",
+          dicvalue: "100",
+        })
+    }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if (this.versionType.indexOf('铜陵') >= 0) {
       this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
@@ -512,6 +520,26 @@ export default {
   watch: {},
   mounted() { },
   methods: {
+    gdfxz(){
+      console.log(this.data.hd.gfmd)
+      if(this.data.hd.gfmd == '是'){
+        this.fkfsData.push({
+          dickey: "其他方式",
+          dictype: "fkfs",
+          dicvalue: "100",
+        })
+        this.$nextTick(()=>{
+          this.data.yd_ql.syq[0].fkfs = '其他方式'
+          this.$forceUpdate()
+        })
+       
+      }else{
+        if(this.data.yd_ql.syq[0].fkfs == '100'){
+          this.data.yd_ql.syq[0].fkfs = null
+        }
+        this.fkfsData = this.fkfsData.filter(item=>{return item.dickey!='其他方式'})
+      }
+    },
     lzrFn(e){
       console.log(e)
     },
