@@ -291,7 +291,7 @@
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="sfqzqzxz" itemText="text"  itemValue="value"></v-select>
+                <v-select :disabled="!canEdit()" prefix="是否工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
@@ -388,6 +388,7 @@ export default {
 
       sfqzqzvalue: '',
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      gdfinfo: [{ text: '是', value: "工抵房" }, { text: '否', value: "普通购房" }],
       shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
       //租赁业务 租赁月月
       zl_month:0,
@@ -498,7 +499,7 @@ export default {
       //   this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
       // }
     }
-    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd == '是'){
+    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd == '工抵房'){
       this.fkfsData.push({
           dickey: "其他方式",
           dictype: "fkfs",
@@ -522,7 +523,7 @@ export default {
   methods: {
     gdfxz(){
       console.log(this.data.hd.gfmd)
-      if(this.data.hd.gfmd == '是'){
+      if(this.data.hd.gfmd == '工抵房'){
         this.fkfsData.push({
           dickey: "其他方式",
           dictype: "fkfs",
