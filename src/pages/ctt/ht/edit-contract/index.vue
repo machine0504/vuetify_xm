@@ -1162,6 +1162,8 @@ export default {
 					}
 				}
 				
+				
+				
                 let inputDom = document.getElementById(inputId)
                 if (inputDom) {
                     //设置输入框的可编辑状态
@@ -1338,6 +1340,21 @@ export default {
                             }
                         }
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
+						if(window.baseConfig.versionType.indexOf('北海') !== -1 && inputDomCfg.id=='ht-input-10058839' && this.htlx.indexOf("HTMB-MMHT-QFFW")!=-1){
+							console.log('北海工抵房',ywInfo)
+							if(ywInfo.jdq.sfgdf && ywInfo.jdq.sfgdf=='工抵房'){
+								var i_classVal = inputDom.getAttribute("class");
+								i_classVal = i_classVal.replace("color-red","color-blue");
+								inputDom.setAttribute("class",i_classVal );
+								inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+								this.setInputDomInnerText(inputDom, inputDomCfg.value)
+								this.inputCfgInfo[inputId] = inputDomCfg
+								inputCfgInfoList[inputId]=inputDomCfg
+								if(!onlyYwInfo&&this.isEditable){
+									htisEditableList[inputId]=false
+								}
+							}
+						}
                         if (onlyYwInfo) {
                             continue
                         }
@@ -1372,7 +1389,7 @@ export default {
                             this.inputCfgInfo[inputId] = inputDomCfg
                             inputCfgInfoList[inputId]=inputDomCfg
                             */
-                        } else {
+                        }else {
                             let domhtml=inputDom.innerHTML.replace(/【自由输入】/g,'').replace(/【读取历史数据】/g,'').replace(/&nbsp;/g,'')
 							if(domhtml&&domhtml!==''&&(!inputDomCfg.value||inputDomCfg.value==='')){
                                 inputDomCfg.value=domhtml

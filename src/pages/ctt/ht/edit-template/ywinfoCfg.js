@@ -158,6 +158,7 @@ let jdqItems = [
     {name: '是否共有', id: 'jdq#sfgy'},
     {name: '共有情况', id: 'jdq#gyqk'},
     {name: '共有份额', id: 'jdq#gyfe'},
+	{name: '是否工抵房', id: 'jdq#sfgdf'},
     {name: '合同生效日期', id: 'jdq#htsxrq'},
     {name: '合同终止日期', id: 'jdq#htzzrq'},
     {name: '权利起始日期', id: 'jdq#qlqsrq'},
@@ -1448,6 +1449,8 @@ let translateBaseData = (data,htlx) => {
 		       ydqResult.fkfs="2"
 		       ydqResult.sfkje_fqfk=ydqResult.sfkje
 		       ydqResult.sfkjedx_fqfk=ydqResult.sfkjedx
+		}else if(ydqResult.fkfs.indexOf('其他方式') !== -1){
+		       ydqResult.fkfs="4"
 		}
 	}
 
