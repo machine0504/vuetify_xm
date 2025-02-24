@@ -290,8 +290,8 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
-              <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!canEdit()" prefix="是否工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
+              <v-col v-if="lb.indexOf('测试')>=0versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
@@ -382,6 +382,7 @@ export default {
       isMiddleman: this.$bit.isMiddlemanFn(this.data, this.ywdy.hddy),
       isStaff: this.$bit.isStaffFn(this.data, this.ywdy.hddy),
       isAgent: this.$bit.isAgentFn(this.data, this.ywdy.hddy),
+      lb: window.baseConfig.lb,
 
       //20200316重庆用户要求写死
       chhongqingmc: '存量房买卖',

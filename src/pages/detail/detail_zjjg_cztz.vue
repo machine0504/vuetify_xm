@@ -248,6 +248,9 @@
                                             <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow  label="房号" v-model="item.fh"></bit-input>
                                             </v-col>
+                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow  label="楼栋" v-model="item.lh"></bit-input>
+                                            </v-col>
                                             <div v-if = "data.tzxx.length>1&&ywdy.hddy.hdmc=='申请'" class="tool-btn-div" >
                                                 <v-btn title="移除" @click="moveList(index)" class="del-btn" depressed text color="error" ><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                                             </div>
