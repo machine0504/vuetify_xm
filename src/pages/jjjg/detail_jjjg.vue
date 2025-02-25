@@ -1,5 +1,6 @@
 <template>
      <div>
+        <v-form ref="submitform" lazy-validation>
         <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
             <v-tabs
                 v-model="tab"
@@ -13,7 +14,7 @@
                 :prev-icon="undefined"
                 :next-icon="undefined"
 		    >
-            <v-form ref="submitform" lazy-validation>
+          
                 <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
 					<span>业务</span>
 				</v-tab>
@@ -28,13 +29,13 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="saveObj.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                     </v-col>
-                                    <v-col v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <v-col v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-date label="备案证明开始日期" required auto-grow v-model="saveObj.qlqsrq" clearable :rules="formRules.NOEmpty" :today="false" :disabled='!canEdit'></bit-date>
                                     </v-col>
-                                    <v-col  v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <v-col  v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-date label="备案证明结束日期" required auto-grow v-model="saveObj.qljsrq" clearable :today="false" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-date>
                                     </v-col>
-                                    <v-col  v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled='!canEdit' required auto-grow label="备案证号" :rules="formRules.NOEmpty" v-model="saveObj.jyywzmzshm"></bit-input></v-col>
+                                    <v-col  v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled='!canEdit' required auto-grow label="备案证号" :rules="formRules.NOEmpty" v-model="saveObj.jyywzmzshm"></bit-input></v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -254,10 +255,11 @@
                     </v-card>
 
                 </v-tab-item>
-            </v-form>
-            </v-tabs>
             
+            </v-tabs>
+       
         </div>
+        </v-form>
          <btn ref="btn" :btnType="btnType"></btn>
     </div>
    
