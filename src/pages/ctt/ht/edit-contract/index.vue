@@ -1353,9 +1353,7 @@ export default {
 								this.setInputDomInnerText(inputDom, inputDomCfg.value)
 								this.inputCfgInfo[inputId] = inputDomCfg
 								inputCfgInfoList[inputId]=inputDomCfg
-								if(!onlyYwInfo&&this.isEditable){
-									htisEditableList[inputId]=false
-								}
+								htisEditableList[inputId]=false
 							}
 						}
                         if (onlyYwInfo) {
