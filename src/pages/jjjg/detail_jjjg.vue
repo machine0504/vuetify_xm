@@ -13,21 +13,32 @@
                 :prev-icon="undefined"
                 :next-icon="undefined"
 		    >
+            <v-form ref="submitform" lazy-validation>
                 <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
 					<span>业务</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
                     <div class="modules-content" style="margin-top: 20px;">
-                        <v-form ref="submitform" lazy-validation>
+                       
                         <v-card outlined>
                             <v-card-text class="pa-2 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务名称" v-model="ywdy.ywdy.sjywmc"></bit-input></v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="saveObj.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                                    </v-col>
+                                    <v-col v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-date label="备案证明开始日期" required auto-grow v-model="saveObj.qlqsrq" clearable :rules="formRules.NOEmpty" :today="false" :disabled='!canEdit'></bit-date>
+                                    </v-col>
+                                    <v-col  v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-date label="备案证明结束日期" required auto-grow v-model="saveObj.qljsrq" clearable :today="false" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-date>
+                                    </v-col>
+                                    <v-col  v-if="saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled='!canEdit' required auto-grow label="备案证号" :rules="formRules.NOEmpty" v-model="saveObj.jyywzmzshm"></bit-input></v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
-                        </v-form>
+                     
                     </div>
                 </v-tab-item>
                 <v-tab href="#tab_budongchan"  key="tab_budongchan" title="房地产经纪机构">
@@ -243,9 +254,9 @@
                     </v-card>
 
                 </v-tab-item>
-
+            </v-form>
             </v-tabs>
-           
+            
         </div>
          <btn ref="btn" :btnType="btnType"></btn>
     </div>
