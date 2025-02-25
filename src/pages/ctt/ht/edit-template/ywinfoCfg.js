@@ -181,6 +181,7 @@ let ydqItems = [
     {name: '是否共有', id: 'ydq#sfgy'},
     {name: '共有情况', id: 'ydq#gyqk'},
 	{name: '共有份额', id: 'ydq#gyfe'},
+	{name: '是否工抵房', id: 'ydq#sfgdf'},
     {name: '合同生效日期', id: 'ydq#htsxrq'},
     {name: '合同终止日期', id: 'ydq#htzzrq'},
     {name: '权利起始日期', id: 'ydq#qlqsrq'},
