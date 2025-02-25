@@ -552,6 +552,9 @@ export default {
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData =  res.total
+                this.zjlbData = this.zjlbData.filter(item=>{
+                    return item.wjmc !='电子签名'
+                })
             })
         },
         addInfo(){

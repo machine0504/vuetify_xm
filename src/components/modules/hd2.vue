@@ -523,20 +523,22 @@ export default {
   mounted() { },
   methods: {
     gdfxz(){
-      console.log(this.data.hd.gfmd)
       if(this.data.hd.gfmd == '工抵房'){
-        this.fkfsData.push({
-          dickey: "其他方式",
-          dictype: "fkfs",
-          dicvalue: "100",
-        })
+        let fkfsStr = JSON.stringify(this.fkfsData)
+        if(fkfsStr.indexOf('其他方式')>=0){
+          this.fkfsData.push({
+            dickey: "其他方式",
+            dictype: "fkfs",
+            dicvalue: "100",
+          })
+        }
         this.$nextTick(()=>{
           this.data.yd_ql.syq[0].fkfs = '其他方式'
           this.$forceUpdate()
         })
        
       }else{
-        if(this.data.yd_ql.syq[0].fkfs == '100'){
+        if(this.data.yd_ql.syq[0].fkfs != '100'){
           this.data.yd_ql.syq[0].fkfs = null
         }
         this.fkfsData = this.fkfsData.filter(item=>{return item.dickey!='其他方式'})
