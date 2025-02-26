@@ -8,10 +8,10 @@
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='saveObj.hd.cjrdwmc'  :rules="formRules.NOEmpty"  disabled auto-grow label="企业全称" ></bit-input>
+                            <bit-input v-model='saveObj.hd.cjrdwmc'  :rules="formRules.NOEmpty"   auto-grow label="企业全称" ></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty" disabled auto-grow label="企业证件号码" ></bit-input>
+                            <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty"  auto-grow label="企业证件号码" ></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-select  label="业务细类名称" :rules="formRules.NOEmpty" v-model="saveObj.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
