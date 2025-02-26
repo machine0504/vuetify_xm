@@ -87,6 +87,12 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
+					<template v-else-if="item.llywmc&&item.llywmc.indexOf('经纪服务合同网签')>=0 ">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 					<template v-else-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
 							注销
@@ -332,7 +338,26 @@ export default {
 						},
 					]
 				}
-			}  else if (this.ywxh == '820723'){
+			} else if(this.ywxh == '80420'){
+                this.pageSetData.searchArea = {
+					show:true,
+					keywordArr:[
+					    {
+							label:'业务编号',
+							value:'query',
+							type:'input'
+						},
+						{
+							label:'坐落',
+							value:'zl',
+							type:'input'
+						},
+					],
+				}
+				this.pageSetData.btnArea = {
+					show:false,
+				}
+			} else if (this.ywxh == '820723'){
 				this.pageSetData.searchArea = {
 					show:true,
 					keywordArr:[
