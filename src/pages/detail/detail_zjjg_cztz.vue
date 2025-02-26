@@ -487,7 +487,7 @@ export default {
                 }
             }
 
-            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0&&this.ywdy.hddy.ywdyxh=='820800'){
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0&&this.data.hdmc=='申请'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [

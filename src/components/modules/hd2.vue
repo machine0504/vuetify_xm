@@ -500,7 +500,7 @@ export default {
       //   this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
       // }
     }
-    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd == '工抵房'){
+    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd&&this.data.hd.gfmd == '工抵房'){
       this.fkfsData.push({
           dickey: "其他方式",
           dictype: "fkfs",
@@ -525,7 +525,8 @@ export default {
     gdfxz(){
       if(this.data.hd.gfmd == '工抵房'){
         let fkfsStr = JSON.stringify(this.fkfsData)
-        if(fkfsStr.indexOf('其他方式')>=0){
+        
+        if(fkfsStr.indexOf('其他方式')<0){
           this.fkfsData.push({
             dickey: "其他方式",
             dictype: "fkfs",
