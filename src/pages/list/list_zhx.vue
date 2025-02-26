@@ -88,7 +88,11 @@
 						</v-btn>
 					</template>
 					<template v-else-if="item.llywmc&&item.llywmc.indexOf('经纪服务合同网签')>=0 ">
-						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
+						<v-btn v-if="ywdy.sjywmc.indexOf('注销')>=0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+						<v-btn v-if="ywdy.sjywmc.indexOf('变更')>=0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -758,6 +762,31 @@ export default {
 			}
 			
 		},
+		applyjjht(item){
+            this.$loading.show();
+			this.$api.queryDetailData({ ywbh: item.ywbh }).then(res=>{
+				let postData = {
+					hd:{
+						zxyy:'',
+						ywxlxh:this.ywdy.ywxl[0].ywdyxh
+					},
+					jd_f:res.jd_f,
+					yd_f:res.yd_f,
+					jd_gr:res.jd_gr,
+					jd_ql:res.jd_ql,
+					yd_gr:res.yd_gr,
+					yd_ql:res.yd_ql,
+					ssywbh:item.ywbh,
+					glywbh:item.ywbh
+				}
+			})
+			this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+				await this.$loading.hide();
+				await this.$message.success('业务生成成功!');
+				await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+			})
+			this.$loading.hide();
+		},
 		//测绘成果备案注销 生成业务
 		async chcgzxFn(item){
 			await this.$loading.show();
@@ -807,6 +836,8 @@ export default {
 					this.$bit.router.push('/zjjg_create', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if(item.llywmc.indexOf('资金监管收款')!=-1){
 					this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: this.ywxh });
+				}else if (item.llywmc.indexOf('存量房经纪服务合同网签新建') >=0) {
+					this.$bit.router.push('/detail_jjjgwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
 				}else if(item.llywmc.indexOf('资金监管付款')!=-1){
 					this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if(item.llywmc.indexOf('宗地更正') != -1||item.llywmc.indexOf('幢更正') != -1||item.llywmc.indexOf('项目更正') != -1){
