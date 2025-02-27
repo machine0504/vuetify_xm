@@ -80,10 +80,10 @@
                                     <bit-input v-model='saveObj.otherInfo.fddbr.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="证件号码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.lxdh'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.lxdh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.bgdh'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.bgdh'  :rules="formRules.NOEmpty"  required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -99,10 +99,10 @@
                                     <bit-input v-model='saveObj.otherInfo.lxrxx.zjhm'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="证件号码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.lxrxx.lxdh'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.lxdh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.lxrxx.bgdh'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.bgdh'  :rules="formRules.NOEmpty"  required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
