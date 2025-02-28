@@ -323,6 +323,12 @@ router.beforeEach(async (to, from, next) => {
 			}
 			if(to.query.ywxh){
 				ywxh=to.query.ywxh
+			//针对分享类页面
+			}else if(to.query.share){
+				let urlObj=decodeURIComponent(to.query.share)
+				let urlOb_q=urlObj.split('ywxh=')[1]
+				let urlObj_h=urlOb_q.split('&')[0]
+				ywxh=urlObj_h
 			}
 			quanxian = await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path,ywxh:ywxh }, { bitload: false });
 		}

@@ -44,10 +44,10 @@
       <!-- <v-divider light inset></v-divider> -->
       <div style="width: 100%; height: 1px; border-top: solid #acc0d8 1px"></div>
       <!-- 更改法定代表人 是由新法人去发起 按照正常业务逻辑 新法人注册进来就是有房家庭 所以菜单放在那里 -->
-      <!-- <v-card-actions v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb == '有房家庭'">
+      <v-card-actions v-if="versionType.indexOf('北海')!=-1&&grInfo.dqdwlb == '有房家庭'">
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" dark @click="editfr">更改法定代表人</v-btn>
-      </v-card-actions> -->
+        <v-btn color="#6595f4" dark @click="editBhfr">更改法定代表人</v-btn>
+      </v-card-actions>
       <v-card-actions v-if="grInfo.dqdwlb == '经纪企业'&&versionType.indexOf('重庆')!=-1&& hdzt === '已审核'">
         <v-spacer></v-spacer>
         <v-btn color="#6595f4" dark @click="()=>{$router.push('/user/headimg')}">个人头像上传</v-btn>
@@ -116,13 +116,13 @@
       </v-card-text>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length === 1">
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
+        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('北海')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
         <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" v-if="memberShow && !adminshow && !usershow&& !fjdwxh && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')" @click="authorRity">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled" v-if="memberShow && !adminshow && !usershow && (versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭')">移除成员</v-btn>
       </v-card-actions>
       <v-card-actions style="display: flex; flex-wrap: wrap" v-if="dqidArr.length > 1">
         <v-spacer></v-spacer>
-        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('汉中')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
+        <v-btn color="#6595f4" dark @click="editfr" v-if="versionType.indexOf('北海')==-1&&grInfo.dqdwlb != '有房家庭'">更改法定代表人</v-btn>
         <v-btn color="#6595f4" :disabled="disabled" :dark="!disabled" @click="authorRity" v-if="!fjdwxh">权限管理</v-btn>
         <v-btn color="red" :disabled="disabled" @click="detach" :dark="!disabled">移除成员</v-btn>
       </v-card-actions>
@@ -314,6 +314,9 @@ export default {
     })
   },
   methods: {
+    editBhfr(){
+      this.$router.push('/editfr');
+    },
     //模糊查人
     async searchPersonByGrqch(){
       if (this.queryGrqch) {
