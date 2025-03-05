@@ -776,6 +776,9 @@ export default {
           this.yewuItems.push({ywbh:'2023082800001',sjywmc:'维修资金使用',llywmc:'维修资金使用',zzl:'测试坐落',hdmc:'审核'})
         }
         this.watchzzl()
+        if(this.yewuItems.length&&this.yewuItems.length<20){
+          this.pullLoadingFn()
+        }
       })
     },
     //预售许可提交

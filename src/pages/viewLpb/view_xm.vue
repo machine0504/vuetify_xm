@@ -733,6 +733,11 @@ export default {
       let url = '';
       let getListData = {};
       url = '/businesslpb/getXmlbFromAdi';
+      // if(this.searchData.grqch == ''||this.searchData.grqch == null||this.searchData.grqch == undefined){
+      //   if(this.searchData.dwqch != ''&&this.searchData.dwqch != null&&this.searchData.dwqch != undefined){
+      //     this.searchData.grqch = this.searchData.dwqch
+      //   }
+      // }
       getListData = { ...this.tablePageData, ...this.urlObj, ...this.searchData }
       await this.$http.post(url, getListData, { bitload: false }).then(async res => {
         if (this.tablePageData.currPageNo == 1) {

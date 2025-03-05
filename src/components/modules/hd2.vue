@@ -508,10 +508,13 @@ export default {
         })
     }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
-    if (this.versionType.indexOf('铜陵') >= 0) {
+    if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {
       this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
         if (res && res.ywsfxyqz == '是') {
           this.sfqzqzvalue = '是'
+        }
+        if (res && res.ywsfxyqz == '否') {
+          this.sfqzqzvalue = '否'
         }
         if(this.data.hd.tlsfqzsj == '远程签名'){
           this.sfqzqzvalue = '远程签名'
