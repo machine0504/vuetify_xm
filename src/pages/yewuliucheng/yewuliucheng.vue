@@ -714,6 +714,9 @@ export default {
             this.showLIstMore = true
           }
           this.watchzzl()
+          if(this.yewuItems.length&&this.yewuItems.length<20&&this.pageInfo.currPageNo<4){
+            this.pullLoadingFn()
+          }
         })
       }
     },
