@@ -500,13 +500,6 @@ export default {
       //   this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
       // }
     }
-    if(this.versionType.indexOf('北海') >= 0&&this.data.hd.gfmd&&this.data.hd.gfmd == '工抵房'){
-      this.fkfsData.push({
-          dickey: "其他方式",
-          dictype: "fkfs",
-          dicvalue: "100",
-        })
-    }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {
       this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
@@ -527,25 +520,14 @@ export default {
   methods: {
     gdfxz(){
       if(this.data.hd.gfmd == '工抵房'){
-        let fkfsStr = JSON.stringify(this.fkfsData)
-        
-        if(fkfsStr.indexOf('其他方式')<0){
-          this.fkfsData.push({
-            dickey: "其他方式",
-            dictype: "fkfs",
-            dicvalue: "100",
-          })
-        }
         this.$nextTick(()=>{
           this.data.yd_ql.syq[0].fkfs = '其他方式'
           this.$forceUpdate()
         })
-       
       }else{
-        if(this.data.yd_ql.syq[0].fkfs != '100'){
+        if(this.data.yd_ql.syq[0].fkfs != '其他方式'){
           this.data.yd_ql.syq[0].fkfs = null
         }
-        this.fkfsData = this.fkfsData.filter(item=>{return item.dickey!='其他方式'})
       }
     },
     lzrFn(e){

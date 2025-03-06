@@ -74,10 +74,10 @@
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.grqch'  :rules="formRules.NOEmpty"  disabled auto-grow label="法定代表人姓名" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"   auto-grow label="法定代表人姓名" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="证件号码" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.zjhm' :disabled='!canEdit' required :rules="formRules.NOEmpty"   auto-grow label="证件号码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.fddbr.lxdh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
