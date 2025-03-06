@@ -428,7 +428,6 @@ export default {
                     }
                 }
             } catch (error) {
-                
             }
           
             if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0&&this.ywdy.hddy.hdmc=='申请'){
@@ -498,6 +497,7 @@ export default {
                             fn: async () => {
                                 await this.fileCheck()
                                 this.$loading.show();
+                                await  this.$http.post('/spfzjjg/yszjjgBmkCzSq',{...this.data})
                                 this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: "同意" }).then( res4 => {
                                     this.$loading.hide();
                                     this.$confirm(`提交成功!`, [{
