@@ -1104,6 +1104,32 @@ export default {
     },
     validate() {
       let flag = true
+      try {
+        if(window.baseConfig.versionType.indexOf( '北海' ) >=0){
+          if(!(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.cjjg)){
+            this.zjlistData.forEach(item=>{
+              if(item.wjmc=='出卖人银行卡'){
+                item.sfbc = 0
+              }        
+              if(item.wjmc=='买受人银行卡'){
+                item.sfbc = 0
+              }
+            })
+          }
+          if(this.modulesData.zjjg&&this.modulesData.zjjg.jgxx&&this.modulesData.zjjg.jgxx.zzhye&&this.modulesData.zjjg.jgxx.zzhye>0&&this.modulesData.hd.sjywmc == '存量房买卖合同注销'){
+            this.zjlistData.forEach(item=>{
+              if(item.wjmc=='转入方银行卡'){
+                item.sfbc = 1
+              }
+              
+            })
+          }
+          
+        }
+      } catch (error) {
+        
+      }
+    
       this.zjlistData.forEach(item => {
         if (item.sfbc == 1 && item.uploadList.length == 0) {
           this.$message.error('请先上传' + item.wjmc + '!')

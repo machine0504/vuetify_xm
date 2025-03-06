@@ -81,7 +81,7 @@
               </v-list-item> -->
             </v-list-item-group>
           </v-list>
-      </v-dialog>
+    </v-dialog>
 </div>
    
 </template>
@@ -587,6 +587,8 @@
 <style scoped>
 .modules-content{
   padding-bottom: 100px;
+  position: relative;
+  padding: 50px;
 }
 .upload-file {
   width: 258px !important;

@@ -170,11 +170,11 @@
                                 </template>
                             </template>
                         </bit-title>
-                        <v-card-text class="pa-1 pb-3 pt-1"  >
-                            <div  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'">
-                                <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1&&canEdit">
-                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
-                                </div>
+                        <v-card-text  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'" class="margin-card pa-1 pb-3 pt-1"  >
+                            <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1&&canEdit">
+                                    <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                            </div>
+                            <div class='renyuan'>
                                 <v-row class="pa-0 ma-0"  >
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
@@ -205,9 +205,13 @@
                                         <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
                                     </v-col>
                                 </v-row>
-                                <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
-                                
                             </div>
+                            <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
+                           
+                               
+                              
+                                
+                            
                         </v-card-text>
                     </v-card>
                 </v-tab-item>
@@ -427,5 +431,12 @@ export default {
 <style scoped >
 .page{
     padding-bottom: 100px;
+}
+.renyuan{
+    position: relative;
+}
+.margin-card{
+    margin-bottom: 20px;
+    min-height: 100px;
 }
 </style>
