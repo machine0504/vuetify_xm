@@ -569,7 +569,7 @@ export default {
   async mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
     this.ywdy = await this.$api.getYwdy({ ywmcxh: this.ywxh })
-    if(this.versionType.indexOf('济源')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵')){
+    if(this.versionType.indexOf('济源')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵'||this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
       this.showSelecte = true
     }
     this.searchFn()
