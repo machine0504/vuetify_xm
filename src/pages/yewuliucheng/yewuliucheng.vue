@@ -411,6 +411,7 @@ export default {
   },
   data: () => ({
     versionType: window.baseConfig.versionType,
+    lb: window.baseConfig.lb,
 
     ywbh: "",
     zt: 0,
@@ -670,7 +671,11 @@ export default {
       // if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
       //   search.jgyhqc = this.grInfo.dwinfo.dwqch
       // }
-      this.$http.post('/bms/search/pageSearch', { ... search}).then(res => {
+      let str = '/bms/search/pageSearch'
+        if(this.versionType.indexOf('盐城')>=0&&this.lb.indexOf('测试')>=0){
+          str = '/bms/search/pageSearchNew'
+        }
+      this.$http.post(str, { ... search}).then(res => {
         this.$loading.hide()
         this.c = []
         this.selected = []
@@ -701,7 +706,11 @@ export default {
         // if(this.ywdy.hddy.sjywmc.indexOf('解除合同退款')>=0&&this.grInfo.dwinfo.dwlb=='银行'){
         //   search.jgyhqc = this.grInfo.dwinfo.dwqch
         // }
-        this.$http.post('/bms/search/pageSearch', {  ...search}).then(res => {
+        let str = '/bms/search/pageSearch'
+        if(this.versionType.indexOf('盐城')>=0&&this.lb.indexOf('测试')>=0){
+          str = '/bms/search/pageSearchNew'
+        }
+        this.$http.post(str, {  ...search}).then(res => {
           this.$loading.hide()
           this.listLoad = false
           this.pagetotel = res.total
@@ -764,7 +773,11 @@ export default {
       if(this.versionType.indexOf('邢台')>=0){
         esobj.dyqr = true
       }
-      this.$http.post('/bms/search/pageSearch', esobj).then(res => {
+      let str = '/bms/search/pageSearch'
+        if(this.versionType.indexOf('盐城')>=0&&this.lb.indexOf('测试')>=0){
+          str = '/bms/search/pageSearchNew'
+        }
+      this.$http.post(str, esobj).then(res => {
         this.$loading.hide()
         this.yewuItems = []
         this.selected = []
