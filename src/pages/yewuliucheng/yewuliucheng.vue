@@ -868,7 +868,7 @@ export default {
     //提交  
     async tijiao(item) {
       //添加特殊提交步骤
-      if ((this.ywxh == '80050'||this.ywxh == '15762'||this.ywxh == '15763'||this.ywxh == '15764') && this.selected.length > 1) {
+      if ((this.ywxh == '80050'||this.ywxh == '15762'||this.ywxh == '15763'||this.ywxh == '15764'||this.showSelecte) && this.selected.length > 1) {
         if (this.yjnr == '' || this.yjnr == null) {
           this.$message.error('意见内容不能为空')
           return false
@@ -1254,7 +1254,7 @@ export default {
       }
 
       this.yjnr = null;
-	  this.ysxkzh = null;
+	    this.ysxkzh = null;
       this.click_item = item;
       this.dialog = true;
     },
