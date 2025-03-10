@@ -209,7 +209,9 @@ export default {
     this.isLoad = true;
     let size = Math.ceil(window.innerHeight / 40) + 2;
     console.log('pagesize', size)
-    this.pageData.pageSize = size > 5 ? size : 5;
+
+    this.pageData.pageSize = size > 20 ? size : 20;
+
     if (this.$route.query) {
       if (this.$route.query.type == 'middleman') {
         this.isMiddleman = true;
