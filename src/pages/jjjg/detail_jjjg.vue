@@ -36,6 +36,9 @@
                                         <bit-date label="备案证明结束日期" required auto-grow v-model="saveObj.qljsrq" clearable :today="false" :rules="formRules.NOEmpty" :disabled='!canEdit'></bit-date>
                                     </v-col>
                                     <v-col  v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input :disabled='!canEdit' required auto-grow label="备案证号" :rules="formRules.NOEmpty" v-model="saveObj.jyywzmzshm"></bit-input></v-col>
+                                    <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='saveObj.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
