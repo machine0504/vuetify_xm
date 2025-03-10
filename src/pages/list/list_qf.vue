@@ -207,7 +207,7 @@ export default {
   async mounted() {
     this.searchData = this.$getSearch('list_qf')
     this.isLoad = true;
-    let size = Math.ceil(window.innerHeight / 50) + 2;
+    let size = Math.ceil(window.innerHeight / 40) + 2;
     console.log('pagesize', size)
     this.pageData.pageSize = size > 5 ? size : 5;
     if (this.$route.query) {
