@@ -111,7 +111,7 @@
                               <v-autocomplete
                                 class="autocomplete"
                               	:disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" 
-								label="收款企业全称:"
+								label="收款账户名称:"
                               	v-model="skqy.yhzh"
                               	auto-grow
                               	dense
@@ -177,7 +177,7 @@
 	      <v-form ref="form" lazy-validation v-model="valid">
 	        <v-row>
 	          <v-col cols="12" sm="12" md="12" lg="12">
-	            <bit-input label="单位全称" :rules="validateRules.nameRules" v-model="currentItem.dwqch"></bit-input>
+	            <bit-input label="收款账户名称" :rules="validateRules.nameRules" v-model="currentItem.dwqch"></bit-input>
 	          </v-col>
 	          <v-col cols="12" sm="12" md="12" lg="12">
 	            <bit-input label="统一社会信用代码" :rules="validateRules.nameRules" v-model="currentItem.zjhm" :autoGrow="true"></bit-input>

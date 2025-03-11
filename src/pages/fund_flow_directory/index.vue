@@ -46,7 +46,7 @@
           <v-form ref="form" lazy-validation v-model="valid">
             <v-row>
               <v-col cols="12" sm="12" md="12" lg="12">
-                <bit-input label="单位全称" :rules="validateRules.nameRules" v-model="currentItem.dwqch"></bit-input>
+                <bit-input label="收款账户名称" :rules="validateRules.nameRules" v-model="currentItem.dwqch"></bit-input>
               </v-col>
               <v-col cols="12" sm="12" md="12" lg="12">
                 <bit-input label="统一社会信用代码" :rules="validateRules.nameRules" v-model="currentItem.zjhm" :autoGrow="true"></bit-input>
@@ -144,7 +144,7 @@ export default {
     listTypeFn() {
       this.headers = [
         { text: '单位序号', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwxh' },
-        { text: '单位全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwqch', },
+        { text: '收款账户名称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dwqch', },
         { text: '统一社会信用代码', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zjhm', },
         // { text: '证件全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'zzzjqc', },
         { text: '开户银行', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'khyh' },
