@@ -173,6 +173,15 @@ export default [
 		}
 	},
 	{
+		path: '/iframe_test',
+		name: 'test',
+		component: () => import('@/pages/dtyq/test'),
+		meta: {
+			
+			auth: true
+		}
+	},
+	{
 		path: '/detailYuShou_ycysxk',
 		name: 'detailYuShou_ycysxk',
 		component: () => import('@/pages/detail/detailYuShou_ycysxk'),

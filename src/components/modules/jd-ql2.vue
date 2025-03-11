@@ -427,11 +427,12 @@
                       <bit-date v-else-if="data.hd.ywxlxh=='802062'||data.hd.ywxlxh=='802068'" :disabled="!canEdit(ql)&&+ql.sfyx!=1"  :today="false" auto-grow date label="发文日期" placeholder="请选择日期" v-model="data.hd.xzxjfwrq" ></bit-date>
                       <bit-date v-else :disabled="!canEdit(ql,'xzxjfwrq')&&+ql.sfyx!=1" :required="canEdit(ql,'xzxjfwrq')" :today="false" auto-grow date label="发文日期" placeholder="请选择日期" v-model="data.hd.xzxjfwrq" :rules="(canEdit(ql,'xzxjfwrq'))?formRules.NOEmpty:[]"></bit-date>
                     </v-col>
-                    <v-col v-if="ywdy.hddy.sjywmc == '期房限制备案注销'||ywdy.hddy.sjywmc =='现房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="限制注销文号" v-model="data.hd.zxjflwzh" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
-                    </v-col>
+                 
                     <v-col v-if="ywdy.hddy.sjywmc == '期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-date :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1"  :today="canEdit(ql)" date :required="canEdit(ql,'zxjflwzh')" auto-grow label="发文日期" v-model="data.hd.xzxjfwrq" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-date>
+                    </v-col>
+                    <v-col v-if="ywdy.hddy.sjywmc == '期房限制备案注销'||ywdy.hddy.sjywmc =='现房限制注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!canEdit(ql,'zxjflwzh')&&+ql.sfyx!=1" :required="canEdit(ql,'zxjflwzh')" auto-grow label="限制注销文号" v-model="data.hd.zxjflwzh" :rules="canEdit(ql,'zxjflwzh')?formRules.NOEmpty:[]"></bit-input>
                     </v-col>
                   </template>
                   <template v-else>
