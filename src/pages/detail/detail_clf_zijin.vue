@@ -143,6 +143,7 @@
                     <div class="bit-title">
                         <bit-title title="卖方"></bit-title>
                     </div>
+                    <!-- 20240312北海注销展示修改 -->
                     <v-card v-if="ywdy.hddy.sjywmc=='存量房资金监管'"  outlined>
                         <v-card-text v-for='(dw,indext) in  maimaidata.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
                             <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
