@@ -1890,12 +1890,12 @@ export default {
 			//3.保存资金监管
 			await this.$api.saveData(this.ywData).then(async res => {
 			  let httpArr = [];
-			  if (this.$refs.dyqk && this.$refs.dyqk.saveYsxkdyxxHttp) {
-			    httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
-			  }
-			  if (this.$refs.zjjg && this.$refs.zjjg.saveYsxkzjjgHttp) {
-			    httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
-			  }
+			  console.log("抵押情况节点=====",this.ywData.businessinfo.dyxxData);
+			  httpArr.push(this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.ywData.businessinfo.dyxxData},{bitload:false}));
+			  
+			  console.log("资金监管节点=====",this.ywData.businessinfo.zjjgxxData);
+			  httpArr.push( this.$http.post('/v2/business/ysxk/saveYsxkZjjgxx',{ywbh:this.ywbh,ysxkzjjgxx:this.ywData.businessinfo.zjjgxxData},{bitload:false}));
+			  
 			  if (httpArr.length > 0) {
 			    this.$http.all(httpArr).then(async resArr => {
 			      await this.$message.success('保存成功!');
@@ -2014,12 +2014,12 @@ export default {
       //3.保存资金监管
       await this.$api.saveData(this.ywData).then(async res => {
         let httpArr = [];
-        if (this.$refs.dyqk && this.$refs.dyqk.saveYsxkdyxxHttp) {
-          httpArr.push(this.$refs.dyqk.saveYsxkdyxxHttp())
-        }
-        if (this.$refs.zjjg && this.$refs.zjjg.saveYsxkzjjgHttp) {
-          httpArr.push(this.$refs.zjjg.saveYsxkzjjgHttp())
-        }
+        console.log("抵押情况节点=====",this.ywData.businessinfo.dyxxData);
+        httpArr.push(this.$http.post('/v2/business/ysxk/saveYsxkdyxx',{ywbh:this.ywbh,ysxkdyxx:this.ywData.businessinfo.dyxxData},{bitload:false}));
+        
+        console.log("资金监管节点=====",this.ywData.businessinfo.zjjgxxData);
+        httpArr.push( this.$http.post('/v2/business/ysxk/saveYsxkZjjgxx',{ywbh:this.ywbh,ysxkzjjgxx:this.ywData.businessinfo.zjjgxxData},{bitload:false}));
+        
         if (httpArr.length > 0) {
           this.$http.all(httpArr).then(async resArr => {
             this.tiTiaoData();
