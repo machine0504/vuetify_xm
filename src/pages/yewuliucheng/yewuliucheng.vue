@@ -672,7 +672,7 @@ export default {
       //   search.jgyhqc = this.grInfo.dwinfo.dwqch
       // }
       let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0){
+        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('商品房资金监管付款')<0){
           str = '/bms/search/pageSearchNew'
         }
       this.$http.post(str, { ... search}).then(res => {
@@ -707,7 +707,7 @@ export default {
         //   search.jgyhqc = this.grInfo.dwinfo.dwqch
         // }
         let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0){
+        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('商品房资金监管付款')<0){
           str = '/bms/search/pageSearchNew'
         }
         this.$http.post(str, {  ...search}).then(res => {
@@ -774,7 +774,7 @@ export default {
         esobj.dyqr = true
       }
       let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0){
+        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('商品房资金监管付款')<0){
           str = '/bms/search/pageSearchNew'
         }
       this.$http.post(str, esobj).then(res => {
