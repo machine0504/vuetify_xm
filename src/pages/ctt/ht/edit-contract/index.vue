@@ -1354,6 +1354,19 @@ export default {
 								this.inputCfgInfo[inputId] = inputDomCfg
 								inputCfgInfoList[inputId]=inputDomCfg
 								htisEditableList[inputId]=false
+							}else{
+								var icl_Val = inputDom.getAttribute("class");
+								icl_Val = icl_Val.replace("color-blue","color-red");
+								inputDom.setAttribute("class",icl_Val );
+								//console.info('inputDomCfg',inputDomCfg)
+								inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
+								inputDomCfg.value=''
+								this.setInputDomInnerText(inputDom, inputDomCfg.value)
+								this.inputCfgInfo[inputId] = inputDomCfg
+								inputCfgInfoList[inputId]=inputDomCfg
+								if(!onlyYwInfo&&this.isEditable){
+								    htisEditableList[inputId]=true
+								}
 							}
 						}
                         if (onlyYwInfo) {
