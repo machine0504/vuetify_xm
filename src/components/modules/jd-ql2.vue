@@ -985,7 +985,13 @@ export default {
       }
     },
     changegyqk(index){
-      if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '现房买卖')){
+      let djdydm = []
+      this.data.jd_ql.syq.forEach(item=>{
+        if(djdydm.indexOf(item.djdydm)<0){
+          djdydm.push(item.djdydm)
+        }
+      })
+      if(djdydm.length<=1&&this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '现房买卖')){
         if(this.data.jd_ql.syq[0].gyqk == '单独所有'&&this.data.jd_ql.syq.length>1){
           this.$nextTick(()=>{
             this.data.jd_ql.syq[index].gyqk = null
