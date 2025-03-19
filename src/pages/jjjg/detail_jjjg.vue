@@ -175,46 +175,41 @@
                         </bit-title>
                         <v-card-text  v-for='(gr,index) in saveObj.cyryxx' :key="index+'jiafang'" class="margin-card pa-1 pb-3 pt-1"  >
                             <div class="tool-btn-div" v-if=" saveObj.cyryxx.length>1&&canEdit">
-                                    <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
-                            <div class='renyuan'>
-                                <v-row class="pa-0 ma-0"  >
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-select   noDefault auto-grow required :disabled='!canEdit'  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.zjhm' required :disabled='!canEdit' :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="证件号码" ></bit-input>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.lxdh' required :disabled='!canEdit' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input>
-                                    </v-col>
+                            <v-row class="pa-0 ma-0"  >
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select   noDefault auto-grow required :disabled='!canEdit'  label="证件名称"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.zjhm' required :disabled='!canEdit' :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="证件号码" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.lxdh' required :disabled='!canEdit' :rules="formRules.mobileRules" auto-grow label="电话号码"></bit-input>
+                                </v-col>
 
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.zw' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
-                                    </v-col>
-                                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
-                                    </v-col> -->
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
-                                    </v-col>
-                                </v-row>
-                            </div>
-                            <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
-                           
-                               
-                              
-                                
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.zw' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
+                                </v-col> -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                                </v-col>
+                            </v-row>
                             
+                            <no_ywbh_fileup :ywbh="ywbh" :grxx="true" :zjhm="gr.zjhm" :grqc="gr.grqch" :uploadAble="uploadAble" :uoloadList="cyry_file"></no_ywbh_fileup>
+
                         </v-card-text>
                     </v-card>
                 </v-tab-item>
@@ -432,6 +427,15 @@ export default {
 </script>
 
 <style scoped >
+.page-zjjg {
+	box-sizing: border-box;
+	width: 100%;
+	position: fixed;
+	z-index: 4;
+	top: 60px;
+	left: 0;
+    height:  calc(100% - 140px)
+}
 .page{
     padding-bottom: 100px;
 }
