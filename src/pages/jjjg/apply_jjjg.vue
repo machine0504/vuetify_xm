@@ -97,7 +97,7 @@ export default {
                     lxrxx:{},
                     jmjgxx:{},
                     fzjgxx :{},
-                    zyfqrxx:{},
+                    zyfqrxx:[],
 
                 }
             },

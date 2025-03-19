@@ -55,7 +55,7 @@
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty"  disabled auto-grow label="机构名称" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty" required  :disabled='!canEdit' auto-grow label="机构名称" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="统一社会信用代码" ></bit-input>
@@ -144,16 +144,25 @@
                     </v-card>
 
                     <v-card outlined >
-                        <v-card-text class="pa-1 pb-3 pt-1"  >
-                            <v-row class="pa-0 ma-0"  >
+                        <bit-title :title="'录入发起人信息'">
+                            <template slot="btn">
+                                <!-- 代理人模式 所有权-->
+                                <template >
+                                    <v-btn v-if="canEdit" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addfqr"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                                </template>
+                            </template>
+                        </bit-title>
+                        <v-card-text v-for="(item,index) in  saveObj.otherInfo.zyfqrxx" :key="index+'fqr'" class="pa-1 pb-3 pt-1"  >
+                            <div class="tool-btn-div" v-if=" saveObj.otherInfo.zyfqrxx.length>1&&canEdit">
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delfqr(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                            </div>
+                            <v-row  class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.zyfqr'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="主要发起人姓名" ></bit-input>
+                                    <bit-input v-model='item.zyfqr'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="主要发起人姓名" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.zyfqrxx.gfbl'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="股份比例" ></bit-input>
+                                    <bit-input v-model='item.gfbl'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="股份比例" ></bit-input>
                                 </v-col>
-                               
-                               
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -321,6 +330,9 @@ export default {
         if(this.saveObj.mdxx&&this.saveObj.mdxx.length&&this.saveObj.mdxx.length<1){
             this.saveObj.mdxx = [{}]
         }
+        if(!(this.saveObj.otherInfo.zyfqrxx&&this.saveObj.otherInfo.zyfqrxx.length)){
+            this.saveObj.otherInfo.zyfqrxx = [{}]
+        }
         
         this.btnTypeFn()
        
@@ -333,7 +345,12 @@ export default {
         delGrFn(gr,index){
             this.saveObj.cyryxx.splice(index,1);
         },
-
+        addfqr(){
+            this.saveObj.otherInfo.zyfqrxx.push({})
+        },
+        delfqr(gr,index){
+            this.saveObj.otherInfo.zyfqrxx.splice(index,1);
+        },
         addMdxx(){
             this.saveObj.mdxx.push({})
         },
@@ -359,7 +376,7 @@ export default {
                 this.cyry_file = this.fileList.filter(item=>{
                     return item.wjmc.indexOf('从业人员')>=0
                 })
-                console.log(this.jjjg_file)
+         
             })
         },
          //生产按钮，以及页面样式大小生成
