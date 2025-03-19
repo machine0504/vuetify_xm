@@ -1342,7 +1342,7 @@ export default {
                             }
                         }
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-						if(window.baseConfig.versionType.indexOf('北海') !== -1 && inputDomCfg.id=='ht-input-10058839' && this.htlx.indexOf("HTMB-MMHT-QFFW")!=-1){
+						if(window.baseConfig.versionType.indexOf('北海') !== -1 && (inputDomCfg.id=='ht-input-10058839' || inputDomCfg.id=='ht-input-112') && (this.htlx.indexOf("MMHT-QFFW")!=-1 || this.htlx.indexOf("MMHT-XFFW")!=-1)){
 							console.log('北海工抵房',this.ywInfo)
 							if(this.ywInfo.ydq.sfgdf && this.ywInfo.ydq.sfgdf=='工抵房'){
 								var i_classVal = inputDom.getAttribute("class");
