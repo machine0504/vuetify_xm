@@ -466,6 +466,9 @@ export default {
           }
         }
       })
+      if(this.data.businessinfo.sfhxg == null||this.data.businessinfo.sfhxg == ''||this.data.businessinfo.sfhxg == undefined){
+        this.showHxg = false
+      }
     } catch (error) {
       console.log(error)
       this.showHxg = false

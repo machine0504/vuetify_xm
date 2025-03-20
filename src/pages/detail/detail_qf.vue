@@ -1889,7 +1889,7 @@ export default {
 																this.signType=1
 														}
 														else{
-															await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+															//await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
 																await this.$loading.show();
 																if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || this.ywdy.hddy.sjywmc=='期房买卖')){
 																	await updateWdTb(this.ywbh); //更新輸出
@@ -1902,7 +1902,7 @@ export default {
 																		}
 																	]);
 																})
-															})	
+															//})	
 														}
 													}
 												}
