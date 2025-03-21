@@ -1402,6 +1402,9 @@ export default {
                             await this.$loading.show();
                             await this.saveDataFn();
                             await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                              if(this.versionType.indexOf('北海')>=0 && this.ywdy.hddy.sjywmc.indexOf("现房买卖")!=-1){
+                              	await this.getHtFn();//预刷新合同
+                              }
                               await this.$loading.hide();
                               await this.$confirm('保存成功!', [{ text: '知道了' }]);
                             }).catch(async err => {

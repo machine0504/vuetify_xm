@@ -8,10 +8,10 @@
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <v-row class="pa-0 ma-0"  >
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='saveObj.hd.cjrdwmc'  :rules="formRules.NOEmpty"   auto-grow label="企业全称" ></bit-input>
+                            <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty"   auto-grow label="企业全称" ></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input v-model='this.grInfo.dwinfo.zjhm'  :rules="formRules.NOEmpty"  auto-grow label="企业证件号码" ></bit-input>
+                            <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  auto-grow label="企业证件号码" ></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                             <bit-select  label="业务细类名称" :rules="formRules.NOEmpty" v-model="saveObj.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
@@ -97,7 +97,8 @@ export default {
                     lxrxx:{},
                     jmjgxx:{},
                     fzjgxx :{},
-                    zyfqrxx:{}
+                    zyfqrxx:[],
+
                 }
             },
             xuele:[{text:'小学',value:'小学'},
@@ -134,19 +135,24 @@ export default {
             this.saveObj.cyryxx = dwry
         }
         let frxx = await this.queryFddbrDwInfo()
-        try {
-            frxx
-            this.saveObj.otherInfo.fddbr = frxx.fddbr
-            this.saveObj.otherInfo.dwxx = frxx.dwxx
-        } catch (error) {
-        
+        if(this.grInfo.dwinfo.dwlb!='住建/房管'){
+            try {
+                frxx
+                this.saveObj.otherInfo.fddbr = frxx.fddbr
+                this.saveObj.otherInfo.dwxx = frxx.dwxx
+            } catch (error) {
+            
+            }
+        }else{
+            this.saveObj.otherInfo.fddbr = {}
+            this.saveObj.otherInfo.dwxx = {}
         }
+       
         this.saveObj.hd.ywxh = this.ywxh
         this.saveObj.hd.cjrdwxh = this.grInfo.dwinfo.dwxh
         this.saveObj.hd.cjrdwmc = this.grInfo.dwinfo.dwqch
         this.saveObj.hd.cjrmc = this.grInfo.grqch
         this.saveObj.hd.cjrxh = this.grInfo.grxh
-        
         this.saveObj.hd.llywmc = this.ywdy.hddy.llywmc
 
         this.addGrFn()

@@ -143,7 +143,35 @@
                     <div class="bit-title">
                         <bit-title title="卖方"></bit-title>
                     </div>
+                    <!-- 20240312北海注销展示修改 -->
                     <v-card v-if="ywdy.hddy.sjywmc=='存量房资金监管'"  outlined>
+                        <v-card-text v-for='(dw,indext) in  maimaidata.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
+                            <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
+                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="姓名" v-model="dw.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件名称" v-model="dw.zjlb"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件号码" v-model="dw.zjhm"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="电话号码" v-model="dw.lxdh"></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
+                                </v-col> -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="联系地址" v-model="dw.dz"></bit-input>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                    <v-card v-else-if="ywdy.hddy.sjywmc=='存量房资金监管注销'"  outlined>
                         <v-card-text v-for='(dw,indext) in  maimaidata.yd_gr'  :key="dw.dwqch+indext"  class="pa-2 pb-3 pt-1">
                             <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
                                 <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -203,6 +231,34 @@
                     </div>
                   
                     <v-card v-if="ywdy.hddy.sjywmc=='存量房资金监管'" outlined>
+                        <v-card-text v-for='(dw,indext) in maimaidata.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
+                            <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
+                                <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                   <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="姓名" v-model="dw.grqch"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件名称" v-model="dw.zjlb"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="证件号码" v-model="dw.zjhm"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="电话号码" v-model="dw.lxdh"></bit-input>
+                                </v-col>
+                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="微信号" v-model="gr.wxno"></bit-input>
+                                </v-col> -->
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="联系地址" v-model="dw.dz"></bit-input>
+                                </v-col>
+                            </v-row>
+                            
+                        </v-card-text>
+                    </v-card>
+                    <v-card v-else-if="ywdy.hddy.sjywmc=='存量房资金监管注销'" outlined>
                         <v-card-text v-for='(dw,indext) in maimaidata.jd_gr' :key="dw.dwqch+indext" class="pa-2 pb-3 pt-1">
                             <v-row  v-if="dw.qllb == '所有权'"     class="pa-0 ma-0">
                                 <v-col v-if="jdyddlr&&grInfo.dwinfo.dwlb=='住建/房管'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

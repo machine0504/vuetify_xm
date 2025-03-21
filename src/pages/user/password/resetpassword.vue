@@ -65,6 +65,9 @@
         </v-row>
       </v-form>
       <div class="footer_content">
+        <div v-if="grInfo&&grInfo.grqch == '李成洪'" class="btn_wrap">
+          <button class="btn" @click="testaaa">对话框</button>
+        </div>
         <div class="btn_wrap">
           <button class="btn" @click="reset">修改</button>
         </div>
@@ -98,9 +101,14 @@ export default {
       suffix: false,
       codeText: '',
       timer: null,
+      grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
     }
   },
   methods: {
+    //李成洪测试按钮
+    testaaa(){
+      this.$router.push('/iframe_test')
+    },
     //修改密码
     reset() {
       this.$refs.form.validate()

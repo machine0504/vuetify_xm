@@ -262,6 +262,7 @@ let xsxxItems = [
     {name: '前期物业公司', id: 'xsxx#qqwygs'},
     {name: '质量担保公司', id: 'xsxx#dbqymc'},
 	{name: '房屋序号', id: 'xsxx#hxh'},
+	{name: '房屋坐落', id: 'xsxx#fwzl'},
 	{name: '容积率', id: 'xsxx#rjl'},
 ]
 
