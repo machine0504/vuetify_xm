@@ -224,10 +224,17 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
                   </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select required label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿'">
+                  <template v-if="grInfo.dwinfo.dwlb.indexOf('住建') != -1 || grInfo.dwinfo.dwlb.indexOf('资规') != -1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select-3 required :disabled="!canEdit()" label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn" append-icon="mdi-refresh"  @click:append="refreshData"></bit-select-3>
+                    </v-col>
+                  </template>
+                  <template v-else>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-select required :disabled="!canEdit()" label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
+                    </v-col>
+                  </template>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿')||!data.hd.zhyt">
                     <bit-select required :disabled="!canEdit()" label="租后用途" v-model="data.hd.zhyt" :items="zhytItems" itemText="text" itemValue="value" :rules="formRules.NOEmpty"></bit-select>
                     <!-- <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input> -->
                   </v-col>
@@ -320,6 +327,7 @@
 <script>
 import { formRules } from '@/common/validate-rules.js';
 import { nameExit } from '@/pages/apply/name';
+import BitSelect3 from '../ui/bit-select-3/bit-select-3.vue';
 export default {
   name: 'hd2',
   props: {
@@ -368,7 +376,7 @@ export default {
       default: false
     }
   },
-  components: {},
+  components: {BitSelect3},
   data() {
     return {
       formRules,
@@ -413,6 +421,7 @@ export default {
       //组装领证人选择项-北海
       //1.ydgr
       let lzr=[]
+      console.log(58455,this.data)
       this.data.yd_gr.forEach(v=>{
         if(v.qllb=='用益权'){
           lzr.push({grqch:v.grqch,zjhm:v.zjhm})
@@ -420,13 +429,15 @@ export default {
       })
       //2.jd_gr
       if(this.data.jd_gr.length>0){
+        console.log(515222,this.data.jd_gr)
         this.data.jd_gr.forEach(m=>{
-          if(m.qllb=='用益权'){
+          if(m.qllb=='用益权'&&m.zjhm){
             lzr.push({grqch:m.grqch,zjhm:m.zjhm})
           }
         })
       }
       this.lzrItems=lzr
+      console.log(58956,this.lzrItems)
       }
       if(this.data.yd_ql.yyq[0].qlqsrq&&this.data.yd_ql.yyq[0].qljsrq){
         const startDate = new Date(this.data.yd_ql.yyq[0].qlqsrq)
@@ -544,6 +555,29 @@ export default {
     },
     resetZhyt(){
       this.data.hd.zhyt='居住'
+    },
+    refreshData(){
+      if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
+        if(this.data&&this.versionType.indexOf('北海')>=0){
+        //组装领证人选择项-北海
+        //1.ydgr
+        let lzr=[]
+        this.data.yd_gr.forEach(v=>{
+          if(v.qllb=='用益权'){
+            lzr.push({grqch:v.grqch,zjhm:v.zjhm})
+          }
+        })
+        //2.jd_gr
+        if(this.data.jd_gr.length>0){
+          this.data.jd_gr.forEach(m=>{
+            if(m.qllb=='用益权'){
+              lzr.push({grqch:m.grqch,zjhm:m.zjhm})
+            }
+          })
+        }
+        this.lzrItems=lzr
+        }
+      }
     },
     uploadVideo(item){
       this.$http.post('/adiAllPost/dsj-dzyq-media-wxq',{ywbh:this.ywbh})

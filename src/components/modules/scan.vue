@@ -54,8 +54,9 @@ export default {
     return {
       grInfo: JSON.parse(localStorage.getItem("_userinfo")),
       scanTitle:'请使用APP扫码签字',
-      scanTitle1:'请签字确认以后再关闭二维码',
-      isFQR:false
+      scanTitle1:'操作完成确认以后再关闭二维码',
+      isFQR:false,
+      versionType: window.baseConfig.versionType,
     };
   },
   props: {
@@ -94,13 +95,16 @@ export default {
     },
   },
   created() {
-    this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码签字`
-    this.$http.post( '/jgdzqz/hqywqzzt', {ywbh:this.ywbh}).then(res=>{
-      if(res.ywsfxyqz=='是'){
-        this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码录像或签字`
-        this.scanTitle1='操作完成确认以后再关闭二维码'
-      }
-    })
+    this.scanTitle=`请使用${this.$bit.setAppName('APP')},扫码签字`
+    if(this.versionType.indexOf('铜陵')!=-1){
+      this.scanTitle=`请使用${this.$bit.setAppName('APP')},扫码同意`
+    }
+    // this.$http.post( '/jgdzqz/hqywqzzt', {ywbh:this.ywbh}).then(res=>{
+    //   if(res.ywsfxyqz=='是'){
+    //     this.scanTitle=`请使用${this.$bit.setAppName('APP')}扫码录像或签字`
+    //     this.scanTitle1='操作完成确认以后再关闭二维码'
+    //   }
+    // })
     if(this.confirm.isFQR){
       if(this.confirm.isFQR=='是'){
         this.isFQR=true
