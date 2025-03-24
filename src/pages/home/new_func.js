@@ -52,6 +52,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     }
                                 }else if (m.sjywmc == '在建工程抵押') {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
+                                }else if (m.sjywmc == '首次登记') {
+                                    m.hddyymxh = m.hddyymxh.replace('list_yslpb', 'list_f')
                                 }else if (m.llywmc.indexOf('现房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
                                     console.log(m)

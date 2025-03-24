@@ -239,6 +239,9 @@ export default {
 				}else if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
+				}else if(this.ywdy.hddy.sjywmc == '首次登记'&&this.versionType.indexOf('铜陵')>=0){
+					this.listLoad = false;
+					this.isLoad = false;
 				}else{
 					await this.getListDataFn();			
 				}
@@ -301,6 +304,14 @@ export default {
 			}
 			if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
 				this.pageSetData.searchArea.keywordArr.unshift({
+					label:'宗地代码',
+					value:'zddm',
+					type:'input',
+					required:true,
+					rules:'NOEmpty'
+				})
+			}if(this.ywdy.hddy.sjywmc == '首次登记'&&this.versionType.indexOf('铜陵')>=0){
+				this.pageSetData.searchArea.keywordArr.push({
 					label:'宗地代码',
 					value:'zddm',
 					type:'input',
@@ -423,7 +434,7 @@ export default {
 			let url = '';
 			let getListData = {};
 			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,sjywmc:this.ywdy.hddy.sjywmc,llywmc:this.ywdy.hddy.llywmc}
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 				url = '/businesslpb/getLpbZh1';
 			}else{
 				url = '/v2/business/bdc/house/list';
@@ -431,14 +442,14 @@ export default {
 
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}else{
 						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}
 					
 				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					}else{
 						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];

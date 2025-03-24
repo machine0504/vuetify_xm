@@ -1859,18 +1859,8 @@ const modulesConfig = [
 			"qllb": "所有权"
 		},
 		{
-			"module": "jd_gr",
-			"showName": "转入方",
-			"qllb": "所有权"
-		},
-		{
-			"module": "jd_ql",
-			"showName": "转入方物权",
-			"qllb": "所有权"
-		},
-		{
 			"module": "yd_gr",
-			"showName": "转出方",
+			"showName": "权利人",
 			"qllb": "所有权"
 		},
 		{
@@ -1878,11 +1868,7 @@ const modulesConfig = [
 			"showName": "不动产",
 			"qllb": "所有权"
 		},
-		{
-			"module": "yd_ql",
-			"showName": "转出方物权",
-			"qllb": "所有权"
-		}
+		
 		],
 		"needShare": "否",
 	

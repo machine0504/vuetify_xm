@@ -869,7 +869,7 @@ export default {
       // 存量房
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         //所有权转移
-        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdwzh == '申请' &&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是' && this.confirmData.isStaff == '是') {
