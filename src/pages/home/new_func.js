@@ -29,7 +29,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 console.log('2222')
 
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
-                                                                        
+                                                        
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
@@ -41,6 +41,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 }else if(m.sjywmc == '现房按揭'&&(dwlb.indexOf('银行')!=-1||dwlb.indexOf('担保')!=-1)){
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
+                                    }
+                                }else if ((m.sjywmc == '国有建设用地使用权及房屋所有权注销登记')&&dwlb.indexOf('有房家庭')!=-1) {
+                                    if (m.xtmc == '一体化') {
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
                                     }
                                 }else if ((m.sjywmc == '存量房买卖合同注销'||m.sjywmc == '存量房买卖注销')&&dwlb.indexOf('有房家庭')!=-1) {
                                     if (m.xtmc == '一体化') {

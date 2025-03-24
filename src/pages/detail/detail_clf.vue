@@ -823,6 +823,9 @@ export default {
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
       console.log('同意状态:', this.confirmData)
+      if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
+        this.confirmData.jd_qlrsfty  = '同意'
+      }
       //补证换证
       if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
         this.btnType = {
@@ -2696,6 +2699,8 @@ export default {
           }
         })
       }
+
+      
 
 
 
