@@ -2781,6 +2781,62 @@ export default {
 					]
 				}
 			}
+
+			if (this.ywdy.hddy.sjywmc.indexOf('首次登记') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+				this.btnType = {
+				tip: `请确认以上信息,如实无误!`,
+				btns: [
+				    {
+						str: `保存`,
+						color: '#FF9652',
+						fn: async () => {
+							await this.$loading.show();
+							await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res=>{
+								await this.$loading.hide();
+								await this.$confirm('保存成功!',[{text:'知道了'}]);
+							}).catch(async err=>{
+								await this.$loading.hide();
+								await this.$confirm('保存失败!',[{text:'知道了'}])
+							})
+						
+							
+						}
+					},
+					{
+						str: `提交管理部门审核`,
+						color: '#FF9652',
+						fn: async () => {
+						
+							if (this.formValidateFn()) {
+							if (this.$bit.deviceType == 'PC' ) {
+								await this.$loading.show();
+								await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res=>{
+									await this.$loading.hide();
+									this.qianZiScan = true
+									this.signType = 1
+									this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+								})
+							}else{
+								await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+									await this.$loading.show();
+									//更新輸出
+									await updateWdTb(this.ywbh);
+									await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+										await this.$loading.hide();
+										await this.$confirm(`提交成功!`, [{
+										text: '知道了', onPress: async () => {
+											await this.$bit.router.replace('/list_history');
+										}
+										}])
+									})
+								})
+							}
+							}
+						}
+					}
+				]
+				}
+			}
 			console.log(this.btnType.btns)
 			this.isLoad = false;
 			//动态设置高度

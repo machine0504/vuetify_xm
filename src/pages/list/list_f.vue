@@ -652,6 +652,9 @@ export default {
 											})
 										})
 								}else{
+                                    if(this.ywdy.hddy.sjywmc == '首次登记'){
+										indexModulesData =  this.scdjDataChange(indexModulesData)
+									}
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 										await this.$loading.hide();
 										await this.$message.success('业务生成成功!');
@@ -752,6 +755,22 @@ export default {
 				await this.$loading.hide();
 			})
 			
+		},
+
+		//首次登记数据转换
+		scdjDataChange(indexModulesData){
+			let data = JSON.parse(JSON.stringify(indexModulesData)) 
+			data.jd_gr = indexModulesData.yd_gr.filter(item=>{
+				return item.qllb == '所有权'
+			})
+			data.jd_gr.forEach(item=>{
+				item.grlb = '受让方'
+				item.js = '受让方'
+			})
+			data.jd_ql = {syq:[],xzq:[],yyq:[],dyq:[]}
+			data.jd_ql.syq = JSON.parse(JSON.stringify(data.yd_ql.syq )) 
+			data.jd_f = data.yd_f
+			return data
 		},
 		
 	}
