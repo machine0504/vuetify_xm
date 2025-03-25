@@ -725,7 +725,7 @@ export default {
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-        if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
+        if (this.data.yd_f.zhlist[0].hlist[0].nsdj && this.ywdy.hddy.llywmc.indexOf('存量房') == -1 ) {
           //北海曾彦宁20220921-003  需求处理清单
 		  if(this.versionType.indexOf('合浦') != -1 ){
 			  return [...this.formRules.moneyRules];

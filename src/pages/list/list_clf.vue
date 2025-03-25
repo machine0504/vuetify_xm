@@ -337,6 +337,9 @@ export default {
               if (this.ywdy.hddy.hdczqllb == '抵押权') {
                 this.btnTypeFn();
               }
+              if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
+                this.btnTypeFn();
+              }
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
@@ -653,6 +656,8 @@ export default {
             //判决
             await this.createPJYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
+            await this.createDYZXYWFn(item)
+          }else if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
             await this.createDYZXYWFn(item)
           } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
             //抵押注销
@@ -1069,6 +1074,9 @@ export default {
         }
         if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
           url = "/zxyw/business/dyzx/info";
+        }
+        if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
+          url = "/businesslpb/getHouseDetail";
         }
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           let indexModulesData = await this.$bit.modulesDataFn(res);

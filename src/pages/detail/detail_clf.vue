@@ -212,7 +212,7 @@
       </template>
 
       <!-- 水电气 -->
-      <template v-if="pageConfig && pageConfig.sort.length > 0">
+      <template v-if="pageConfig && pageConfig.sort.length > 0&&ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记'">
         <template v-if="$bitconfig.showGH(ywdy.hddy)">
           <template>
             <v-tab :href="`#tab_gh_0`">
@@ -822,6 +822,13 @@ export default {
         config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
+     
+      if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
+        this.confirmData.jd_qlrsfty  = '同意'
+        if(this.confirmData.ydQlrLen = 1){
+          this.confirmData.yd_qlrsfty  = '同意'
+        }
+      }
       console.log('同意状态:', this.confirmData)
       //补证换证
       if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
@@ -866,7 +873,7 @@ export default {
       // 存量房
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         //所有权转移
-        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdmc == '申请' &&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是' && this.confirmData.isStaff == '是') {
@@ -2696,6 +2703,8 @@ export default {
           }
         })
       }
+
+      
 
 
 

@@ -1850,6 +1850,30 @@ const modulesConfig = [
 		},
 	},
 	{
+		"ywxh": "17869",
+		"llywmc": "存量房国有建设用地使用权及房屋所有权注销登记",
+		"sjywmc": "存量房国有建设用地使用权及房屋所有权注销登记",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "权利人",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		
+		],
+		"needShare": "否",
+	
+	},
+	{
 		"ywxh": "16001",
 		"llywmc": "存量房转移：网签资管备案|收款|登记更人名新建",
 		"sjywmc": "存量房主更名",
