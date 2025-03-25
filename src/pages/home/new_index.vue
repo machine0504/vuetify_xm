@@ -117,6 +117,24 @@
         <div class="bottom_content_text">苏服办</div>
         <div class="bottom_content_text">本服务由盐城市数据局提供</div>
     </div>
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'Mobile'&&bh_bot_show">
+      <div class="bh-left">
+        <img src="../../assets/bh-sydw.png" alt="" @click="mobileFn">
+      </div>
+      <div class="bh-right">
+        <div class="bh-bottom_content_text">主办单位:北海市房地产交易中心</div>
+        <div class="bh-bottom_content_text">通信地址:北海市北海大道建设大厦西一楼  邮编:536000</div>
+      </div>
+    </div>
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
+      <div class="bh-left-pc">
+        <img src="../../assets/bh-sydw.png" alt="" @click="pcFn">
+      </div>
+      <div class="bh-right-pc">
+        <div class="bh-bottom_content_text">主办单位:北海市房地产交易中心</div>
+        <div class="bh-bottom_content_text">通信地址:北海市北海大道建设大厦西一楼  邮编:536000</div>
+      </div>
+    </div>
     <div style="width:100%;height:85px"></div>
     <v-dialog v-model="drawer" fullscreen hide-overlay transition="dialog-bottom-transition">
 					<v-card>
@@ -207,8 +225,7 @@ export default {
       isFirstEnter:false,
       scrollTop:'',
       ywcount:0,
-     
-      
+      bh_bot_show:false
     }
   },
   destroyed(){
@@ -235,6 +252,12 @@ export default {
     await this.init()
   },
   methods: {
+    pcFn(){
+      window.open('https://bszs.conac.cn/sitename?method=show&id=233721558DDE3651E053022819ACD4FA')
+    },
+    mobileFn(){
+      this.$bit.router.push('/iframe_page', { iframeUrl: 'https://bszs.conac.cn/sitename?method=show&id=233721558DDE3651E053022819ACD4FA' })
+    },
     ragFlowFn(e,obj){
       e.stopPropagation();
       if(obj.quearr){
@@ -460,6 +483,7 @@ export default {
           })
         })
       	await this.$http.post('/qx/getGrantMenusGrouped',{}).then(async res=>{
+          this.bh_bot_show=true
           console.log(5555,res)
           // try{
           let objmenu=menuAddClickFn(res,this.shzt,JSON.parse(localStorage.getItem('_userinfo')).dqdwlb,this.ywmcxh)
@@ -929,19 +953,52 @@ export default {
   line-height: 20px;
 }
 .bottom_content{
-  // position: absolute;
-  // bottom: 0px;
   width:100%;
   height:50px;
-  // background-color: rgb(245, 245, 245);
   padding: 8px;
+}
+.bh-bottom_content{
+  width:100%;
+  height:50px;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.bh-left{
+  width: 30%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img{
+    width: 40px;height:40px
+  }
+}
+.bh-right{
+  width: 70%;
+}
+.bh-left-pc{
+  width: 40%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  img{
+    width: 40px;height:40px
+  }
+}
+.bh-right-pc{
+  width: 60%;
+}
+.bh-bottom_content_text{
+  color: #808080;
+  font-size: 13px;
+  font-family: SimSun,"宋体",sans-serif;
 }
 .bottom_content_fixed{
   position: fixed;
   bottom: 70px;
   width:100%;
   height:50px;
-  // background-color: rgb(245, 245, 245);
   padding: 8px;
 }
 .bottom_content_text{

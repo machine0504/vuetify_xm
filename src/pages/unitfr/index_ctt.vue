@@ -209,14 +209,43 @@ export default {
                   })
                 }
               }else{
-                this.$confirm("提交成功", [
-                  {
-                    text: "知道了",
-                    onPress: () => {
-                      this.$router.replace("/index");
+                if(window.baseConfig.versionType.indexOf('济源')!=-1){
+                   if(this.ctt_dw.dwlb=='银行'){
+                      this.$http.post("/workflow/submit", {
+                        hdxh: '7648',
+                        ywbh: this.$route.query.ywbh,
+                        yijian: this.yijian,
+                        uuid: "",
+                      }).then(res1=>{
+                        this.$confirm("提交成功", [
+                          {
+                            text: "知道了",
+                            onPress: () => {
+                              this.$router.replace("/index");
+                            },
+                          },
+                        ]);
+                      })
+                   }else{
+                    this.$confirm("提交成功", [
+                      {
+                        text: "知道了",
+                        onPress: () => {
+                          this.$router.replace("/index");
+                        },
+                      },
+                    ]);
+                   }
+                }else{
+                  this.$confirm("提交成功", [
+                    {
+                      text: "知道了",
+                      onPress: () => {
+                        this.$router.replace("/index");
+                      },
                     },
-                  },
-                ]);
+                  ]);
+                }
               }
             });
         } else {

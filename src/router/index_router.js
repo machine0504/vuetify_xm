@@ -18,6 +18,11 @@ export default [{
     // }
 },
 {
+    path: '/new_test',
+    name: 'new_test',
+    component: () => import('../pages/home/test'), 
+},
+{
     path: '/filecard',
     name: 'filecard',
     component: () => import('../pages/home/filecard'), 
