@@ -25,66 +25,55 @@
         v-for="(message, index) in messages" 
         :key="index"
         class="message-wrap"
-        @touchstart="handleTouchStart(index)"
-        @touchend="handleTouchEnd"
-        @touchcancel="handleTouchEnd"
-        @mouseenter="hoverIndex = index"
-        @mouseleave="hoverIndex = -1"
       >
-        <!-- PC端选择框 -->
-        <div v-if="isPC" class="checkbox">
-          <input 
-            type="checkbox" 
-            v-model="selectedMessages"
-            :value="index"
-          >
-        </div>
-
-        <!-- AI图标 -->
-        <img 
-          v-if="message.type === 'ai'"
-          src="../../assets/ai-icon.png"
-          class="ai-icon"
-          alt="AI助手"
-        >
-
-        <!-- 消息内容 -->
-        <div 
-          :class="[
-            'message',
-            message.type === 'user' ? 'user' : 'ai',
-            { 'active': hoverIndex === index }
-          ]"
-        >
-          <!-- Markdown内容 -->
-          <div 
-            v-if="message.type === 'ai'"
-            class="markdown-content"
-            v-html="renderMarkdown(message.content)"
-          ></div>
-          <!-- 用户消息 -->
-          <div v-else>
-            {{ message.content }}
-          </div>
-
-          <!-- PC端操作按钮 -->
-          <div v-if="isPC" class="pc-actions">
-            <button @click.stop="copyMessage(message.content)">
-              <svg viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/></svg>
-            </button>
-            <button @click.stop="showSharePanel(message.content)">
-              <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
-            </button>
+        <!-- AI消息 -->
+        <div v-if="message.type === 'ai'" class="ai-message-wrap">
+          <img src="../../assets/logo.png" class="ai-avatar" alt="AI助手">
+          <div class="message-content-wrap">
+            <div class="message-bubble ai">
+              <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
+              <!-- PC端操作按钮 -->
+              <div v-if="isPC" class="action-buttons">
+                <button class="action-btn" @click="copyMessage(message.content)">
+                  <span class="btn-text">复制</span>
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M8 4v12h12V4H8zm-2-2h16v16H6V2zm4 14H8V6h2v10zm2 0V6h2v10h-2zm4 0V6h2v10h-2z"/>
+                  </svg>
+                </button>
+                <button class="action-btn" @click="shareMessage(message.content)">
+                  <span class="btn-text">分享</span>
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 移动端长按菜单 -->
-        <div 
-          v-if="!isPC && showCopyMenu === index"
-          class="mobile-menu"
-        >
-          <button @click="copyMessage(message.content)">📋 复制</button>
-          <button @click="shareMessage(message.content)">↗️ 分享</button>
+        <!-- 用户消息 -->
+        <div v-else class="user-message-wrap">
+          <div class="message-content-wrap">
+            <div class="message-bubble user">
+              <div class="message-content">{{ message.content }}</div>
+              <!-- PC端操作按钮 -->
+              <div v-if="isPC" class="action-buttons">
+                <button class="action-btn" @click="copyMessage(message.content)">
+                  <span class="btn-text">复制</span>
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M8 4v12h12V4H8zm-2-2h16v16H6V2zm4 14H8V6h2v10zm2 0V6h2v10h-2zm4 0V6h2v10h-2z"/>
+                  </svg>
+                </button>
+                <button class="action-btn" @click="shareMessage(message.content)">
+                  <span class="btn-text">分享</span>
+                  <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <img src="../../assets/avtar.png" class="user-avatar" alt="用户">
         </div>
       </div>
     </div>
@@ -99,13 +88,13 @@
         <h3>分享到</h3>
         <div class="share-options">
           <button @click="shareToWeChat">
-            <img src="../../assets/ai-icon.png" alt="微信">
+            <img src="../../assets/logo.png" alt="微信">
           </button>
           <button @click="shareToQQ">
-            <img src="../../assets/ai-icon.png" alt="QQ">
+            <img src="../../assets/logo.png" alt="QQ">
           </button>
           <button @click="shareToWeibo">
-            <img src="../../assets/ai-icon.png" alt="微博">
+            <img src="../../assets/logo.png" alt="微博">
           </button>
         </div>
         <button class="cancel" @click="closeSharePanel">取消</button>
@@ -261,11 +250,161 @@ export default {
 </script>
 
 <style scoped>
+/* 头像样式 */
+.ai-avatar, .user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 消息布局优化 */
+.ai-message-wrap {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  max-width: 85%;
+  margin-right: auto;
+}
+
+.user-message-wrap {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0;
+  max-width: 85%;
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+/* 消息气泡样式优化 */
+.message-bubble {
+  padding: 16px 20px;
+  border-radius: 16px;
+  line-height: 1.6;
+  position: relative;
+  transition: transform 0.2s ease;
+  max-width: 680px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ai .message-bubble {
+  background: #ffffff;
+  border-radius: 16px 16px 16px 4px;
+  color: #1a1a1a;
+}
+
+.user .message-bubble {
+  background: #3b82f6;
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+}
+
+/* 操作按钮样式 */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.user .action-buttons {
+  border-color: rgba(255, 255, 255, 0.15);
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ai .action-btn {
+  color: #4b5563;
+  background: rgba(241, 245, 249, 0.6);
+}
+
+.user .action-btn {
+  color: #4b5563;
+  background: rgba(241, 245, 249, 0.6);
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.ai .action-btn:hover {
+  background: rgba(241, 245, 249, 0.9);
+}
+
+.user .action-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn-text {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* 文字优化 */
+.markdown-content {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+}
+
+.user .message-content {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #000;
+}
 /* Markdown样式 */
 .markdown-content {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   line-height: 1.6;
   overflow-wrap: break-word;
+}
+
+.markdown-content table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  width: 100%;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #dfe2e5;
+  padding: 0.6em 1em;
+}
+
+.markdown-content tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+@media (max-width: 768px) {
+  .markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .markdown-content h1, 
@@ -357,7 +496,7 @@ export default {
 }
 
 .chat-container {
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 10px;
     min-height: 100vh;
