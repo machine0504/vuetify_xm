@@ -599,6 +599,7 @@
 			},
 			//根据ywxh获取pageConfig
 			async getPageConfigFn(callback, ywxlxh) {
+				console.log(this.pageConfig)
 				if (!ywxlxh && this.ywdy.ywxl[0]) {
 					ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 				} else {
@@ -606,9 +607,11 @@
 					ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 				}
 				await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
+					console.log(res)
 					if (res.sort.length > 0) {
 						this.pageConfig = res;
 						this.configName = this.$bit.returnConfigNameFn(this.pageConfig, this.ywdy.hddy);
+						console.log(this.pageConfig)
 						if (callback) {
 							callback();
 						}
@@ -644,6 +647,10 @@
 								url = '/zxyw/business/house/info';
 							}
 						} else {
+							url = '/businesslpb/getHouseDetail';
+						}
+
+						if(this.ywdy.hddy.llywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
 							url = '/businesslpb/getHouseDetail';
 						}
 					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {

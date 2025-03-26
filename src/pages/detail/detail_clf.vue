@@ -212,7 +212,7 @@
       </template>
 
       <!-- 水电气 -->
-      <template v-if="pageConfig && pageConfig.sort.length > 0&&ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记'">
+      <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-if="$bitconfig.showGH(ywdy.hddy)">
           <template>
             <v-tab :href="`#tab_gh_0`">

@@ -18,6 +18,7 @@
 					  <template>
 					    <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="单位全称" placeholder="请输入单位全称"></bit-input>
 					    <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              
 					  </template>
 					</div>
 					<div class="r">
@@ -31,6 +32,21 @@
 					    搜索
 					  </v-btn>
 					</div>
+				</template>
+        <template v-else-if="ywxh&&ywxh=='15941'">
+					<div class="r">
+					  <!-- 面对面 -->
+					  <template>
+					    <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="单位全称" placeholder="请输入单位全称"></bit-input>
+					    <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zddm" required auto-grow label="宗地代码" placeholder="请输入宗地代码"></bit-input>
+              <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn_scdj">
+					    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+					    搜索
+					  </v-btn>
+					  </template>
+					</div>
+			
 				</template>
         <!-- 20230802 铜陵 面对面修改查询条件 全称 证件号码 合同号 -->
         <template v-else-if="
@@ -268,14 +284,14 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
-            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
+            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1">
               <v-btn v-if="
                   ywdy.hddy.sjywmc == '期房预抵押注销' " 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
-              <v-btn  v-else-if="ywdy.hddy.sjywmc.indexOf('在建工程抵押') != -1|| (versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
+              <v-btn  v-else-if="ywdy.hddy.sjywmc.indexOf('在建工程抵押') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1|| (versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
                 楼盘表
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
@@ -367,7 +383,7 @@
     <div class="create-btn-div" v-if="showSelect">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasqxg">申请</span>
       <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
-      <span v-else-if="ywdy.hddy.sjywmc  == '在建工程抵押'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
+      <span v-else-if="ywdy.hddy.sjywmc  == '在建工程抵押'||ywdy.hddy.sjywmc  == '首次登记'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
     </div>
     <!-- 单位列表 -->
@@ -1064,6 +1080,34 @@ export default {
               this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
             }
       }
+      if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0){
+        this.headers = [{
+              text: "幢",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "20%",
+              value: "lh",
+            },
+            {
+              text: "坐落",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "30%",
+              value: "zl",
+            },
+            {
+              text: "操作",
+              align: "center",
+              sortable: false,
+              class: "bit-table-header",
+              width: "20%",
+              value: "btns",
+            },
+            ];
+        this.showSelect = true;
+      }
       // }
       if (
         this.ywdy.hddy.sjywmc == "期房限制备案新建" &&
@@ -1681,6 +1725,18 @@ export default {
           this.searchData.sjywmc=this.ywdy.hddy.sjywmc
       }
       await this.getDwListByZjhmFn(this.searchData);
+    },
+    async searchFn_scdj(){
+      this.$setSearch("list_staff", this.searchData);
+      if (!this.searchData.grqch || !this.searchData.zjhm||!this.searchData.zddm) {
+        await this.$message.warning("请输入要查询的全称和证件号码!");
+        return false;
+      }
+      if(!this.searchData.zddm){
+        await this.$message.warning("请输入要查询的宗地代码!");
+        return false;
+      }
+      await this.getListDataQFFn(this.searchData);
     },
     ydyzx(item){
       console.log('1111')
@@ -2560,7 +2616,7 @@ export default {
           llywmc: this.ywdy.hddy.llywmc,
           sjywmc: this.ywdy.hddy.sjywmc,
         }
-        if(this.ywdy.hddy.sjywmc == '在建工程抵押'||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)){
+        if(this.ywdy.hddy.sjywmc == '在建工程抵押'||this.ywdy.hddy.sjywmc == '首次登记'||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)){
           obj = {...obj,...this.searchData}
         }
         this.$http.post(
@@ -2852,6 +2908,9 @@ export default {
           indexModulesData.yd_f.zhlist = zhlist;
           //初始化快递信息
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+          if(this.ywdy.hddy.sjywmc == '首次登记'){
+            indexModulesData =  this.scdjDataChange(indexModulesData)
+          }
           //生成业务
           await this.$bit
             .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
@@ -2865,6 +2924,21 @@ export default {
             });
         });
     },
+    
+    scdjDataChange(indexModulesData){
+			let data = JSON.parse(JSON.stringify(indexModulesData)) 
+			data.jd_gr = indexModulesData.yd_gr.filter(item=>{
+				return item.qllb == '所有权'
+			})
+			data.jd_gr.forEach(item=>{
+				item.grlb = '受让方'
+				item.js = '受让方'
+			})
+			data.jd_ql = {syq:[],xzq:[],yyq:[],dyq:[]}
+			data.jd_ql.syq = JSON.parse(JSON.stringify(data.yd_ql.syq )) 
+			data.jd_f = data.yd_f
+			return data
+		},
   },
 };
 </script>
