@@ -3,7 +3,7 @@
         <div class="search-area"  ref="searchRef">
             <v-form ref="form_dtyq" lazy-validation >
 				<div class="bit-title">
-				  <bit-title title="项目查询统计"></bit-title>
+				  <bit-title title="项目统计"></bit-title>
 				</div>
                 <v-row >
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="3">
