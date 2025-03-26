@@ -96,12 +96,12 @@
                     http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
                         let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
                         let objectUrl = URL.createObjectURL(blob);
-                        let aLink =  document.createElement('a');//新添加的  尝试
+                        let aLink =  document.createElement('a');
                         let evt = document.createEvent("HTMLEvents");
                         evt.initEvent("click",true,true);
-                        aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
+                        aLink.download = this.fileInfo.fileuuid;
                         aLink.href= objectUrl;
-                        aLink.click() 
+                        aLink.click() ;
 						this.$loading.hide();
                         this.progressBarVisible = false;
                     })
