@@ -497,7 +497,13 @@ export default [
 	{
 		path: '/xt_zjrb',
 		name: 'xt_zjrb',
-		component: ( ) => import( '@/pages/list/xt_zjrb_mx.vue' ),
+		component: ( ) => import( '@/pages/query_statistics/xt_zjrb_mx.vue' ),
+	
+	},
+	{
+		path: '/bh_xmtj',
+		name: 'bh_xmtj',
+		component: ( ) => import( '@/pages/query_statistics/bh_xm_query_statistics.vue' ),
 	
 	},
 	{

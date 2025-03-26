@@ -77,7 +77,7 @@
                           </v-col>
                         </template>
                         <template v-else>
-                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'&&ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记'">
                               <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -142,10 +142,10 @@
                           </v-col>
                         </template>
                         <!-- 家庭成员 -->
-                        <template v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
+                        <template v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||confirm.yddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
                           <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
                         </template>
-                        <template v-else-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
+                        <template v-else-if="versionType.indexOf('重庆')<0&&ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记'&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
                           <familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
                         </template>
                       </template>

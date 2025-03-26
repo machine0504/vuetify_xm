@@ -2917,10 +2917,18 @@ export default {
             .then(async (res) => {
               await this.$loading.hide();
               await this.$message.success("业务创建成功!");
-              await this.$bit.router.replace("/detail_staff", {
-                ywbh: res,
-                ywxh: this.ywxh,
-              });
+              if(this.ywdy.hddy.sjywmc == '首次登记'){
+                await this.$bit.router.replace("/detail_scdj", {
+                  ywbh: res,
+                  ywxh: this.ywxh,
+                });
+              }else{
+                await this.$bit.router.replace("/detail_staff", {
+                  ywbh: res,
+                  ywxh: this.ywxh,
+                });
+              }
+             
             });
         });
     },
