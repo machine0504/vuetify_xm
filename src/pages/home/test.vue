@@ -1,249 +1,355 @@
 <template>
-    <div class="chat-container">
-        <!-- PC端全选工具栏 -->
-        <div v-if="isPC && messages.length > 0" class="pc-toolbar">
-            <label class="select-all">
-                <input 
-                    type="checkbox" 
-                    :checked="allSelected" 
-                    @change="toggleSelectAll"
-                >
-                全选（{{ selectedMessages.length }}）
-            </label>
-            <button 
-                class="batch-share"
-                :disabled="!selectedMessages.length"
-                @click="handleBatchShare"
-            >
-                分享选中内容
-            </button>
-        </div>
-
-        <!-- 消息列表 -->
-        <div class="messages">
-            <div 
-                v-for="(message, index) in messages" 
-                :key="index"
-                class="message-wrap"
-                @touchstart="handleTouchStart(index)"
-                @touchend="handleTouchEnd"
-                @touchcancel="handleTouchEnd"
-                @mouseenter="hoverIndex = index"
-                @mouseleave="hoverIndex = -1"
-            >
-                <!-- PC端选择框 -->
-                <div v-if="isPC" class="checkbox">
-                    <input 
-                        type="checkbox" 
-                        v-model="selectedMessages"
-                        :value="index"
-                    >
-                </div>
-
-                <!-- AI图标 -->
-                <img 
-                    v-if="message.type === 'ai'"
-                    src="../../assets/ai-icon.png"
-                    class="ai-icon"
-                    alt="AI助手"
-                >
-
-                <!-- 消息内容 -->
-                <div 
-                    :class="[
-                        'message',
-                        message.type === 'user' ? 'user' : 'ai',
-                        { 'active': hoverIndex === index }
-                    ]"
-                >
-                    {{ message.content }}
-
-                    <!-- PC端操作按钮 -->
-                    <div v-if="isPC" class="pc-actions">
-                        <button @click.stop="copyMessage(message.content)">
-                            <svg viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/></svg>
-                        </button>
-                        <button @click.stop="showSharePanel(message.content)">
-                            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 移动端操作菜单 -->
-                <div 
-                    v-if="!isPC && showCopyMenu === index"
-                    class="mobile-menu"
-                >
-                    <button @click="copyMessage(message.content)">📋 复制</button>
-                    <button @click="shareMessage(message.content)">↗️ 分享</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 分享面板 -->
-        <div 
-            v-if="showShare"
-            class="share-overlay"
-            @click.self="closeSharePanel"
+  <div class="chat-container">
+    <!-- PC端全选工具栏 -->
+    <div v-if="isPC && messages.length > 0" class="pc-toolbar">
+      <label class="select-all">
+        <input 
+          type="checkbox" 
+          :checked="allSelected" 
+          @change="toggleSelectAll"
         >
-            <div class="share-panel">
-                <h3>分享到</h3>
-                <div class="share-options">
-                    <button @click="shareToWeChat">
-                        <img src="../../assets/ai-icon.png" alt="微信">
-                    </button>
-                    <button @click="shareToQQ">
-                        <img src="../../assets/ai-icon.png" alt="QQ">
-                    </button>
-                    <button @click="shareToWeibo">
-                        <img src="../../assets/ai-icon.png" alt="微博">
-                    </button>
-                </div>
-                <button class="cancel" @click="closeSharePanel">取消</button>
-            </div>
+        全选（{{ selectedMessages.length }}）
+      </label>
+      <button 
+        class="batch-share"
+        :disabled="!selectedMessages.length"
+        @click="handleBatchShare"
+      >
+        分享选中内容
+      </button>
+    </div>
+
+    <!-- 消息列表 -->
+    <div class="messages">
+      <div 
+        v-for="(message, index) in messages" 
+        :key="index"
+        class="message-wrap"
+        @touchstart="handleTouchStart(index)"
+        @touchend="handleTouchEnd"
+        @touchcancel="handleTouchEnd"
+        @mouseenter="hoverIndex = index"
+        @mouseleave="hoverIndex = -1"
+      >
+        <!-- PC端选择框 -->
+        <div v-if="isPC" class="checkbox">
+          <input 
+            type="checkbox" 
+            v-model="selectedMessages"
+            :value="index"
+          >
         </div>
 
-        <!-- 输入框 -->
-        <div class="input-wrapper">
-            <input 
-                v-model="inputMessage"
-                placeholder="输入消息..."
-                @keyup.enter="sendMessage"
-                :style="inputStyle"
-            >
-            <button class="send-btn" @click="sendMessage">
-                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <!-- AI图标 -->
+        <img 
+          v-if="message.type === 'ai'"
+          src="../../assets/ai-icon.png"
+          class="ai-icon"
+          alt="AI助手"
+        >
+
+        <!-- 消息内容 -->
+        <div 
+          :class="[
+            'message',
+            message.type === 'user' ? 'user' : 'ai',
+            { 'active': hoverIndex === index }
+          ]"
+        >
+          <!-- Markdown内容 -->
+          <div 
+            v-if="message.type === 'ai'"
+            class="markdown-content"
+            v-html="renderMarkdown(message.content)"
+          ></div>
+          <!-- 用户消息 -->
+          <div v-else>
+            {{ message.content }}
+          </div>
+
+          <!-- PC端操作按钮 -->
+          <div v-if="isPC" class="pc-actions">
+            <button @click.stop="copyMessage(message.content)">
+              <svg viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1z"/></svg>
             </button>
+            <button @click.stop="showSharePanel(message.content)">
+              <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+            </button>
+          </div>
         </div>
+
+        <!-- 移动端长按菜单 -->
+        <div 
+          v-if="!isPC && showCopyMenu === index"
+          class="mobile-menu"
+        >
+          <button @click="copyMessage(message.content)">📋 复制</button>
+          <button @click="shareMessage(message.content)">↗️ 分享</button>
+        </div>
+      </div>
     </div>
+
+    <!-- 分享面板 -->
+    <div 
+      v-if="showShare"
+      class="share-overlay"
+      @click.self="closeSharePanel"
+    >
+      <div class="share-panel">
+        <h3>分享到</h3>
+        <div class="share-options">
+          <button @click="shareToWeChat">
+            <img src="../../assets/ai-icon.png" alt="微信">
+          </button>
+          <button @click="shareToQQ">
+            <img src="../../assets/ai-icon.png" alt="QQ">
+          </button>
+          <button @click="shareToWeibo">
+            <img src="../../assets/ai-icon.png" alt="微博">
+          </button>
+        </div>
+        <button class="cancel" @click="closeSharePanel">取消</button>
+      </div>
+    </div>
+
+    <!-- 输入框 -->
+    <div class="input-wrapper">
+      <input 
+        v-model="inputMessage"
+        placeholder="输入消息..."
+        @keyup.enter="sendMessage"
+        :style="inputStyle"
+      >
+      <button class="send-btn" @click="sendMessage">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
 </template>
 
 <script>
+import { marked } from 'marked';
+import DOMPurify from 'dompurify';
+
 export default {
-    data() {
-        return {
-            messages: [
-                { type: 'ai', content: '你好！有什么可以帮您的？' }
-            ],
-            inputMessage: '',
-            showCopyMenu: -1,
-            hoverIndex: -1,
-            longPressTimer: null,
-            isPC: !('ontouchstart' in window),
-            selectedMessages: [],
-            showShare: false,
-            currentShareContent: '',
-            viewportHeight: window.innerHeight,
-            inputStyle: {}
+  data() {
+    return {
+      messages: [
+        { 
+          type: 'ai', 
+          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``
         }
-    },
-    computed: {
-        allSelected() {
-            return this.selectedMessages.length === this.messages.length
-        }
-    },
-    mounted() {
-        window.addEventListener('resize', this.handleResize)
-        this.handleResize()
-    },
-    beforeDestroy() {
-        window.removeEventListener('resize', this.handleResize)
-    },
-    methods: {
-        handleResize() {
-            this.viewportHeight = window.innerHeight
-            this.adjustInput()
-        },
-        adjustInput() {
-            if(this.isPC) return
-            
-            const keyboardActive = window.innerHeight < this.viewportHeight
-            this.inputStyle = keyboardActive ? {
-                position: 'absolute',
-                bottom: '60px',
-                'z-index': 1000
-            } : {}
-        },
-        handleTouchStart(index) {
-            this.longPressTimer = setTimeout(() => {
-                this.showCopyMenu = index
-            }, 500)
-        },
-        handleTouchEnd() {
-            clearTimeout(this.longPressTimer)
-        },
-        sendMessage() {
-            const content = this.inputMessage.trim()
-            if(!content) return
-
-            this.messages.push({
-                type: 'user',
-                content: content
-            })
-
-            setTimeout(() => {
-                this.messages.push({
-                    type: 'ai',
-                    content: '这是AI的回复示例。'
-                })
-                this.$nextTick(() => {
-                    window.scrollTo(0, document.body.scrollHeight)
-                })
-            }, 800)
-
-            this.inputMessage = ''
-        },
-        toggleSelectAll() {
-            this.selectedMessages = this.allSelected ? [] 
-                : this.messages.map((_, i) => i)
-        },
-        handleBatchShare() {
-            const contents = this.selectedMessages
-                .sort((a, b) => a - b)
-                .map(i => `${this.messages[i].type}: ${this.messages[i].content}`)
-                .join('\n\n')
-            
-            this.shareMessage(contents)
-            this.selectedMessages = []
-        },
-        copyMessage(content) {
-            navigator.clipboard.writeText(content)
-                .then(() => alert('复制成功'))
-                .catch(() => alert('复制失败'))
-            this.showCopyMenu = -1
-        },
-        shareMessage(content) {
-            if(navigator.share) {
-                navigator.share({
-                    title: '聊天内容分享',
-                    text: content
-                }).catch(console.error)
-            } else {
-                this.currentShareContent = content
-                this.showShare = true
-            }
-        },
-        closeSharePanel() {
-            this.showShare = false
-            this.currentShareContent = ''
-        },
-        shareToWeChat() {
-            console.log('分享到微信:', this.currentShareContent)
-            this.closeSharePanel()
-        },
-        shareToQQ() {
-            console.log('分享到QQ:', this.currentShareContent)
-            this.closeSharePanel()
-        },
-        shareToWeibo() {
-            console.log('分享到微博:', this.currentShareContent)
-            this.closeSharePanel()
-        }
+      ],
+      inputMessage: '',
+      showCopyMenu: -1,
+      hoverIndex: -1,
+      longPressTimer: null,
+      isPC: !('ontouchstart' in window),
+      selectedMessages: [],
+      showShare: false,
+      currentShareContent: '',
+      viewportHeight: window.innerHeight,
+      inputStyle: {}
     }
+  },
+  computed: {
+    allSelected() {
+      return this.selectedMessages.length === this.messages.length
+    }
+  },
+  mounted() {
+    window.addEventListener('resize', this.handleResize);
+    this.handleResize();
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.handleResize);
+  },
+  methods: {
+    renderMarkdown(content) {
+      return DOMPurify.sanitize(marked.parse(content));
+    },
+    handleResize() {
+      this.viewportHeight = window.innerHeight;
+      this.adjustInput();
+    },
+    adjustInput() {
+      if(this.isPC) return;
+      
+      const keyboardActive = window.innerHeight < this.viewportHeight;
+      this.inputStyle = keyboardActive ? {
+        position: 'absolute',
+        bottom: '60px',
+        'z-index': 1000
+      } : {};
+    },
+    handleTouchStart(index) {
+      this.longPressTimer = setTimeout(() => {
+        this.showCopyMenu = index;
+      }, 500);
+    },
+    handleTouchEnd() {
+      clearTimeout(this.longPressTimer);
+    },
+    sendMessage() {
+      const content = this.inputMessage.trim();
+      if(!content) return;
+
+      this.messages.push({
+        type: 'user',
+        content: content
+      });
+
+      setTimeout(() => {
+        this.messages.push({
+          type: 'ai',
+          content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`
+        });
+        this.$nextTick(() => {
+          window.scrollTo(0, document.body.scrollHeight);
+        });
+      }, 800);
+
+      this.inputMessage = '';
+    },
+    toggleSelectAll() {
+      this.selectedMessages = this.allSelected ? [] 
+        : this.messages.map((_, i) => i);
+    },
+    handleBatchShare() {
+      const contents = this.selectedMessages
+        .sort((a, b) => a - b)
+        .map(i => `${this.messages[i].type}: ${this.messages[i].content}`)
+        .join('\n\n');
+      this.shareMessage(contents);
+      this.selectedMessages = [];
+    },
+    copyMessage(content) {
+      navigator.clipboard.writeText(content)
+        .then(() => alert('复制成功'))
+        .catch(() => alert('复制失败'));
+      this.showCopyMenu = -1;
+    },
+    shareMessage(content) {
+      if(navigator.share) {
+        navigator.share({
+          title: '聊天内容分享',
+          text: content
+        }).catch(console.error);
+      } else {
+        this.currentShareContent = content;
+        this.showShare = true;
+      }
+    },
+    closeSharePanel() {
+      this.showShare = false;
+      this.currentShareContent = '';
+    },
+    shareToWeChat() {
+      console.log('分享到微信:', this.currentShareContent);
+      this.closeSharePanel();
+    },
+    shareToQQ() {
+      console.log('分享到QQ:', this.currentShareContent);
+      this.closeSharePanel();
+    },
+    shareToWeibo() {
+      console.log('分享到微博:', this.currentShareContent);
+      this.closeSharePanel();
+    }
+  }
 }
 </script>
 
 <style scoped>
+/* Markdown样式 */
+.markdown-content {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.markdown-content h1, 
+.markdown-content h2, 
+.markdown-content h3 {
+  margin: 1em 0 0.5em;
+  font-weight: 600;
+}
+
+.markdown-content h1 { 
+  font-size: 1.6em; 
+  border-bottom: 1px solid #eee; 
+  padding-bottom: 0.3em;
+}
+
+.markdown-content h2 { font-size: 1.4em; }
+.markdown-content h3 { font-size: 1.2em; }
+
+.markdown-content p {
+  margin: 0.8em 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 2em;
+  margin: 0.8em 0;
+}
+
+.markdown-content li {
+  margin: 0.4em 0;
+}
+
+.markdown-content code {
+  background-color: rgba(27,31,35,0.05);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
+}
+
+.markdown-content pre {
+  background: #f6f8fa;
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+  font-size: 14px;
+}
+
+.markdown-content a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+.markdown-content a:hover {
+  text-decoration: underline;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #dfe2e5;
+  color: #6a737d;
+  padding: 0 1em;
+  margin: 1em 0;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .markdown-content {
+    font-size: 15px;
+  }
+  .markdown-content pre {
+    font-size: 13px;
+    padding: 0.8em;
+  }
+  .markdown-content h1 { font-size: 1.3em; }
+  .markdown-content h2 { font-size: 1.2em; }
+  .markdown-content h3 { font-size: 1.1em; }
+}
+
+/* 其他样式保持原样... */
 /* 基础样式 */
 * {
     box-sizing: border-box;

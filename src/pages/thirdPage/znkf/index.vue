@@ -36,8 +36,17 @@ export default {
                         this.$router.replace('/index')
                     }
                 }else{
-                    window.open('http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat')
-                    this.$router.replace('/index')
+                    if(window.baseConfig.versionType.indexOf('延安') != -1){
+                        this.$confirm('功能正在维护中...',[{
+                            text:'知道了',
+                            onPress:()=>{
+                                this.$router.replace('/index')
+                            }
+                        }])
+                    }else{
+                        window.open('http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat')
+                        this.$router.replace('/index')
+                    }
                 }
             }
         }else{
@@ -80,8 +89,17 @@ export default {
                         this.$bit.router.push('/iframe_page', { iframeUrl: url })
                     }
                 }else{
-                    let url = encodeURIComponent(`http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat`)
-                    this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    if(window.baseConfig.versionType.indexOf('延安') != -1){
+                        this.$confirm('功能正在维护中...',[{
+                            text:'知道了',
+                            onPress:()=>{
+                                this.$router.replace('/index')
+                            }
+                        }])
+                    }else{
+                        let url = encodeURIComponent(`http://jiyuan.bit-service.com:8002/www/index.html#/setremainderchat`)
+                        this.$bit.router.push('/iframe_page', { iframeUrl: url })
+                    }
                 }
             }
         }
