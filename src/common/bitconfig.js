@@ -198,6 +198,8 @@ const showGH = (hddy)=>{
 	let versionType = window.baseConfig.versionType;
 	if(versionType.indexOf('济源')!=-1){
 		return false;
+	}else if(hddy.llywmc=='存量房国有建设用地使用权及房屋所有权注销登记'){
+        return false;
 	}else if((hddy.llywmc.indexOf('存量房')!=-1||(hddy.llywmc.indexOf('现房')!=-1&&versionType.indexOf('铜陵')!=-1))&&hddy.hdczqllb.indexOf('所有权')!=-1&&hddy.hdbgdnr.indexOf('转移')!=-1){
 		if(hddy.sjywmc.indexOf('存量房主更名')==-1){
 			return true;
