@@ -658,7 +658,12 @@ export default {
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 										await this.$loading.hide();
 										await this.$message.success('业务生成成功!');
-										await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
+										if(this.ywdy.hddy.sjywmc == '首次登记'){
+                                            await this.$bit.router.push('/detail_scdj',{ywbh:res1,ywxh:this.ywxh});
+										}else{
+                                            await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
+										}
+										
 									})
 								}
 							});

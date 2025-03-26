@@ -825,7 +825,7 @@ export default {
      
       if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
         this.confirmData.jd_qlrsfty  = '同意'
-        if(this.confirmData.ydQlrLen = 1){
+        if(this.confirmData.ydQlrLen == 1){
           this.confirmData.yd_qlrsfty  = '同意'
         }
       }
