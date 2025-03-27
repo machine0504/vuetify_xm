@@ -339,7 +339,6 @@ export default {
               }
               if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
                 this.btnTypeFn();
-                this.searchFn()
               }
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
