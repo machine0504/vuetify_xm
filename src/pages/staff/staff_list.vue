@@ -383,7 +383,7 @@
     <div class="create-btn-div" v-if="showSelect">
       <span v-if="ywdy.hddy.sjywmc == '期房限制备案新建'" class="create-btn" title="申请" @click.prevent="xzbasqxg">申请</span>
       <span v-else-if="ywdy.hddy.sjywmc  == '现房限制新建'" class="create-btn" title="申请" @click.prevent="xfxzbasq">申请</span>
-      <span v-else-if="ywdy.hddy.sjywmc  == '在建工程抵押'||ywdy.hddy.sjywmc  == '首次登记'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
+      <span v-else-if="ywdy.hddy.sjywmc.indexOf('在建工程抵押')>=0||ywdy.hddy.sjywmc  == '首次登记'||(versionType.indexOf('铜陵') != -1&&ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)" class="create-btn" title="申请" @click.prevent="zjgcdy">申请</span>
       <span v-else class="create-btn" title="申请" @click.prevent="goApplyFn1">申请</span>
     </div>
     <!-- 单位列表 -->
@@ -1115,7 +1115,7 @@ export default {
       ) {
         this.showSelect = true;
       }
-      if (this.ywdy.hddy.sjywmc == "在建工程抵押"||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)) {
+      if (this.ywdy.hddy.sjywmc.indexOf("在建工程抵押")>=0||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)) {
         this.showSelect = true;
       }
       if(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1){
@@ -1274,7 +1274,7 @@ export default {
         let url;
         if (
 			  this.ywdy.hddy.hdczqllb == "抵押权" &&
-			  this.ywdy.hddy.llywmc.indexOf("注销") != -1
+			  this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='在建工程抵押注销'
 			) {
 			  url = "/zxyw/business/dyzx/list";
 			} else {
@@ -2616,7 +2616,7 @@ export default {
           llywmc: this.ywdy.hddy.llywmc,
           sjywmc: this.ywdy.hddy.sjywmc,
         }
-        if(this.ywdy.hddy.sjywmc == '在建工程抵押'||this.ywdy.hddy.sjywmc == '首次登记'||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)){
+        if(this.ywdy.hddy.sjywmc.indexOf('在建工程抵押')>=0||this.ywdy.hddy.sjywmc == '首次登记'||(this.versionType.indexOf('铜陵') != -1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1)){
           obj = {...obj,...this.searchData}
         }
         this.$http.post(
