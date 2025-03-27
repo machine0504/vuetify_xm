@@ -119,7 +119,7 @@
     </div>
     <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'Mobile'&&bh_bot_show">
       <div class="bh-left">
-        <img src="../../assets/bh-sydw.png" alt="" @click="mobileFn">
+        <img src="../../assets/bh-sydw.png" alt="">
       </div>
       <div class="bh-right">
         <div class="bh-bottom_content_text">主办单位:北海市房地产交易中心</div>
@@ -128,7 +128,7 @@
     </div>
     <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
       <div class="bh-left-pc">
-        <img src="../../assets/bh-sydw.png" alt="" @click="pcFn">
+        <img src="../../assets/bh-sydw.png" alt="">
       </div>
       <div class="bh-right-pc">
         <div class="bh-bottom_content_text">主办单位:北海市房地产交易中心</div>
@@ -252,12 +252,6 @@ export default {
     await this.init()
   },
   methods: {
-    pcFn(){
-      window.open('https://bszs.conac.cn/sitename?method=show&id=233721558DDE3651E053022819ACD4FA')
-    },
-    mobileFn(){
-      this.$bit.router.push('/iframe_page', { iframeUrl: 'https://bszs.conac.cn/sitename?method=show&id=233721558DDE3651E053022819ACD4FA' })
-    },
     ragFlowFn(e,obj){
       e.stopPropagation();
       if(obj.quearr){

@@ -1,23 +1,77 @@
 <template>
   <div class="chat-container">
-    <!-- PC端全选工具栏 -->
-    <div v-if="isPC && messages.length > 0" class="pc-toolbar">
-      <label class="select-all">
-        <input 
-          type="checkbox" 
-          :checked="allSelected" 
-          @change="toggleSelectAll"
+    <!-- 新对话按钮 -->
+    <button v-if="isPC" class="new-chat-btn" @click="startNewChat">
+      <svg viewBox="0 0 24 24" class="icon">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+      {{ isPC ? '新对话' : '' }}
+    </button>
+    <!-- 移动端新对话按钮 -->
+    <button 
+    v-if="!isPC" 
+    class="new-chat-btn mobile"
+    @click="startNewChat"
+    >
+    <svg viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+    </svg>
+    </button>
+    <!-- 移动端历史记录切换按钮 -->
+    <button 
+      v-if="!isPC" 
+      class="history-toggle"
+      @click="showHistory = !showHistory"
+      :style="{ left: showHistory ? 'calc(80% + 20px)' : '20px' }"
+    >
+      <svg viewBox="0 0 24 24" class="toggle-icon">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+      </svg>
+    </button>
+    <!-- 历史消息侧边栏 -->
+    <div class="history-sidebar" :class="{ 'mobile-show': showHistory }">
+      <div class="history-header">
+        <h3>历史会话</h3>
+        <button v-if="!isPC" class="close-history" @click="showHistory = false">
+          ×
+        </button>
+      </div>
+      <div class="history-list">
+        <div 
+          v-for="item in historyList"
+          :key="item.id"
+          class="history-item"
+          @click="loadHistory(item)"
         >
-        全选（{{ selectedMessages.length }}）
-      </label>
-      <button 
-        class="batch-share"
-        :disabled="!selectedMessages.length"
-        @click="handleBatchShare"
-      >
-        分享选中内容
-      </button>
+          <div class="item-time">{{ item.time }}</div>
+          <div class="item-preview">{{ item.preview }}</div>
+        </div>
+      </div>
     </div>
+    <!-- 主聊天区域 -->
+    <div class="main-content">
+      <!-- PC端全选工具栏 -->
+      <div v-if="isPC  && showBatchActions" class="batch-toolbar">
+        <div class="batch-actions">
+            <label class="select-all">
+                <input 
+                    type="checkbox" 
+                    :checked="allSelected" 
+                    @change="toggleSelectAll"
+                >
+                全选（{{ selectedMessages.length }}）
+                </label>
+                <button class="batch-share" @click="handleBatchShare">
+                    <svg viewBox="0 0 24 24" class="icon">
+                    <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                    </svg>
+                    分享选中内容
+                </button>
+                <button class="close-batch" @click="cancelBatchSelection">
+                    ×
+                </button>
+            </div>
+        </div>
 
     <!-- 消息列表 -->
     <div class="messages">
@@ -31,6 +85,15 @@
           <img src="../../assets/logo.png" class="ai-avatar" alt="AI助手">
           <div class="message-content-wrap">
             <div class="message-bubble ai">
+                <!-- PC端选择框 -->
+             <div v-if="isPC" class="select-checkbox">
+              <input 
+                type="checkbox" 
+                v-model="selectedMessages"
+                :value="index"
+                v-show="showBatchActions"
+              >
+            </div>
               <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
               <!-- PC端操作按钮 -->
               <div v-if="isPC" class="action-buttons">
@@ -113,6 +176,7 @@
         <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
       </button>
     </div>
+    </div>
   </div>
 </template>
 
@@ -123,6 +187,21 @@ import DOMPurify from 'dompurify';
 export default {
   data() {
     return {
+      currentConversationId:1,
+      showBatchActions: false,
+      showHistory: false,
+      historyList: [
+        { 
+          time: "2023-08-20 14:30",
+          preview: "如何学习Vue3的最佳实践？...",
+          fullContent: "..." 
+        },
+        {
+          time: "2023-08-19 09:15", 
+          preview: "推荐几个前端开发工具...",
+          fullContent: "..."
+        }
+      ],
       messages: [
         { 
           type: 'ai', 
@@ -147,13 +226,52 @@ export default {
     }
   },
   mounted() {
+    marked.setOptions({
+      breaks: true,
+      gfm: true
+    });
     window.addEventListener('resize', this.handleResize);
-    this.handleResize();
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
   },
   methods: {
+    startNewChat() {
+      if (this.messages.length > 0) {
+        this.saveCurrentConversation();
+      }
+      this.messages = [];
+      this.currentConversationId++;
+      this.showBatchActions = false;
+    },
+    saveCurrentConversation() {
+      this.historyList.unshift({
+        id: this.currentConversationId,
+        time: new Date().toLocaleString(),
+        preview: this.getConversationPreview(),
+        messages: [...this.messages]
+      });
+    },
+    cancelBatchSelection(){
+      this.showBatchActions = false;
+      this.selectedMessages = [];
+    },
+    getConversationPreview() {
+      const firstUserMessage = this.messages.find(m => m.type === 'user');
+      return firstUserMessage ? firstUserMessage.content.substring(0, 30) + '...' : '新对话';
+    },
+    loadHistory(item) {
+      this.messages = [
+        { type: 'ai', content: item.fullContent }
+      ];
+      this.showHistory = false;
+    },
+    toggleBatchActions() {
+      this.showBatchActions = !this.showBatchActions;
+      if (!this.showBatchActions) {
+        this.selectedMessages = [];
+      }
+    },
     renderMarkdown(content) {
       return DOMPurify.sanitize(marked.parse(content));
     },
@@ -163,7 +281,6 @@ export default {
     },
     adjustInput() {
       if(this.isPC) return;
-      
       const keyboardActive = window.innerHeight < this.viewportHeight;
       this.inputStyle = keyboardActive ? {
         position: 'absolute',
@@ -171,34 +288,40 @@ export default {
         'z-index': 1000
       } : {};
     },
-    handleTouchStart(index) {
-      this.longPressTimer = setTimeout(() => {
-        this.showCopyMenu = index;
-      }, 500);
-    },
-    handleTouchEnd() {
-      clearTimeout(this.longPressTimer);
-    },
+    // handleTouchStart(index) {
+    //   this.longPressTimer = setTimeout(() => {
+    //     this.showCopyMenu = index;
+    //   }, 500);
+    // },
+    // handleTouchEnd() {
+    //   clearTimeout(this.longPressTimer);
+    // },
     sendMessage() {
       const content = this.inputMessage.trim();
       if(!content) return;
-
       this.messages.push({
         type: 'user',
         content: content
       });
-
       setTimeout(() => {
-        this.messages.push({
+        const aiResponse = {
           type: 'ai',
           content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`
-        });
+        };
+        this.messages.push(aiResponse);
+        this.addToHistory(aiResponse);
         this.$nextTick(() => {
           window.scrollTo(0, document.body.scrollHeight);
         });
       }, 800);
-
       this.inputMessage = '';
+    },
+    addToHistory(message) {
+      this.historyList.unshift({
+        time: new Date().toLocaleString(),
+        preview: message.content.substring(0, 30) + '...',
+        fullContent: message.content
+      });
     },
     toggleSelectAll() {
       this.selectedMessages = this.allSelected ? [] 
@@ -219,15 +342,20 @@ export default {
       this.showCopyMenu = -1;
     },
     shareMessage(content) {
-      if(navigator.share) {
-        navigator.share({
-          title: '聊天内容分享',
-          text: content
-        }).catch(console.error);
-      } else {
-        this.currentShareContent = content;
-        this.showShare = true;
-      }
+        if (this.isPC) {
+            this.toggleBatchActions();
+        } else {
+            // 移动端原有逻辑
+        }
+    //   if(navigator.share) {
+    //     navigator.share({
+    //       title: '聊天内容分享',
+    //       text: content
+    //     }).catch(console.error);
+    //   } else {
+    //     this.currentShareContent = content;
+    //     this.showShare = true;
+    //   }
     },
     closeSharePanel() {
       this.showShare = false;
@@ -250,6 +378,121 @@ export default {
 </script>
 
 <style scoped>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* 新对话按钮 */
+.new-chat-btn {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.new-chat-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+}
+
+.new-chat-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* 批量操作栏 */
+.batch-toolbar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  padding: 12px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  z-index: 100;
+}
+
+.batch-actions {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.batch-share {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.batch-share .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.close-batch {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 20px;
+}
+
+/* 历史项优化 */
+.history-item {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.history-item:hover {
+  background: #f8fafc;
+  transform: translateX(4px);
+}
+.chat-title {
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+.chat-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #64748b;
+}
+/* .history-item::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+} */
+ /* 选择复选框 */
+.select-checkbox {
+  margin-right: 12px;
+}
+/* 主内容区域 */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
 /* 头像样式 */
 .ai-avatar, .user-avatar {
   width: 40px;
@@ -401,6 +644,19 @@ export default {
   background-color: #f6f8fa;
 }
 @media (max-width: 768px) {
+  .chat-container {
+    position: relative;
+    overflow: hidden;
+  }
+  .new-chat-btn {
+    right: 15px;
+    padding: 10px;
+    border-radius: 50%;
+  }
+  
+  .new-chat-btn span {
+    display: none;
+  }
   .markdown-content table {
     display: block;
     overflow-x: auto;
@@ -476,6 +732,93 @@ export default {
 
 /* 移动端适配 */
 @media (max-width: 768px) {
+  .new-chat-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px;
+    border-radius: 50%;
+  }
+  
+  .new-chat-btn .icon {
+    width: 24px;
+    height: 24px;
+  }
+    .main-content {
+        padding: 15px;
+    }
+  /* 历史侧边栏滚动容器 */
+  .history-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 85%;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .history-sidebar.mobile-show {
+    transform: translateX(0);
+  }
+  .history-list {
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+    /* 主聊天区域滚动容器 */
+  .messages {
+    height: calc(100vh - 160px);
+    overflow-y: auto;
+    padding-bottom: 20px;
+  }
+  /* 新对话按钮定位 */
+  .new-chat-btn.mobile {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .input-wrapper {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background: white;
+    padding: 10px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  }
+  .history-toggle {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 1001;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .toggle-icon {
+    width: 24px;
+    height: 24px;
+    fill: #3b82f6;
+  }
   .markdown-content {
     font-size: 15px;
   }
@@ -496,11 +839,82 @@ export default {
 }
 
 .chat-container {
-    max-width: 1000px;
+    /* max-width: 1000px; */
     margin: 0 auto;
     padding: 10px;
     min-height: 100vh;
     padding-bottom: 80px;
+    display: flex;
+}
+/* 历史消息侧边栏 */
+.history-sidebar {
+  width: 280px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.history-header h3 {
+  font-size: 16px;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.close-history {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.history-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.item-time {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+.item-preview {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 消息列表 */
@@ -690,6 +1104,31 @@ input {
 
 /* PC端样式 */
 @media (min-width: 768px) {
+  .history-sidebar {
+    width: 280px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .main-content {
+    margin-left: 280px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 20px;
+  }
+    .main-content {
+        margin-left: 280px;
+        max-width: calc(100% - 280px);
+    }
+    .history-toggle {
+        display: none;
+    }
     .chat-container {
         padding: 20px 40px;
     }
