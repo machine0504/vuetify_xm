@@ -42,7 +42,7 @@
             搜索
           </v-btn>
         </div>
-        <div class="r" v-if="versionType.indexOf('重庆')<0&&this.ywdy.hddy.llywmc.indexOf('注销')>=0">
+        <div class="r" v-if="ywdy.hddy.llywmc!='存量房国有建设用地使用权及房屋所有权注销登记'&&versionType.indexOf('重庆')<0&&this.ywdy.hddy.llywmc.indexOf('注销')>=0">
           <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
           <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
           <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
@@ -338,8 +338,8 @@ export default {
                 this.btnTypeFn();
               }
               if(this.ywdy.hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
-                this.btnTypeFn();
                 this.searchFn()
+                this.btnTypeFn();
               }
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
@@ -1082,7 +1082,7 @@ export default {
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           let indexModulesData = await this.$bit.modulesDataFn(res);
           //注销
-          if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+          if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记') {
             if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == '是') {
               indexModulesData = await this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'jd');
             }

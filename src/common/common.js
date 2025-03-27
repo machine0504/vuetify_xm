@@ -955,7 +955,7 @@ const returnCanSelectFn = (h,hddy)=>{
 		
 		if (hddy.hdczqllb == '所有权' || hddy.hdczqllb == '抵押权' || hddy.hdczqllb == '用益权') {
 			//20231207 邢台闫老师要求添加不限制在建工程抵押发起
-			if(dqCity.indexOf('邢台')>=0&&hddy.sjywmc == '在建工程抵押'&&h.xzq === 'true'){
+			if(dqCity.indexOf('邢台')>=0&&hddy.sjywmc.indexOf('在建工程抵押')>=0&&h.xzq === 'true'){
 				return true;
 			}
 			if (hddy.hdczqllb == '抵押权'&&h.syq === 'true') {
@@ -1496,7 +1496,7 @@ const isStaffFn = ( modulesData, hddy ) => {
 		isStaffStr = '是'
 	}else if (window.baseConfig.versionType.indexOf( '盐城' ) != -1 || window.baseConfig.versionType.indexOf( '铜陵' ) != -1 || window.baseConfig.versionType.indexOf( '延安' ) != -1|| window.baseConfig.versionType.indexOf( '马鞍山' ) != -1|| window.baseConfig.versionType.indexOf( '宝鸡' ) != -1) {
 		if(grInfo.dwinfo.dwlb.indexOf( '银行' ) != -1||(window.baseConfig.versionType.indexOf( '延安' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公积金' ) != -1)||(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '担保' ) != -1)){
-			let sjywmcArr = [ '期房买卖抵','存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押', '在建工程最高额抵押' ,'期房买卖抵(抵押)','期房按揭注销','期房预抵押注销'];
+			let sjywmcArr = [ '期房买卖抵','存量房抵押注销', '存量房最高额抵押', '存量房抵押', '在建工程抵押','在建工程抵押注销', '在建工程最高额抵押' ,'期房买卖抵(抵押)','期房按揭注销','期房预抵押注销'];
 			if(window.baseConfig.versionType.indexOf( '延安' ) != -1){
 				sjywmcArr.push(...['现房最高额抵押','现房抵押','存量房买卖抵']);
 			}
@@ -3687,7 +3687,7 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 			// 生成业务 限售
 			if ( !ywbh || ywbh == '' || ywbh == undefined || ywbh == null ) {
 				//2023 除邢台外 其他地方 期房买卖 期房买卖抵的买卖  只能选择一套房子
-				if(window.baseConfig.versionType.indexOf('邢台')==-1&&hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('期房买卖')!=-1){
+				if(window.baseConfig.versionType.indexOf('邢台')==-1&&(window.baseConfig.versionType.indexOf('盐城')==-1&&window.baseConfig.lb.indexOf('测试')>=0)&&hddy.hdczqllb == '所有权'&&hddy.sjywmc.indexOf('期房买卖')!=-1){
 					if((modulesData.yd_f.zhlist&&modulesData.yd_f.zhlist.length>1)||(modulesData.yd_f.zhlist[0].hlist&&modulesData.yd_f.zhlist[0].hlist.length>1)){
 						Vue.prototype.$loading.hide( );
 						Vue.prototype.$confirm( '一个合同只能签一套房屋!', [ {
@@ -4766,6 +4766,9 @@ const dataValidateFn = ( modulesData, hddy, validate ) => {
 		} else {
 			//其他情况暂未判断
 			returnValidate = true
+		}
+		if(hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
+            returnValidate = true
 		}
 		console.log( '数据验证:', returnValidate )
 		return returnValidate;
