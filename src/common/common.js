@@ -4767,6 +4767,9 @@ const dataValidateFn = ( modulesData, hddy, validate ) => {
 			//其他情况暂未判断
 			returnValidate = true
 		}
+		if(hddy.sjywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
+            returnValidate = true
+		}
 		console.log( '数据验证:', returnValidate )
 		return returnValidate;
 	} else {
