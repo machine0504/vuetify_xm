@@ -123,7 +123,21 @@
               搜索
             </v-btn>
           </div>
-          </template>
+        </template>
+        <template v-else-if="
+            ywdy.hddy.sjywmc.indexOf('在建工程抵押注销') != -1 
+            
+          ">
+          <div class="r">
+            <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="关键词" placeholder="请输入全称"></bit-input>
+            <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入全称"></bit-input>
+            <bit-input class="search-input" v-model="searchData.djywzmzshm" required  auto-grow label="不动产证明号" placeholder="输入不动产证明号找"></bit-input>
+            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn_zjgcdyzx">
+              <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+          </div>
+        </template>
         <template v-else-if="
             ywdy.hddy.llywmc.indexOf('现房限制') != -1 &&
             $bit.isStaffFn() === '是'
@@ -1300,7 +1314,7 @@ export default {
         .then(async (res) => {
           if (
             this.ywdy.hddy.hdczqllb == "抵押权" &&
-            this.ywdy.hddy.llywmc.indexOf("注销") != -1
+            this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='在建工程抵押注销'
           ){
             this.listData = res.filter((val) => {
               val.uuid = this.$bit.uuid();
@@ -1728,12 +1742,24 @@ export default {
     },
     async searchFn_scdj(){
       this.$setSearch("list_staff", this.searchData);
-      if (!this.searchData.grqch || !this.searchData.zjhm||!this.searchData.zddm) {
+      if (!this.searchData.grqch || !this.searchData.zjhm) {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
       if(!this.searchData.zddm){
         await this.$message.warning("请输入要查询的宗地代码!");
+        return false;
+      }
+      await this.getListDataQFFn(this.searchData);
+    },
+    async searchFn_zjgcdyzx(){
+      this.$setSearch("list_staff", this.searchData);
+      if (!this.searchData.grqch || !this.searchData.zjhm) {
+        await this.$message.warning("请输入要查询的全称和证件号码!");
+        return false;
+      }
+      if(!this.searchData.djywzmzshm){
+        await this.$message.warning("请输入要查询的不动产证明号!");
         return false;
       }
       await this.getListDataQFFn(this.searchData);
