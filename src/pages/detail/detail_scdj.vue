@@ -19,7 +19,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_hd_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_hd_1" key="index_hd_1">
-					<div class="modules-div">
+					<div v-if="versionType.indexOf('铜陵')<0" class="modules-div">
 						<v-form ref="form_hd_1" lazy-validation>
 							<div class="modules-content">
 								<v-card outlined>
@@ -38,6 +38,7 @@
 							</div>
 						</v-form>
 					</div>
+					<hd2 v-else notitle ref="form_hd_1"  :data="ywData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" ></hd2>
 				</v-tab-item>
 			</template>
 			<!-- 单位和个人 -->
@@ -214,6 +215,19 @@
 					</div>
 				</v-tab-item>
 			</template>
+
+			<!-- 询问笔记 -->
+			<template  v-for="(ht, index) in ht">
+                    <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <span>{{ht.mc}}</span>
+                        <!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
+                    </v-tab>
+                    <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                        <template >
+                            <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                        </template>
+                    </v-tab-item>
+                </template>
 			<!-- 附件 -->
 			<template >
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -234,13 +248,15 @@
 <script>
 import addRess from '@/components/address/index.vue';
 import lpb from '@/components/modules/lpb.vue';
+import hd2 from '@/components/modules/hd2.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess,upLoad },
+	components: { btn, lpb, addRess,upLoad ,hd2,htyl},
 	data() {
 		return {
 			nameExit,
@@ -269,7 +285,10 @@ export default {
 			},
 			zjlbData: [],
 			type: null,
-			dwinfoData: {}
+			dwinfoData: {},
+			confirmDataResItems:[],
+			confirmData:{},
+			ht:[],
 		};
 	},
 	async mounted() {
@@ -279,6 +298,7 @@ export default {
 			if (this.$route.query.type) {
 				this.type = this.$route.query.type;
 			}
+			this.initHT()
 			await this.init();
 		} else {
 			await this.$confirm('参数错误!', [
@@ -296,6 +316,17 @@ export default {
 			}
 			return '';
 		},
+		initHT(){
+			this.$loading.show()
+			return new Promise((resolve,reject)=>{
+                this.$api.queryhtpage({ywbh: `${this.ywbh}`}).then(res=>{
+				    this.ht = res.htyl
+				    this.$loading.hide()
+				    resolve()
+			    })
+			})
+			
+		},
 		//初始化
 		async init() {
 			await this.$loading.show();
@@ -305,13 +336,35 @@ export default {
 					await this.getDetailDataFn(async () => {
 						await this.xzqhByBdcdyh(async () => {
 								await this.getZjlbFn(async () => {
-										this.btnTypeFn();
+									this.getRightHolderConfirmData(()=>{
+                                        this.btnTypeFn();
+									})
+										
 								});
 							});
 						});
 						
 				    });
 			    });
+		},
+		getRightHolderConfirmData(callback) {
+			if (this.ywbh) {
+				 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+						this.confirmDataResItems = res.items;
+						this.confirmData = this.$bit.confirmDataFn(res,this.ywData,this.ywdy.hddy);
+						if(callback){
+							callback();
+						}
+					}).catch(async err => {
+						 this.$loading.hide();
+					});
+			} else {
+				 this.$confirm('缺少业务编号', [
+					{
+						text: '知道了'
+					}
+				]);
+			}
 		},
 		//获取单位详细信息
 		async getDwInfo(callback) {
