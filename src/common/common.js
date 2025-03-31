@@ -4803,7 +4803,8 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 		dlr: '',
 		jddlr: '',
 		yddlr: '',
-		isStaff: ''
+		isStaff: '',
+		
 	}
 	let jdXgr, ydXgr;
 	if ( modulesData.xgr ) {

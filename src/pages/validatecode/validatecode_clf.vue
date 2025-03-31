@@ -531,14 +531,24 @@ export default {
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
-					    if(this.versionType.indexOf('北海')>=0){
+					   
+						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						if(this.versionType.indexOf('北海')>=0){
 							res.items.forEach(item=>{
 								if(item.qllb=='所有权'&&item.sfyd=='将登'&&item.qlrsfty=='同意'){
 									this.showNoAccept = true
 								}
 							})
+							res.items.forEach(item=>{
+								if(item.sfdyr&&item.sfdyr == '是'){
+									if(item.grqch == this.grInfo.dwinfo.dwqch){
+										this.confirmData.yddlr = '是'
+									}
+								}
+							})
+							
 						}
-						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+						
 						this.confirmData.isValidatecode = true;
 						if(callback){
 							callback();
@@ -713,6 +723,12 @@ export default {
 								sfyd = fillGR=='jd'?'将登':fillGR=='yd'?'已登':'';
 								grlb = fillGR=='jd'?'受让方':fillGR=='yd'?'出让方':'';
 							}
+							if (fillQL.indexOf('dyq') != -1) {
+								canValidateCode = true;
+								qllb = '抵押权';
+								sfyd = fillGR=='jd'?'将登':fillGR=='yd'?'已登':'';
+								grlb = fillGR=='jd'?'抵押权人':fillGR=='yd'?'抵押人':'';
+							}
 						} else if (this.ywdy.hddy.hdczqllb == '抵押权') {
 							if (fillQL.indexOf('dyq') != -1) {
 								canValidateCode = true;
@@ -747,6 +763,7 @@ export default {
 								this.stepperIndex =3
 							}
 						}
+					
 						if(canValidateCode){
 							console.log(fillGR,this.confirmData.isYD)
 							if(fillGR=='yd'&&(this.confirmData.isYD=='是'||this.confirmData.yddlr == '是')){
