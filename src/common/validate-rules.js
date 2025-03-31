@@ -435,6 +435,15 @@ export const qtjgJYbn = ( zj,dj,mj) => {
 	
 }
 
+//卖方欠款金额校验
+export const mfqkjeJYbn = (mfqkje,cjjg) => {
+	return [
+		v => {
+			return mfqkje <= cjjg || `卖方欠款金额${mfqkje}不能超过成交价格${cjjg}`
+		},
+	]
+}
+
 //合同价格校验
 export const htjgJYbn = (htjg,cjjg) => {
 	cjjg = cjjg?parseFloat(cjjg):0;

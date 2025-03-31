@@ -19,7 +19,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_hd_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_hd_1" key="index_hd_1">
-					<div class="modules-div">
+					<div v-if="versionType.indexOf('铜陵')<0" class="modules-div">
 						<v-form ref="form_hd_1" lazy-validation>
 							<div class="modules-content">
 								<v-card outlined>
@@ -38,6 +38,7 @@
 							</div>
 						</v-form>
 					</div>
+					<hd2 v-else notitle ref="form_hd_1"  :data="ywData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData" ></hd2>
 				</v-tab-item>
 			</template>
 			<!-- 单位和个人 -->
@@ -47,7 +48,16 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_gr_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
-					<div class="modules-div">
+					<div class="modules-div" >
+						<div class="bit-title" v-if="isStaff">
+							<bit-title title="添加代理人">
+								<template slot="btn" >
+									<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addGrFn">
+										<v-icon size="36">mdi-plus-circle</v-icon>
+									</v-btn>
+								</template>
+							</bit-title>
+						</div>
 						<v-form ref="tab_gr_1" lazy-validation>
 							<template v-for="(gr, index) in ywData.jd_gr">
 								<!-- 开发企业 -->
@@ -144,6 +154,35 @@
 									</div>
 								</div>
 							</template>
+							<template v-for="(gr, index) in ywData.zjr">
+								<!-- 个人 -->
+								<div  :key="index+'zjr'">
+									<div class="bit-title"><bit-title title="代理人"></bit-title></div>
+									<div class="modules-content">
+										<!-- 个人 -->
+										<div class="modules-content mt-2" >
+											<v-card outlined>
+												<v-card-text class="pa-1 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="名称" v-model="gr.grqch"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '4'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+											</div>
+									</div>
+								</div>
+							</template>
 						</v-form>
 					</div>
 				</v-tab-item>
@@ -214,6 +253,53 @@
 					</div>
 				</v-tab-item>
 			</template>
+
+			<!-- 合同维护 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			  <template>
+			    <template v-for="(ht, index) in htwh">
+			      <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+			        <span>{{ ht.mc }}</span>
+			        <span class="bit-hidden">{{ initTabFn(`tab_htwh_${index}`) }}</span>
+			      </v-tab>
+			      <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+			        <template v-if="ht.lj.indexOf('editContractCol') != -1">
+			          <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+			        </template>
+			        <template v-else-if="ht.lj.indexOf('editContract') != -1">
+			          <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+			        </template>
+			        <template v-else>
+			          <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+			        </template>
+			      </v-tab-item>
+			    </template>
+			  </template>
+			</template>
+			
+			<!-- 合同预览 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			  <template>
+			    <template v-for="(ht, index) in htyl">
+			      <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+			        <span>{{ ht.mc }}</span>
+			        <span class="bit-hidden">{{ initTabFn(`tab_htyl_${index}`) }}</span>
+			      </v-tab>
+			      <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+			        <template v-if="ht.lj.indexOf('editContractCol') != -1">
+			          <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+			        </template>
+			        <template v-else-if="ht.lj.indexOf('editContract') != -1">
+			          <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
+			        </template>
+			        <template v-else>
+			          <htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
+			        </template>
+			      </v-tab-item>
+			    </template>
+			  </template>
+			</template>
+			
 			<!-- 附件 -->
 			<template >
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -234,13 +320,17 @@
 <script>
 import addRess from '@/components/address/index.vue';
 import lpb from '@/components/modules/lpb.vue';
+import hd2 from '@/components/modules/hd2.vue';
 import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess,upLoad },
+	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl},
 	data() {
 		return {
 			nameExit,
@@ -251,6 +341,8 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			btnType: {},
+			isStaff:false,
+			pageConfig: null,
 			ywxh: '',
 			hddy: {},
 			ywbh: '',
@@ -267,18 +359,27 @@ export default {
 			  grlb: "法定代理人",
 			  lx: {}
 			},
+			htwh: [],
+			htyl: [],
 			zjlbData: [],
 			type: null,
-			dwinfoData: {}
+			dwinfoData: {},
+			confirmDataResItems:[],
+			confirmData:{},
+			ht:[],
 		};
 	},
 	async mounted() {
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+			if(this.grInfo.dwinfo.dwlb.indexOf('住建')>=0||this.grInfo.dwinfo.dwlb.indexOf('资规')>=0){
+				this.isStaff = true
+			}
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
 			if (this.$route.query.type) {
 				this.type = this.$route.query.type;
 			}
+			this.initHT()
 			await this.init();
 		} else {
 			await this.$confirm('参数错误!', [
@@ -296,6 +397,17 @@ export default {
 			}
 			return '';
 		},
+		initHT(){
+			this.$loading.show()
+			return new Promise((resolve,reject)=>{
+                this.$api.queryhtpage({ywbh: `${this.ywbh}`}).then(res=>{
+				    this.ht = res.htyl
+				    this.$loading.hide()
+				    resolve()
+			    })
+			})
+			
+		},
 		//初始化
 		async init() {
 			await this.$loading.show();
@@ -304,14 +416,40 @@ export default {
 				await this.getDwInfo(async () => {
 					await this.getDetailDataFn(async () => {
 						await this.xzqhByBdcdyh(async () => {
-								await this.getZjlbFn(async () => {
-										this.btnTypeFn();
+							await this.getPageConfigFn(async () => {
+								await this.getHtFn(async ()=>{
+									await this.getZjlbFn(async () => {
+										this.getRightHolderConfirmData(()=>{
+											this.btnTypeFn();
+										})
+											
+									});
 								});
+							});
 							});
 						});
 						
 				    });
 			    });
+		},
+		getRightHolderConfirmData(callback) {
+			if (this.ywbh) {
+				 this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
+						this.confirmDataResItems = res.items;
+						this.confirmData = this.$bit.confirmDataFn(res,this.ywData,this.ywdy.hddy);
+						if(callback){
+							callback();
+						}
+					}).catch(async err => {
+						 this.$loading.hide();
+					});
+			} else {
+				 this.$confirm('缺少业务编号', [
+					{
+						text: '知道了'
+					}
+				]);
+			}
 		},
 		//获取单位详细信息
 		async getDwInfo(callback) {
@@ -361,6 +499,28 @@ export default {
 				}
 			});
 		},
+		//根据ywxh获取pageConfig
+		async getPageConfigFn(callback, ywxlxh) {
+		  if (!ywxlxh) {
+		    ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+		  }
+		  await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
+		    if (res.sort.length > 0) {
+		      this.pageConfig = res;
+		      this.configName = this.$bit.returnConfigNameFn(this.pageConfig, this.ywdy.hddy);
+		      if (callback) {
+		        callback();
+		      }
+		    } else {
+		      await this.$loading.hide();
+		      await this.$confirm('未获取到页面配置信息', [
+		        {
+		          text: '知道了'
+		        }
+		      ]);
+		    }
+		  });
+		},
 		//获取业务详情
 		async getDetailDataFn(callback) {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
@@ -374,6 +534,44 @@ export default {
 				callback();
 			}
 		}, 
+		
+		//根据ywbh获取合同
+		async getHtFn(callback) {
+		  this.htwh = [];
+		  this.htyl = [];
+		  let dqwqlb = this.ywdy.hddy.hdczqllb;
+		  let ydjd = '';
+		  if (this.$bit.isYDFn(this.ywData, this.ywdy.hddy) == '是') {
+		    ydjd += '已登';
+		  }
+		  if (this.$bit.isJDFn(this.ywData, this.ywdy.hddy) == '是') {
+		    ydjd += '将登';
+		  }
+		  let sfkbj = this.canEditFn() ? 1 : 0;
+		  await this.$api
+		    .queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
+		    .then(async res => {
+		      if (res.htwh) {
+		        this.htwh = res.htwh ? res.htwh : [];
+		      }
+		      if (res.htyl) {
+		        this.htyl = res.htyl ? res.htyl : [];
+		      }
+		      if (callback) {
+		        callback();
+		      }
+		    })
+		    .catch(async err => {
+		      await this.$loading.hide();
+		    });
+		},
+		async saveHtcol() {
+		  try {
+		    if (this.$refs['tab_htwh_0']) {
+		      this.$refs['tab_htwh_0'][0].saveHtNolog();
+		    }
+		  } catch (err) { }
+		},
 		
 		//获取资料上传列表
 		async getZjlbFn(callback) {
@@ -480,6 +678,13 @@ export default {
 		},
 		//是否可编辑
 		canEditFn(zd) {
+			if(zd=='zjr'){
+				if(this.isStaff){
+					return true
+				}else{
+					false
+				}
+			}
 			if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 				if(zd&&zd=='zxyy'){
 					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
@@ -497,6 +702,7 @@ export default {
 			} else {
 				return false;
 			}
+			
 		},
 		//初始化先加载一次
 		async loadOnceFn() {
@@ -548,6 +754,26 @@ export default {
 			  
 			      item.grxx = uniqueGrxx;  
 			    });  
+		},
+		 //已登 只能添加代理人
+		 addGrFn(dlr) {
+			//代理人要放到zjr分组
+			this.ywData.zjr.push({
+				dwlb: '',
+				dwqch: '',
+				dwxh: '',
+				grqch: '',
+				grxh: '',
+				zjhm: '',
+				zjlb: '居民身份证',
+				zjrlb: '已登代理人',
+				qllb: this.ywdy.hddy.hdczqllb,
+				grlb:'已登代理人',
+				js:'已登代理人',
+				lxdh: '',
+				wxno: '',
+				sfyx: '1'
+			})
 		},
 	}
 };

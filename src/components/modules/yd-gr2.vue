@@ -17,7 +17,7 @@
         </template>
         <template v-if="data.yd_gr.length > 0">
           <template v-for="(gr, index) in data.yd_gr">
-            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&gr.qllb=='所有权'">
+            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&(gr.qllb=='所有权')">
               <div class="modules-content" :key="'index_yd_gr' + index">
               <v-card outlined>
                 <v-card-text class="pa-1 pb-3 pt-1">
@@ -173,6 +173,21 @@
                     </v-row>
 
                   </v-card-text>
+                </v-card>
+              </div>
+              <div class="modules-content"  v-if="(gr.sfzsyddyqr&&gr.sfzsyddyqr=='是')">
+                <v-card outlined class="pa-0 ma-0">
+                  <v-row class="pa-0 ma-0">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled  auto-grow label="抵押人银行全称" v-model="gr.grqch"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled  auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
+                    </v-col>
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input disabled auto-grow label="抵押人银行证件号码" v-model="gr.zjhm"></bit-input>
+                    </v-col>
+                  </v-row>
                 </v-card>
               </div>
             </template>

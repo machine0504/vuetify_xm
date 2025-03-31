@@ -775,6 +775,23 @@ export default {
 			data.jd_ql = {syq:[],xzq:[],yyq:[],dyq:[]}
 			data.jd_ql.syq = JSON.parse(JSON.stringify(data.yd_ql.syq )) 
 			data.jd_f = data.yd_f
+			data.zjr = []
+			data.zjr.push({
+				dwlb: this.grInfo.dwinfo.dwlb,
+				dwqch: this.grInfo.dwinfo.dwqch,
+				dwxh: this.grInfo.dwinfo.dwxh,
+				grqch: this.grInfo.grqch,
+				grxh: this.grInfo.grxh,
+				zjhm: this.grInfo.zjhm,
+				zjlb: '居民身份证',
+				zjrlb: '已登代理人',
+				qllb: this.ywdy.hddy.hdczqllb,
+				grlb:'已登代理人',
+				js:'已登代理人',
+				lxdh: this.grInfo.lxdh,
+				
+				sfyx: '1'
+			})
 			return data
 		},
 		

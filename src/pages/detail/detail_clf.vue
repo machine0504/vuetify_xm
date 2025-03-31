@@ -390,7 +390,8 @@ export default {
 
       tlqzzt:'否',
       showQzlj:false,
-      qzxx:[]
+      qzxx:[],
+      sfdyr:''
     };
   },
   async activated() {
@@ -558,7 +559,6 @@ export default {
                 await this.getRightHolderConfirmData(async () => {
                   await this.getHtFn(async () => {
                     await this.getZjlbFn(async () => {
-                      
                         await this.btnTypeFn();
                     });
                   })
@@ -658,6 +658,13 @@ export default {
       if (this.ywbh) {
         await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
           this.confirmDataResItems = res.items;
+
+          res.items.forEach(item=>{
+            if(item.sfdyr&&item.sfdyr == '是'){
+              if(item.qlrsfty!='同意')
+              this.sfdyr = '是'
+            }
+          })
           this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
           //添加北海删除业务的判断 删除业务时需要所有人同意 当只有操作者为撤件同意时不动原有流程
           if (this.versionType.indexOf('北海') >= 0 && this.confirmData.isFQR == '是' && this.grInfo.dwinfo.dwlb == '有房家庭') {
@@ -3084,6 +3091,47 @@ export default {
             return item.str.indexOf('提交管理部门')>=0
           })
         }
+      }
+
+      //北海添加银行同意按钮
+      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'){
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('保存')>=0
+          })
+          this.btnType.btns.push({
+            str: `分享二维码给贷款银行`,
+            color: '#FF9652',
+            fn: async () => {
+              if (this.formValidateFn()) {
+                this.saveHtcol();//保存合同字段
+                //pc下签字
+                if (this.$bit.deviceType == 'PC' ) {
+                  await this.$loading.show();
+                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                    await this.$loading.hide();
+                    this.qianZiScan = true
+                    this.signType = 0
+                    this.grType = { sfyd: '已登', qllb: '抵押权', grlb: '抵押人' }
+                  })
+                }
+                else {
+                  await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                    await this.$loading.show();
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                      await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '抵押权', grlb: '抵押人' }).then(async res4 => {
+                        await this.$loading.hide();
+                        this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                      })
+                    })
+                  })
+                }
+              }
+            }
+          })
+        }
+        
+       
       }
 
       this.isLoad = false;

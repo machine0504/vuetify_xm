@@ -300,6 +300,16 @@
               <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖'||ywdy.hddy.sjywmc=='现房买卖' || ywdy.hddy.sjywmc=='现房买卖抵')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
+
+              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" suffix="元" required v-model="data.businessinfo.mfqkxx" :rules="formRules.moneyRules"></bit-input>
+              </v-col>
+              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户开户行" required v-model="data.businessinfo.yhskzhkhh"  :rules="formRules.NOEmpty"></bit-input>
+              </v-col>
+              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户账号" required v-model="data.businessinfo.yhskzhxx"  :rules="formRules.NOEmpty"></bit-input>
+              </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
                     <v-btn styl="margin-left:10px" @click="uploadVideo(item)" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
@@ -412,10 +422,21 @@ export default {
       //领证人
       lzrItems:[],
       showHxg:false,
+      //带抵过户信息展示
+      showDdgh:false,
     };
   },
   async created() {
     console.log(5554,this.data)
+    //带抵过户信息展示判断
+    if(this.versionType.indexOf('北海')>=0){
+      this.data.yd_gr.forEach(item=>{
+        if(item.sfzsyddyqr&&item.sfzsyddyqr == '是'){
+          this.showDdgh = true
+        }
+      })
+      
+    }
     if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
       if(this.data&&this.versionType.indexOf('北海')>=0){
       //组装领证人选择项-北海
@@ -724,7 +745,9 @@ export default {
         return [];
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
-      } else {
+      } else if(this.showDdgh && this.ywdy.hddy.llywmc.indexOf('存量房') != -1 ){
+		  return [...this.formRules.moneyRules, ...this.formRules.mfqkjeJYbn(this.data.businessinfo.mfqkxx,this.data.yd_ql.syq[0].cjjg)];
+	  } else {
         if (this.data.yd_f.zhlist[0].hlist[0].nsdj && this.ywdy.hddy.llywmc.indexOf('存量房') == -1 ) {
           //北海曾彦宁20220921-003  需求处理清单
 		  if(this.versionType.indexOf('合浦') != -1 ){
