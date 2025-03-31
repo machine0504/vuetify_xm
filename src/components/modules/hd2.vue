@@ -302,7 +302,7 @@
               </v-col>
 
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" required v-model="data.businessinfo.mfqkxx" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" suffix="元" required v-model="data.businessinfo.mfqkxx" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户开户行" required v-model="data.businessinfo.yhskzhkhh"  :rules="formRules.NOEmpty"></bit-input>
