@@ -254,18 +254,52 @@
 				</v-tab-item>
 			</template>
 
-			<!-- 询问笔记 -->
-			<template  v-for="(ht, index) in ht">
-                    <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-                        <span>{{ht.mc}}</span>
-                        <!-- //<span class="bit-hidden">{{initTabFn(`tab_ht_1`)}}</span> -->
-                    </v-tab>
-                    <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-                        <template >
-                            <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-                        </template>
-                    </v-tab-item>
-                </template>
+			<!-- 合同维护 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			  <template>
+			    <template v-for="(ht, index) in htwh">
+			      <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+			        <span>{{ ht.mc }}</span>
+			        <span class="bit-hidden">{{ initTabFn(`tab_htwh_${index}`) }}</span>
+			      </v-tab>
+			      <v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+			        <template v-if="ht.lj.indexOf('editContractCol') != -1">
+			          <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+			        </template>
+			        <template v-else-if="ht.lj.indexOf('editContract') != -1">
+			          <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+			        </template>
+			        <template v-else>
+			          <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+			        </template>
+			      </v-tab-item>
+			    </template>
+			  </template>
+			</template>
+			
+			<!-- 合同预览 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+			  <template>
+			    <template v-for="(ht, index) in htyl">
+			      <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+			        <span>{{ ht.mc }}</span>
+			        <span class="bit-hidden">{{ initTabFn(`tab_htyl_${index}`) }}</span>
+			      </v-tab>
+			      <v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+			        <template v-if="ht.lj.indexOf('editContractCol') != -1">
+			          <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+			        </template>
+			        <template v-else-if="ht.lj.indexOf('editContract') != -1">
+			          <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
+			        </template>
+			        <template v-else>
+			          <htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
+			        </template>
+			      </v-tab-item>
+			    </template>
+			  </template>
+			</template>
+			
 			<!-- 附件 -->
 			<template >
 				<v-tab href="#tab_fj_1" key="tab_fj_1" title="附件">
@@ -291,10 +325,12 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess,upLoad ,hd2,htyl},
+	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl},
 	data() {
 		return {
 			nameExit,
@@ -306,6 +342,7 @@ export default {
 			versionType: window.baseConfig.versionType,
 			btnType: {},
 			isStaff:false,
+			pageConfig: null,
 			ywxh: '',
 			hddy: {},
 			ywbh: '',
@@ -322,6 +359,8 @@ export default {
 			  grlb: "法定代理人",
 			  lx: {}
 			},
+			htwh: [],
+			htyl: [],
 			zjlbData: [],
 			type: null,
 			dwinfoData: {},
@@ -377,12 +416,16 @@ export default {
 				await this.getDwInfo(async () => {
 					await this.getDetailDataFn(async () => {
 						await this.xzqhByBdcdyh(async () => {
-								await this.getZjlbFn(async () => {
-									this.getRightHolderConfirmData(()=>{
-                                        this.btnTypeFn();
-									})
-										
+							await this.getPageConfigFn(async () => {
+								await this.getHtFn(async ()=>{
+									await this.getZjlbFn(async () => {
+										this.getRightHolderConfirmData(()=>{
+											this.btnTypeFn();
+										})
+											
+									});
 								});
+							});
 							});
 						});
 						
@@ -456,6 +499,28 @@ export default {
 				}
 			});
 		},
+		//根据ywxh获取pageConfig
+		async getPageConfigFn(callback, ywxlxh) {
+		  if (!ywxlxh) {
+		    ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+		  }
+		  await this.$bit.returnModulesConfigFn(this.ywdy, this.ywxh, ywxlxh).then(async res => {
+		    if (res.sort.length > 0) {
+		      this.pageConfig = res;
+		      this.configName = this.$bit.returnConfigNameFn(this.pageConfig, this.ywdy.hddy);
+		      if (callback) {
+		        callback();
+		      }
+		    } else {
+		      await this.$loading.hide();
+		      await this.$confirm('未获取到页面配置信息', [
+		        {
+		          text: '知道了'
+		        }
+		      ]);
+		    }
+		  });
+		},
 		//获取业务详情
 		async getDetailDataFn(callback) {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
@@ -469,6 +534,44 @@ export default {
 				callback();
 			}
 		}, 
+		
+		//根据ywbh获取合同
+		async getHtFn(callback) {
+		  this.htwh = [];
+		  this.htyl = [];
+		  let dqwqlb = this.ywdy.hddy.hdczqllb;
+		  let ydjd = '';
+		  if (this.$bit.isYDFn(this.ywData, this.ywdy.hddy) == '是') {
+		    ydjd += '已登';
+		  }
+		  if (this.$bit.isJDFn(this.ywData, this.ywdy.hddy) == '是') {
+		    ydjd += '将登';
+		  }
+		  let sfkbj = this.canEditFn() ? 1 : 0;
+		  await this.$api
+		    .queryhtpage({ ywbh: `${this.ywbh}`, dqwqlb, ydjd, sfkbj })
+		    .then(async res => {
+		      if (res.htwh) {
+		        this.htwh = res.htwh ? res.htwh : [];
+		      }
+		      if (res.htyl) {
+		        this.htyl = res.htyl ? res.htyl : [];
+		      }
+		      if (callback) {
+		        callback();
+		      }
+		    })
+		    .catch(async err => {
+		      await this.$loading.hide();
+		    });
+		},
+		async saveHtcol() {
+		  try {
+		    if (this.$refs['tab_htwh_0']) {
+		      this.$refs['tab_htwh_0'][0].saveHtNolog();
+		    }
+		  } catch (err) { }
+		},
 		
 		//获取资料上传列表
 		async getZjlbFn(callback) {
