@@ -48,7 +48,16 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_gr_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
-					<div class="modules-div">
+					<div class="modules-div" >
+						<div class="bit-title" v-if="isStaff">
+							<bit-title title="添加代理人">
+								<template slot="btn" >
+									<v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addGrFn">
+										<v-icon size="36">mdi-plus-circle</v-icon>
+									</v-btn>
+								</template>
+							</bit-title>
+						</div>
 						<v-form ref="tab_gr_1" lazy-validation>
 							<template v-for="(gr, index) in ywData.jd_gr">
 								<!-- 开发企业 -->
@@ -142,6 +151,35 @@
 												</v-card>
 											</div>
 										</template>
+									</div>
+								</div>
+							</template>
+							<template v-for="(gr, index) in ywData.zjr">
+								<!-- 个人 -->
+								<div  :key="index+'zjr'">
+									<div class="bit-title"><bit-title title="代理人"></bit-title></div>
+									<div class="modules-content">
+										<!-- 个人 -->
+										<div class="modules-content mt-2" >
+											<v-card outlined>
+												<v-card-text class="pa-1 pb-3 pt-1">
+													<v-row class="pa-0 ma-0">
+														<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="名称" v-model="gr.grqch"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
+														</v-col>
+														<v-col :key="index2 + '4'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+														</v-col>
+													</v-row>
+												</v-card-text>
+											</v-card>
+											</div>
 									</div>
 								</div>
 							</template>
@@ -267,6 +305,7 @@ export default {
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
 			btnType: {},
+			isStaff:false,
 			ywxh: '',
 			hddy: {},
 			ywbh: '',
@@ -293,6 +332,9 @@ export default {
 	},
 	async mounted() {
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
+			if(this.grInfo.dwinfo.dwlb.indexOf('住建')>=0||this.grInfo.dwinfo.dwlb.indexOf('资规')>=0){
+				this.isStaff = true
+			}
 			this.ywxh = this.$route.query.ywxh;
 			this.ywbh = this.$route.query.ywbh;
 			if (this.$route.query.type) {
@@ -533,6 +575,13 @@ export default {
 		},
 		//是否可编辑
 		canEditFn(zd) {
+			if(zd=='zjr'){
+				if(this.isStaff){
+					return true
+				}else{
+					false
+				}
+			}
 			if(this.ywdy.hddy.llywmc.indexOf('注销')!=-1){
 				if(zd&&zd=='zxyy'){
 					if (this.ywdy.hddy.hdwzh === '首活动' && this.ywData.hd.hdwzh === '首活动'){
@@ -550,6 +599,7 @@ export default {
 			} else {
 				return false;
 			}
+			
 		},
 		//初始化先加载一次
 		async loadOnceFn() {
@@ -601,6 +651,26 @@ export default {
 			  
 			      item.grxx = uniqueGrxx;  
 			    });  
+		},
+		 //已登 只能添加代理人
+		 addGrFn(dlr) {
+			//代理人要放到zjr分组
+			this.ywData.zjr.push({
+				dwlb: '',
+				dwqch: '',
+				dwxh: '',
+				grqch: '',
+				grxh: '',
+				zjhm: '',
+				zjlb: '居民身份证',
+				zjrlb: '已登代理人',
+				qllb: this.ywdy.hddy.hdczqllb,
+				grlb:'已登代理人',
+				js:'已登代理人',
+				lxdh: '',
+				wxno: '',
+				sfyx: '1'
+			})
 		},
 	}
 };
