@@ -63,7 +63,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
 
                                 }
-                                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc=='存量房转移（买卖）'){
+                                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(m.sjywmc=='存量房转移（买卖）'||m.sjywmc=='存量房国有建设用地使用权及房屋所有权注销登记')){
                                     Vue.prototype.$DialogTitle({path:'list',name:'clfzy'}).then(res=>{
                                         Vue.prototype.$bit.router.push(
                                             m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,

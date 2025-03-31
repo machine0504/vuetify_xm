@@ -79,6 +79,8 @@
         v-for="(message, index) in messages" 
         :key="index"
         class="message-wrap"
+        @touchstart="handleTouchStart(index)"
+        @touchend="handleTouchEnd"
       >
         <!-- AI消息 -->
         <div v-if="message.type === 'ai'" class="ai-message-wrap">
@@ -95,11 +97,15 @@
               >
             </div>
               <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
+                <div v-if="showMobileMenu === index" class="mobile-context-menu">
+                    <button @click="handleMobileAction('copy', message.content)">复制</button>
+                    <button @click="handleMobileAction('share', message.content)">分享</button>
+                </div>
               <!-- PC端操作按钮 -->
               <div v-if="isPC" class="action-buttons">
                 <button class="action-btn" @click="copyMessage(message.content)">
                   <span class="btn-text">复制</span>
-                  <svg class="icon" viewBox="0 0 24 24">
+                  <svg  class="icon" viewBox="0 0 24 24">
                     <path d="M8 4v12h12V4H8zm-2-2h16v16H6V2zm4 14H8V6h2v10zm2 0V6h2v10h-2zm4 0V6h2v10h-2z"/>
                   </svg>
                 </button>
@@ -119,6 +125,10 @@
           <div class="message-content-wrap">
             <div class="message-bubble user">
               <div class="message-content">{{ message.content }}</div>
+                <div v-if="showMobileMenu === index" class="mobile-context-menu">
+                    <button @click="handleMobileAction('copy', message.content)">复制</button>
+                    <button @click="handleMobileAction('share', message.content)">分享</button>
+                </div>
               <!-- PC端操作按钮 -->
               <div v-if="isPC" class="action-buttons">
                 <button class="action-btn" @click="copyMessage(message.content)">
@@ -217,7 +227,8 @@ export default {
       showShare: false,
       currentShareContent: '',
       viewportHeight: window.innerHeight,
-      inputStyle: {}
+      inputStyle: {},
+      showMobileMenu: -1,
     }
   },
   computed: {
@@ -236,6 +247,14 @@ export default {
     window.removeEventListener('resize', this.handleResize);
   },
   methods: {
+     handleMobileAction(action, content) {
+      if (action === 'copy') {
+        this.copyMessage(content);
+      } else {
+        this.shareMessage(content);
+      }
+      this.showMobileMenu = -1; // 操作后隐藏菜单
+    },
     startNewChat() {
       if (this.messages.length > 0) {
         this.saveCurrentConversation();
@@ -245,12 +264,14 @@ export default {
       this.showBatchActions = false;
     },
     saveCurrentConversation() {
-      this.historyList.unshift({
-        id: this.currentConversationId,
-        time: new Date().toLocaleString(),
-        preview: this.getConversationPreview(),
-        messages: [...this.messages]
+        if (this.messages.length > 0) {
+            this.historyList.unshift({
+            id: this.currentConversationId,
+            time: new Date().toLocaleString(),
+            preview: this.getConversationPreview(),
+            messages: [...this.messages]
       });
+        }
     },
     cancelBatchSelection(){
       this.showBatchActions = false;
@@ -288,21 +309,48 @@ export default {
         'z-index': 1000
       } : {};
     },
-    // handleTouchStart(index) {
-    //   this.longPressTimer = setTimeout(() => {
-    //     this.showCopyMenu = index;
-    //   }, 500);
-    // },
-    // handleTouchEnd() {
-    //   clearTimeout(this.longPressTimer);
-    // },
-    sendMessage() {
+    handleTouchStart(index) {
+      if (!this.isPC) {
+        this.longPressTimer = setTimeout(() => {
+          this.showMobileMenu = index;
+        }, 500);
+      }
+    },
+    handleTouchEnd() {
+      clearTimeout(this.longPressTimer);
+    },
+    async sendMessage() {
       const content = this.inputMessage.trim();
       if(!content) return;
+      // 记录当前滚动位置
+    const messagesContainer = this.$el.querySelector('.messages');
+    const prevScrollHeight = messagesContainer.scrollHeight;
       this.messages.push({
         type: 'user',
         content: content
       });
+        // 等待DOM更新
+    await this.$nextTick();
+        // 计算新消息高度
+    const newScrollHeight = messagesContainer.scrollHeight;
+    const scrollOffset = newScrollHeight - prevScrollHeight;
+        // 智能滚动策略
+    if (messagesContainer.scrollTop + messagesContainer.clientHeight > prevScrollHeight - 50) {
+      // 如果之前已经在底部附近，自动滚动到底部
+      messagesContainer.scrollTo({
+        top: newScrollHeight,
+        behavior: 'smooth'
+      });
+    } else {
+      // 否则保持当前位置，但确保新消息可见
+      const target = messagesContainer.lastElementChild;
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+      }
+    }
       setTimeout(() => {
         const aiResponse = {
           type: 'ai',
@@ -345,17 +393,9 @@ export default {
         if (this.isPC) {
             this.toggleBatchActions();
         } else {
-            // 移动端原有逻辑
+            this.currentShareContent = content;
+            this.showShare = true;
         }
-    //   if(navigator.share) {
-    //     navigator.share({
-    //       title: '聊天内容分享',
-    //       text: content
-    //     }).catch(console.error);
-    //   } else {
-    //     this.currentShareContent = content;
-    //     this.showShare = true;
-    //   }
     },
     closeSharePanel() {
       this.showShare = false;
@@ -509,7 +549,7 @@ export default {
   display: flex;
   gap: 12px;
   margin: 20px 0;
-  max-width: 85%;
+  max-width: 65%;
   margin-right: auto;
 }
 
@@ -517,32 +557,78 @@ export default {
   display: flex;
   gap: 12px;
   margin: 20px 0;
-  max-width: 85%;
+  max-width: 65%;
   margin-left: auto;
   flex-direction: row-reverse;
 }
 
 /* 消息气泡样式优化 */
 .message-bubble {
-  padding: 16px 20px;
-  border-radius: 16px;
-  line-height: 1.6;
+  min-width: 225px;  
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.8rem;
+  line-height: 1.7;
+  font-family: 'Inter', system-ui;
+  max-width: 85%;
   position: relative;
-  transition: transform 0.2s ease;
-  max-width: 680px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+/* 交互动效优化 */
+.message-bubble:hover {
+  transform: translateY(-2px);
+}
+.ai {
+  background: 
+    linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid rgba(224, 231, 255, 0.6);
+  color: #1e293b;
+  border-radius: 0.4rem 1.5rem 1.5rem 1.5rem;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.03),
+    0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
-.ai .message-bubble {
-  background: #ffffff;
-  border-radius: 16px 16px 16px 4px;
-  color: #1a1a1a;
-}
-
-.user .message-bubble {
-  background: #3b82f6;
+.user{
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
   color: white;
-  border-radius: 16px 16px 4px 16px;
+  border-radius: 1.5rem 0.4rem 1.5rem 1.5rem;
+  box-shadow: 
+    0 4px 6px rgba(59, 130, 246, 0.15),
+    0 2px 4px rgba(59, 130, 246, 0.1);
+}
+/* AI消息装饰元素 */
+.ai::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 12px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-left: 1px solid rgba(224, 231, 255, 0.6);
+  border-bottom: 1px solid rgba(224, 231, 255, 0.6);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transform: rotate(-45deg);
+}
+/* 移动端上下文菜单 */
+.mobile-context-menu {
+  position: absolute;
+  bottom: -3rem;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  z-index: 100;
+}
+
+.mobile-context-menu button {
+  padding: 0.8rem 1.2rem;
+  font-size: 14px;
+  color: #3b82f6;
+  background: none;
+  border: none;
 }
 
 /* 操作按钮样式 */
@@ -553,7 +639,6 @@ export default {
   padding-top: 12px;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
-
 .user .action-buttons {
   border-color: rgba(255, 255, 255, 0.15);
   display: flex;
@@ -576,13 +661,14 @@ export default {
 }
 
 .ai .action-btn {
-  color: #4b5563;
-  background: rgba(241, 245, 249, 0.6);
+  background: rgba(241, 245, 249, 0.8);
+  color: #475569;
 }
 
 .user .action-btn {
-  color: #4b5563;
-  background: rgba(241, 245, 249, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .action-btn:hover {
@@ -612,14 +698,14 @@ export default {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.7;
-  color: #1a1a1a;
+  color: #334155;
   letter-spacing: 0.02em;
 }
 
 .user .message-content {
-  font-size: 15px;
-  line-height: 1.7;
-  color: #000;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;
 }
 /* Markdown样式 */
 .markdown-content {
@@ -644,6 +730,14 @@ export default {
   background-color: #f6f8fa;
 }
 @media (max-width: 768px) {
+  .message-bubble {
+    border-radius: 1.2rem;
+    padding: 1rem;
+  }
+  .user .message-bubble::after,
+  .ai .message-bubble::before {
+    display: none;
+  }
   .chat-container {
     position: relative;
     overflow: hidden;
@@ -701,11 +795,8 @@ export default {
 }
 
 .markdown-content pre {
-  background: #f6f8fa;
-  padding: 1em;
-  border-radius: 6px;
-  overflow-x: auto;
-  margin: 1em 0;
+  background: rgba(241, 245, 249, 0.8);
+  border: 1px solid rgba(226, 232, 240, 0.6);
 }
 
 .markdown-content pre code {
@@ -743,9 +834,9 @@ export default {
     width: 24px;
     height: 24px;
   }
-    .main-content {
-        padding: 15px;
-    }
+  .main-content {
+    padding: 30px 15px 15px 15px;
+   }
   /* 历史侧边栏滚动容器 */
   .history-sidebar {
     position: fixed;
@@ -770,9 +861,8 @@ export default {
   }
     /* 主聊天区域滚动容器 */
   .messages {
-    height: calc(100vh - 160px);
-    overflow-y: auto;
-    padding-bottom: 20px;
+    padding-right: 0;
+    margin-right: 0;
   }
   /* 新对话按钮定位 */
   .new-chat-btn.mobile {
@@ -837,9 +927,17 @@ export default {
     box-sizing: border-box;
     touch-action: manipulation;
 }
-
+/* 全局隐藏滚动条 */
+.chat-container ::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none;
+}
 .chat-container {
     /* max-width: 1000px; */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE */
+    overflow: -moz-scrollbars-none; /* 旧版 Firefox */
     margin: 0 auto;
     padding: 10px;
     min-height: 100vh;
@@ -919,10 +1017,17 @@ export default {
 
 /* 消息列表 */
 .messages {
-    padding: 10px 0 80px;
+    /* padding: 10px 0 80px; */
+    height: calc(100vh - 160px);
+    overflow-y: auto;
+    padding-bottom: 20px;
+    padding-right: 16px; /* 补偿隐藏的滚动条宽度 */
+    margin-right: -16px; /* 抵消padding带来的偏移 */
 }
 
 .message-wrap {
+    display: flex;
+    flex-direction: column;
     margin: 15px 0;
     position: relative;
     min-height: 40px;
@@ -1111,7 +1216,7 @@ input {
   }
 
   .main-content {
-    margin-left: 280px;
+    margin-left: 80px;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -1122,10 +1227,10 @@ input {
     overflow-y: auto;
     padding-bottom: 20px;
   }
-    .main-content {
+    /* .main-content {
         margin-left: 280px;
         max-width: calc(100% - 280px);
-    }
+    } */
     .history-toggle {
         display: none;
     }
