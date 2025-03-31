@@ -44,8 +44,11 @@
                     <bit-select  label="是否查看项目名称" :noDefault='true'  v-model="searchInfo.xmmcGroup" :items="BooleanItem" item-text="text" item-value="value"></bit-select>
                 </v-col>
                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-select  label="区县名称" :noDefault='true'  v-model="searchInfo.qxmc" :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+                    <bit-select  label="区县名称" :noDefault='true'  v-model="searchInfo.qxmc" :items="qxList" item-text="qxmc" item-value="qxmc"></bit-select>
                 </v-col>
+				<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				    <bit-select  label="区县名称" :noDefault='true'  v-model="searchInfo.qxmc" :items="qx" item-text="dickey" item-value="dickey"></bit-select>
+				</v-col> -->
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='searchFn'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
@@ -124,6 +127,7 @@
             html:'',
             showhtml:true,
             dates:[],
+			qxList: [],
             jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
 
@@ -154,6 +158,7 @@
             //this.resultRefH = this.$refs.resultRef.offsetHeight
             this.lb = this.$route.query.lb
             // this.searchFndata()
+			this.getQxList()
         },
        
 		
@@ -191,6 +196,11 @@
                 })
                 
             },
+			getQxList() {
+			  this.$http.post('/bms/search/queryUserVisuableXzqh', {}).then(async res => {
+			    this.qxList = res
+			  })
+			},
             searchFn(){
                 let seaechinfo = {}
                 seaechinfo.qxmc = this.searchInfo.qxmc
