@@ -125,7 +125,7 @@
           </div>
         </template>
         <template v-else-if="
-            ywdy.hddy.sjywmc.indexOf('在建工程抵押注销') != -1 
+            ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销') != -1 
             
           ">
           <div class="r">
@@ -1288,7 +1288,7 @@ export default {
         let url;
         if (
 			  this.ywdy.hddy.hdczqllb == "抵押权" &&
-			  this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='在建工程抵押注销'
+			  this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='不动产在建工程抵押注销'
 			) {
 			  url = "/zxyw/business/dyzx/list";
 			} else {
@@ -1314,7 +1314,7 @@ export default {
         .then(async (res) => {
           if (
             this.ywdy.hddy.hdczqllb == "抵押权" &&
-            this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='在建工程抵押注销'
+            this.ywdy.hddy.llywmc.indexOf("注销") != -1&& this.ywdy.hddy.sjywmc!='不动产在建工程抵押注销'
           ){
             this.listData = res.filter((val) => {
               val.uuid = this.$bit.uuid();

@@ -50,7 +50,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list_staff', 'list_clf_zjwq');
                                     }
-                                }else if (m.sjywmc == '在建工程抵押'||m.sjywmc == '在建工程抵押注销') {
+                                }else if (m.sjywmc == '在建工程抵押'||m.sjywmc == '不动产在建工程抵押注销') {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
                                 }else if (m.sjywmc == '首次登记') {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')

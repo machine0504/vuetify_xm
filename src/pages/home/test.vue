@@ -97,7 +97,7 @@
                 v-show="showBatchActions"
               >
             </div>
-              <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
+              <div v-if="false" class="markdown-content" v-html="renderMarkdown(message.content)"></div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
                     <button @click="handleMobileAction('share', message.content)">分享</button>
@@ -205,8 +205,8 @@
 </template>
 
 <script>
-import { marked } from 'marked';
-import DOMPurify from 'dompurify';
+// import { marked } from 'marked';
+// import DOMPurify from 'dompurify';
 
 export default {
   data() {
@@ -272,10 +272,10 @@ export default {
     // })
   },
   mounted() {
-    marked.setOptions({
-      breaks: true,
-      gfm: true
-    });
+    // marked.setOptions({
+    //   breaks: true,
+    //   gfm: true
+    // });
     window.addEventListener('resize', this.handleResize);
   },
   beforeDestroy() {
