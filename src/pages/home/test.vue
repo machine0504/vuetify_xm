@@ -13,9 +13,10 @@
     class="new-chat-btn mobile"
     @click="startNewChat"
     >
-    <svg viewBox="0 0 24 24">
+    <!-- <svg viewBox="0 0 24 24">
         <path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
-    </svg>
+    </svg> -->
+    <v-icon size="24" style="color:#fff">mdi-bookmark-plus</v-icon>
     </button>
     <!-- 移动端历史记录切换按钮 -->
     <button 
@@ -83,10 +84,10 @@
         @touchend="handleTouchEnd"
       >
         <!-- AI消息 -->
-        <div v-if="message.type === 'ai'" class="ai-message-wrap">
+        <div v-if="message.type === 'ai'" class="ai-message-wrap" :id="'ai-msg-' + index" :data-msg-id="message.id">
           <img src="../../assets/logo.png" class="ai-avatar" alt="AI助手">
           <div class="message-content-wrap">
-            <div class="message-bubble ai">
+            <div class="message-bubble ai" :style="{maxWidth: $bit.deviceType==='Mobile'?'300px':'600px'}">
                 <!-- PC端选择框 -->
              <div v-if="isPC" class="select-checkbox">
               <input 
@@ -123,7 +124,7 @@
         <!-- 用户消息 -->
         <div v-else class="user-message-wrap">
           <div class="message-content-wrap">
-            <div class="message-bubble user">
+            <div class="message-bubble user" :style="{maxWidth: $bit.deviceType==='Mobile'?'300px':'600px'}">
               <div class="message-content">{{ message.content }}</div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
@@ -212,12 +213,7 @@ export default {
           fullContent: "..."
         }
       ],
-      messages: [
-        { 
-          type: 'ai', 
-          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``
-        }
-      ],
+      messages: [],
       inputMessage: '',
       showCopyMenu: -1,
       hoverIndex: -1,
@@ -229,12 +225,32 @@ export default {
       viewportHeight: window.innerHeight,
       inputStyle: {},
       showMobileMenu: -1,
+      lastAIMessageId: null,  // 跟踪最后AI消息ID
     }
   },
   computed: {
     allSelected() {
       return this.selectedMessages.length === this.messages.length
     }
+  },
+  created(){
+    //5.获取Dify开场白信息-ii-ui 本地
+    // try{
+    //     this.$http.post('/dify/opening',{}).then(res=>{
+    //         let aiMessage = {
+    //             type: 'ai',
+    //             content: res.data
+    //         };
+    //         this.messages.push(aiMessage)
+    //     })
+    // }catch(err){
+        this.messages=[
+        { 
+          type: 'ai', 
+          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``
+        }
+      ]
+    // }
   },
   mounted() {
     marked.setOptions({
@@ -245,6 +261,19 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
+  },
+  watch: {
+    // 监听消息列表变化
+    messages: {
+      deep: true,
+      handler(newVal) {
+        this.$nextTick().then(() => {
+          if (this.lastAIMessageId) {
+            this.scrollToAIMessage(this.lastAIMessageId);
+          }
+        });
+      }
+    }
   },
   methods: {
      handleMobileAction(action, content) {
@@ -322,47 +351,65 @@ export default {
     async sendMessage() {
       const content = this.inputMessage.trim();
       if(!content) return;
-      // 记录当前滚动位置
-    const messagesContainer = this.$el.querySelector('.messages');
-    const prevScrollHeight = messagesContainer.scrollHeight;
       this.messages.push({
         type: 'user',
-        content: content
+        content: content,
+        id: Date.now() // 添加唯一ID
       });
-        // 等待DOM更新
-    await this.$nextTick();
-        // 计算新消息高度
-    const newScrollHeight = messagesContainer.scrollHeight;
-    const scrollOffset = newScrollHeight - prevScrollHeight;
-        // 智能滚动策略
-    if (messagesContainer.scrollTop + messagesContainer.clientHeight > prevScrollHeight - 50) {
-      // 如果之前已经在底部附近，自动滚动到底部
-      messagesContainer.scrollTo({
-        top: newScrollHeight,
-        behavior: 'smooth'
-      });
-    } else {
-      // 否则保持当前位置，但确保新消息可见
-      const target = messagesContainer.lastElementChild;
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'nearest'
-        });
-      }
-    }
-      setTimeout(() => {
-        const aiResponse = {
-          type: 'ai',
-          content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`
-        };
-        this.messages.push(aiResponse);
-        this.addToHistory(aiResponse);
-        this.$nextTick(() => {
-          window.scrollTo(0, document.body.scrollHeight);
-        });
+    // 模拟AI响应
+    //1.发送消息给Dify流式调用-ii-ui 本地
+    // try{
+    //     await this.$http.post('/dify/chat',{
+    //         inputs:{},
+    //         query:'',
+    //         response_mode:'streaming',
+    //         conversation_id:''
+    //     }).then(res=>{
+    //         const aiMessage = {
+    //             type: 'ai',
+    //             content: res.data,
+    //             id: Date.now()
+    //         };
+    //         this.lastAIMessageId = aiMessage.id;
+    //         this.messages.push(aiMessage)
+    //     })
+    // }catch(err){
+        setTimeout(() => {
+            const aiResponse = {
+            type: 'ai',
+            content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`,
+            id: Date.now() + 1 // 确保唯一ID
+            };
+            this.lastAIMessageId = aiResponse.id; // 记录最后AI消息ID
+            this.messages.push(aiResponse);
+            this.addToHistory(aiResponse);
       }, 800);
+    // }
       this.inputMessage = '';
+    },
+    scrollToAIMessage(msgId){
+      const targetElement = this.$el.querySelector(`[data-msg-id="${msgId}"]`);
+      if (targetElement) {
+        const config = {
+          behavior: 'smooth',
+          block: 'nearest',
+          inline: 'start'
+        };
+
+        // 移动端优化
+        if (!this.isPC) {
+          config.block = 'center';
+          config.behavior = 'instant';
+        }
+
+        targetElement.scrollIntoView(config);
+        
+        // 添加视觉反馈
+        targetElement.classList.add('highlight');
+        setTimeout(() => {
+          targetElement.classList.remove('highlight');
+        }, 1000);
+      }
     },
     addToHistory(message) {
       this.historyList.unshift({
@@ -419,6 +466,15 @@ export default {
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* 添加高亮动画 */
+@keyframes highlight {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
+  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+}
+
+.highlight {
+  animation: highlight 1s ease;
+}
 /* 新对话按钮 */
 .new-chat-btn {
   position: fixed;
@@ -569,7 +625,6 @@ export default {
   border-radius: 0.8rem;
   line-height: 1.7;
   font-family: 'Inter', system-ui;
-  max-width: 85%;
   position: relative;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
   transition: transform 0.2s ease;
@@ -863,6 +918,7 @@ export default {
   .messages {
     padding-right: 0;
     margin-right: 0;
+    scroll-padding-bottom: 120px;
   }
   /* 新对话按钮定位 */
   .new-chat-btn.mobile {
@@ -1023,6 +1079,8 @@ export default {
     padding-bottom: 20px;
     padding-right: 16px; /* 补偿隐藏的滚动条宽度 */
     margin-right: -16px; /* 抵消padding带来的偏移 */
+    scroll-behavior: smooth;
+    scroll-padding-bottom: 80px; /* 防止底部遮挡 */
 }
 
 .message-wrap {
