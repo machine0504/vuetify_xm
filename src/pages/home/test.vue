@@ -174,7 +174,20 @@
         <button class="cancel" @click="closeSharePanel">取消</button>
       </div>
     </div>
-
+    <!-- 在输入框附近添加停止按钮 -->
+    <transition name="stop-btn">
+        <button 
+        v-if="isResponding"
+        class="stop-btn"
+        @click="stopResponse"
+        :class="{ 'mobile': !isPC }"
+        >
+        <svg class="stop-icon" viewBox="0 0 24 24">
+            <path d="M6 6h12v12H6z"/>
+        </svg>
+        <span v-if="isPC">停止响应</span>
+        </button>
+    </transition>
     <!-- 输入框 -->
     <div class="input-wrapper">
       <input 
@@ -225,7 +238,8 @@ export default {
       viewportHeight: window.innerHeight,
       inputStyle: {},
       showMobileMenu: -1,
-      lastAIMessageId: null,  // 跟踪最后AI消息ID
+      lastAIMessageId: null,  // 跟踪最后AI消息ID,
+      isResponding: false // 根据实际响应状态更新
     }
   },
   computed: {
@@ -233,10 +247,10 @@ export default {
       return this.selectedMessages.length === this.messages.length
     }
   },
-  created(){
+  async created(){
     //5.获取Dify开场白信息-ii-ui 本地
     // try{
-    //     this.$http.post('/dify/opening',{}).then(res=>{
+    //    await this.$http.post('/dify/opening',{}).then(res=>{
     //         let aiMessage = {
     //             type: 'ai',
     //             content: res.data
@@ -247,10 +261,15 @@ export default {
         this.messages=[
         { 
           type: 'ai', 
-          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``
+          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
+          id:this.generateUniqueId()
         }
       ]
     // }
+    //3.获取Dify用户对话列表-ii-ui
+    // await this.$http.post('/dify/list',{}).then(res=>{
+    //     this.historyList=res.data
+    // })
   },
   mounted() {
     marked.setOptions({
@@ -276,6 +295,21 @@ export default {
     }
   },
   methods: {
+    stopResponse() {
+      // 停止逻辑实现
+      //2.给Dify下停止响应命令-ii-ui
+    //   this.$http.post('/dify/stop',{
+    //     task_id:'',
+    //     user:''
+    //   }).then(res=>{
+
+    //   })
+      this.isResponding = false
+    },
+    // 添加ID生成方法
+    generateUniqueId(){
+        return Date.now().toString(36) + Math.random().toString(36).substr(2, 5)
+    },
      handleMobileAction(action, content) {
       if (action === 'copy') {
         this.copyMessage(content);
@@ -311,6 +345,14 @@ export default {
       return firstUserMessage ? firstUserMessage.content.substring(0, 30) + '...' : '新对话';
     },
     loadHistory(item) {
+      //4.获取Dify会话中全部消息-ii-ui
+    //   this.$http.post('/dify/messages',{
+    //     query:'',
+    //     userName:'',
+    //     conversationId:''
+    //   }).then(res=>{
+
+    //   })
       this.messages = [
         { type: 'ai', content: item.fullContent }
       ];
@@ -354,7 +396,7 @@ export default {
       this.messages.push({
         type: 'user',
         content: content,
-        id: Date.now() // 添加唯一ID
+        id: this.generateUniqueId() // 添加唯一ID
       });
     // 模拟AI响应
     //1.发送消息给Dify流式调用-ii-ui 本地
@@ -378,7 +420,7 @@ export default {
             const aiResponse = {
             type: 'ai',
             content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`,
-            id: Date.now() + 1 // 确保唯一ID
+            id: this.generateUniqueId() // 添加唯一ID // 确保唯一ID
             };
             this.lastAIMessageId = aiResponse.id; // 记录最后AI消息ID
             this.messages.push(aiResponse);
@@ -438,6 +480,14 @@ export default {
     },
     shareMessage(content) {
         if (this.isPC) {
+            console.log(234,content)
+            //6.生成分享链接-ii-ui
+            // this.$http.post('/dify/share/create',{
+            //     conversation_id:'',
+            //     message_ids:[]
+            // }).then(res=>{
+
+            // })
             this.toggleBatchActions();
         } else {
             this.currentShareContent = content;
@@ -466,6 +516,98 @@ export default {
 
 <style scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* 基础样式 */
+.stop-btn {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #ff4757 0%, #ff6b6b 100%);
+  color: white;
+  font: 500 15px 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(255, 71, 87, 0.25);
+  z-index: 1000;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 图标样式 */
+.stop-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+/* 移动端样式 */
+.stop-btn.mobile {
+  bottom: 100px;
+  right: 50%;
+  transform: translateX(50%);
+  padding: 14px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.stop-btn.mobile span {
+  display: none;
+}
+/* 动画效果 */
+.stop-btn-enter-active,
+.stop-btn-leave-active {
+  transition: all 0.3s ease;
+}
+
+.stop-btn-enter-from,
+.stop-btn-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.stop-btn-enter-to,
+.stop-btn-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* 悬停效果 */
+@media (hover: hover) {
+  .stop-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(255, 71, 87, 0.35);
+  }
+  
+  .stop-btn.mobile:hover {
+    transform: translate(50%, -2px);
+  }
+}
+
+/* 点击动效 */
+.stop-btn:active {
+  transform: scale(0.95);
+}
+
+.stop-btn.mobile:active {
+  transform: translate(50%, 0) scale(0.95);
+}
+
+/* 加载状态指示 */
+@keyframes ripple {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); }
+}
+
+.stop-btn::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  animation: ripple 1.5s infinite;
+}
 /* 添加高亮动画 */
 @keyframes highlight {
   0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
@@ -878,6 +1020,26 @@ export default {
 
 /* 移动端适配 */
 @media (max-width: 768px) {
+      .stop-response-container {
+    bottom: 100px;
+    right: 50%;
+    transform: translate(50%, 20px);
+  }
+
+  .stop-btn {
+    padding: 14px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+  }
+
+  .stop-icon {
+    margin-right: 0;
+  }
+
+  /* 隐藏文字 */
+  .stop-btn span {
+    display: none;
+  }
   .new-chat-btn {
     bottom: 20px;
     right: 20px;
