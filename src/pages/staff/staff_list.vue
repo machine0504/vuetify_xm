@@ -298,7 +298,7 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
-            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1">
+            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
               <v-btn v-if="
                   ywdy.hddy.sjywmc == '期房预抵押注销' " 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
@@ -1080,7 +1080,7 @@ export default {
         this.showSelect = true;
       }
       if( this.ywdy.hddy.hdczqllb == "抵押权" &&
-          this.ywdy.hddy.llywmc.indexOf("注销") != -1){
+          this.ywdy.hddy.llywmc.indexOf("注销") != -1&&this.ywdy.hddy.llywmc!="不动产在建工程抵押注销"){
               this.headers = [
               {text: "权利人",align: "center",sortable: false,class: "bit-table-header",value: "grqch",},
               {text: "坐落",align: "center",sortable: false,class: "bit-table-header",value: "zl",},
@@ -1094,13 +1094,13 @@ export default {
               this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
             }
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0){
+      if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
         this.headers = [{
               text: "幢",
               align: "center",
               sortable: false,
               class: "bit-table-header",
-              width: "20%",
+              width: "25%",
               value: "lh",
             },
             {
@@ -1116,7 +1116,7 @@ export default {
               align: "center",
               sortable: false,
               class: "bit-table-header",
-              width: "20%",
+              width: "25%",
               value: "btns",
             },
             ];
