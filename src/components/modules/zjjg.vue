@@ -13,7 +13,7 @@
 				监管协议预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
-			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit()" dense style="margin-left:26px">
+			<v-radio-group v-model="firstval" @change="selectType(firstval)" :disabled="!canEdit('select')" dense style="margin-left:26px">
 				<v-radio :value="item.value" v-for="(item,i) in zyzjjg" :key="i" color="red">
 					<template v-slot:label>
 						<div><strong class="error--text">{{item.text}}</strong></div>
@@ -1160,7 +1160,18 @@ export default {
 				this.data.zjjg.jdzhxx.grxh='';
 			}
 		},
-		canEdit(){
+		canEdit(zd){
+			if(zd=='select'&&this.versionType.indexOf('北海')>=0){
+				let select = false
+				this.data.yd_gr.forEach(item=>{
+					if(item.sfzsyddyqr&&item.sfzsyddyqr == '是'){
+                        select = true
+					}
+				})
+				if(select){
+					return false
+				}
+			}
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
 				return false
 			}
