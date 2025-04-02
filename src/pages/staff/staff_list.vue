@@ -2937,6 +2937,10 @@ export default {
           if(this.ywdy.hddy.sjywmc == '首次登记'){
             indexModulesData =  this.scdjDataChange(indexModulesData)
           }
+          if(this.ywdy.hddy.sjywmc == '不动产在建工程抵押注销'){
+            indexModulesData.optUserID =  this.grInfo.grxh
+          }
+          
           //生成业务
           await this.$bit
             .saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, "")
