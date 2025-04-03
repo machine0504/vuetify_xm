@@ -3095,10 +3095,19 @@ export default {
 
       //北海添加银行同意按钮
       if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'){
+        let shareConfig5 = {
+          config1: '坐落:',
+          config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+          config11: '业务编号:',
+          config22: this.ywbh,
+          config3: `请使用贷款银行${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
+          config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        }
         if(this.btnType&&this.btnType.btns){
           this.btnType.btns = this.btnType.btns.filter(item=>{
             return item.str.indexOf('保存')>=0
           })
+          
           this.btnType.btns.push({
             str: `分享二维码给贷款银行`,
             color: '#FF9652',
@@ -3121,7 +3130,7 @@ export default {
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
                       await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '抵押权', grlb: '抵押人' }).then(async res4 => {
                         await this.$loading.hide();
-                        this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                        this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
                       })
                     })
                   })
@@ -3129,6 +3138,21 @@ export default {
               }
             }
           })
+         
+          if (this.confirmData.yd_brsfty == '同意'){
+            this.btnType.btns = this.btnType.btns.filter(item=>{
+              return item.str.indexOf('提交管理部门')>=0
+            })
+            this.btnType.btn.unshift(
+              {
+                str: `分享二维码给贷款银行`,
+                color: '#FF9652',
+                fn: async () => {
+                  this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                }
+              }
+            )
+          }
         }
         
        
