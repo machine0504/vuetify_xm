@@ -44,8 +44,8 @@
           class="history-item"
           @click="loadHistory(item)"
         >
-          <div class="item-time">{{ item.time }}</div>
-          <div class="item-preview">{{ item.preview }}</div>
+          <div class="item-time">{{ timestampToDateTime(item.created_at) }}</div>
+          <div class="item-preview">{{ item.name }}</div>
         </div>
       </div>
     </div>
@@ -62,7 +62,7 @@
                 >
                 全选（{{ selectedMessages.length }}）
                 </label>
-                <button class="batch-share" @click="handleBatchShare">
+                <!-- <button class="batch-share" @click="handleBatchShare">
                     <svg viewBox="0 0 24 24" class="icon">
                     <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
                     </svg>
@@ -70,7 +70,35 @@
                 </button>
                 <button class="close-batch" @click="cancelBatchSelection">
                     ×
-                </button>
+                </button> -->
+                <!-- 新增分享操作组 -->
+                <div class="share-actions">
+                    <button 
+                    class="share-btn"
+                    @click="copySelectedLink"
+                    title="复制分享链接"
+                    >
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                    </svg>
+                    <span>复制链接</span>
+                    </button>
+
+                    <button 
+                    class="share-btn"
+                    @click="generatePoster"
+                    title="生成分享图片"
+                    >
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M8 17l4 4 4-4m-4-5v9m-6-13h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2"/>
+                    </svg>
+                    <span>生成图片</span>
+                    </button>
+
+                    <button class="close-batch" @click="cancelBatchSelection">
+                    ×
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -98,6 +126,22 @@
               >
             </div>
               <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
+                  <!-- 功能建议列表 -->
+                <div class="feature-suggestions" v-if="isOpeningMessage(message) && openingFeatures.length">
+                    <div 
+                        v-for="(feature, index) in openingFeatures"
+                        :key="index"
+                        class="feature-item"
+                        @click.stop="handleFeatureClick(feature)"
+                    >
+                        <span class="feature-icon">▷</span>
+                        {{ feature }}
+                    </div>
+                </div>
+                <!-- 示例代码区块 -->
+                <div class="code-example" v-if="isOpeningMessage(message) && openingExample">
+                    <pre><code>{{ openingExample }}</code></pre>
+                </div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
                     <button @click="handleMobileAction('share', message.content)">分享</button>
@@ -125,6 +169,15 @@
         <div v-else class="user-message-wrap">
           <div class="message-content-wrap">
             <div class="message-bubble user" :style="{maxWidth: $bit.deviceType==='Mobile'?'300px':'600px'}">
+            <!-- PC端选择框 -->
+             <div v-if="isPC" class="select-checkbox">
+              <input 
+                type="checkbox" 
+                v-model="selectedMessages"
+                :value="index"
+                v-show="showBatchActions"
+              >
+            </div>
               <div class="message-content">{{ message.content }}</div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
@@ -174,6 +227,18 @@
         <button class="cancel" @click="closeSharePanel">取消</button>
       </div>
     </div>
+    <!-- 海报预览 -->
+    <div v-if="posterImage" class="poster-preview">
+        <img :src="posterImage" alt="分享海报">
+        <div class="poster-actions">
+            <button @click="downloadPoster">下载图片</button>
+            <button @click="copyPosterImage">复制到剪贴板</button>
+        </div>
+    </div>
+    <!-- 添加隐藏的二维码容器 -->
+    <div ref="posterContainer" style="position:fixed;left:-9999px">
+        <div ref="posterTemplate" class="poster-template"></div>
+    </div>
     <!-- 在输入框附近添加停止按钮 -->
     <transition name="stop-btn">
         <button 
@@ -207,7 +272,9 @@
 <script>
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
-
+import html2canvas from 'html2canvas'
+import QRCode from "qrcodejs2";
+import axios from 'axios'
 export default {
   data() {
     return {
@@ -215,16 +282,16 @@ export default {
       showBatchActions: false,
       showHistory: false,
       historyList: [
-        { 
-          time: "2023-08-20 14:30",
-          preview: "如何学习Vue3的最佳实践？...",
-          fullContent: "..." 
-        },
-        {
-          time: "2023-08-19 09:15", 
-          preview: "推荐几个前端开发工具...",
-          fullContent: "..."
-        }
+        // { 
+        //   time: "2023-08-20 14:30",
+        //   preview: "如何学习Vue3的最佳实践？...",
+        //   fullContent: "..." 
+        // },
+        // {
+        //   time: "2023-08-19 09:15", 
+        //   preview: "推荐几个前端开发工具...",
+        //   fullContent: "..."
+        // }
       ],
       messages: [],
       inputMessage: '',
@@ -239,7 +306,21 @@ export default {
       inputStyle: {},
       showMobileMenu: -1,
       lastAIMessageId: null,  // 跟踪最后AI消息ID,
-      isResponding: false // 根据实际响应状态更新
+      isResponding: false, // 根据实际响应状态更新,
+      posterImage:'',
+      openingFeatures: [],
+      openingExample: '',
+      openingMessageId: null, // 新增开场消息ID标识
+      task_id:'',
+      //
+      content: '',
+      loading: false,
+      error: null,
+      isStreaming: false,
+      controller: null,
+      retryCount: 0,
+      cancelToken: null,
+      eventSource: null
     }
   },
   computed: {
@@ -248,27 +329,50 @@ export default {
     }
   },
   async created(){
-    //5.获取Dify开场白信息-ii-ui 本地
-    // try{
+    await this.fetchOpeningData();
+    this.scrollToInitialMessage();
+    // //5.获取Dify开场白信息-ii-ui 本地
+    // // try{
+    //    this.isResponding = true;
     //    await this.$http.post('/dify/opening',{}).then(res=>{
-    //         let aiMessage = {
-    //             type: 'ai',
-    //             content: res.data
+    //         // 结构化处理接口数据
+    //         const openingData = {
+    //         opening_statement: res.opening_statement || '**欢迎使用智能助手**',
+    //         suggested_questions: res.suggested_questions || [],
+    //         example: res.example || '```js\nconsole.log("示例代码");\n```'
     //         };
-    //         this.messages.push(aiMessage)
+    //         // 构建Markdown内容
+    //         const mdContent = `
+    //         ${openingData.opening_statement}
+    //         ${openingData.suggested_questions.map(f => `✔️ ${f}`).join('\n')}
+    //         ${openingData.example}`;
+    //         this.messages.push({
+    //             type: 'ai',
+    //             content: mdContent,
+    //             id: this.generateUniqueId()
+    //         });
+    //         this.isResponding = false;
+    //         // if(res.data){
+    //         //     res.data.suggested_questions
+    //         // }
+    //         // let aiMessage = {
+    //         //     type: 'ai',
+    //         //     content: res.data
+    //         // };
+    //         // this.messages.push(aiMessage)
     //     })
-    // }catch(err){
-        this.messages=[
-        { 
-          type: 'ai', 
-          content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
-          id:this.generateUniqueId()
-        }
-      ]
-    // }
-    //3.获取Dify用户对话列表-ii-ui
+    // // }catch(err){
+    // //     this.messages=[
+    // //     { 
+    // //       type: 'ai', 
+    // //       content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
+    // //       id:this.generateUniqueId()
+    // //     }
+    // //   ]
+    // // }
+    // //3.获取Dify用户对话列表-ii-ui
     // await this.$http.post('/dify/list',{}).then(res=>{
-    //     this.historyList=res.data
+    //     // this.historyList=res.data
     // })
   },
   mounted() {
@@ -280,6 +384,10 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
+    // 组件销毁前关闭连接
+    if (this.eventSource) {
+      this.eventSource.close();
+    }
   },
   watch: {
     // 监听消息列表变化
@@ -295,16 +403,197 @@ export default {
     }
   },
   methods: {
-    stopResponse() {
-      // 停止逻辑实现
-      //2.给Dify下停止响应命令-ii-ui
-    //   this.$http.post('/dify/stop',{
-    //     task_id:'',
-    //     user:''
-    //   }).then(res=>{
+    //时间戳转年月日时分秒
+    timestampToDateTime(timestamp) {
+        const date = new Date(timestamp);
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+        return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    },
+    // 判断是否为开场消息
+    isOpeningMessage(message) {
+      return message.id === this.openingMessageId;
+    },
+    scrollToInitialMessage() {
+        this.$nextTick(() => {
+            const initialMsg = document.querySelector('.ai-message-wrap');
+            if (initialMsg) {
+            initialMsg.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            initialMsg.classList.add('animate__animated', 'animate__fadeInUp');
+            }
+        });
+    },
+    // 处理功能项点击
+    handleFeatureClick(feature) {
+      this.inputMessage = `${feature} `;
+      this.$nextTick(() => {
+        document.querySelector('input').focus();
+        this.sendMessage()
+      });
+    },
 
-    //   })
+    // 处理接口数据
+    async fetchOpeningData() {
+      try {
+        //5.获取Dify开场白信息-ii-ui
+        await this.$http.post('/dify/opening',{}).then(res=>{
+            this.openingFeatures = res.suggested_questions || [];
+            this.openingExample = res.example || '';
+            // 构建Markdown内容
+            const mdContent = `## ${res.opening_statement}\n\n请点击下方功能快速查询：`;
+            const newMsg = {
+            type: 'ai',
+            content: mdContent,
+            id: this.generateUniqueId()
+            };
+            this.openingMessageId = newMsg.id; // 存储开场消息ID
+            this.messages.push(newMsg);
+            //3.获取Dify用户对话列表-ii-ui
+            this.$http.post('/dify/list',{}).then(res=>{
+                this.historyList=res.data||[]
+            })
+        }); 
+      } catch (error) {
+        console.error('接口请求失败:', error);
+        // 降级处理
+        this.messages.push({
+          type: 'ai',
+          content: '**欢迎使用**\n\n请直接输入您要查询的内容',
+          id: this.generateUniqueId()
+        });
+      }
+    },
+    async generatePoster() {
+      try {
+        // 1. 生成二维码
+        const qrDataURL = await this.generateQRCode(this.shareContent)
+        
+        // 2. 准备海报内容
+        const posterHTML = this.getPosterHTML(qrDataURL)
+        
+        // 3. 渲染到隐藏容器
+        this.$refs.posterTemplate.innerHTML = posterHTML
+        await this.$nextTick()
+        
+        // 4. 等待资源加载
+        await this.preloadResources()
+        
+        // 5. 生成图片
+        const canvas = await html2canvas(this.$refs.posterTemplate, {
+          useCORS: true,
+          scale: 2,
+          allowTaint: true
+        })
+        
+        this.posterImage = canvas.toDataURL('image/png')
+      } catch (error) {
+        console.error('生成海报失败:', error)
+      }
+    },
+    async generateQRCode(content) {
+      return new Promise((resolve) => {
+        // 创建临时容器
+        const container = document.createElement('div')
+        new QRCode(container, {
+          text: content,
+          width: 160,
+          height: 160,
+          colorDark: '#3b82f6',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        })
+
+        // 等待渲染完成
+        setTimeout(() => {
+          const canvas = container.querySelector('canvas')
+          resolve(canvas.toDataURL('image/png'))
+        }, 300)
+      })
+    },
+    getPosterHTML(qrData) {
+      return `
+        <div class="poster-content">
+          <div class="header">
+            <h2>对话分享</h2>
+            <p>来自智能助手的精选对话</p>
+          </div>
+          
+          <div class="suggestions">
+            ${this.selectedMessages.map(msg => `
+              <div class="suggestion ${msg.type}">
+                ${msg.content}
+              </div>
+            `).join('')}
+          </div>
+          
+          <div class="qrcode-section">
+            <img src="${qrData}" alt="二维码">
+            <p>扫码查看完整对话</p>
+          </div>
+        </div>
+      `
+    },
+    preloadResources() {
+      return new Promise((resolve) => {
+        // 确保所有图片加载完成
+        const images = this.$refs.posterTemplate.querySelectorAll('img')
+        let loaded = 0
+        
+        const checkLoad = () => {
+          if (++loaded === images.length) resolve()
+        }
+
+        images.forEach(img => {
+          if (img.complete) checkLoad()
+          else img.onload = checkLoad
+        })
+        
+        if (images.length === 0) resolve()
+      })
+    },
+    async copyPosterImage() {
+      const blob = await fetch(this.posterImage).then(r => r.blob())
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': blob })
+      ])
+    },
+
+    downloadPoster() {
+      const link = document.createElement('a')
+      link.download = `对话分享-${Date.now()}.png`
+      link.href = this.posterImage
+      link.click()
+    },
+    copySelectedLink() {
+      const content = this.selectedMessages
+        .map(msg => `${msg.type}: ${msg.content}`)
+        .join('\n\n')
+        //6.生成分享链接-ii-ui
+        this.$http.post('/dify/share/create',{
+            conversation_id:'',
+            message_ids:[]
+        }).then(res=>{
+           const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/${res.split('share/')[1]}`
+           navigator.clipboard.writeText(link).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+        })
+    },
+    stopResponse() {
+      // 停止逻辑实现 //流式返回才有效
+      //2.给Dify下停止响应命令-ii-ui
       this.isResponding = false
+      this.$http.post('/dify/stop',{
+        task_id:this.task_id,
+        user:'abc-123'
+      }).then(res=>{
+
+      })
     },
     // 添加ID生成方法
     generateUniqueId(){
@@ -346,17 +635,21 @@ export default {
     },
     loadHistory(item) {
       //4.获取Dify会话中全部消息-ii-ui
-    //   this.$http.post('/dify/messages',{
-    //     query:'',
-    //     userName:'',
-    //     conversationId:''
-    //   }).then(res=>{
-
-    //   })
-      this.messages = [
-        { type: 'ai', content: item.fullContent }
-      ];
-      this.showHistory = false;
+      this.$http.post('/dify/messages',{
+        query:item.name,
+        userName:'abc-123',
+        conversation_id:item.id
+      }).then(res=>{
+        console.log(8455,res)
+        if(res.data&&res.data.length>0){
+            this.messages=[]
+            res.data.forEach(v=>{
+                this.messages.push({ type: 'user', content: v.query ,id:this.generateUniqueId()})
+                this.messages.push({ type: 'ai', content: v.answer||'正在思考中,请等待' ,id:this.generateUniqueId()})
+            })
+        }
+        this.showHistory = false;
+      })
     },
     toggleBatchActions() {
       this.showBatchActions = !this.showBatchActions;
@@ -400,34 +693,213 @@ export default {
       });
     // 模拟AI响应
     //1.发送消息给Dify流式调用-ii-ui 本地
-    // try{
-    //     await this.$http.post('/dify/chat',{
-    //         inputs:{},
-    //         query:'',
-    //         response_mode:'streaming',
-    //         conversation_id:''
-    //     }).then(res=>{
-    //         const aiMessage = {
-    //             type: 'ai',
-    //             content: res.data,
-    //             id: Date.now()
+    try{
+        fetch(`${window.baseConfig.baseUrl}/dify/chat?inputs={}&query=${content}&response_mode=streaming&conversation_id=''`,{
+              method: 'GET',
+              headers: {
+                'Content-Type': 'application/json',
+                'Aittusertoken':localStorage.getItem('isToken')
+               }
+        }).then(response=>{
+            console.log(response)
+                // 获取 ReadableStream 的读取器
+                const reader = response.body.getReader();
+                console.log(reader)
+                // 创建 TextDecoder 用于解码二进制数据（如文本流）
+                const decoder = new TextDecoder();
+                let buffer = '';
+                function processChunk(chunk) {
+                    buffer += chunk;
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop() || ''; // 保留未完成的行
+                    lines.forEach(line => {
+                        console.log('New line:', line);
+                        // 更新页面内容（例如追加到 div）
+                        document.getElementById('output').innerHTML += line + '<br>';
+                    });
+                }
+                function read() {
+                    return reader.read().then(({ done, value }) => {
+                    if (done) {
+                        if (buffer) processChunk(buffer); // 处理剩余数据
+                        return;
+                    };
+                    const chunk = decoder.decode(value, { stream: true });
+                    processChunk(chunk);
+                    // 继续读取下一块
+                    return read();
+                });
+            }
+            // 开始读取
+            return read();
+        })
+        //
+        // 关闭之前的连接（如果存在）
+        // if (this.eventSource) {
+        //     this.eventSource.close();
+        // }
+        // // 创建新的 SSE 连接
+        // console.log(localStorage.getItem('isToken'))
+        // this.eventSource = new EventSource('http://yth.bit-service.com:30770/ii-ui/dify/chat', {
+        //     method: 'GET',
+        //     headers: {
+        //     'Content-Type': 'application/json',
+        //     'Aittusertoken':localStorage.getItem('isToken')
+        //     },
+        //     body: JSON.stringify({
+        //         message: content,
+        //         // 其他需要的参数
+        //         inputs:{},
+        //         query:content,
+        //         response_mode:'streaming',
+        //         conversation_id:''
+        //     })
+        // });
+        // // 监听消息
+        // this.eventSource.onmessage = (event) => {
+        //     try {
+        //         const data = JSON.parse(event.data);
+        //         console.log(5556,data)
+        //         // 根据不同的消息类型处理
+        //         // if (data.event === 'agent_thought') {
+        //         //     this.messages.push(`思考: ${data.thought}`);
+        //         // } else if (data.event === 'agent_message') {
+        //         //     this.messages.push(`回答: ${data.answer}`);
+        //         // }
+        //         // // 滚动到底部
+        //         // this.$nextTick(() => {
+        //         //     this.scrollToBottom();
+        //         // });
+        //     } catch (error) {
+        //         console.error('解析消息失败:', error);
+        //     }
+        // };
+        // // 监听错误
+        // this.eventSource.onerror = (error) => {
+        //     console.error('SSE 连接错误:', error);
+        //     this.eventSource.close();
+        // };
+        //
+        // this.cancelToken = axios.CancelToken.source()
+        // console.log(556655,this.cancelToken)
+        // const response = await axios({
+        //   method: 'post',
+        //   headers:{
+        //     'Aittusertoken':localStorage.getItem('isToken')
+        //   },
+        //   url: 'http://yth.bit-service.com:30770/ii-ui/dify/chat',
+        //   data: { 
+        //     inputs:{},
+        //     query:content,
+        //     response_mode:'streaming',
+        //     conversation_id:''
+        //   },
+        //   cancelToken: this.cancelToken.token,
+        //   responseType: 'stream' // 需要服务端支持
+        // })
+        // const reader = response.data.getReader()
+        // const decoder = new TextDecoder()
+        // while (true) {
+        //   const { done, value } = await reader.read()
+        //   if (done) break
+        //   this.content += decoder.decode(value)
+        //   console.log(85556,this.content)
+        // }
+        //
+        // this.isResponding=true
+        // this.controller = new AbortController()
+        // const response = await fetch('http://yth.bit-service.com:30770/ii-ui/dify/chat', {
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //     'Aittusertoken':localStorage.getItem('isToken')
+        //   },
+        //   body: JSON.stringify({
+        //     inputs:{},
+        //     query:content,
+        //     response_mode:'streaming',
+        //     conversation_id:''
+        //   }),
+        //   signal: this.controller.signal
+        // })
+        // const reader = response.body.getReader()
+        // const decoder = new TextDecoder('utf-8')
+        // let buffer = ''
+        // const processChunk = async () => {
+        //   const { done, value } = await reader.read()
+        //   if (done) {
+        //     this.isStreaming = false
+        //     return
+        //   }
+        //   buffer += decoder.decode(value, { stream: true })
+        //   // 按换行符分割处理（根据实际情况调整）
+        //   const lines = buffer.split('\n')
+        //   buffer = lines.pop() || ''
+        //   if (lines.length > 0) {
+        //     this.content += lines.join('\n') + '\n'
+        //     console.log(85556,this.content)
+        //     // this.scrollToBottom()
+        //   }
+        //   // 使用 requestAnimationFrame 优化渲染
+        //   requestAnimationFrame(processChunk)
+        // }
+        // await processChunk()
+        //
+        // await this.$http.post('/dify/chat',{
+        //     inputs:{},
+        //     query:content,
+        //     response_mode:'streaming',
+        //     conversation_id:''
+        // }).then(res=>{
+        //     const aiMessage = {
+        //         type: 'ai',
+        //         content: res,
+        //         id: this.generateUniqueId() 
+        //     };
+        //     this.lastAIMessageId = aiMessage.id;
+        //     this.messages.push(aiMessage)
+        //     this.isResponding=false
+        // })
+    }catch(err){
+        // this.handleError(err)
+    //     setTimeout(() => {
+    //         const aiResponse = {
+    //         type: 'ai',
+    //         content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`,
+    //         id: this.generateUniqueId() // 添加唯一ID // 确保唯一ID
     //         };
-    //         this.lastAIMessageId = aiMessage.id;
-    //         this.messages.push(aiMessage)
-    //     })
-    // }catch(err){
-        setTimeout(() => {
-            const aiResponse = {
-            type: 'ai',
-            content: `**已收到您的消息**\n\n我们已记录您的问题：\n> ${content}\n\n请耐心等待回复`,
-            id: this.generateUniqueId() // 添加唯一ID // 确保唯一ID
-            };
-            this.lastAIMessageId = aiResponse.id; // 记录最后AI消息ID
-            this.messages.push(aiResponse);
-            this.addToHistory(aiResponse);
-      }, 800);
-    // }
+    //         this.lastAIMessageId = aiResponse.id; // 记录最后AI消息ID
+    //         this.messages.push(aiResponse);
+    //         this.addToHistory(aiResponse);
+    //   }, 800);
+    }
       this.inputMessage = '';
+    },
+    handleError(error) {
+      if (error.name === 'AbortError') {
+        this.error = '用户中止请求'
+      } else if (this.retryCount < 3) {
+        this.retryCount++
+        setTimeout(() => this.startStream(), 1000 * this.retryCount)
+        this.error = `连接中断，正在第 ${this.retryCount} 次重试...`
+      } else {
+        this.error = '连接失败，请检查网络后重试'
+        this.isStreaming = false
+      }
+      this.loading = false
+    },
+    abortRequest() {
+      if (this.controller) {
+        this.controller.abort()
+      }
+      this.isStreaming = false
+      this.loading = false
+    },
+    scrollToBottom() {
+      this.$nextTick(() => {
+        const container = this.$refs.container
+        container.scrollTop = container.scrollHeight
+      })
     },
     scrollToAIMessage(msgId){
       const targetElement = this.$el.querySelector(`[data-msg-id="${msgId}"]`);
@@ -514,8 +986,176 @@ export default {
 }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* 功能建议列表样式 */
+.feature-suggestions {
+  margin: 1.2rem 0;
+  border-left: 3px solid #3b82f6;
+  padding-left: 1.2rem;
+}
+
+.feature-item {
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.feature-item:hover {
+  background: rgba(59, 130, 246, 0.1);
+  transform: translateX(5px);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.1);
+}
+
+.feature-icon {
+  color: #3b82f6;
+  margin-right: 0.8rem;
+  font-size: 0.9em;
+  transition: transform 0.2s;
+}
+
+.feature-item:hover .feature-icon {
+  transform: rotate(90deg);
+}
+
+/* 代码示例样式 */
+.code-example {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  position: relative;
+}
+
+.code-example::before {
+  content: "示例查询";
+  position: absolute;
+  top: -10px;
+  left: 15px;
+  background: white;
+  padding: 0 8px;
+  color: #64748b;
+  font-size: 0.85em;
+}
+
+.code-example pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  color: #334155;
+}
+/* 海报模板样式 */
+.poster-template {
+  width: 800px;
+  min-height: 1200px;
+  background: white;
+  padding: 40px;
+  box-sizing: border-box;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.poster-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.header {
+  text-align: center;
+  border-bottom: 2px solid #3b82f6;
+  padding-bottom: 20px;
+}
+
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.suggestion {
+  padding: 15px;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.suggestion.user {
+  background: #dbeafe;
+  align-self: flex-end;
+}
+
+.qrcode-section {
+  text-align: center;
+  margin-top: auto;
+}
+
+.qrcode-section img {
+  width: 160px;
+  height: 160px;
+  border: 8px solid white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+/* 海报预览 */
+.poster-preview {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.poster-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.poster-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+/* 分享按钮样式优化 */
+.share-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transition: all 0.2s;
+}
+
+.share-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+.share-btn .icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+}
+
+/* 图标颜色优化 */
+.share-btn:nth-child(1) .icon {
+  color: #10b981; /* 链接图标绿色 */
+}
+
+.share-btn:nth-child(2) .icon {
+  color: #f59e0b; /* 图片图标橙色 */
+}
 /* 基础样式 */
 .stop-btn {
   position: fixed;
@@ -898,7 +1538,46 @@ export default {
   color: #334155;
   letter-spacing: 0.02em;
 }
+/* Markdown渲染优化 */
+.markdown-content {
+  h3 {
+    color: #3b82f6;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
 
+  ul {
+    padding-left: 1.5rem;
+    margin: 1rem 0;
+    
+    li {
+      position: relative;
+      padding-left: 1rem;
+      margin: 0.5rem 0;
+      
+      &::before {
+        content: '•';
+        color: #3b82f6;
+        position: absolute;
+        left: 0;
+      }
+    }
+  }
+
+  pre {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+    
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+    }
+  }
+}
 .user .message-content {
   color: rgba(255, 255, 255, 0.95);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -967,40 +1646,40 @@ export default {
   padding-bottom: 0.3em;
 }
 
-.markdown-content h2 { font-size: 1.4em; }
+.markdown-content h2 { font-size: 1.2em; }
 .markdown-content h3 { font-size: 1.2em; }
 
 .markdown-content p {
   margin: 0.8em 0;
 }
 
-.markdown-content ul,
-.markdown-content ol {
-  padding-left: 2em;
-  margin: 0.8em 0;
-}
+// .markdown-content ul,
+// .markdown-content ol {
+//   padding-left: 2em;
+//   margin: 0.8em 0;
+// }
 
-.markdown-content li {
-  margin: 0.4em 0;
-}
+// .markdown-content li {
+//   margin: 0.4em 0;
+// }
 
-.markdown-content code {
-  background-color: rgba(27,31,35,0.05);
-  padding: 0.2em 0.4em;
-  border-radius: 3px;
-  font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
-}
+// .markdown-content code {
+//   background-color: rgba(27,31,35,0.05);
+//   padding: 0.2em 0.4em;
+//   border-radius: 3px;
+//   font-family: SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace;
+// }
 
-.markdown-content pre {
-  background: rgba(241, 245, 249, 0.8);
-  border: 1px solid rgba(226, 232, 240, 0.6);
-}
+// .markdown-content pre {
+//   background: rgba(241, 245, 249, 0.8);
+//   border: 1px solid rgba(226, 232, 240, 0.6);
+// }
 
-.markdown-content pre code {
-  background: none;
-  padding: 0;
-  font-size: 14px;
-}
+// .markdown-content pre code {
+//   background: none;
+//   padding: 0;
+//   font-size: 14px;
+// }
 
 .markdown-content a {
   color: #0366d6;
@@ -1020,7 +1699,27 @@ export default {
 
 /* 移动端适配 */
 @media (max-width: 768px) {
-      .stop-response-container {
+  .feature-item {
+    padding: 0.6rem;
+    font-size: 0.95em;
+  }
+
+  .code-example {
+    font-size: 0.9em;
+  }
+  .share-btn span {
+    display: none;
+  }
+  
+  .share-btn {
+    padding: 8px;
+    border-radius: 50%;
+  }
+  
+  .share-btn .icon {
+    margin-right: 0;
+  }
+  .stop-response-container {
     bottom: 100px;
     right: 50%;
     transform: translate(50%, 20px);
@@ -1165,6 +1864,7 @@ export default {
 /* 历史消息侧边栏 */
 .history-sidebar {
   width: 280px;
+  margin-bottom: 40px;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(8px);
   border-right: 1px solid rgba(0, 0, 0, 0.08);
