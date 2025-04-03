@@ -877,8 +877,8 @@ const modulesConfig = [
 	},
 	{
 		"ywxh": "15836",
-		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记注销",
-		"sjywmc": "在建工程抵押注销",
+		"llywmc": "不动产在建工程抵押注销",
+		"sjywmc": "不动产在建工程抵押注销",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",

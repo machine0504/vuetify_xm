@@ -85,17 +85,17 @@
 									</div>
 									<!-- 法定代表人 -->
 									<template v-for="(fd, index2) in gr.grxx">
-										<div class="modules-content mt-2" :key="index2" v-if="fd.grlb === '法定代表人'">
+										<div class="modules-content mt-2" :key="index2 + '3'" v-if="fd.grlb === '法定代表人'">
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input disabled auto-grow label="法定代表人全称" v-model="fd.grqch"></bit-input>
 														</v-col>
-														<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input disabled auto-grow label="法定代表人身份证号码" v-model="fd.zjhm"></bit-input>
 														</v-col>
-														<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input disabled auto-grow label="法定代表人电话" v-model="fd.lxdh"></bit-input>
 														</v-col>
 													</v-row>
@@ -130,20 +130,20 @@
 									<div class="modules-content">
 										<!-- 个人 -->
 										<template v-for="(fd, index2) in gr.grxx">
-											<div class="modules-content mt-2" :key="index2" v-if="fd.grlb === '出让方'">
+											<div class="modules-content mt-2" :key="index2+ '4'" v-if="fd.grlb === '出让方'">
 												<v-card outlined>
 													<v-card-text class="pa-1 pb-3 pt-1">
 														<v-row class="pa-0 ma-0">
-															<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input disabled auto-grow label="名称" v-model="fd.grqch"></bit-input>
 															</v-col>
-															<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input disabled auto-grow label="证件号码" v-model="fd.zjhm"></bit-input>
 															</v-col>
-															<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input disabled auto-grow label="联系电话" v-model="fd.lxdh"></bit-input>
 															</v-col>
-															<v-col :key="index2 + '4'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 																<bit-input disabled auto-grow label="联系地址" v-model="fd.dz"></bit-input>
 															</v-col>
 														</v-row>
@@ -164,16 +164,19 @@
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
-														<v-col :key="index2 + '1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  v-if="isStaff" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														    <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+														</v-col>
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="名称" v-model="gr.grqch"></bit-input>
 														</v-col>
-														<v-col :key="index2 + '2'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
 														</v-col>
-														<v-col :key="index2 + '3'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系电话" v-model="gr.lxdh"></bit-input>
 														</v-col>
-														<v-col :key="index2 + '4'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
 														</v-col>
 													</v-row>
@@ -314,6 +317,7 @@
 
 		<!-- 按钮 -->
 		<btn ref="btn" :btnType="btnType"></btn>
+		<scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
 	</div>
 </template>
 
@@ -328,9 +332,11 @@ import upLoad from '@/components/uploads/zjdata';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import scan from '@/components/modules/scan.vue';
+import FamilyMembersStaff from '@/components/modules/familyMembersStaff.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl},
+	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl,scan},
 	data() {
 		return {
 			nameExit,
@@ -340,6 +346,7 @@ export default {
 			tab: '',
 			grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
 			versionType: window.baseConfig.versionType,
+			qianZiScan:false,
 			btnType: {},
 			isStaff:false,
 			pageConfig: null,
@@ -367,6 +374,7 @@ export default {
 			confirmDataResItems:[],
 			confirmData:{},
 			ht:[],
+			grType:{},
 		};
 	},
 	async mounted() {
@@ -390,6 +398,10 @@ export default {
 		}
 	},
 	methods: {
+		close(data){
+			this.qianZiScan=data;
+			this.init();
+		},
 		//初始化tab
 		initTabFn(refTab) {
 			if (this.tabArr.indexOf(refTab) == -1) {
@@ -602,17 +614,13 @@ export default {
 							str: `保存`,
 							color: '#FF9652',
 							fn: async () => {
-								await this.saveDataFn(async () => {
-									await this.$loading.hide();
-									await this.$confirm('保存成功', [
-										{
-											text: '知道了',
-											onPress: async () => {
-												await this.init();
-												this.refreshCurrentPageFn();
-											}
-										}
-									]);
+								this.$loading.show()
+								this.saveDataFn(async () => {
+									this.getDetailDataFn(()=>{
+										this.$loading.hide();
+										this.$confirm('保存成功', [{text: '知道了',onPress: async () => {}}])
+									})
+								
 								});
 							}
 						},
@@ -621,20 +629,44 @@ export default {
 							color: '#FF9652',
 							fn: async () => {
 								if(this.formValidateFn()){
-									await this.$loading.show();
-									await this.$api.saveData(this.ywData).then(async res1 => {
+									this.$loading.show();
+									if(this.isStaff){
+										await this.$api.saveData(this.ywData).then(async res1 => {
 										await this.$api.submitData({hdxh: this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(async res => {
-											await this.$loading.hide();
-											await this.$confirm('提交成功!', [
-												{
-													text: '知道了',
-													onPress: async () => {
-														await this.$bit.router.replace('/list_history');
+												await this.$loading.hide();
+												await this.$confirm('提交成功!', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_history');
+														}
 													}
-												}
-											]);
+												]);
+											});
 										});
-									});
+										return false
+									}
+									if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+										this.qianZiScan=true
+										this.signType=1
+									}else{
+                                        await this.$api.saveData(this.ywData)
+										await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                        	await this.$api.submitData({hdxh: this.ywxh,ywbh: this.ywbh,yijian: '同意'}).then(async res => {
+												this.$loading.hide();
+												this.$confirm('提交成功!', [
+													{
+														text: '知道了',
+														onPress: async () => {
+															await this.$bit.router.replace('/list_history');
+														}
+													}
+												]);
+											});
+										})
+									
+										
+									}
 								}
 							}
 						}
@@ -774,6 +806,60 @@ export default {
 				wxno: '',
 				sfyx: '1'
 			})
+		},
+
+		//下面是签名方法
+		    //外设签名(先实名在签名)
+		signature(gr) {
+            if (this.ywData.ywbh) {
+                //北海 延安线下不进行身份证固化
+                //20210616 张老师指示铜陵线下不进行人证固化
+                if(this.versionType.indexOf('北海')!=-1||this.versionType.indexOf('铜陵')!=-1){
+                    let params = {
+                        gr: {
+                            grqch: gr.grqch,
+                            zjhm: gr.zjhm,
+                            zjlb: gr.zjlb,
+                        },
+                        name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                        uuid: this.$bit.uuid(),
+                    };
+                        this.externalDevices.signature(params).then(async (res1) => {
+                            this.$loading.show();
+                            let arr = [
+                                {
+                                zjmc: "电子签名",
+                                czzt: gr.grqch,
+                                czztdm: gr.zjhm,
+                                suffix: "png",
+                                imgdata: res1.value.img,
+                                },
+                            ];
+                            if (params.name == "signbitKycFn") {
+                                arr.unshift({
+                                zjmc: "现场照",
+                                czzt: gr.grqch,
+                                czztdm: gr.zjhm,
+                                imgdata: res1.value.cameraImage,
+                                });
+                            }
+                            this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+                                try {
+                                this.$parent.$parent.$children[
+                                    this.$parent.$parent.$children.length - 1
+                                ].$children[0].refresh();
+                                await this.$loading.hide();
+                                } catch (e) {
+                                await this.$loading.hide();
+                                }
+                            });
+                        }).catch(err=>{
+                            console.log(err)
+                        });
+                }
+            } else {
+                this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);
+            }
 		},
 	}
 };

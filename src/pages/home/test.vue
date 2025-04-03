@@ -376,10 +376,10 @@ export default {
     // })
   },
   mounted() {
-    marked.setOptions({
-      breaks: true,
-      gfm: true
-    });
+    // marked.setOptions({
+    //   breaks: true,
+    //   gfm: true
+    // });
     window.addEventListener('resize', this.handleResize);
   },
   beforeDestroy() {

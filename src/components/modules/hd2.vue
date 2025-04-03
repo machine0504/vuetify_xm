@@ -302,7 +302,7 @@
               </v-col>
 
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" suffix="元" required v-model="data.businessinfo.mfqkxx" :rules="formRules.moneyRules"></bit-input>
+                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" suffix="元" required v-model="data.businessinfo.mfqkxx" :rules="canEdit()?mfqkxxRules():[]"></bit-input>
               </v-col>
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户开户行" required v-model="data.businessinfo.yhskzhkhh"  :rules="formRules.NOEmpty"></bit-input>
@@ -725,29 +725,28 @@ export default {
 		  }
       }
     },
-    //拟售单价校验
-    /* nsdjRules() {
-      if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
+    //卖方欠款金额校验
+    mfqkxxRules() {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
+        return [];
+      } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签') {
         return [];
       } else {
-    if (this.data.yd_f.zhlist[0].hlist[0].nsdj) {
-          return [...this.formRules.moneyRules, ...this.formRules.nsdjJYbn(this.data.yd_ql.syq[0].cjjg,
-            this.data.yd_f.zhlist[0].hlist[0].nsdj,
-            this.data.yd_f.zhlist[0].hlist[0].jzmj)];
-        } else {
-          return [...this.formRules.moneyRules];
-        }
+    	  console.log('卖方欠款金额',this.data.businessinfo.mfqkxx);
+		  console.log('成交价格',this.data.yd_ql.syq[0].cjjg);
+    	  return [...this.formRules.moneyRules, ...this.formRules.mfqkjeJYbn(this.data.businessinfo.mfqkxx,this.data.yd_ql.syq[0].cjjg)];
       }
-    }, */
+    },
     //拟售单价和最低限价校验
     nsdjRules() {
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return [];
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
-      } else if(this.showDdgh && this.ywdy.hddy.llywmc.indexOf('存量房') != -1 ){
+      } /* else if(this.showDdgh && this.data.businessinfo.mfqkxx && this.ywdy.hddy.llywmc.indexOf('存量房') != -1 ){
+		  console.log('卖方欠款金额',this.data.businessinfo.mfqkxx);
 		  return [...this.formRules.moneyRules, ...this.formRules.mfqkjeJYbn(this.data.businessinfo.mfqkxx,this.data.yd_ql.syq[0].cjjg)];
-	  } else {
+	  } */ else {
         if (this.data.yd_f.zhlist[0].hlist[0].nsdj && this.ywdy.hddy.llywmc.indexOf('存量房') == -1 ) {
           //北海曾彦宁20220921-003  需求处理清单
 		  if(this.versionType.indexOf('合浦') != -1 ){
