@@ -3141,9 +3141,9 @@ export default {
          
           if (this.confirmData.yd_brsfty == '同意'){
             this.btnType.btns = this.btnType.btns.filter(item=>{
-              return item.str.indexOf('提交管理部门')>=0
+              return item.str.indexOf('保存')>=0
             })
-            this.btnType.btn.unshift(
+            this.btnType.btn.push(
               {
                 str: `分享二维码给贷款银行`,
                 color: '#FF9652',

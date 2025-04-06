@@ -291,6 +291,7 @@ export default {
 
       //北海附件需要保存一个原始值
       fileInfo: [],
+      sfdyr:''
 
     };
   },
@@ -456,6 +457,12 @@ export default {
             console.log(123123)
             this.modulesData = this.$bit.initKDXXFn(this.modulesData);
           }
+          res.items.forEach(item=>{
+            if(item.sfdyr&&item.sfdyr == '是'){
+              if(item.qlrsfty!='同意')
+              this.sfdyr = '是'
+            }
+          })
           if (callback) {
             callback();
           }
@@ -803,6 +810,32 @@ export default {
             };
           }
         })
+      }
+
+      //20250403 带抵过户业务修改
+      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'){
+        let shareConfig5 = {
+          config1: '坐落:',
+          config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+          config11: '业务编号:',
+          config22: this.ywbh,
+          config3: `请使用贷款银行${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
+          config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        }
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('保存')>=0
+          })
+          this.btnType.btn.push(
+            {
+              str: `分享二维码给贷款银行`,
+              color: '#FF9652',
+              fn: async () => {
+                this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+              }
+            }
+          )
+        }
       }
       this.isLoad = false;
       //动态设置高度

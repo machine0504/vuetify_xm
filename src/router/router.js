@@ -348,7 +348,9 @@ router.beforeEach(async (to, from, next) => {
 	} else if (to.query.tlxx_previewImg) {
 		console.log('铜陵一体机查看合同,放行')
 		next();
-	} else if (to.path == '/dfqgovlogin') {
+	} else if (to.path == '/ai_share_info') {
+		next();
+	}else if (to.path == '/dfqgovlogin') {
 		next();
 	} else if (to.path == '/govlogin' || to.path == '/queryCqHouse' || to.path == '/third_login_cq_pc') {
 		next();

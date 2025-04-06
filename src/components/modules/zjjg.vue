@@ -507,6 +507,7 @@ export default {
 				],
 			sellerCheckJszh:true,
 			buyCheckJszh:true,
+			zjjgSelecte:false,
 		};
 	},
 	async created() {
@@ -525,6 +526,15 @@ export default {
 		//20230818判断监管协议输出是否显示
 		if(this.versionType.indexOf('北海')!=-1){
 			this.sfAppearZjjgxy=true;
+			try {
+				this.data.zjr.forEach(item=>{
+					if(item.dwlb.indexOf('经纪企业')>=0){
+						this.zjjgSelecte = true
+					}
+				})
+			} catch (error) {
+				
+			}
 		}else{
 			if(this.zjjgxz && (this.data.zjjg && this.data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0){
 				this.sfAppearZjjgxy=true;
@@ -1168,6 +1178,12 @@ export default {
                         select = true
 					}
 				})
+				if(this,ywdy,hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
+					return false
+				}
+				if(this.zjjgSelecte){
+					return false
+				}
 				if(select){
 					return false
 				}
