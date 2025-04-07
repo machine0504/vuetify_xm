@@ -94,6 +94,12 @@
         ]
     },
     mounted() {
+         axios.get("http://yth.bit-service.com:30770/ii-ui/dify/chat?inputs={}&query=${content}&response_mode=streaming&conversation_id=''", {
+            headers:{
+                'Content-Type': 'application/json',
+                'Aittusertoken':localStorage.getItem('isToken')
+               }
+          })
         this.share_code = this.$route.query.share_code
         axios.post('http://yth.bit-service.com:30770/ii-ui/' + 'dify/share/'+this.share_code, {}).then(res=>{
             // res.data.data.data.forEach(e => {

@@ -163,10 +163,15 @@
 										<div class="modules-content mt-2" >
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
+													<div class="bit-title" v-if="isStaff">
+														<bit-title title="签名">
+															<template slot="btn" >
+																<v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+																<v-btn title="移除" style="margin-left: 5px;" class="tool-btn" depressed  color="error" @click="delGrzjr(gr,index)">删除</v-btn>
+															</template>
+														</bit-title>
+													</div>
 													<v-row class="pa-0 ma-0">
-														<v-col  v-if="isStaff" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														    <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
-														</v-col>
 														<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 															<bit-input :disabled="!canEditFn('zjr')" required :rules="canEditFn()?formRules.NOEmpty:[]" auto-grow label="名称" v-model="gr.grqch"></bit-input>
 														</v-col>
@@ -807,6 +812,10 @@ export default {
 				sfyx: '1'
 			})
 		},
+		
+		delGrzjr(gr,index){
+            this.ywData.zjr.splice(index,1);
+        },
 
 		//下面是签名方法
 		    //外设签名(先实名在签名)
