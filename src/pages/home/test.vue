@@ -694,7 +694,7 @@ export default {
     // 模拟AI响应
     //1.发送消息给Dify流式调用-ii-ui 本地
     try{
-        fetch(`${window.baseConfig.baseUrl}/dify/chat?inputs={}&query=${content}&response_mode=streaming&conversation_id=''`,{
+        fetch(`${window.baseConfig.baseUrl}/dify/chat?query=${content}&response_mode=streaming&conversation_id=`,{
               method: 'GET',
               headers: {
                 'Content-Type': 'application/json',
@@ -734,26 +734,26 @@ export default {
             return read();
         })
         //
-        // 关闭之前的连接（如果存在）
+        //关闭之前的连接（如果存在）
         // if (this.eventSource) {
         //     this.eventSource.close();
         // }
         // // 创建新的 SSE 连接
         // console.log(localStorage.getItem('isToken'))
-        // this.eventSource = new EventSource('http://yth.bit-service.com:30770/ii-ui/dify/chat', {
+        // this.eventSource = new EventSource(`http://yth.bit-service.com:30770/ii-ui/dify/chat?&query=${content}&response_mode=streaming&conversation_id=null`, {
         //     method: 'GET',
         //     headers: {
         //     'Content-Type': 'application/json',
         //     'Aittusertoken':localStorage.getItem('isToken')
         //     },
-        //     body: JSON.stringify({
-        //         message: content,
-        //         // 其他需要的参数
-        //         inputs:{},
-        //         query:content,
-        //         response_mode:'streaming',
-        //         conversation_id:''
-        //     })
+        //     // body: JSON.stringify({
+        //     //     message: content,
+        //     //     // 其他需要的参数
+        //     //     inputs:{},
+        //     //     query:content,
+        //     //     response_mode:'streaming',
+        //     //     conversation_id:''
+        //     // })
         // });
         // // 监听消息
         // this.eventSource.onmessage = (event) => {
@@ -783,17 +783,11 @@ export default {
         // this.cancelToken = axios.CancelToken.source()
         // console.log(556655,this.cancelToken)
         // const response = await axios({
-        //   method: 'post',
+        //   method: 'get',
         //   headers:{
         //     'Aittusertoken':localStorage.getItem('isToken')
         //   },
-        //   url: 'http://yth.bit-service.com:30770/ii-ui/dify/chat',
-        //   data: { 
-        //     inputs:{},
-        //     query:content,
-        //     response_mode:'streaming',
-        //     conversation_id:''
-        //   },
+        //   url: `http://yth.bit-service.com:30770/ii-ui/dify/chat?query=${content}&response_mode=streaming&conversation_id=null`,
         //   cancelToken: this.cancelToken.token,
         //   responseType: 'stream' // 需要服务端支持
         // })

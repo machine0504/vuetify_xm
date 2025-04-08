@@ -375,6 +375,7 @@ export default {
 			confirmData:{},
 			ht:[],
 			grType:{},
+			externalDevices: null,
 		};
 	},
 	async mounted() {
@@ -824,8 +825,10 @@ export default {
                         name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                         uuid: this.$bit.uuid(),
                     };
-                        this.externalDevices.signature(params).then(async (res1) => {
-                            this.$loading.show();
+					if (this.$root.$children[0].$refs.externalDevices) {
+						this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+						this.externalDevices.signature(params).then(async (res1) => {
+                        this.$loading.show();
                             let arr = [
                                 {
                                 zjmc: "电子签名",
@@ -856,6 +859,11 @@ export default {
                         }).catch(err=>{
                             console.log(err)
                         });
+					}else{
+						this.$confirm('externalDevices获取失败',[{
+							text:'知道了'
+						}])
+					}
                 }
             } else {
                 this.$confirm("未获取到业务编号!", [{ text: "知道了" }]);

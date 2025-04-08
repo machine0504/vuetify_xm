@@ -23,11 +23,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                     m.fn=async ()=>{
                         if (shzt === '已审核') {
                             //添加title
-                            
-                            
                             if(dwlb.indexOf('开发企业')!=-1||dwlb.indexOf('银行')!=-1||dwlb.indexOf('担保企业')!=-1||dwlb.indexOf('权籍调查企业')!=-1||dwlb.indexOf('测绘企业')!=-1||dwlb.indexOf('法院')!=-1||dwlb.indexOf('有房单位')!=-1||dwlb.indexOf('有房家庭')!=-1){
                                 console.log('2222')
-
                                 if(routerInterceptIgnoreFn(m.hddyymxh)){
                                                         
                                 }else if (Vue.prototype.$bit.isStaffFn({},m)=='是') {
@@ -63,8 +60,16 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
 
                                 }
-                                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(m.sjywmc=='存量房转移（买卖）'||m.sjywmc=='存量房国有建设用地使用权及房屋所有权注销登记')){
+                                if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc=='存量房转移（买卖）'){
                                     Vue.prototype.$DialogTitle({path:'list',name:'clfzy'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc=='存量房国有建设用地使用权及房屋所有权注销登记'){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'clfzx'}).then(res=>{
                                         Vue.prototype.$bit.router.push(
                                             m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                             true

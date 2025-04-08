@@ -82,6 +82,33 @@
             </p>
             </v-card-text>
         </template>
+        <template v-if="name=='clfzx'">
+            <v-card-text>
+            <p style="text-indent: 28px">
+                发起人选择房产进行申请-->发起人填写信息和上传材料-->共有人确认信息和上传材料（无共有人忽略此步）-->文件在线签署-->发起人提交业务
+            </p>
+            </v-card-text>
+            <v-card-title>
+            <span class="text-h5">收件材料</span>
+            </v-card-title>
+            <v-card-text>
+            <p style="text-indent: 28px">
+                1、申请人身份证（可支持获取安徽省内电子证照，包括共有人的身份证）；
+            </p>
+            <p style="text-indent: 28px">
+                2、放弃不动产权属的声明；
+            </p>
+            <p style="text-indent: 28px">
+                3、灭失证明材料（拆迁协议等）；
+            </p>
+            <p style="text-indent: 28px">
+                4、不动产权属证书(可支持获取安徽省内电子证照)；
+            </p>
+            <p style="text-indent: 28px">
+                5、现场照（清晰的半身照）
+            </p>
+            </v-card-text>
+        </template>
         <template v-if="name=='bzhz'">
             <v-card-text>
             <p style="text-indent: 28px">
