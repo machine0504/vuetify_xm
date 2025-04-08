@@ -631,6 +631,9 @@ export default {
       if(zd=='ddgh'&&this.grInfo.dqdwlb.indexOf('银行')<0){
         return false
       }
+      if(zd=='ddgh'&&this.grInfo.dqdwlb.indexOf('银行')>=0&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动'){
+        return true
+      }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
         return false;
       } else if (this.forceNoChange) {
