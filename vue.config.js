@@ -44,6 +44,18 @@ module.exports = defineConfig({
 				pathRewrite: { // 路径替换
 					'^/api': ''
 				}
+			},
+			'/api2': {
+				//祥哥地址
+				// target:'https://34784h32y7.imdo.co/iinew-ui',
+				//测试服务器地址
+				target: 'http://yth.bit-service.com:30770/ii-ui', // 代理的接口域名以及端口号；
+				// target:'https://3415001g53.goho.co/xilewu-ui',
+				ws: true, // 支持ws协议；websocket的缩写；
+				changeOrigin: true, // 是否跨域
+				pathRewrite: { // 路径替换
+					'^/api2': ''
+				}
 			}
 		}
 	},
