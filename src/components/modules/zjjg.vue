@@ -71,7 +71,7 @@
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<template v-if="isStaff==='是'&&$bitconfig.showWY()">
 											<bit-input-2
-												:disabled="!canEdit()"
+												:disabled="!canEdit('jgje')"
 												:required="required"
 												auto-grow 
 												uppercase
@@ -84,7 +84,7 @@
 										</template>
 										<template v-else>
 											<bit-input
-												:disabled="!canEdit()"
+												:disabled="!canEdit('jgje')"
 												:required="required"
 												auto-grow 
 												uppercase
@@ -586,6 +586,21 @@ export default {
 			handler(nVal, oVal){
 				this.jdDataFn()
 				this.ydDataFn()
+			}
+		},
+		'data.yd_ql.syq':{
+			deep: true,
+			handler(nVal, oVal){
+				try {
+					
+					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+					this.$nextTick(()=>{
+						this.$forceUpdate()
+					})
+				} catch (error) {
+					
+				}
+				
 			}
 		}
 	},
@@ -1178,7 +1193,7 @@ export default {
                         select = true
 					}
 				})
-				if(this,ywdy,hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
+				if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
 					return false
 				}
 				if(this.zjjgSelecte){
@@ -1187,6 +1202,9 @@ export default {
 				if(select){
 					return false
 				}
+			}
+			if(zd=='jgje'&&this.versionType.indexOf('北海')>=0){
+                return false
 			}
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
 				return false

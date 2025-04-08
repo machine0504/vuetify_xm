@@ -302,13 +302,13 @@
               </v-col>
 
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="卖方欠款金额" suffix="元" required v-model="data.businessinfo.mfqkxx" :rules="canEdit()?mfqkxxRules():[]"></bit-input>
+                <bit-input  :disabled="!canEdit('ddgh')" label="卖方欠款金额" suffix="元" :required="canEdit('ddgh')" v-model="data.businessinfo.mfqkxx" :rules="canEdit('ddgh')?mfqkxxRules():[]"></bit-input>
               </v-col>
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户开户行" required v-model="data.businessinfo.yhskzhkhh"  :rules="formRules.NOEmpty"></bit-input>
+                <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户开户行" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhkhh"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
               <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  :disabled="!canEdit()" label="卖方贷款银行收款账户账号" required v-model="data.businessinfo.yhskzhxx"  :rules="formRules.NOEmpty"></bit-input>
+                <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户账号" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhxx"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
@@ -626,6 +626,9 @@ export default {
       // }
       //添加北海是否能编辑判断 产生资金监管子账号后不可编辑数据
       if (this.versionType.indexOf('北海') >= 0 && this.data && this.data.zjjg && this.data.zjjg.jgzhmc && this.data.hd.sjywmc == '存量房转移（买卖）') {
+        return false
+      }
+      if(zd=='ddgh'&&this.grInfo.dqdwlb.indexOf('银行')<0){
         return false
       }
       if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true) {
