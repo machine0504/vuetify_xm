@@ -855,7 +855,7 @@ export default {
                                 imgdata: res1.value.cameraImage,
                                 });
                             }
-                            this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+                            this.$bit.autoUpLoadFn(arr, this.ywData.ywbh).then(async (res) => {
                                 try {
                                 this.$parent.$parent.$children[
                                     this.$parent.$parent.$children.length - 1
