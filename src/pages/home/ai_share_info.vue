@@ -75,23 +75,7 @@
     },
  
     async created(){
-          this.messages=[
-          { 
-            type: 'ai', 
-            content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
-          },
-          { 
-            type: 'user', 
-            content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
-          },  { 
-            type: 'ai', 
-            content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
-          },
-          { 
-            type: 'user', 
-            content: `**欢迎使用智能助手**\n\n支持以下功能：\n- Markdown格式\n- 代码块显示\n- 链接嵌入\n\`\`\`js\nconsole.log("Hello World!");\n\`\`\``,
-          },
-        ]
+      this.messages=[]
     },
     mounted() {
         let content = '1等于几'
