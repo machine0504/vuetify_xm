@@ -11,6 +11,7 @@
 			:grow="$bit.deviceType == 'PC' ? false : true"
 			:prev-icon="undefined"
 			:next-icon="undefined"
+			v-if="!qianZiScan"
 		>
 			<!-- 业务 -->
 			<template>
@@ -380,6 +381,7 @@ export default {
 			confirmData:{},
 			ht:[],
 			grType:{},
+			signType:null,
 			externalDevices: null,
 		};
 	},
@@ -653,6 +655,7 @@ export default {
 										return false
 									}
 									if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+										this.$loading.hide()
 										this.qianZiScan=true
 										this.signType=1
 									}else{

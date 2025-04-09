@@ -94,26 +94,31 @@
         ]
     },
     mounted() {
-         axios.get("http://yth.bit-service.com:30770/ii-ui/dify/chat?inputs={}&query=${content}&response_mode=streaming&conversation_id=''", {
-            headers:{
-                'Content-Type': 'application/json',
-                'Aittusertoken':localStorage.getItem('isToken')
-               }
-          })
+        let content = '1等于几'
+    
+      // fetch(`http://yth.bit-service.com:30770/ii-ui/dify/chat?query=${content}&response_mode=streaming&conversation_id=null`,{
+      //           method: 'GET',
+      //           headers: {
+      //             'Content-Type': 'application/json',
+      //             'Aittusertoken':'HY5jBoEUoOGOHgAG81AmjE29oFRnF__9wG80X2Hwz22qSAFHTAYOtYBHoop-1KnsW'
+      //           }
+      //     }).then(res=>{
+      //       console.log(res)
+      //     })
         this.share_code = this.$route.query.share_code
         axios.post('http://yth.bit-service.com:30770/ii-ui/' + 'dify/share/'+this.share_code, {}).then(res=>{
-            // res.data.data.data.forEach(e => {
-            //     let qery = {
-            //         type: 'user', 
-            //         content:e.query
-            //     }
-            //     let answer = {
-            //         type: 'ai', 
-            //         content:e.answer
-            //     }
-            //     this.messages.push(qery)
-            //     this.messages.push(answer)
-            // });
+            res.data.data.data.forEach(e => {
+                let qery = {
+                    type: 'user', 
+                    content:e.query
+                }
+                let answer = {
+                    type: 'ai', 
+                    content:e.answer
+                }
+                this.messages.push(qery)
+                this.messages.push(answer)
+            });
         })
     },
 

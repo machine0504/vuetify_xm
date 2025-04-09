@@ -826,7 +826,7 @@ export default {
           this.btnType.btns = this.btnType.btns.filter(item=>{
             return item.str.indexOf('保存')>=0
           })
-          this.btnType.btn.push(
+          this.btnType.btns.push(
             {
               str: `分享二维码给贷款银行`,
               color: '#FF9652',
