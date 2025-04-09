@@ -111,7 +111,7 @@
     },
     methods: {
       login(){
-        this.$router.replace('/login?share=share')
+        this.$router.replace('/login?ai_share=ai_share')
       },
     }
   }
