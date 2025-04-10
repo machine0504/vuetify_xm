@@ -525,6 +525,13 @@ export default {
 		}
 		//20230818判断监管协议输出是否显示
 		if(this.versionType.indexOf('北海')!=-1){
+		    if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
+				try {
+					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+				} catch (error) {
+					
+				}
+			}
 			this.sfAppearZjjgxy=true;
 			try {
 				this.data.zjr.forEach(item=>{
@@ -1191,6 +1198,11 @@ export default {
 				this.data.yd_gr.forEach(item=>{
 					if(item.sfzsyddyqr&&item.sfzsyddyqr == '是'){
                         select = true
+					}
+				})
+				this.data.zjr.forEach(item=>{
+					if(item.zjrlb.indexOf('经纪企业')>=0){
+						select = true
 					}
 				})
 				if(this.ywdy.hddy.sjywmc.indexOf('存量房买卖抵(买卖)')!=-1){
