@@ -150,7 +150,7 @@
                 </div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
-                    <button @click="handleMobileAction('share', message.content)">分享</button>
+                    <button @click="handleMobileAction('share', message.zgxh)">分享</button>
                 </div>
               <!-- PC端操作按钮 -->
               <div v-if="isPC && !isOpeningMessage(message)" class="action-buttons">
@@ -188,7 +188,7 @@
               <div class="message-content">{{ message.content }}</div>
                 <div v-if="showMobileMenu === index" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
-                    <button @click="handleMobileAction('share', message.content)">分享</button>
+                    <button @click="handleMobileAction('share', message.zgxh)">分享</button>
                 </div>
               <!-- PC端操作按钮 -->
               <div v-if="isPC" class="action-buttons">
@@ -209,29 +209,6 @@
           </div>
           <img src="../../assets/avtar.png" class="user-avatar" alt="用户">
         </div>
-      </div>
-    </div>
-
-    <!-- 分享面板 -->
-    <div 
-      v-if="showShare"
-      class="share-overlay"
-      @click.self="closeSharePanel"
-    >
-      <div class="share-panel">
-        <h3>分享到</h3>
-        <div class="share-options">
-          <button @click="shareToWeChat">
-            <img src="../../assets/logo.png" alt="微信">
-          </button>
-          <button @click="shareToQQ">
-            <img src="../../assets/logo.png" alt="QQ">
-          </button>
-          <button @click="shareToWeibo">
-            <img src="../../assets/logo.png" alt="微博">
-          </button>
-        </div>
-        <button class="cancel" @click="closeSharePanel">取消</button>
       </div>
     </div>
     <!-- 优化后的海报预览弹窗 -->
@@ -342,8 +319,6 @@ export default {
       longPressTimer: null,
       isPC: !('ontouchstart' in window),
       selectedMessages: [],
-      showShare: false,
-      currentShareContent: '',
       viewportHeight: window.innerHeight,
       inputStyle: {},
       showMobileMenu: -1,
@@ -505,7 +480,57 @@ export default {
         this.sendMessage()
       });
     },
+    // 新增Markdown转纯文本方法
+    mdToText(markdown) {
+      let output = markdown;
 
+      // 转换标题为文本
+      output = output.replace(/^#{1,6}\s+(.*)$/gm, '$1\n');
+
+      // 处理代码块（保留内容）
+      output = output.replace(/```[\s\S]*?\n([\s\S]*?)```/g, '$1');
+
+      // 处理表格（转换为对齐文本）
+      output = output.replace(/(\|.*\|)\n(\|:?-+:?\|.*)\n((\|.*\|\n)*)/g, (match, header, divider, body) => {
+        return header.replace(/\|/g, '') + '\n' + body.replace(/\|/g, '\t');
+      });
+
+      // 处理列表（保留层级）
+      output = output.replace(/^(\s*)[-*+](\s+)/gm, '$1•$2');
+
+      // 保留换行符但合并多余空行
+      output = output.replace(/\n{3,}/g, '\n\n');
+      return output
+        // 移除标题
+        .replace(/#+\s*/g, '')
+        // 移除粗体
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        // 移除斜体
+        .replace(/\*(.*?)\*/g, '$1')
+        // 移除代码块
+        .replace(/```[\s\S]*?```/g, '')
+        // 移除行内代码
+        .replace(/`(.*?)`/g, '$1')
+        // 移除图片
+        .replace(/!\[(.*?)\]\(.*?\)/g, '$1')
+        // 移除链接
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        // 移除列表符号
+        .replace(/(\n\s*[-*+])\s+/g, '\n')
+        // 移除引用
+        .replace(/(\n\s*>\s*)/g, '\n')
+        // 合并多个空行
+        .replace(/\n{3,}/g, '\n\n')
+        // 移除首尾空格
+        .replace(/(\*\*|__)(.*?)\1/g, '$2')
+        // 移除其他Markdown语法
+        .replace(/(\*|_)(.*?)\1/g, '$2')
+        .replace(/~~(.*?)~~/g, '$1')
+        .replace(/!\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/\[(.*?)\]\(.*?\)/g, '$1')
+        .replace(/`{3,}.*?\n/g, '')
+        .trim();
+    },
     // 处理接口数据
     async fetchOpeningData() {
       try {
@@ -985,35 +1010,31 @@ export default {
         : this.selectedMessages = [...this.selectableMessages]
     },
     copyMessage(content) {
-      navigator.clipboard.writeText(content)
+      const cleanText = this.mdToText(content);
+      navigator.clipboard.writeText(cleanText)
         .then(() => alert('复制成功'))
         .catch(() => alert('复制失败'));
       this.showCopyMenu = -1;
     },
-    shareMessage(content) {
+    shareMessage(zgxh) {
         if (this.isPC) {
             this.toggleBatchActions();
         } else {
-            this.currentShareContent = content;
-            this.showShare = true;
+            //移动端分享
+            const shareUrl={
+              imageUrl:''
+            }
+            let zgxhs = []
+            zgxhs.push(zgxh)
+            this.$http.post('/dify/share/create',{
+              conversation_id:this.conversation_id,
+              zgxhs:zgxhs
+            }).then(res=>{
+              shareUrl.imageUrl = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/?share_code=${res.split('share/')[1]}`
+              window.bitPlugins.bitShare({ imageUrl: shareUrl });
+            })
         }
     },
-    closeSharePanel() {
-      this.showShare = false;
-      this.currentShareContent = '';
-    },
-    shareToWeChat() {
-      console.log('分享到微信:', this.currentShareContent);
-      this.closeSharePanel();
-    },
-    shareToQQ() {
-      console.log('分享到QQ:', this.currentShareContent);
-      this.closeSharePanel();
-    },
-    shareToWeibo() {
-      console.log('分享到微博:', this.currentShareContent);
-      this.closeSharePanel();
-    }
   }
 }
 </script>
@@ -2527,44 +2548,6 @@ input {
     fill: white;
 }
 
-/* 分享面板 */
-.share-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.5);
-    display: flex;
-    align-items: flex-end;
-    z-index: 2000;
-}
-
-.share-panel {
-    background: white;
-    width: 100%;
-    padding: 20px;
-    border-radius: 16px 16px 0 0;
-}
-
-.share-options {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    margin: 20px 0;
-}
-
-.share-options button {
-    background: none;
-    border: none;
-    padding: 0;
-}
-
-.share-options img {
-    width: 50px;
-    height: 50px;
-}
-
 .cancel {
     width: 100%;
     padding: 16px;
@@ -2644,17 +2627,6 @@ input {
     .batch-share:disabled {
         opacity: 0.6;
         cursor: not-allowed;
-    }
-
-    .share-overlay {
-        align-items: center;
-        justify-content: center;
-    }
-
-    .share-panel {
-        width: 400px;
-        border-radius: 12px;
-        padding: 30px;
     }
 }
 </style>
