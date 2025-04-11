@@ -1490,6 +1490,9 @@ const isStaffFn = ( modulesData, hddy ) => {
 	if ( !grInfo || !grInfo.dwinfo ) {
 		return '否'
 	}
+	if(hddy.sjywmc == '存量房银行更名' &&  grInfo.dwinfo.dwlb.indexOf( '担保企业' ) != -1){
+		return '是'
+	}
 	if ( grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1  ) {
 		isStaffStr = '是'
 	}else if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1&&grInfo.dwinfo.dwlb.indexOf( '公证' ) != -1){

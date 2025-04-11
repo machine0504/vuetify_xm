@@ -528,6 +528,9 @@ export default {
 		    if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
 				try {
 					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+					this.$nextTick(()=>{
+						this.$forceUpdate()
+					})
 				} catch (error) {
 					
 				}
@@ -1149,6 +1152,16 @@ export default {
 				this.data.zjjg.jgxx = {};
 				this.data.zjjg.ydzhxx = {};
 				this.data.zjjg.jdzhxx = {};
+			}
+			try {
+				if(this.versionType.indexOf('北海')>=0){
+					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+				}
+				this.$nextTick(()=>{
+						this.$forceUpdate()
+					})
+			} catch (error) {
+				
 			}
 		},
 		ydChange(e){
