@@ -250,6 +250,10 @@ export default {
                 `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
               )
             } else {
+              if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
+                this.$router.replace('/new_test')
+                return false
+              }
               this.$router.replace('/index')
             }
           })
@@ -329,6 +333,10 @@ export default {
                 `/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`
               )
             } else {
+              if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
+                this.$router.replace('/new_test')
+                return false
+              }
               this.$router.replace('/index')
             }
           })
@@ -420,6 +428,10 @@ export default {
             .then(async (res) => {
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb
               await this.$store.commit('userInfo/set', res)
+              if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
+                this.$router.replace('/new_test')
+                return false
+              }
               await this.$router.replace('/index')
             })
             .catch((err) => {

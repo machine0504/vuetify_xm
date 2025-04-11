@@ -17,6 +17,14 @@
 		<link href="assets/cdn/jsdelivr.css" />
 		<link href="assets/cdn/cloudflare.css" />
 		<script>
+			if (!Array.prototype.at) {
+				Array.prototype.at = function(index) {
+					// 处理负索引
+					const len = this.length;
+					index = index >= 0 ? index : len + index;
+					return index < 0 || index >= len ? undefined : this[index];
+				};
+			}
 			function randomFn(){
 				function ran() {
 					return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
