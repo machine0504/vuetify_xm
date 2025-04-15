@@ -524,7 +524,7 @@ export default {
 			this.gzry=true
 		}
 		//20230818判断监管协议输出是否显示
-		if(this.versionType.indexOf('北海')!=-1){
+		if(this.versionType.indexOf('北海')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1){
 		    if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
 				try {
 					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
@@ -602,11 +602,13 @@ export default {
 			deep: true,
 			handler(nVal, oVal){
 				try {
+					if(window.baseConfig.lb.indexOf('测试')!=-1){
+						this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+						this.$nextTick(()=>{
+							this.$forceUpdate()
+						})
+					}
 					
-					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
-					this.$nextTick(()=>{
-						this.$forceUpdate()
-					})
 				} catch (error) {
 					
 				}
