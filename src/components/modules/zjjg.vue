@@ -1206,7 +1206,7 @@ export default {
 			}
 		},
 		canEdit(zd){
-			if(zd=='select'&&this.versionType.indexOf('北海')>=0){
+			if(zd=='select'&&this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
 				let select = false
 				this.data.yd_gr.forEach(item=>{
 					if(item.sfzsyddyqr&&item.sfzsyddyqr == '是'){
@@ -1228,7 +1228,7 @@ export default {
 					return false
 				}
 			}
-			if(zd=='jgje'&&this.versionType.indexOf('北海')>=0){
+			if(zd=='jgje'&&this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
                 return false
 			}
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){
