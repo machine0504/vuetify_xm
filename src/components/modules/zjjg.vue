@@ -1156,7 +1156,7 @@ export default {
 				this.data.zjjg.jdzhxx = {};
 			}
 			try {
-				if(this.versionType.indexOf('北海')>=0){
+				if(this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
 					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
 				}
 				this.$nextTick(()=>{
