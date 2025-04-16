@@ -3094,7 +3094,7 @@ export default {
       }
 
       //北海添加银行同意按钮
-      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'){
+      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='存量房买卖抵(抵押)'){
         let shareConfig5 = {
           config1: '坐落:',
           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,

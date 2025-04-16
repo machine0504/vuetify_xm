@@ -777,7 +777,7 @@ export default {
         esobj.dyqr = true
       }
       let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('商品房资金监管付款')<0){
+        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('资金监管')<0){
           str = '/bms/search/pageSearchNew'
         }
       this.$http.post(str, esobj).then(res => {
