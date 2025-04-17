@@ -525,7 +525,7 @@ export default {
 		}
 		//20230818判断监管协议输出是否显示
 		if(this.versionType.indexOf('北海')!=-1){
-		    if(this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
+		    if(window.baseConfig.lb.indexOf('测试')!=-1&&this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
 				try {
 					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
 					this.$nextTick(()=>{
@@ -602,11 +602,13 @@ export default {
 			deep: true,
 			handler(nVal, oVal){
 				try {
+					if(window.baseConfig.lb.indexOf('测试')!=-1){
+						this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
+						this.$nextTick(()=>{
+							this.$forceUpdate()
+						})
+					}
 					
-					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
-					this.$nextTick(()=>{
-						this.$forceUpdate()
-					})
 				} catch (error) {
 					
 				}
@@ -1154,7 +1156,7 @@ export default {
 				this.data.zjjg.jdzhxx = {};
 			}
 			try {
-				if(this.versionType.indexOf('北海')>=0){
+				if(this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
 					this.data.zjjg.jgxx.cjjg = this.data.yd_ql.syq[0].cjjg
 				}
 				this.$nextTick(()=>{
@@ -1206,7 +1208,7 @@ export default {
 			}
 		},
 		canEdit(zd){
-			if(zd=='select'&&this.versionType.indexOf('北海')>=0){
+			if(zd=='select'&&this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
 				let select = false
 				this.data.yd_gr.forEach(item=>{
 					if(item.sfzsyddyqr&&item.sfzsyddyqr == '是'){
@@ -1228,7 +1230,7 @@ export default {
 					return false
 				}
 			}
-			if(zd=='jgje'&&this.versionType.indexOf('北海')>=0){
+			if(zd=='jgje'&&this.versionType.indexOf('北海')>=0&&window.baseConfig.lb.indexOf('测试')!=-1){
                 return false
 			}
 			if(this.data&&this.data.zjjg&&this.data.zjjg.jgzhmc){

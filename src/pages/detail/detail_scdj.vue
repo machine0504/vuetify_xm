@@ -807,10 +807,10 @@ export default {
 				grxh: '',
 				zjhm: '',
 				zjlb: '居民身份证',
-				zjrlb: '已登代理人',
+				zjrlb: '将登代理人',
 				qllb: this.ywdy.hddy.hdczqllb,
-				grlb:'已登代理人',
-				js:'已登代理人',
+				grlb:'将登代理人',
+				js:'将登代理人',
 				lxdh: '',
 				wxno: '',
 				sfyx: '1'

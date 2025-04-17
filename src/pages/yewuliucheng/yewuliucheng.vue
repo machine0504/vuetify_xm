@@ -573,6 +573,9 @@ export default {
     if(this.versionType.indexOf('济源')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵'||this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
       this.showSelecte = true
     }
+    if(this.versionType.indexOf('邢台')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵'||this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
+      this.showSelecte = true
+    }
     this.searchFn()
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
@@ -774,7 +777,7 @@ export default {
         esobj.dyqr = true
       }
       let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('商品房资金监管付款')<0){
+        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0){
           str = '/bms/search/pageSearchNew'
         }
       this.$http.post(str, esobj).then(res => {

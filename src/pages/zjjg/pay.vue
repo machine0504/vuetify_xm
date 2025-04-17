@@ -1012,9 +1012,14 @@ export default {
 		},
 		//济源监听节点比例 确定可支付金额
 		watchjidian(v, index){
+		
+			if(this.ywData.yd_f.zhlist[index].zjlb.indexOf('调款')>=0){
+				return false
+			}
 			if(this.ywData.hd.jgfs=='ah'){
 				this.$nextTick(()=>{
 					try{
+						//监管资金总金额 小于 
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].ybahtZdzje)){
 							this.ywData.yd_f.zhlist[index].zdSqzcjy =  (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
@@ -1031,12 +1036,12 @@ export default {
 				this.$nextTick(()=>{
 					try{
 						if(parseFloat(this.jianguanzi[index].zijin)*parseFloat(v)/100<parseFloat(this.ywData.yd_f.zhlist[index].bqsrjy)){
-							
 							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.jianguanzi[index].zijin/100*v).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}else{
 							this.ywData.yd_f.zhlist[index].zdSqzcjy = (new Decimal(this.ywData.yd_f.zhlist[index].bqsrjy).sub(new Decimal(this.ywData.yd_f.zhlist[index].zdybfje)).toNumber()+'')
 						}
 						if(this.ywData.yd_f.zhlist[index].zdSqzcjy>this.ywData.yd_f.zhlist[index].zdyszjye){
+							
 							this.ywData.yd_f.zhlist[index].zdSqzcjy = this.ywData.yd_f.zhlist[index].zdyszjye
 						}
 					}catch(e){

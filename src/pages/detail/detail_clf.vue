@@ -3094,13 +3094,13 @@ export default {
       }
 
       //北海添加银行同意按钮
-      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'){
+      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='存量房买卖抵(抵押)'){
         let shareConfig5 = {
           config1: '坐落:',
           config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
           config11: '业务编号:',
           config22: this.ywbh,
-          config3: `请使用贷款银行${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
+          config3: `请贷款银行使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
           config4: `业务类型:${this.ywdy.hddy.sjywmc}`
         }
         if(this.btnType&&this.btnType.btns){
