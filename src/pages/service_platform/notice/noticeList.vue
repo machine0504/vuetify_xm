@@ -13,8 +13,8 @@
       <div class="flex">
         <v-col cols="12" sm="12" md="8" lg="8" v-if="!isLoad">
           <v-data-table :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="暂无数据">
-            <template v-slot:item.ycsjmc="{ item }">
-              <span class="txt" @click="toDetail(item.ywbh)">{{item.ycsjmc||'-'}}</span>
+            <template v-slot:item.zgmc="{ item }">
+              <span class="txt" @click="toDetail(item)">{{item.zgmc||'-'}}</span>
             </template>
           </v-data-table>
           <div class="flex-r">
@@ -68,7 +68,7 @@ export default {
       listData: [],
       headers: [
         {
-          text: "信息公示", align: 'left', value: "ycsjmc"
+          text: "信息公示", align: 'left', value: "zgmc"
         },
         {
           text: "公布时间", align: 'right', value: "cjsj"
@@ -98,34 +98,52 @@ export default {
     }
   },
   mounted() {
-    this.getNoticeList()
+    this.getNoticeList(this.$route.query.llywmc)
   },
   methods: {
     changeType(type) {
       this.selectType = type
     },
     //获取公告列表
-    getNoticeList() {
+    getNoticeList(llywmc) {
       this.$loading.show()
       this.isLoad = true
-      this.$http.post('/web/getgsgg', {
+      this.$http.post('/web/pubQueryList', {
         pagesize: 30,
         currpageno: this.currpageno,
-        ywdyxh: 22515
+        // ywdyxh: '19020',
+        llywmc:llywmc
       }).then(res => {
-        if (res.code == 200) {
-          console.log(res)
-          this.listData = res.data.rows.rows.map(item => {
-            item.cjsj = this.timeCheck(item.cjsj)
-            return item
-          })
-          this.total = res.data.rows.total
-          this.pageTotal = res.data.rows.pageTotal
-          this.isLoad = false
-          this.$loading.hide()
-        } else {
-          this.$message.error(res.msg)
-        }
+        // if (res.code == 200) {
+        //   console.log(res)
+        //   this.listData = res.data.rows.rows.map(item => {
+        //     item.cjsj = this.timeCheck(item.cjsj)
+        //     return item
+        //   })
+        //   this.total = res.data.rows.total
+        //   this.pageTotal = res.data.rows.pageTotal
+        //   this.isLoad = false
+        //   this.$loading.hide()
+        // } else {
+        //   this.$message.error(res.msg)
+        // }
+          if(res.rows.rows.length>0){
+            this.listData = res.rows.rows.map(item => {
+              item.cjsj = this.timeCheck(item.cjsj)
+              return item
+            })
+            this.total = res.rows.total
+            this.pageTotal = res.rows.pageTotal
+            this.isLoad = false
+            this.$loading.hide();
+          }else{
+            this.$confirm('暂无数据!',[{
+              text:'知道了',
+              onPress:()=>{
+                this.$router.push('/index')
+              }
+            }])
+          }
       })
     },
     timeCheck(time) {
@@ -133,8 +151,8 @@ export default {
       var newDate = new Date(+new Date(date) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '');
       return newDate
     },
-    toDetail(ywbh) {
-      this.$router.push('/notice?ywbh=' + ywbh)
+    toDetail(item) {
+      this.$router.push(`/notice?ywbh=${item.ywbh}&zgxh=${item.zgxh}`)
       // window.open(this.$router.resolve({
       //   path: '/notice?ywbh=' + ywbh
       // }).href, '_self')

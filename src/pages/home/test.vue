@@ -336,7 +336,8 @@ export default {
       //
       currentAIMsgId:'',
       currentUserMsgId :'',
-      qrDataURL:''
+      qrDataURL:'',
+      touchMoved:false
     }
   },
   computed: {
@@ -362,6 +363,7 @@ export default {
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
+    Object.keys(this.chartRefs).forEach(this.destroyChart);
   },
   watch: {
     // 监听消息列表变化
@@ -704,6 +706,11 @@ export default {
       //2.给Dify下停止响应命令-ii-ui
       if (this.abortController) {
         this.abortController.abort();
+        // 重置状态
+        this.streamingMessages.forEach((_, id) => {
+          this.updateMessageState(id, { loading: false, error: true });
+        });
+        this.streamingMessages.clear();
       }
       this.isResponding = false
       if(this.task_id){
@@ -801,20 +808,36 @@ export default {
       this.adjustInput();
     },
     adjustInput() {
-      if(this.isPC) return;
-      const keyboardActive = window.innerHeight < this.viewportHeight;
-      this.inputStyle = keyboardActive ? {
-        position: 'absolute',
-        bottom: '60px',
-        'z-index': 1000
-      } : {};
+      if (this.isPC) return;
+      const visualViewport = window.visualViewport;
+      if (visualViewport) {
+        this.inputStyle = {
+          position: 'fixed',
+          bottom: `${window.innerHeight - visualViewport.height + 10}px`,
+          'z-index': 1000,
+          width: '90%'
+        };
+      }
+    },
+    destroyChart(messageId) {
+      if (this.chartRefs[messageId]) {
+        const chart = echarts.getInstanceByDom(this.chartRefs[messageId]);
+        chart?.dispose();
+        delete this.chartRefs[messageId];
+      }
     },
     handleTouchStart(index) {
       if (!this.isPC) {
+        this.touchMoved = false;
         this.longPressTimer = setTimeout(() => {
-          this.showMobileMenu = index;
+          if (!this.touchMoved) {
+            this.showMobileMenu = index;
+          }
         }, 500);
       }
+    },
+    handleTouchMove() {
+      this.touchMoved = true;
     },
     handleTouchEnd() {
       clearTimeout(this.longPressTimer);

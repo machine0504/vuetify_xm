@@ -30,7 +30,10 @@ export default {
         //   )}`
         // )
         // this.$bit.router.push('/iframe_page', { iframeUrl: url })
-        this.thirdPage = `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        // this.thirdPage = `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        //   "isToken"
+        // )}`;
+        this.thirdPage = `http://218.92.191.50:8312/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
           "isToken"
         )}`;
       }
@@ -40,7 +43,10 @@ export default {
         window.open(url, "_blank");
         this.$router.replace("/index");
       } else if (window.baseConfig.versionType.indexOf("盐城") != -1) {
-        let url = `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        // let url = `http://106.14.236.174:8077/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
+        //   "isToken"
+        // )}`;
+        let url = `http://218.92.191.50:8312/proof-server/loginSso-h5?appId=YCYTH&token=${localStorage.getItem(
           "isToken"
         )}`;
         window.open(url, "_blank");

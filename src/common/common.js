@@ -5008,48 +5008,88 @@ const isAequalB = ( a, b ) => {
 }
 
 //签名、人脸识别 上传
-const autoUpLoadFn = async ( arr, ywbh ) => {
-	return new Promise( ( resolve, reject ) => {
-		//根据ywbh获取文件列表 获取文件序号
-		Vue.prototype.$api.getZjList( {
-			ywbh: ywbh
-		} ).then( async reszjlb => {
-			arr.map( v1 => {
-				reszjlb.total.map( v2 => {
-					if ( v1.zjmc == v2.wjmc ) {
-						v1.zjxh = v2.wjxh;
-						v1.ywbh = ywbh;
-						return v1;
-					}
-				} )
-			} );
-			//判断没有zjxh 表示不上传
-			arr = arr.filter( val => {
-				return val.zjmc && val.zjxh && val.ywbh
-			} );
-			if ( arr.length > 0 ) {
-				//上传
-				await Vue.prototype.$http.all( arr.map( val => {
-					return Vue.prototype.$http.post( "/file/upload", val, {
-						bitload: false
-					} )
-				} ) ).then( res => {
-					console.log( res )
-					resolve( res );
-				} ).catch( err => {
-					Vue.prototype.$loading.hide( );
-					Vue.prototype.$message.error( err );
-					reject( err );
-				} )
-			} else {
-				//不上传
-				resolve( );
-			}
+// const autoUpLoadFn = async ( arr, ywbh ) => {
+// 	return new Promise( ( resolve, reject ) => {
+// 		//根据ywbh获取文件列表 获取文件序号
+// 		Vue.prototype.$api.getZjList( {
+// 			ywbh: ywbh
+// 		} ).then( async reszjlb => {
+// 			arr.map( v1 => {
+// 				reszjlb.total.map( v2 => {
+// 					if ( v1.zjmc == v2.wjmc ) {
+// 						v1.zjxh = v2.wjxh;
+// 						v1.ywbh = ywbh;
+// 						return v1;
+// 					}
+// 				} )
+// 			} );
+// 			//判断没有zjxh 表示不上传
+// 			arr = arr.filter( val => {
+// 				return val.zjmc && val.zjxh && val.ywbh
+// 			} );
+// 			if ( arr.length > 0 ) {
+// 				//上传
+// 				await Vue.prototype.$http.all( arr.map( val => {
+// 					return Vue.prototype.$http.post( "/file/upload", val, {
+// 						bitload: false
+// 					} )
+// 				} ) ).then( res => {
+// 					console.log( res )
+// 					resolve( res );
+// 				} ).catch( err => {
+// 					Vue.prototype.$loading.hide( );
+// 					Vue.prototype.$message.error( err );
+// 					reject( err );
+// 				} )
+// 			} else {
+// 				//不上传
+// 				resolve( );
+// 			}
 
-		} )
-	} )
-}
+// 		} )
+// 	} )
+// }
+const autoUpLoadFn = async (arr, ywbh) => {
+    try {
+        // 显示 Loading（如果需要）
+        Vue.prototype.$loading.show();
 
+        // 获取文件列表
+        const reszjlb = await Vue.prototype.$api.getZjList({ ywbh });
+
+        // 匹配文件序号
+        arr.forEach(v1 => {
+            const matchedFile = reszjlb.total.find(v2 => v1.zjmc === v2.wjmc);
+            if (matchedFile) {
+                v1.zjxh = matchedFile.wjxh;
+                v1.ywbh = ywbh;
+            }
+        });
+
+        // 过滤无效项
+        const validArr = arr.filter(val => val.zjmc && val.zjxh && val.ywbh);
+
+        if (validArr.length === 0) {
+            return; // 无文件需上传
+        }
+
+        // 并行上传
+        const results = await Promise.all(
+            validArr.map(val => 
+                Vue.prototype.$http.post("/file/upload", val, { bitload: false })
+            )
+        );
+
+        return results;
+    } catch (err) {
+        // 统一错误处理
+        Vue.prototype.$loading.hide();
+        Vue.prototype.$message.error(err.message);
+        throw err; // 重新抛出以供外部处理
+    } finally {
+        Vue.prototype.$loading.hide(); // 确保隐藏 Loading
+    }
+};
 //图片压缩方法
 const dealImage = async ( base64, w, callback ) => {
 	console.log( '压缩前', base64.length / 1024 )

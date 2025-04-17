@@ -146,7 +146,14 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
 									}else if(m.sjywmc.indexOf('资金对账')>=0){
                                         console.log(m)
 										m.hddyymxh = m.hddyymxh.replace('list', 'list');
-									}else if (m.xtmc == '一体化') {
+									}else if(m.sjywmc.indexOf('信息公示')>=0){
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }else if(m.sjywmc.indexOf('办事指南')>=0){
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }else if(m.sjywmc.indexOf('智能客服')>=0){
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }
+                                    else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
                                 }
@@ -410,6 +417,40 @@ function customMenuAddGroup(menu){
         xtmc:'一体化',
         hdmc:'申请',
         ywdyxh:'jfjfz_dk'
+    }
+    //信息公示菜单
+    let xxgs={
+        hdzsmc:'信息公示',
+        sjywmc:'信息公示',
+        fn:()=>{
+            Vue.prototype.$bit.router.push(`/noticeList?llywmc=信息公示`);
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'查看',
+        ywdyxh:'xxgs'
+    }
+    let bszn={
+        hdzsmc:'办事指南',
+        sjywmc:'办事指南',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/noticeList?llywmc=办事指南');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'查看',
+        ywdyxh:'xxgs'
+    }
+    let znkf={
+        hdzsmc:'智能客服',
+        sjywmc:'智能客服',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/noticeList?llywmc=智能客服');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'查看',
+        ywdyxh:'xxgs'
     }
     //延安老旧小区办证
     let ljxqbz={
@@ -682,6 +723,12 @@ function customMenuAddGroup(menu){
                 }
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
+                }
+                //信息公示默认先在体验区测试
+                if(window.baseConfig.versionType.indexOf('体验') != -1){
+                    menu[i].children.push(xxgs)
+                    menu[i].children.push(bszn)
+                    menu[i].children.push(znkf)
                 }
             }
             else if(v.fzmc=='其他业务办理'){

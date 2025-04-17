@@ -12,9 +12,9 @@
     <section class="section">
       <div class="flex">
         <v-col cols="12" sm="12" md="8" lg="8">
-          <p class="title">{{this.form.ycsjmc}}</p>
+          <p class="title">{{this.form.zgmc}}</p>
           <p class="time">发布时间：{{timeCheck(this.form.cjsj)}}</p>
-          <div class="box" v-html="form.ycsjz"></div>
+          <div class="box" v-html="form.zgnr"></div>
           <div class="flex-r">
             <div class="ml btn" @click="print">打印本页</div>
             <div class="ml btn" @click="back">返回</div>
@@ -59,6 +59,7 @@ export default {
       city: window.baseConfig.versionType,
       form: {},
       ywbh: '',
+      zgxh:''
     }
   },
   created() {
@@ -86,14 +87,11 @@ export default {
   methods: {
     //获取公告详情
     getDetail() {
-      this.$http.post('/web/getgsgg', {
+      this.$http.post('/web/pubQueryDetail', {
         ywbh: this.$route.query.ywbh,
+        zgxh:this.$route.query.zgxh
       }).then(res => {
-        if (res.code == 200) {
-          this.form = res.data
-        } else {
-          this.$message.error(res.msg)
-        }
+        this.form=res
       })
     },
     timeCheck(time) {

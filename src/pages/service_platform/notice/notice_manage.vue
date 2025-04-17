@@ -1,22 +1,45 @@
 <template>
   <div>
-    <up-load v-if="ywbh" v-show="false" class="ml" :ywbh="ywbh" :imgdata="imgList" wjmc="电子签名" wjxh="15"></up-load>
-    <bit-input label="标题" v-model="form.ycsjmc" style="width:80%;margin:auto;"></bit-input>
-    <bit-select noDefault label="信息类别" v-model="form.sjlb" :items="sjlbArr" style="width:80%;margin:auto;"></bit-select>
-    <quill-editor ref="QuillEditor" v-model="form.content" :options="editorOption" style="width:80%;height:600px;margin:auto;margin-bottom:80px;margin-top:20px" />
+    <bit-input label="标题" v-model="form.zgmc" style="width:80%;margin:auto;" :disabled="!isDis?true:false"></bit-input>
+    <bit-input label="类别" v-model="form.zglb" style="width:80%;margin:auto;" :disabled="!isDis?true:false"></bit-input>
+    <!-- <bit-select noDefault label="信息类别" v-model="form.zglb" :items="sjlbArr" style="width:80%;margin:auto;"></bit-select> -->
+    <quill-editor ref="QuillEditor" v-model="form.zgnr" :disabled="!isDis?true:false" :options="editorOption" style="width:80%;height:600px;margin:auto;margin-bottom:80px;margin-top:20px" />
     <v-col class="d-flex justify-space-around" cols="12">
-      <v-btn color="primary" @click="submit">
-        {{$route.query.ywbh? '保存':'提交'}}
-      </v-btn>
-      <v-btn color="primary" @click="back">
-        返回
-      </v-btn>
+      <template v-if="btnShow">
+        <v-btn color="primary" @click="submit" v-if="ywbh&&isDis&&isSubmit">
+          提交
+        </v-btn>
+        <v-btn color="primary" @click="save" v-if="!ywbh">
+          保存
+        </v-btn>
+        <v-btn color="primary" @click="deleteFn"  v-if="ywbh&&isDis&&isSubmit">
+          删除
+        </v-btn>
+        <v-btn color="primary" @click="submit"  v-if="ywbh&&!isDis&&!isSubmit">
+          审核
+        </v-btn>
+        <v-btn color="primary" @click="back"  v-if="ywbh&&!isDis&&!isSubmit">
+          回退
+        </v-btn>
+      </template>
     </v-col>
   </div>
 </template>
 <script>
 import { quillEditor } from 'vue-quill-editor'
 import '@/assets/quill.snow.css'
+import Quill from 'quill'
+// 自定义链接格式处理
+const Link = Quill.import('formats/link')
+class NewWindowLink extends Link {
+  static create(value) {
+    const node = super.create(value)
+    node.setAttribute('target', '_blank')
+    node.setAttribute('rel', 'noopener noreferrer') // 安全优化
+    return node
+  }
+}
+Quill.register(NewWindowLink, true)
 const toolbarOptions = [
   ['bold', 'italic', 'underline', 'strike'],        // 加粗，斜体，下划线，删除线
   ['blockquote', 'code-block'],                      //引用，代码块
@@ -88,68 +111,123 @@ export default {
   data() {
     return {
       form: {
-        content: '',
-        ycsjmc: '',
-        sjlb: ''
+        zgnr: '',
+        zgmc: '',
+        zglb: ''
       },
       sjlbArr: ['全部'],
       ywbh: '',
+      ywxh:'',
+      zgxh:'',
       grInfo: JSON.parse(localStorage.getItem('_userinfo')),
       imgList: [],
-      editorOption: {
-        theme: 'snow',
-        placeholder: '请输入正文',
-        modules: {
-          toolbar: {
-            container: toolbarOptions,
-            handlers: {
-              image: function (value) {
-                if (value) {
-                  // 调用一体化的图片上传组件
-                  document.querySelector('.upload').click()
-                } else {
-                  this.quill.format('image', false)
+      editorOption:null,
+      isDis:false,
+      isSubmit:true,
+      btnShow:true
+    };
+  },
+created() {
+  if(this.$route.query.ywxh){
+    this.ywxh=this.$route.query.ywxh
+    const vm = this;
+    this.editorOption = {
+      theme: 'snow',
+      placeholder: '请输入正文',
+      modules: {
+        toolbar: {
+          container: toolbarOptions,
+          handlers: {
+            image: function() {
+              const input = document.createElement('input');
+              input.type = 'file';
+              input.accept = 'image/*';
+              
+              input.onchange = async () => {
+                if (!input.files?.[0]) return;
+                
+                try {
+                  const quill = vm.$refs.QuillEditor.quill;
+                  const range = quill.getSelection();
+                  if (!range) {
+                    vm.$message.warning('请先选择插入位置');
+                    return;
+                  }
+                  const formData = new FormData();
+                  formData.append('file', input.files[0]);
+                  //这里要新写一个接口
+                  const res = await vm.$http.post('/upload', formData);
+                  
+                  quill.insertEmbed(range.index, 'image', res.data.url);
+                  quill.setSelection(range.index + 1);
+                  
+                } catch (err) {
+                  vm.$message.error('上传失败');
+                  console.error(err);
                 }
+              };
+              input.click();
+            },
+            link: function() {
+              const quill = vm.$refs.QuillEditor.quill
+              const range = quill.getSelection()
+              
+              if (!range) {
+                vm.$message.error('请先选择要添加链接的文本')
+                return
+              }
+              
+              const href = prompt('请输入链接地址')
+              if (!href) return
+              // 在链接处理函数中添加验证
+              const isValidUrl = urlString => {
+                try { 
+                  return Boolean(new URL(urlString)) 
+                } catch(e){ 
+                  return false
+                }
+              }
+
+              // 在获取href后添加
+              if (!isValidUrl(href)) {
+                vm.$message.error('链接地址格式不正确')
+                return
+              }
+              if (range.length > 0) {
+                // 为选中文本添加链接（自动带新窗口属性）
+                quill.format('link', href)
+              } else {
+                // 插入带链接的文本
+                const text = prompt('请输入链接文字') || href
+                quill.insertText(range.index, text, { link: href })
+                quill.setSelection(range.index + text.length)
               }
             }
           }
         }
       }
     };
-  },
-  watch: {
-    'imgList.length': {
-      handler(newValue, oldValue) {
-        if (newValue == 1) {
-          // 获取富文本组件实例
-          let quill = this.$refs.QuillEditor.quill
-          // 如果上传成功
-          console.log(this.imgList)
-          if (this.imgList.length > 0) {
-            // 获取光标所在位置
-            let length = quill.getSelection().index;
-            // 插入图片，res为服务器返回的图片链接地址
-            quill.insertEmbed(length, 'image', this.imgList[0].zjlj)
-            // 调整光标到最后
-            quill.setSelection(length + 1)
-            //清空图片数组
-            this.imgList = []
-          } else {
-            // 提示信息，需引入Message
-            this.$message.error('图片插入失败！')
-          }
-        }
-      }
-    }
-  },
-  mounted() {
-    this.initTitle()
+  }else{
     if (this.$route.query.ywbh) {
       this.ywbh = this.$route.query.ywbh
+      this.zgxh = this.$route.query.zgxh
+      this.ywxh = this.$route.query.hdxh
+      if(this.$route.query.btn){
+        this.btnShow=false
+      }
       this.getDetail()
-    } else {
-      this.getYwbh()
     }
+  }
+},
+  mounted() {
+        // 初始化时处理已有链接
+    const links = this.$el.querySelectorAll('.ql-editor a')
+    links.forEach(link => {
+      if (!link.getAttribute('target')) {
+        link.setAttribute('target', '_blank')
+      }
+    })
+    this.initTitle()
   },
   methods: {
     initTitle() {
@@ -159,75 +237,106 @@ export default {
         tip.setAttribute('title', item.title)
       }
     },
-    getYwbh() {
-      this.$http.post('/web/savegsgg', {
+    //获取公告详情
+    getDetail() {
+      this.$http.post('/web/pubQueryDetail', {
         ywbh: this.ywbh,
-        ycsj: this.form.content,
-        ycsjmc: this.form.ycsjmc,
-        cjgr: this.grInfo.grxh,
-        cjgrmc: this.grInfo.grqch,
-        sjlb: this.form.sjlb,
-        ywdyxh: 22515
+        zgxh:this.zgxh
       }).then(res => {
-        if (res.code == 200) {
-          this.ywbh = res.data.ywbh
-        } else {
-          this.$message.error(res.msg)
+        this.form.zglb=res.zglb
+        this.form.zgmc=res.zgmc
+        this.form.zgnr=res.zgnr
+        //获取业务定义
+        if(this.$route.query.hdxh){
+          this.$http.get(`/ywdy/getYwdy?ywmcxh=${this.$route.query.hdxh}`).then(res1=>{
+            if(res1.hddy.hdwzh=='首活动'){
+              this.isDis=true
+            }else{
+              this.isSubmit=false
+            }
+          })
         }
       })
     },
-    //获取公告详情
-    getDetail() {
-      this.$http.post('/web/getgsgg', {
-        ywbh: this.$route.query.ywbh,
+    save(){
+      if (!this.form.zgnr) {
+        this.$message.error('公告内容不能为空！')
+      }
+      if (!this.form.zgmc) {
+        this.$message.error('公告标题不能为空！')
+      }
+      if (!this.form.zglb) {
+        this.$message.error('信息类别不能为空！')
+      }
+      this.$http.post('/web/pubSave', {
+        ywbh: this.ywbh,
+        zgnr: this.form.zgnr,
+        zgmc: this.form.zgmc,
+        zgxh:this.zgxh,
+        zglb:this.form.zglb,
+        ywdyxh: this.ywxh
       }).then(res => {
-        if (res.code == 200) {
-          this.form.content = res.data.ycsjz
-          this.form.ycsjmc = res.data.ycsjmc
-          this.form.sjlb = res.data.ycsjlb
-        } else {
-          this.$message.error(res.msg)
-        }
+        this.$confirm('保存成功!',[{
+          text:'知道了',
+          onPress:()=>{
+            this.$router.back()
+          }
+        }])
       })
     },
     submit() {
-      console.log(this.form.content);
-      if (!this.form.content) {
-        this.$message.error('公告内容不能为空！')
-      }
-      if (!this.form.ycsjmc) {
-        this.$message.error('公告标题不能为空！')
-      }
-      if (!this.form.sjlb) {
-        this.$message.error('信息类别不能为空！')
-      }
-      this.$http.post('/web/savegsgg', {
-        ywbh: this.ywbh,
-        ycsj: this.form.content,
-        ycsjmc: this.form.ycsjmc,
-        cjgr: this.grInfo.grxh,
-        cjgrmc: this.grInfo.grqch,
-        sjlb: this.form.sjlb,
-        ywdyxh: 22515
-      }).then(res => {
-        if (res.code == 200) {
-          this.$message.success(res.msg)
-          this.$router.back()
-        } else {
-          this.$message.error(res.msg)
-        }
+      this.$http.post("/web/pubSubmit",{
+        hdxh:this.ywxh,
+        ywbh:this.ywbh,
+        yijian:'同意'
+      }).then(res1=>{
+        this.$confirm('提交成功!',[{
+          text:'知道了',
+          onPress:()=>{
+            this.$router.push('/index')
+          }
+        }])
       })
     },
     back() {
-      //新增返回时删除改业务
-      if (!this.$route.query.ywbh) {
-        this.$http.post('/web/deletegsgg', {
+      this.$http.post("/web/pubBack",{
+        hdxh:this.ywxh,
+        ywbh:this.ywbh,
+        yijian:'不同意'
+      }).then(res1=>{
+        this.$confirm('提交成功',[{
+          text:'知道了',
+          onPress:()=>{
+            this.$router.push('/index')
+          }
+        }])
+      })
+    },
+    deleteFn() {
+        this.$http.post('/web/pubDelete', {
           ywbh: this.ywbh
         }).then(res => {
+          this.$confirm('删除成功!',[{
+            text:'知道了',
+            onPress:()=>{
+              this.$router.back()
+            }
+          }])
         })
-      }
-      this.$router.back()
     }
   },
 };
 </script>
+<style scoped>
+/* 在全局样式中添加 */
+.ql-editor a {
+  color: #1890ff;
+  text-decoration: underline;
+}
+.ql-editor a[target="_blank"]::after {
+  content: "↗";
+  font-size: 0.8em;
+  margin-left: 2px;
+  color: #999;
+}
+</style>
