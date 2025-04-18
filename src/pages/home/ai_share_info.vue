@@ -94,6 +94,7 @@ import DOMPurify from 'dompurify';
     mounted() {
         this.share_code = this.$route.query.share_code
         axios.post('http://yth.bit-service.com:30770/ii-ui/' + 'dify/share/'+this.share_code, {}).then(res=>{
+          try{
             res.data.data.data.forEach(e => {
                 let qery = {
                     type: 'user', 
@@ -110,6 +111,10 @@ import DOMPurify from 'dompurify';
                   this.messages.push(qery)
                 }
             });
+          }catch(e){
+            this.$confirm('对话分享失败', [{ text: '好的' }]);
+          }
+           
         })
     },
 
