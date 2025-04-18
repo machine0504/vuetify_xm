@@ -584,15 +584,17 @@ export default {
 							//获取联系信息
 							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 								indexModulesData = resModulesData;
-								if(this.$bit.isKFQYFn()=='否'){
+								if(this.$bit.isKFQYFn()=='否'&&this.ywdy.hddy.sjywmc != '首次登记'){
 									if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.hd.sfjyba=='否'){
 										indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 										indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 									}else{
 										indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 									}
-								}else if(this.$bit.isKFQYFn()=='是'){
+								}else if(this.$bit.isKFQYFn()=='是'&&this.ywdy.hddy.sjywmc != '首次登记'){
 									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
+								}else if(this.ywdy.hddy.sjywmc == '首次登记'){
+									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 								}
 								//初始化快递信息
 								indexModulesData = this.$bit.initKDXXFn(indexModulesData);
