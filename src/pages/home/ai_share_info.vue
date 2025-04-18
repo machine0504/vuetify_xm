@@ -112,7 +112,7 @@ import DOMPurify from 'dompurify';
                 }
             });
           }catch(e){
-            this.$confirm('对话分享失败', [{ text: '好的' }]);
+            this.$confirm('对话分享失败', [{ text: '好的' ,onPress: () =>{this.$router.replace('/login?ai_share=ai_share')}}]);
           }
            
         })
