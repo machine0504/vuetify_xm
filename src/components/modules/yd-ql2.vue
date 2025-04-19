@@ -1,7 +1,6 @@
 <template>
   <!-- 已登权利 -->
   <div class="modules-div">
-    111
     <v-form ref="form_yd_ql2" lazy-validation>
       <div class="bit-title">
         <bit-title :title="title" v-if="!notitle"></bit-title>
