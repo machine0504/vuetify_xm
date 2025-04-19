@@ -124,7 +124,18 @@
                 </div>
               </template>
               <template v-else>
-                <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
+                <!-- 替换原来的markdown渲染 -->
+                <!-- <div class="markdown-content">
+                  <v-md-preview 
+                    :text="message.content"
+                    mode="html"
+                    class="markdown-body"
+                  ></v-md-preview>
+                </div> -->
+                <!-- <template>
+                    <v-md-editor v-model="message.content"></v-md-editor>
+                </template> -->
+                  <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
                   <!-- 图表容器 -->
                   <div 
                     v-if="message.chartData"
@@ -148,12 +159,12 @@
                 <div class="code-example" v-if="isOpeningMessage(message) && openingExample">
                     <pre><code>{{ openingExample }}</code></pre>
                 </div>
-                <div v-if="showMobileMenu === index" class="mobile-context-menu">
+                <div v-if="showMobileMenu === index && !message.error" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
                     <button @click="handleMobileAction('share', message.zgxh)">分享</button>
                 </div>
               <!-- PC端操作按钮 -->
-              <div v-if="isPC && !isOpeningMessage(message)" class="action-buttons">
+              <div v-if="isPC && !isOpeningMessage(message) && !message.error" class="action-buttons">
                 <button class="action-btn" @click="copyMessage(message.content)">
                   <span class="btn-text">复制</span>
                   <svg  class="icon" viewBox="0 0 24 24">
@@ -186,7 +197,7 @@
               >
             </div>
               <div class="message-content">{{ message.content }}</div>
-                <div v-if="showMobileMenu === index" class="mobile-context-menu">
+                <div v-if="showMobileMenu === index && !message.error" class="mobile-context-menu">
                     <button @click="handleMobileAction('copy', message.content)">复制</button>
                     <button @click="handleMobileAction('share', message.zgxh)">分享</button>
                 </div>
@@ -307,6 +318,9 @@ import DOMPurify from 'dompurify';
 import html2canvas from 'html2canvas'
 import QRCode from "qrcodejs2";
 import echarts from 'echarts'
+
+
+
 export default {
   data() {
     return {
@@ -348,7 +362,7 @@ export default {
       return this.messages
         .map((msg, index) => ({
           index,
-          selectable: !this.isOpeningMessage(msg) && msg.zgxh
+          selectable: !this.isOpeningMessage(msg) && msg.zgxh&& !msg.error
         }))
         .filter(m => m.selectable)
         .map(m => m.index)
@@ -634,29 +648,166 @@ export default {
     },
     getPosterHTML(qrData) {
       return `
-        <div class="poster-template">
-          <div class="header">
-            <h2>智能对话分享</h2>
-            <p>${new Date().toLocaleDateString()} 生成</p>
-          </div>
-          
-          <div class="content-grid">
-            ${this.selectedMessages.map(index => `
-              <div class="message-card ${this.messages[index].type}">
-                <div class="avatar">${this.messages[index].type === 'user' ? '👤' : '🤖'}</div>
-                <div class="content">${this.messages[index].content.slice(0, 120)}...</div>
+          <div class="poster-template">
+            <!-- 头部 -->
+            <div class="header" style="
+              padding: 1.5rem;
+              background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+              border-radius: 1rem 1rem 0 0;
+              text-align: center;
+            ">
+              <h2 style="
+                margin: 0;
+                color: white;
+                font-size: 1.8rem;
+                font-weight: 600;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                position: relative;
+                display: inline-block;
+                padding: 0 1rem;
+              ">
+                <span style="
+                  content: '';
+                  position: absolute;
+                  left: 0;
+                  bottom: -0.5rem;
+                  width: 100%;
+                  height: 3px;
+                  background: rgba(255,255,255,0.3);
+                  border-radius: 2px;
+                "></span>
+                智能对话分享
+              </h2>
+              <p style="
+                color: rgba(255,255,255,0.9);
+                font-size: 0.9rem;
+                margin: 0.5rem 0 0;
+              ">${new Date().toLocaleDateString()} 生成</p>
+            </div>
+
+            <!-- 内容区 -->
+            <div class="content" style="
+              padding: 2rem;
+              background: #f8fafc;
+              min-height: 400px;
+              position: relative;
+            ">
+              <!-- 对话气泡 -->
+              <div style="
+                display: grid;
+                gap: 1.2rem;
+                max-width: 600px;
+                margin: 0 auto;
+              ">
+                ${this.selectedMessages.map(index => `
+                  <div style="
+                    padding: 1.2rem;
+                    border-radius: 1.2rem;
+                    background: ${this.messages[index].type === 'user' 
+                      ? 'linear-gradient(45deg, #3b82f6, #60a5fa)' 
+                      : '#fff'};
+                    color: ${this.messages[index].type === 'user' ? 'white' : '#1f2937'};
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                    position: relative;
+                    transition: transform 0.2s;
+                    line-height: 1.6;
+                  ">
+                    <!-- 头像装饰 -->
+                    <div style="
+                      position: absolute;
+                      ${this.messages[index].type === 'user' ? 'right: -2rem' : 'left: -2rem'};
+                      top: 50%;
+                      transform: translateY(-50%);
+                      width: 2.5rem;
+                      height: 2.5rem;
+                      background: ${this.messages[index].type === 'user' ? '#3b82f6' : '#fff'};
+                      border-radius: 50%;
+                      display: flex;
+                      align-items: center;
+                      justify-content: center;
+                      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                    ">
+                      ${this.messages[index].type === 'user' ? '👤' : '🤖'}
+                    </div>
+                    
+                    <!-- 消息内容 -->
+                    <div style="
+                      font-size: 0.95rem;
+                      position: relative;
+                      max-height: 4.5em;
+                      overflow: hidden;
+                      mask-image: linear-gradient(to bottom, 
+                        black 60%, 
+                        transparent 100%
+                      );
+                    ">
+                      ${this.messages[index].content.replace(/[\r\n]+/g, ' ').slice(0, 120)}...
+                    </div>
+                  </div>
+                `).join('')}
               </div>
-            `).join('')}
-          </div>
-          
-          <div class="footer">
-            <img src="${qrData}" class="qrcode">
-            <div class="tips">
-              <p>扫描二维码查看完整对话</p>
+
+              <!-- 二维码区域 -->
+              <div style="
+                text-align: center;
+                margin-top: 3rem;
+                padding: 1.5rem;
+                background: white;
+                border-radius: 1rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+                display: inline-block;
+                position: absolute;
+                left: 50%;
+                bottom: 2rem;
+                transform: translateX(-50%);
+              ">
+                <div style="
+                  padding: 1rem;
+                  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+                  border-radius: 0.8rem;
+                  display: inline-block;
+                ">
+                  <img src="${qrData}" 
+                    style="
+                      width: 140px;
+                      height: 140px;
+                      padding: 0.5rem;
+                      background: white;
+                      border-radius: 0.6rem;
+                      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                    ">
+                </div>
+                <p style="
+                  margin: 1rem 0 0;
+                  color: #64748b;
+                  font-size: 0.9rem;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  justify-content: center;
+                ">
+                  <svg style="width:1em;height:1em;fill:#3b82f6" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                  </svg>
+                  扫码查看完整对话
+                </p>
+              </div>
+            </div>
+
+            <!-- 底部装饰 -->
+            <div style="
+              padding: 1rem;
+              text-align: center;
+              background: #f8fafc;
+              border-radius: 0 0 1rem 1rem;
+              font-size: 0.8rem;
+              color: #64748b;
+              border-top: 1px solid #e2e8f0;
+            ">
+              Generated by xi'an bitservice
             </div>
           </div>
-        </div>
-      `;
+        `;
     },
     preloadResources() {
       return new Promise((resolve) => {
@@ -690,6 +841,10 @@ export default {
       link.click()
     },
     copySelectedLink() {
+        if (this.selectedMessages.length === 0) {
+          this.$message.warning('请先选择要分享的消息');
+          return;
+        }
         //6.生成分享链接-ii-ui
         const zgxhs = this.selectedMessages.map(index => this.messages[index].zgxh).filter(zgxh => zgxh);
         console.log(5255,zgxhs)
@@ -698,7 +853,32 @@ export default {
             zgxhs:zgxhs
         }).then(res=>{
            const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/?share_code=${res.split('share/')[1]}`
-           navigator.clipboard.writeText(link).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+           console.log(8855,link)
+          //  navigator.clipboard.writeText(link).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+          // 兼容性写法
+          const copyFallback = () => {
+            const textarea = document.createElement('textarea');
+            textarea.value = link;
+            textarea.style.position = 'fixed'; // 避免滚动条跳动
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              this.$message.success('链接已复制');
+            } catch (err) {
+              this.$message.error('复制失败，请手动复制');
+            } finally {
+              document.body.removeChild(textarea);
+            }
+          };
+          // 优先使用现代API
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(link)
+              .then(() => this.$message.success('链接已复制'))
+              .catch(() => copyFallback()); // 现代API失败时降级
+          } else {
+            copyFallback();
+          }
         })
     },
     stopResponse() {
@@ -912,8 +1092,11 @@ export default {
                               if (index !== -1) {
                                 self.$set(self.messages, index, {
                                   ...self.messages[index],
-                                  content: self.messages[index].content + newData.answer
+                                 content: self.messages[index].content + newData.answer
                                 });
+                              }
+                              if(newData.event=='error'){
+                                self.isResponding=false
                               }
                             }else{
                               //1234.需要将quesiton_zgxh和answer_zgxh绑定到对应聊天框
@@ -1034,9 +1217,30 @@ export default {
     },
     copyMessage(content) {
       const cleanText = this.mdToText(content);
-      navigator.clipboard.writeText(cleanText)
-        .then(() => alert('复制成功'))
-        .catch(() => alert('复制失败'));
+            // 兼容性写法
+      const copyFallback = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = cleanText;
+        textarea.style.position = 'fixed'; // 避免滚动条跳动
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          this.$message.success('内容已复制');
+        } catch (err) {
+          this.$message.error('复制失败，请手动复制');
+        } finally {
+          document.body.removeChild(textarea);
+        }
+      };
+      // 优先使用现代API
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(cleanText)
+          .then(() => this.$message.success('内容已复制'))
+          .catch(() => copyFallback()); // 现代API失败时降级
+      } else {
+        copyFallback();
+      }
       this.showCopyMenu = -1;
     },
     shareMessage(zgxh) {
@@ -2025,19 +2229,19 @@ export default {
   }
   /* 修复有序列表计数器 */
   ol {
-    counter-reset: ol-counter;
+    counter-reset: top-level;  /* 重置主计数器 */
     padding-left: 2.8rem;  /* 增加左侧间距 */
     margin: 1.2rem 0;
     
-    li {
-      counter-increment: ol-counter;
+    > li {
+      counter-increment: top-level;  /* 仅递增主计数器 */
       position: relative;
       padding-left: 0.5rem;
       margin: 0.6rem 0;
       line-height: 1.6;
 
       &::before {
-        content: counter(ol-counter) ".";
+        content: counter(top-level) ". ";  /* 显示主计数器 */
         position: absolute;
         left: -2.8rem;  /* 对齐新间距 */
         top: 0;
@@ -2050,15 +2254,18 @@ export default {
       }
     }
 
-    /* 修复嵌套列表 */
+    /* 子列表特殊处理 */
     ol {
-      counter-reset: sub-ol-counter;
+      counter-reset: sub-level;  /* 子列表独立计数器 */
       padding-left: 2.4rem;
       
-      li::before {
-        left: -2.4rem;
-        width: 2rem;
-        content: counter(sub-ol-counter) ".";
+      > li{
+        counter-increment: sub-level;
+        &::before {
+          left: -2.4rem;
+          width: 2rem;
+          content: counter(sub-level) ". ";  /* 显示子计数器 */
+        }
       }
     }
   }
