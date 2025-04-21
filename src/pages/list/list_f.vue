@@ -584,17 +584,15 @@ export default {
 							//获取联系信息
 							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 								indexModulesData = resModulesData;
-								if(this.$bit.isKFQYFn()=='否'&&this.ywdy.hddy.sjywmc != '首次登记'){
+								if(this.$bit.isKFQYFn()=='否'){
 									if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.hd.sfjyba=='否'){
 										indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 										indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 									}else{
 										indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 									}
-								}else if(this.$bit.isKFQYFn()=='是'&&this.ywdy.hddy.sjywmc != '首次登记'){
+								}else if(this.$bit.isKFQYFn()=='是'){
 									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');
-								}else if(this.ywdy.hddy.sjywmc == '首次登记'){
-									indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 								}
 								//初始化快递信息
 								indexModulesData = this.$bit.initKDXXFn(indexModulesData);
@@ -786,10 +784,10 @@ export default {
 				grxh: this.grInfo.grxh,
 				zjhm: this.grInfo.zjhm,
 				zjlb: '居民身份证',
-				zjrlb: '已登代理人',
+				zjrlb: '将登代理人',
 				qllb: this.ywdy.hddy.hdczqllb,
-				grlb:'已登代理人',
-				js:'已登代理人',
+				grlb:'将登代理人',
+				js:'将登代理人',
 				lxdh: this.grInfo.lxdh,
 				
 				sfyx: '1'
