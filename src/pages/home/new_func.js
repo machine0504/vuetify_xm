@@ -418,6 +418,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'jfjfz_dk'
     }
+    //人工智能聊天入口
+    let chatAI={
+        hdzsmc:'智能聊天',
+        sjywmc:'智能聊天',
+        fn:()=>{
+            Vue.prototype.$bit.router.push(`/new_test`);
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'chatAI'
+    }
     //信息公示菜单
     let xxgs={
         hdzsmc:'信息公示',
@@ -729,6 +741,7 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(xxgs)
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
+                    menu[i].children.push(chatAI)
                 }
             }
             else if(v.fzmc=='其他业务办理'){
