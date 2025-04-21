@@ -439,7 +439,7 @@ function customMenuAddGroup(menu){
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
-        hdmc:'查看',
+        hdmc:'申请',
         ywdyxh:'xxgs'
     }
     let bszn={
@@ -450,7 +450,7 @@ function customMenuAddGroup(menu){
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
-        hdmc:'查看',
+        hdmc:'申请',
         ywdyxh:'xxgs'
     }
     let znkf={
@@ -461,7 +461,7 @@ function customMenuAddGroup(menu){
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
-        hdmc:'查看',
+        hdmc:'申请',
         ywdyxh:'xxgs'
     }
     //延安老旧小区办证
@@ -741,6 +741,9 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(xxgs)
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
+                    menu[i].children.push(chatAI)
+                }
+                if(window.baseConfig.versionType.indexOf('邢台') != -1&&window.baseConfig.lb.indexOf('测试') != -1){
                     menu[i].children.push(chatAI)
                 }
             }
