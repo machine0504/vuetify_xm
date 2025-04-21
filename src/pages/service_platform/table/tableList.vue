@@ -113,7 +113,7 @@ export default {
     getTableList() {
       this.$loading.show()
       this.isLoad = true
-      this.$http.get('/file/file/file/list?sm=表格下载文件上传').then(res => {
+      this.$http.get('/file/file/file/list?sm=资料下载').then(res => {
         this.allData = res
         this.pageTotal = Math.ceil(this.allData.length / this.pageSize)
         this.listData = this.allData.slice(this.pageSize * this.currpageno - this.pageSize, this.pageSize * this.currpageno)

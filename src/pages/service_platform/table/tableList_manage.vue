@@ -124,7 +124,7 @@ export default {
       this.showfilename = ''
     },
     getfilelist() {
-      this.$http.get('/file/file/file/list?sm=表格下载文件上传').then(res => {
+      this.$http.get('/file/file/file/list?sm=资料下载').then(res => {
         this.listData = res
         this.showdio = false
         this.$loading.hide()
@@ -212,7 +212,7 @@ export default {
       }
       this.$loading.show()
       this.$http.post('/file/file/file/save',
-        { sm: '表格下载文件上传', data: this.data, suffix: this.suffix, fileName: this.filename, name: this.grInfo.grqch })
+        { sm: '资料下载', data: this.data, suffix: this.suffix, fileName: this.filename, name: this.grInfo.grqch })
         .then(res => {
           this.$loading.show()
           this.getfilelist()

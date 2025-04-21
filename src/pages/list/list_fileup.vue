@@ -217,7 +217,7 @@ import axios from 'axios';
                 this.showfilename = ''
             },
             getfilelist(){
-                this.$http.get('/file/file/file/list?sm=模板文件上传下载').then(res=>{
+                this.$http.get('/file/file/file/list?sm=资料下载').then(res=>{
                     this.listData = res
                     this.showdio = false
                     this.$loading.hide()
@@ -313,7 +313,7 @@ import axios from 'axios';
                 this.$loading.show()
                 
                 this.$http.post('/file/file/file/save',
-                    {sm:'模板文件上传下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
+                    {sm:'资料下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
                     .then(res=>{
                         this.$loading.show()
                         this.getfilelist()
