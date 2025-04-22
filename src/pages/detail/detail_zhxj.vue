@@ -242,7 +242,6 @@ export default {
 			this.isLoad = true;
 			await this.getYwdyFn(async () => {
 				if(this.ywbh){
-					console.log(11111,this.ywbh)
 					await this.getDetailDataFn(async()=>{
 						await this.getDwInfo(async()=>{
 							await this.getLpbZh1Fn(async()=>{

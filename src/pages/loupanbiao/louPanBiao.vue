@@ -111,8 +111,8 @@
         </v-card-text>
         <v-divider></v-divider>
         <v-card-actions style="display: flex;justify-content: flex-end;">
-          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc != '现房买卖'&&ywdy.hddy.sjywmc != '现房买卖抵'" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
-          <v-btn v-if="btApply()&&(ywdy.hddy.sjywmc == '现房买卖'||ywdy.hddy.sjywmc == '现房买卖抵')" color="blue darken-1" text @click="xfmmApply(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&ywdy.hddy.sjywmc != '现房买卖'&&ywdy.hddy.sjywmc != '现房买卖抵(买卖)'" color="blue darken-1" text @click="chooseFangHao2(itemsFWXX)">申请</v-btn>
+          <v-btn v-if="btApply()&&(ywdy.hddy.sjywmc == '现房买卖'||ywdy.hddy.sjywmc == '现房买卖抵(买卖)')" color="blue darken-1" text @click="xfmmApply(itemsFWXX)">申请</v-btn>
           <v-btn color="red darken-1" text @click="dialogFWXX = false">关闭</v-btn>
         </v-card-actions>
       </v-card>
@@ -182,6 +182,7 @@ export default {
     if (this.$route.query.paramId) {
       this.paramId = this.$route.query.paramId;
       this.paramData = JSON.parse(this.$bit.session.getItem(`${this.paramId}`));
+      console.log(this.paramData)
       this.queryData = this.paramData;
       this.zl = this.queryData.zl;
       this.ywxh = this.paramData.ywxh;
@@ -817,6 +818,7 @@ export default {
           let dqdwlb = this.grInfo.dqdwlb;
           let url = '/businesslpb/getHouseDetail'
 				  let data = {  ywxh: this.ywxh, ...item,...searchData,  ...{ dqdwlb: dqdwlb, llywmc: this.ywdy.hddy.llywmc, sjywmc: this.ywdy.hddy.sjywmc } }
+          this.$loading.show()
           this.$http.post(url, data, { bitload: false }).then(async res=>{
             let modulesData = res
             let jdqlsyqArr = [];
