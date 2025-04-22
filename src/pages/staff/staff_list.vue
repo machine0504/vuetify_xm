@@ -513,6 +513,8 @@ export default {
           await this.getListDataQFFn(this.searchData, true);
         } else if (this.ywdy.hddy.llywmc.indexOf("现房") != -1) {
           await this.getListDataXFFn(this.searchData, true);
+        }else if (this.ywdy.hddy.llywmc.indexOf("不动产在建工程抵押注销") != -1) {
+          await this.getListDataQFFn(this.searchData, true);
         }
       }
     },
