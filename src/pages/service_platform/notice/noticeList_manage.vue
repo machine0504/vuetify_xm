@@ -1,22 +1,35 @@
 <template>
   <div class="page-list pa-4">
-    <div class="d-flex align-center justify-space-between">
-      <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="add" v-if="isAddGg">
-        新增公告
-      </v-btn>
-      <v-select v-if="selectShow"
-        v-model="filterStatus"
-        :items="statusOptions"
-        label="筛选状态"
-        outlined
-        dense
-        style="max-width: 150px;"
-        class="ml-2"
-        @change="handleStatusChange"
-      ></v-select>
+    <div>
+      <div class="addbtns">
+        <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="add" v-if="isAddGg">
+          新增
+        </v-btn>
+        <v-select v-if="selectShow"
+          v-model="filterStatus"
+          :items="statusOptions"
+          label="筛选状态"
+          outlined
+          dense
+          style="max-width: 150px;"
+          class="ml-2"
+          @change="handleStatusChange"
+        ></v-select>
+      </div>
     </div>
     <!-- 查询结果 -->
     <template>
+      <div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+            <bit-input v-model="zgmc"   class="search-input"  label="关键字"  auto-grow  ></bit-input>
+            <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+              <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+					</div>
+				</div>
+			</div>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
         <v-data-table 
           class="bit-table" 
@@ -78,6 +91,7 @@ export default {
       total: 0,
       pageTotal: 0,
       ywxh: '',
+      zgmc:'',
       llywmc:'',
       isAddGg:false,
       hddy:null,
@@ -118,6 +132,9 @@ export default {
       this.currpageno = 1; // 重置到第一页
       this.getList();
     },
+    searchDataFn(){
+      this.getList()
+    },
     async getList() {
       await this.$http.get(`/ywdy/getYwdy?ywmcxh=${this.ywxh}`).then(async res=>{
         if(res.hddy.hdwzh=='首活动'&&res.hddy.hdmc=='填写'){
@@ -135,15 +152,16 @@ export default {
           ywdyxh: this.ywxh,
           llywmc:this.llywmc,
           hdmc:this.hdmc,
-          ywzt: this.filterStatus
+          ywzt: this.filterStatus,
+          zgmc:this.zgmc
         }).then(async res => {
-          if(res.rows.rows.length>0){
-          this.listData = res.rows.rows.map(item => {
+          if(res.rows.length>0){
+          this.listData = res.rows.map(item => {
             item.cjsj = this.timeCheck(item.cjsj)
             return item
           })
-          this.total = res.rows.total
-          this.pageTotal = res.rows.pageTotal
+          this.total = res.total
+          this.pageTotal = res.pageTotal
           await this.$loading.hide();
           }
         })
@@ -175,7 +193,22 @@ export default {
           this.$confirm('删除成功!',[{
             text:'知道了',
             onPress:()=>{
-              this.$router.push('/index')
+              this.$http.post('/web/pubQueryList', {
+                pagesize: this.pagesize,
+                currpageno: this.currpageno,
+                ywdyxh: this.ywxh,
+                llywmc:this.llywmc,
+                hdmc:this.hdmc,
+                ywzt: this.filterStatus,
+                zgmc:this.zgmc
+              }).then(async res => {
+                this.listData = res.rows.map(item => {
+                  item.cjsj = this.timeCheck(item.cjsj)
+                  return item
+                })
+                this.total = res.total
+                this.pageTotal = res.pageTotal
+              })
             }
           }])
         })
@@ -238,17 +271,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/* 新增布局样式 */
-.d-flex {
+.addbtns{
   display: flex;
+  width: 100%;
+  justify-content: flex-end;
 }
-.justify-space-between {
-  justify-content: space-between;
-}
-.align-center {
-  align-items: center;
-}
-
 .btn-div {
   margin-bottom: 5px;
   display: flex;

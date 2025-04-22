@@ -10,12 +10,24 @@
       </div>
     </header>
     <section class="section">
-      <div class="flex">
+      <div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+            <bit-input v-model="wjmc" class="search-input"  label="关键字"  auto-grow  ></bit-input>
+              <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+                  <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                  搜索
+              </v-btn>
+					</div>
+					
+				</div>
+			</div>
+      <div class="flex" v-if="total>0">
         <v-col cols="12" sm="12" md="8" lg="8" v-if="!isLoad">
           <v-data-table :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="暂无数据">
-            <template v-slot:item.dateString="{ item }">
+            <template v-slot:item.sxrq="{ item }">
               <v-icon @click="fileExport(item)" style="width: 10px; margin-top: 1.5px;margin-right:20px;">mdi-download</v-icon>
-              <span>{{item.dateString}}</span>
+              <span>{{item.sxrq}}</span>
             </template>
           </v-data-table>
           <div class="flex-r">
@@ -68,21 +80,21 @@ export default {
       selectType: 1,
       city: window.baseConfig.versionType,
       isLoad: false,
-      allData: [],
       listData: [],
       headers: [
         {
-          text: "资料下载", align: 'left', value: "fileName"
+          text: "资料下载", align: 'left', value: "wjmc"
         },
         {
-          text: "更新时间", align: 'right', value: "dateString"
+          text: "更新时间", align: 'right', value: "sxrq"
         }
       ],
       pageSize: 30,
       currpageno: 1,
       total: 0,
       pageTotal: 0,
-      page: 1
+      page: 1,
+      wjmc:''
     }
   },
   created() {
@@ -106,25 +118,48 @@ export default {
     this.getTableList()
   },
   methods: {
+        //搜索时点击的方法
+    searchDataFn(){
+        this.getTableList()
+    },
     changeType(type) {
       this.selectType = type
+    },
+    timeCheck(time) {
+        var date = new Date(time).toJSON();
+        var newDate = new Date(+new Date(date) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '');
+        return newDate
     },
     //获取表格列表
     getTableList() {
       this.$loading.show()
       this.isLoad = true
-      this.$http.get('/file/file/file/list?sm=资料下载').then(res => {
-        this.allData = res
-        this.pageTotal = Math.ceil(this.allData.length / this.pageSize)
-        this.listData = this.allData.slice(this.pageSize * this.currpageno - this.pageSize, this.pageSize * this.currpageno)
+      this.$http.post('/file/file/file/list',{
+          llywmc:'资料下载',
+          currpageno:this.currpageno,
+          pagesize:this.pageSize,
+          wjmc:this.wjmc
+      }).then(res => {
+        if(res.rows.length>0){
+            this.listData = res.rows.map(item => {
+                item.sxrq = this.timeCheck(item.sxrq)
+                return item
+            })
+        }else{
+          this.$confirm('暂未查询到数据!',[{
+            text:'知道了',
+          }])
+        }
+        this.pageTotal = res.pageTotal
+        this.total = res.total
         this.isLoad = false
         this.$loading.hide()
       })
     },
     async fileExport(item) {
-      let filetype = item.suffix
-      let filename = item.fileName
-      let data = await this.$http.get('/file/file/file/download/path?path=' + item.path)
+      let filetype = item.wjbm
+      let filename = item.wjmc
+      let data = await this.$http.get('/file/file/file/download/path?path=' + item.zjlj)
       if (filetype == 'xls' || filetype == 'xlsx') {
         let byteString = atob(data.data); //base64 解码
         let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
@@ -265,6 +300,28 @@ export default {
     width: 100%;
     min-height: calc(100vh - 350px);
     padding: 20px 0 0 0;
+    .search-div {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      flex-direction: column;
+      margin-top: 6px;
+      .r {
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        .search-input {
+          flex: 2;
+          margin-right: 20px;
+        }
+      }
+    }
     .flex {
       display: flex;
       justify-content: center;
@@ -415,6 +472,12 @@ export default {
     width: 100%;
     min-height: calc(100vh - 300px);
     padding: 20px 0 0 0;
+    .search-div {
+      margin-top: 6px;
+      .r {
+        text-align: right;
+      }
+    }
     .flex {
       display: flex;
       justify-content: center;

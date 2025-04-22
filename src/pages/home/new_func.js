@@ -451,7 +451,7 @@ function customMenuAddGroup(menu){
         hdtb:'合同网签.png',
         xtmc:'一体化',
         hdmc:'申请',
-        ywdyxh:'xxgs'
+        ywdyxh:'xxbszngs'
     }
     let znkf={
         hdzsmc:'智能客服',
@@ -462,7 +462,18 @@ function customMenuAddGroup(menu){
         hdtb:'合同网签.png',
         xtmc:'一体化',
         hdmc:'申请',
-        ywdyxh:'xxgs'
+        ywdyxh:'znkf'
+    }
+    let zlxz={
+        hdzsmc:'资料下载',
+        sjywmc:'资料下载',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/tableList?llywmc=资料下载');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'zlxz'
     }
     //延安老旧小区办证
     let ljxqbz={
@@ -741,6 +752,7 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(xxgs)
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
+                    menu[i].children.push(zlxz)
                     menu[i].children.push(chatAI)
                 }
                 if(window.baseConfig.versionType.indexOf('邢台') != -1&&window.baseConfig.lb.indexOf('测试') != -1){

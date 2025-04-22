@@ -1099,9 +1099,9 @@ export default [
 	},
 	//2022-5-24 表格下载列表页面（管理）
 	{
-		path: '/tableList_manage',
-		name: 'tableList_manage',
-		component: () => import('@/pages/service_platform/table/tableList_manage')
+		path: '/queryFileInfo',
+		name: 'list_fileup',
+		component: ( ) => import( '@/pages/list/list_fileup.vue' ),
 	},
 	//2022-5-24 表格下载列表页面（用户）
 	{

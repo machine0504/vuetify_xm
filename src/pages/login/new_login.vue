@@ -105,7 +105,7 @@
                             <span @click="showOverlayCity" class="dqcity">{{ dqCity }}
                                 <v-icon size="24" style="color: #1976d2">mdi-chevron-down</v-icon>
                             </span>
-                            <span  v-if="!isBaoJi&&!isChongQing" @click="goPlatformService" class="Platform">信息公示/资料下载</span>
+                            <!-- <span  v-if="!isBaoJi&&!isChongQing" @click="goPlatformService" class="Platform">信息公示/资料下载</span> -->
                         </div>
                     </div>
                 </template>

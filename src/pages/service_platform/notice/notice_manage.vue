@@ -129,6 +129,7 @@ export default {
   },
 created() {
   if(this.$route.query.ywxh){
+    this.isDis=true
     this.ywxh=this.$route.query.ywxh
     const vm = this;
     this.editorOption = {

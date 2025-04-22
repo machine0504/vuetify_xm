@@ -10,7 +10,18 @@
       </div>
     </header>
     <section class="section">
-      <div class="flex">
+      <div class="search-area" ref="searchRef">
+				<div class="search-div">
+					<div class="r" >
+            <bit-input v-model="zgmc"   class="search-input"  label="关键字"  auto-grow  ></bit-input>
+            <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
+              <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+					</div>
+				</div>
+			</div>
+      <div class="flex" v-if="total>0">
         <v-col cols="12" sm="12" md="8" lg="8" v-if="!isLoad">
           <v-data-table :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="暂无数据">
             <template v-slot:item.zgmc="{ item }">
@@ -77,7 +88,8 @@ export default {
       currpageno: 1,
       total: 0,
       pageTotal: 0,
-      page: 1
+      page: 1,
+      zgmc:''
     }
   },
   created() {
@@ -104,6 +116,9 @@ export default {
     changeType(type) {
       this.selectType = type
     },
+    searchDataFn(){
+      this.getNoticeList(this.$route.query.llywmc)
+    },
     //获取公告列表
     getNoticeList(llywmc) {
       this.$loading.show()
@@ -111,37 +126,21 @@ export default {
       this.$http.post('/web/pubQueryList', {
         pagesize: 30,
         currpageno: this.currpageno,
-        // ywdyxh: '19020',
-        llywmc:llywmc
+        llywmc:llywmc,
+        zgmc:this.zgmc
       }).then(res => {
-        // if (res.code == 200) {
-        //   console.log(res)
-        //   this.listData = res.data.rows.rows.map(item => {
-        //     item.cjsj = this.timeCheck(item.cjsj)
-        //     return item
-        //   })
-        //   this.total = res.data.rows.total
-        //   this.pageTotal = res.data.rows.pageTotal
-        //   this.isLoad = false
-        //   this.$loading.hide()
-        // } else {
-        //   this.$message.error(res.msg)
-        // }
-          if(res.rows.rows.length>0){
-            this.listData = res.rows.rows.map(item => {
+          if(res.rows.length>0){
+            this.listData = res.rows.map(item => {
               item.cjsj = this.timeCheck(item.cjsj)
               return item
             })
-            this.total = res.rows.total
-            this.pageTotal = res.rows.pageTotal
+            this.total = res.total
+            this.pageTotal = res.pageTotal
             this.isLoad = false
             this.$loading.hide();
           }else{
-            this.$confirm('暂无数据!',[{
+            this.$confirm('暂未查询到数据!',[{
               text:'知道了',
-              onPress:()=>{
-                this.$router.push('/index')
-              }
             }])
           }
       })
@@ -250,6 +249,28 @@ export default {
     width: 100%;
     min-height: calc(100vh - 350px);
     padding: 20px 0 0 0;
+    .search-div {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      flex-direction: column;
+      margin-top: 6px;
+      .r {
+        width: 80%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: nowrap;
+        padding: 0 8px;
+        margin-bottom: 10px;
+        .search-input {
+          flex: 2;
+          margin-right: 20px;
+        }
+      }
+    }
     .flex {
       display: flex;
       justify-content: center;
@@ -400,6 +421,11 @@ export default {
     width: 100%;
     min-height: calc(100vh - 300px);
     padding: 20px 0 0 0;
+   .search-div {
+    .r {
+      text-align: right;
+    }
+  }
     .flex {
       display: flex;
       justify-content: center;

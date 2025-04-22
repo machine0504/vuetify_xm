@@ -4,7 +4,7 @@
 			<div class="search-area" ref="searchRef">
 				<div class="search-div">
 					<div class="r" >
-					          <bit-input   class="search-input"  label="请输入关键字"  auto-grow  ></bit-input>
+					          <bit-input v-model="pageInfo.wjmc"   class="search-input"  label="关键字"  auto-grow  ></bit-input>
                                <v-btn @click='searchDataFn' class="mb-1 ml-2 mt-1" color="primary">
                                 <v-icon  size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                                 搜索
@@ -20,6 +20,8 @@
 				ref="bitTable2Ref"
 				:headers="headers"
 				:items="listData"
+                :mobile-breakpoint="959"
+                :server-items-length="total"
 				hide-default-footer
 				fixed-header
 				disable-pagination
@@ -27,6 +29,15 @@
                 v-tablePullLoading:[listLoad]="pullLoadingFn"
 				disable-filtering
 				disable-sort
+                no-data-text="未查询到任何数据"
+                :footer-props="{
+                    itemsPerPageText:'每页数量',
+                    itemsPerPageOptions:[10,15,20,30]
+                }"
+                @update:items-per-page="changeItemPerPage"
+                @update:page="changePageNum"
+                :page.sync="pageInfo.currPageNo"
+                :items-per-page.sync="pageInfo.pageSize"
 				>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
@@ -46,6 +57,9 @@
 				<template v-slot:no-results>
 					<bit-empty tip=""></bit-empty>
 				</template>
+                <template v-slot:footer.page-text="{pageStart,pageStop,itemsLength}">
+                    {{'显示第 '+pageStart + '-' + pageStop + ' 条，共 ' + itemsLength + ' 条'}}
+                </template>
             </v-data-table>
 		    </div>
         <div class='up-button-box'  v-if="grInfo.dwinfo.dwlb.indexOf( '法院' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1">
@@ -109,7 +123,7 @@
 					 @click='excelExport=false'>
 						取消
 					</v-btn>
-					<v-btn style='margin-left:30px' @click ='exportExcleClick'     class='tijiaoanniu' rounded >
+					<v-btn style='margin-left:30px' @click ='exportExcleClick' class='tijiaoanniu' rounded >
 						确定
 					</v-btn>
 			</v-card-actions>
@@ -142,16 +156,19 @@ import axios from 'axios';
 			searchData:"",
 	        resultRefH:0,
 			headers:[
-                { text: '文件名称 ', align: 'center', value: 'fileName' },
-                { text: '上传时间', align: 'center', value: 'dateString' },
+                { text: '文件名称 ', align: 'center', value: 'wjmc' },
+                { text: '上传时间', align: 'center', value: 'sxrq' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
 			
             pageInfo:{
                 currPageNo : 1,
 				pageSize : 20,
+                wjmc:''
             },
-
+            hdmc:'',
+            ywxh:'',
+            total: 0,
             listLoad:false,
             isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
             showdio:false,
@@ -173,16 +190,32 @@ import axios from 'axios';
                 this.suffix = ''
             }
         },
+        created(){
+            this.ywxh=this.$route.query.ywxh
+        },
         mounted(){
             this.grInfo=JSON.parse(this.$bit.storage.getItem("_userinfo"))
             this.$refs.resultRef.style.height = `calc(100% - ${110}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
-            this.getfilelist()
+            this.$http.get(`/ywdy/getYwdy?ywmcxh=${this.ywxh}`).then(async res=>{
+                this.hdmc=res.hddy.hdmc
+                this.getfilelist()
+            })
         },
 		computed: {
 
 		},
 		methods: {
+            changeItemPerPage(val){
+                this.pageInfo.pageSize = val === -1 ? this.itemsTotal : val
+                this.pageInfo.currPageNo = 1
+                this.getList()
+            },
+                //跳转到页数
+            changePageNum(val) {
+                this.pageInfo.currPageNo = val
+                this.getList()
+            },
             exportExcleClick(){
                 if(this.end<this.start){
                     this.$message.error('起始时间不能小于终止时间')
@@ -216,23 +249,40 @@ import axios from 'axios';
                 this.suffix = ''
                 this.showfilename = ''
             },
-            getfilelist(){
-                this.$http.get('/file/file/file/list?sm=资料下载').then(res=>{
-                    this.listData = res
+            timeCheck(time) {
+                var date = new Date(time).toJSON();
+                var newDate = new Date(+new Date(date) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '');
+                return newDate
+            },
+            async getfilelist(){
+                this.$http.post('/file/file/file/list',{
+                    llywmc:'资料下载',
+                    currpageno:this.pageInfo.currPageNo,
+                    pagesize:this.pageInfo.pageSize,
+                    hdmc:this.hdmc,
+                    wjmc:this.pageInfo.wjmc
+                }).then(res=>{
+                    if(res.rows.length>0){
+                        this.listData = res.rows.map(item => {
+                            item.sxrq = this.timeCheck(item.sxrq)
+                            return item
+                        })
+                    }
+                    this.total = res.total
                     this.showdio = false
                     this.$loading.hide()
                 })
             },
             deletefile(item){
                 this.$loading.show()
-                this.$http.post('/file/file/file/delete',[{id:item.fileId,path:item.path}]).then(res=>{
+                this.$http.post('/file/file/file/delete',[{id:item.wjxh,path:item.zjlj}]).then(res=>{
                     this.getfilelist()
                 })
             },
             async fileExport(item){
-                let filetype = item.suffix
-                let filename = item.fileName
-                let data = await this.$http.get('/file/file/file/download/path?path='+item.path)
+                let filetype = item.wjbm
+                let filename = item.wjmc
+                let data = await this.$http.get('/file/file/file/download/path?path='+item.zjlj)
                 if(filetype=='xls'||filetype=='xlsx'){
                     let byteString = atob(data.data); //base64 解码
                     let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
@@ -299,7 +349,6 @@ import axios from 'axios';
                     aLink.click() 
                   
                 }
-                
             },
             clickup(){
                 if(this.data==null){
@@ -313,7 +362,7 @@ import axios from 'axios';
                 this.$loading.show()
                 
                 this.$http.post('/file/file/file/save',
-                    {sm:'资料下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch})
+                    {sm:'资料下载',data:this.data,suffix:this.suffix,fileName:this.filename,name:this.grInfo.grqch,llywmc:'资料下载'})
                     .then(res=>{
                         this.$loading.show()
                         this.getfilelist()
@@ -366,10 +415,7 @@ import axios from 'axios';
             },
             //搜索时点击的方法
             searchDataFn(){
-			    this.pageInfo={
-                    currPageNo : 1,
-				    pageSize : 20,
-                }
+                this.getfilelist()
             },
             //滚动时列表查询
             pullLoadingFn(){
