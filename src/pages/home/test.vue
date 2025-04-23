@@ -88,7 +88,7 @@
                     </button>
                 </div>
             </div>
-        </div>
+      </div>
 
     <!-- 消息列表 -->
     <div class="messages">
@@ -235,22 +235,27 @@
         
         <div class="poster-content-wrapper">
           <!-- 新增对话气泡展示区 -->
-          <div class="dialogue-container">
+          <div class="dialogue-container" ref="loadImg">
             <div 
               v-for="(msg, index) in selectedMessages"
               :key="index"
               class="dialogue-bubble"
               :class="messages[msg].type"
             >
-              <div class="bubble-content">
-                {{ messages[msg].content.slice(0, 60) }}{{ messages[msg].content.length > 60 ? '...' : '' }}
+              <div class="bubble-content" >
+                <!-- {{ messages[msg].content }} -->
+                <div class="markdown-content" v-html="renderMarkdown(messages[msg].content)"></div>
               </div>
+              <!-- <div class="bubble-content" v-else>
+                {{ messages[msg].content }}
+                
+              </div> -->
               <div class="bubble-tail"></div>
             </div>
           </div>
 
           <!-- 优化后的二维码区域 -->
-          <div class="qrcode-section">
+          <div class="qrcode-section" v-if="false">
             <div class="qrcode-card">
               <div class="qrcode-wrapper">
                 <img :src="qrDataURL" alt="二维码" class="qrcode-img">
@@ -828,16 +833,21 @@ export default {
       })
     },
     async copyPosterImage() {
-      const blob = await fetch(this.posterImage).then(r => r.blob())
+      //重新建立图片
+      const canvas = await html2canvas(this.$refs.loadImg)
+      const dataURL = canvas.toDataURL('image/png');
+      const blob = await fetch(dataURL).then(r => r.blob())
       await navigator.clipboard.write([
         new ClipboardItem({ 'image/png': blob })
       ]).then(() => alert('复制成功')).catch(() => alert('复制失败'));
     },
 
-    downloadPoster() {
+    async downloadPoster() {
+      const canvas = await html2canvas(this.$refs.loadImg)
+      const dataURL = canvas.toDataURL('image/png');
       const link = document.createElement('a')
       link.download = `对话分享-${Date.now()}.png`
-      link.href = this.posterImage
+      link.href = dataURL
       link.click()
     },
     copySelectedLink() {
@@ -931,7 +941,7 @@ export default {
     },
     cancelBatchSelection(){
       this.showBatchActions = false;
-      this.selectedMessages = [];
+      // this.selectedMessages = [];
     },
     loadHistory(item) {
       //4.获取Dify会话中全部消息-ii-ui
@@ -1285,6 +1295,7 @@ export default {
 .poster-preview-container {
   width: 90%;
   max-width: 600px;
+  max-height: 800px;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 12px 24px rgba(0,0,0,0.2);
