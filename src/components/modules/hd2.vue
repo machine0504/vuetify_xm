@@ -270,10 +270,10 @@
                 </template>
               </template>
               <v-col v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.llywmc.indexOf('补证换证') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更物') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更名') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" required :rules="formRules.NOEmpty" v-model="sfqzqzvalue" :noDefault='true' :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue" :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue"  :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>
@@ -405,7 +405,7 @@ export default {
       //20200316重庆用户要求写死
       chhongqingmc: '存量房买卖',
 
-      sfqzqzvalue: '',
+      sfqzqzvalue: null,
       sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
       gdfinfo: [{ text: '是', value: "工抵房" }, { text: '否', value: "普通购房" }],
       shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
