@@ -27,7 +27,7 @@
                       <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                       搜索
                     </v-btn>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="write">
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary" v-if="grInfo.grqch == '李成洪'" @click="write">
                       <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                       测试
                     </v-btn>
