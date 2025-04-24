@@ -833,13 +833,18 @@ export default {
       })
     },
     async copyPosterImage() {
-      //重新建立图片
-      const canvas = await html2canvas(this.$refs.loadImg)
-      const dataURL = canvas.toDataURL('image/png');
-      const blob = await fetch(dataURL).then(r => r.blob())
-      await navigator.clipboard.write([
-        new ClipboardItem({ 'image/png': blob })
-      ]).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+      try{
+        //重新建立图片
+        const canvas = await html2canvas(this.$refs.loadImg)
+        const dataURL = canvas.toDataURL('image/png');
+        const blob = await fetch(dataURL).then(r => r.blob())
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+      }catch(e){
+        alert('当前操作环境不支持,请使用下载图片功能!')
+      }
+     
     },
 
     async downloadPoster() {
