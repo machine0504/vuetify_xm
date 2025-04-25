@@ -27,6 +27,10 @@
                       <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                       搜索
                     </v-btn>
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary" v-if="grInfo.grqch == '李成洪'" @click="write">
+                      <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                      测试
+                    </v-btn>
                   </template>
                 </template>
               </bit-input>
@@ -264,6 +268,7 @@
 import notice from '@/components/notice/notice.vue';
 import { nameExit } from '@/pages/apply/name';
 import listHistoryFn from './list_history.js';
+import html2canvas from 'html2canvas'
 export default {
   name: 'list_history',
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
@@ -308,6 +313,19 @@ export default {
     next();
   },
   methods: {
+    async write(){
+      try{
+        //重新建立图片
+        const canvas = await html2canvas(this.$refs.contentRef)
+        const dataURL = canvas.toDataURL('image/png');
+        const blob = await fetch(dataURL).then(r => r.blob())
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]).then(() => alert('复制成功')).catch(() => alert('复制失败'));
+      }catch(e){
+        alert('当前操作环境不支持,请使用下载图片功能!')
+      }
+    },
     //上拉加载
     async pullLoadingFn() {
       if (!this.listLoad) {

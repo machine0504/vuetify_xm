@@ -1140,7 +1140,7 @@ export default {
                 htInputIds = new Set(htInputIds)
             }
             console.log('htInputIds',htInputIds)
-			console.log('this.ywInfo信息',this.ywInfo)
+			console.log('this.ywInfo信息=',this.ywInfo)
 			
 
             //循环所有输入框
@@ -1168,19 +1168,6 @@ export default {
 				
                 let inputDom = document.getElementById(inputId)
                 if (inputDom) {
-                    //设置输入框的可编辑状态
-                    // inputDom.contentEditable = 'false'
-                    //设置输入框颜色
-                    // if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
-                    //     inputDom.classList.remove('color-red')
-                    //     inputDom.classList.add('color-blue')
-                    //     // inputDom.style.color = colorNonEditable
-                    // } else {
-                    //     inputDom.classList.remove('color-blue')
-                    //     inputDom.classList.add('color-red')
-                    //     // inputDom.style.color = colorEditable
-                    // }
-
                     //自动带入业务数据信息
                     if (inputDomCfg.inputType === INPUT_TYPE_USE_YW_INFO) {
                         let qzdwid=""
@@ -1342,12 +1329,12 @@ export default {
                             }
                         }
                     } else if (inputDomCfg.inputType === INPUT_TYPE_FREE_INPUT_WITH_HISTORY) {
-						if((window.baseConfig.versionType.indexOf('北海') !== -1 && window.baseConfig.versionType.indexOf('合浦') ==0) && (inputDomCfg.id=='ht-input-10058839' || inputDomCfg.id=='ht-input-112') && (this.htlx.indexOf("MMHT-QFFW")!=-1 || this.htlx.indexOf("MMHT-XFFW")!=-1)){
-							console.log('北海工抵房',this.ywInfo)
+						if(window.baseConfig.versionType.indexOf('北海') !== -1  && (inputDomCfg.id=='ht-input-10058839' || inputDomCfg.id=='ht-input-112') ){
 							if(this.ywInfo.ydq.sfgdf && this.ywInfo.ydq.sfgdf=='工抵房'){
-								var i_classVal = inputDom.getAttribute("class");
-								i_classVal = i_classVal.replace("color-red","color-blue");
-								inputDom.setAttribute("class",i_classVal );
+								console.log('北海工抵房444444',this.ywInfo)
+								var iii_classVal = inputDom.getAttribute("class");
+								iii_classVal = iii_classVal.replace("color-red","color-blue");
+								inputDom.setAttribute("class",iii_classVal );
 								inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
 								inputDomCfg.value='工抵房'
 								this.setInputDomInnerText(inputDom, inputDomCfg.value)
@@ -1355,13 +1342,24 @@ export default {
 								inputCfgInfoList[inputId]=inputDomCfg
 								htisEditableList[inputId]=false
 							}else{
-								var icl_Val = inputDom.getAttribute("class");
-								icl_Val = icl_Val.replace("color-blue","color-red");
-								inputDom.setAttribute("class",icl_Val );
-								//console.info('inputDomCfg',inputDomCfg)
+								var aacl_Val = inputDom.getAttribute("class");
+								aacl_Val = aacl_Val.replace("color-blue","color-red");
+								inputDom.setAttribute("class",aacl_Val );
 								inputDomCfg.inputType=INPUT_TYPE_FREE_INPUT_WITH_HISTORY
-								inputDomCfg.value=''
-								this.setInputDomInnerText(inputDom, inputDomCfg.value)
+								let text22 = this.history.publicData[inputId]
+								if (text22 instanceof Array) {
+								    //按照时间排序
+								    text22 = text22.sort(this.sortedByDate)
+								    text22 = text22[0] || {}
+								    text22 = text22.value
+								} else {
+								    text22 = ''
+								}
+								if(text22=='工抵房'){
+									text22 = ''
+								}
+								inputDomCfg.value = text22
+								this.setInputDomInnerText(inputDom, text22)
 								this.inputCfgInfo[inputId] = inputDomCfg
 								inputCfgInfoList[inputId]=inputDomCfg
 								if(!onlyYwInfo&&this.isEditable){

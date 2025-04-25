@@ -88,7 +88,7 @@
                     </button>
                 </div>
             </div>
-        </div>
+      </div>
 
     <!-- 消息列表 -->
     <div class="messages">
@@ -251,7 +251,7 @@
         </div>
 
           <!-- 优化后的二维码区域 -->
-          <div class="qrcode-section">
+          <div class="qrcode-section" v-if="false">
             <div class="qrcode-card">
               <div class="qrcode-wrapper">
                 <img :src="qrDataURL" alt="二维码" class="qrcode-img">
@@ -1198,11 +1198,12 @@ export default {
     downloadPoster() {
       const link = document.createElement('a')
       link.download = `对话分享-${Date.now()}.png`
-      link.href = this.posterImage
+      link.href = dataURL
       link.click()
       this.posterImage = ''; // 关闭蒙版
     },
     copySelectedLink() {
+      console.log(this.selectedMessages)
         if (this.selectedMessages.length === 0) {
           this.$message.warning('请先选择要分享的消息');
           return;
@@ -1302,7 +1303,7 @@ export default {
     },
     cancelBatchSelection(){
       this.showBatchActions = false;
-      this.selectedMessages = [];
+      // this.selectedMessages = [];
     },
     loadHistory(item) {
       //4.获取Dify会话中全部消息-ii-ui
@@ -1342,10 +1343,16 @@ export default {
         this.showHistory = false;
       })
     },
-    toggleBatchActions() {
+    toggleBatchActions(zgxh,obj) {
       this.showBatchActions = !this.showBatchActions;
       if (!this.showBatchActions) {
-        this.selectedMessages = [];
+        if(obj){
+          this.selectedMessages = []
+          this.selectedMessages.push(obj.zgxh)
+        }else{
+          this.selectedMessages = [];
+        }
+       
       }
     },
     renderMarkdown(content) {
@@ -1801,6 +1808,7 @@ export default {
 .poster-preview-container {
   width: 90%;
   max-width: 600px;
+  max-height: 800px;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 12px 24px rgba(0,0,0,0.2);
