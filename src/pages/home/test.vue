@@ -124,25 +124,14 @@
                 </div>
               </template>
               <template v-else>
-                <!-- 替换原来的markdown渲染 -->
-                <!-- <div class="markdown-content">
-                  <v-md-preview 
-                    :text="message.content"
-                    mode="html"
-                    class="markdown-body"
-                  ></v-md-preview>
-                </div> -->
-                <!-- <template>
-                    <v-md-editor v-model="message.content"></v-md-editor>
-                </template> -->
                   <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
                   <!-- 图表容器 -->
-                  <div 
+                  <!-- <div 
                     v-if="message.chartData"
                     class="chart-container"
                     :ref="el => setChartRef(el, message.id)"
                     style="height: 300px; margin: 20px 0;"
-                  ></div>
+                  ></div> -->
                   <!-- 功能建议列表 -->
                 <div class="feature-suggestions" v-if="isOpeningMessage(message) && openingFeatures.length">
                     <div 
@@ -171,7 +160,7 @@
                     <path d="M8 4v12h12V4H8zm-2-2h16v16H6V2zm4 14H8V6h2v10zm2 0V6h2v10h-2zm4 0V6h2v10h-2z"/>
                   </svg>
                 </button>
-                <button class="action-btn" @click="shareMessage(message.content)">
+                <button class="action-btn" @click="shareMessage(message.zgxh)">
                   <span class="btn-text">分享</span>
                   <svg class="icon" viewBox="0 0 24 24">
                     <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
@@ -209,7 +198,7 @@
                     <path d="M8 4v12h12V4H8zm-2-2h16v16H6V2zm4 14H8V6h2v10zm2 0V6h2v10h-2zm4 0V6h2v10h-2z"/>
                   </svg>
                 </button>
-                <button class="action-btn" @click="shareMessage(message.content)">
+                <button class="action-btn" @click="shareMessage(message.zgxh)">
                   <span class="btn-text">分享</span>
                   <svg class="icon" viewBox="0 0 24 24">
                     <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
@@ -220,10 +209,19 @@
           </div>
           <img src="../../assets/avtar.png" class="user-avatar" alt="用户">
         </div>
+        <!-- 超时提升 -->
+        <div v-if="message.error" class="message-error">
+          {{ message.content }}
+          <span v-if="message.content.includes('超时')" 
+                class="timeout-retry"
+                @click="retryMessage(message)">
+            重新发送
+          </span>
+        </div>
       </div>
     </div>
     <!-- 优化后的海报预览弹窗 -->
-    <div v-if="posterImage" class="poster-preview-overlay" @click.self="posterImage = ''">
+    <div v-if="posterImage" class="poster-preview-overlay" @click.self="posterImage = ''" @keyup.esc="posterImage = ''">
       <div class="poster-preview-container">
         <div class="poster-header">
           <h3>对话分享</h3>
@@ -235,19 +233,22 @@
         
         <div class="poster-content-wrapper">
           <!-- 新增对话气泡展示区 -->
-          <div class="dialogue-container">
-            <div 
-              v-for="(msg, index) in selectedMessages"
-              :key="index"
-              class="dialogue-bubble"
-              :class="messages[msg].type"
-            >
-              <div class="bubble-content">
-                {{ messages[msg].content.slice(0, 60) }}{{ messages[msg].content.length > 60 ? '...' : '' }}
+        <div class="dialogue-container">
+          <div v-for="(item, index) in hbPreview" :key="index">
+            <!-- 成对的问题+答案 -->
+            <template>
+              <div class="dialogue-bubble user"  v-if="item.type === 'user'">
+                {{ item.content | truncate(60) }}
               </div>
-              <div class="bubble-tail"></div>
-            </div>
+              <div 
+                v-else
+                class="dialogue-bubble ai"
+              >
+                {{ item.content | truncate(60) }}
+              </div>
+            </template>
           </div>
+        </div>
 
           <!-- 优化后的二维码区域 -->
           <div class="qrcode-section">
@@ -270,9 +271,10 @@
             <svg viewBox="0 0 24 24" class="animate-bounce"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
             下载图片
           </button>
-          <button @click="copyPosterImage" class="action-btn copy">
+          <button @click="copyPosterImage" class="action-btn copy copy-btn" :disabled="isCopying || !posterImage">
             <svg viewBox="0 0 24 24" class="animate-pulse"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-            复制图片
+              <span v-if="isCopying">复制中...</span>
+              <span v-else>复制图片</span>
           </button>
         </div>
       </div>
@@ -281,7 +283,6 @@
     <div ref="posterContainer" style="position:fixed;left:-9999px">
         <div ref="posterTemplate" class="poster-template"></div>
     </div>
-
     <!-- 在输入框附近添加停止按钮 -->
     <transition name="stop-btn">
         <button 
@@ -317,7 +318,7 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import html2canvas from 'html2canvas'
 import QRCode from "qrcodejs2";
-import echarts from 'echarts'
+// import echarts from 'echarts'
 
 
 
@@ -351,7 +352,14 @@ export default {
       currentAIMsgId:'',
       currentUserMsgId :'',
       qrDataURL:'',
-      touchMoved:false
+      touchMoved:false,
+      //
+      hbPreview:null,
+      activeRequests: new Map(), // 追踪进行中的请求
+      timeoutId: null,
+      isClipboardSupported: false,
+      copyRetryCount: 0,
+      isCopying: false // 新增复制状态
     }
   },
   computed: {
@@ -367,6 +375,151 @@ export default {
         .filter(m => m.selectable)
         .map(m => m.index)
     },
+    sortedSelectedMessages() {
+      return [...this.selectedMessages]
+        .sort((a, b) => a - b)
+        .filter(index => 
+          this.isValidMessage(index) && 
+          this.messages[index].type === 'user'
+        );
+    },
+
+    orphanAIMessages() {
+      const pairedAI = new Set();
+      this.sortedSelectedMessages.forEach(userIndex => {
+        const aiIndex = this.findAIResponse(userIndex);
+        if (this.isValidMessage(aiIndex)) pairedAI.add(aiIndex);
+      });
+      
+      return [...this.selectedMessages]
+        .filter(index => 
+          this.isValidMessage(index) &&
+          this.messages[index].type === 'ai' && 
+          !pairedAI.has(index)
+        );
+    },
+      timelineMessages() {
+    const result = []
+    const processed = new Set()
+    
+    // 按时间排序所有选中消息
+    const timeSorted = [...this.selectedMessages]
+      .sort((a, b) => this.messages[a].timestamp - this.messages[b].timestamp)
+
+    // 构建消息时间线
+    timeSorted.forEach(index => {
+      if (processed.has(index)) return
+      
+      const msg = this.messages[index]
+      if (!msg.zgxh) {
+        result.push({ type: 'single', index })
+        processed.add(index)
+        return
+      }
+
+      // 寻找关联消息对
+      const pair = {}
+      if (msg.type === 'user') {
+        pair.question = index
+        pair.answer = this.messages.findIndex(m => 
+          m.zgxh === msg.zgxh && 
+          m.type === 'ai' && 
+          this.selectedMessages.includes(this.messages.indexOf(m))
+        )
+      } else {
+        pair.answer = index
+        pair.question = this.messages.findIndex(m => 
+          m.zgxh === msg.zgxh && 
+          m.type === 'user' && 
+          this.selectedMessages.includes(this.messages.indexOf(m))
+        )
+      }
+
+      // 验证配对有效性
+      if (pair.question > -1 && pair.answer > -1) {
+        result.push({
+          type: 'pair',
+          question: pair.question,
+          answer: pair.answer
+        })
+        processed.add(pair.question)
+        processed.add(pair.answer)
+      } else {
+        result.push({ type: 'single', index })
+        processed.add(index)
+      }
+    })
+
+    // 最终过滤处理
+    return result.filter(item => {
+      if (item.type === 'pair') {
+        return this.isValidMessage(item.question) && 
+              (item.answer === null || this.isValidMessage(item.answer))
+      }
+      return this.isValidMessage(item.index)
+    })
+  },
+    pairedMessages() {
+      const pairs = [];
+      const processed = new Set();
+      
+      // 按时间排序选中消息
+      const sorted = [...this.selectedMessages].sort((a, b) => a - b);
+      
+      sorted.forEach(index => {
+        if (processed.has(index)) return;
+        
+        const msg = this.messages[index];
+        if (!msg.zgxh) return;
+
+        // 查找关联消息
+        const pair = {
+          questionIndex: -1,
+          answerIndex: -1
+        };
+
+        if (msg.type === 'user') {
+          pair.questionIndex = index;
+          pair.answerIndex = this.messages.findIndex(m => 
+            m.zgxh === msg.zgxh && m.type === 'ai'
+          );
+        } else {
+          pair.answerIndex = index;
+          pair.questionIndex = this.messages.findIndex(m => 
+            m.zgxh === msg.zgxh && m.type === 'user'
+          );
+        }
+
+        // 验证索引有效性
+        if (pair.questionIndex > -1) processed.add(pair.questionIndex);
+        if (pair.answerIndex > -1) processed.add(pair.answerIndex);
+        
+        pairs.push(pair);
+      });
+
+      return pairs.sort((a, b) => {
+        const aTime = Math.max(
+          a.questionIndex > -1 ? this.messages[a.questionIndex].timestamp : 0,
+          a.answerIndex > -1 ? this.messages[a.answerIndex].timestamp : 0
+        );
+        const bTime = Math.max(
+          b.questionIndex > -1 ? this.messages[b.questionIndex].timestamp : 0,
+          b.answerIndex > -1 ? this.messages[b.answerIndex].timestamp : 0
+        );
+        return aTime - bTime;
+      });
+    },
+    standaloneMessages() {
+      const processed = new Set();
+      this.pairedMessages.forEach(pair => {
+        if (pair.questionIndex > -1) processed.add(pair.questionIndex);
+        if (pair.answerIndex > -1) processed.add(pair.answerIndex);
+      });
+      
+      return [...this.selectedMessages]
+        .filter(index => !processed.has(index))
+        .sort((a, b) => a - b);
+    }
   },
   async created(){
     await this.fetchOpeningData();
@@ -374,10 +527,26 @@ export default {
   },
   mounted() {
     window.addEventListener('resize', this.handleResize);
+    this.checkClipboardSupport();
+    // 在mounted中添加
+    window.debugRequests = () => {
+      console.log('Active Requests:', this.activeRequests);
+      this.activeRequests.forEach((v, k) => {
+        console.log(`Request ${k.description}:`, 
+          `TimeoutID: ${v.timeoutId}`,
+          `Aborted: ${v.controller.signal.aborted}`
+        );
+      });
+    }
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
-    Object.keys(this.chartRefs).forEach(this.destroyChart);
+  // Object.keys(this.chartRefs).forEach(this.destroyChart);
+    this.activeRequests.forEach(({ controller, timeoutId }) => {
+      controller.abort();
+      clearTimeout(timeoutId);
+    });
+    this.activeRequests.clear();
   },
   watch: {
     // 监听消息列表变化
@@ -392,7 +561,48 @@ export default {
       }
     }
   },
+  filters: {
+    truncate(value, length) {
+      value = value || ''; // 新增空值处理
+      return value.length > length 
+        ? value.slice(0, length) + '...'
+        : value;
+    }
+  },
   methods: {
+    isValidMessage(index){
+      return (
+        Number.isInteger(index) &&
+        index >= 0 &&
+        index < this.messages.length &&
+        this.messages[index]
+      );
+    },
+    // 验证AI响应有效性
+    isValidAIResponse(userIndex) {
+      const aiIndex = this.findAIResponse(userIndex);
+      return this.isValidMessage(aiIndex);
+    },
+
+    // 加强版findAIResponse
+    findAIResponse(userIndex) {
+      if (!this.isValidMessage(userIndex)) return null;
+      
+      const userMsg = this.messages[userIndex];
+      if (!userMsg?.zgxh) return null;
+
+      return this.messages.findIndex(
+        msg => msg?.zgxh === userMsg.zgxh && msg?.type === 'ai'
+      );
+    },
+    // 检测剪贴板支持情况
+    checkClipboardSupport() {
+      this.isClipboardSupported = !!(
+        navigator.clipboard &&
+        window.ClipboardItem &&
+        navigator.clipboard.write
+      );
+    },
     setChartRef(el, messageId) {
       if (el) {
         this.$set(this.chartRefs, messageId, el)
@@ -580,7 +790,64 @@ export default {
     },
     async generatePoster() {
       try {
-        const zgxhs = this.selectedMessages.map(index => this.messages[index].zgxh).filter(zgxh => zgxh);
+        // 获取有效选中项（防御性编程）
+        const selected = Array.isArray(this.selectedMessages) 
+          ? [...this.selectedMessages].filter(i => i >= 0 && i < this.messages.length)
+          : [];
+
+        // 构建消息关系映射表
+        const messageMap = new Map();
+        this.messages.forEach((msg, index) => {
+          if (msg.zgxh) {
+            const key = msg.type === 'user' ? `q_${msg.zgxh}` : `a_${msg.zgxh}`;
+            messageMap.set(key, index);
+          }
+        });
+
+        // 智能排序逻辑
+        const finalOrder = selected.reduce((acc, index) => {
+          const msg = this.messages[index];
+          
+          // 如果是AI消息，优先查找对应问题
+          if (msg.type === 'ai') {
+            const questionIndex = messageMap.get(`q_${msg.zgxh}`);
+            if (questionIndex !== undefined && !acc.includes(questionIndex)) {
+              acc.push(questionIndex);
+            }
+          }
+          
+          // 添加当前消息
+          if (!acc.includes(index)) {
+            acc.push(index);
+          }
+
+          // 如果是用户消息，查找对应回答
+          if (msg.type === 'user') {
+            const answerIndex = messageMap.get(`a_${msg.zgxh}`);
+            if (answerIndex !== undefined && !acc.includes(answerIndex)) {
+              acc.push(answerIndex);
+            }
+          }
+
+          return acc;
+        }, []).sort((a, b) => a - b); // 按时间顺序排序
+
+        // --- 生成分享数据 ---
+        // 提取有效的 zgxh 参数
+        const zgxhs = finalOrder
+          .map(index => this.messages[index]?.zgxh)
+          .filter(zgxh => {
+            if (!zgxh) {
+              console.warn('发现无效消息索引:', index);
+              return false;
+            }
+            return true;
+          });
+
+        if (zgxhs.length === 0) {
+          this.$message.error('所选消息无法生成分享链接');
+          return;
+        }
         await this.$http.post('/dify/share/create',{
             conversation_id:this.conversation_id,
             zgxhs:zgxhs
@@ -591,7 +858,10 @@ export default {
             this.qrDataURL = await this.generateQRCode(link);
             
             // 生成海报内容
-            this.$refs.posterTemplate.innerHTML = this.getPosterHTML(this.qrDataURL);
+            //海报预览结果数据存储
+            this.hbPreview=finalOrder.map(index => this.messages[index])
+            this.$refs.posterTemplate.innerHTML = this.getPosterHTML(this.qrDataURL,
+            finalOrder.map(index => this.messages[index]));
             await this.$nextTick();
             
             // 添加动态样式
@@ -646,7 +916,8 @@ export default {
         }, 300)
       })
     },
-    getPosterHTML(qrData) {
+    getPosterHTML(qrData,sortedMessages) {
+      console.log(55155,sortedMessages)
       return `
           <div class="poster-template">
             <!-- 头部 -->
@@ -693,58 +964,39 @@ export default {
               position: relative;
             ">
               <!-- 对话气泡 -->
-              <div style="
-                display: grid;
-                gap: 1.2rem;
-                max-width: 600px;
-                margin: 0 auto;
+              <div class="dialogue-container" style="
+                background: #f8fafc;
+                border-radius: 12px;
+                padding: 16px;
+                margin-bottom: 24px;
               ">
-                ${this.selectedMessages.map(index => `
-                  <div style="
-                    padding: 1.2rem;
-                    border-radius: 1.2rem;
-                    background: ${this.messages[index].type === 'user' 
-                      ? 'linear-gradient(45deg, #3b82f6, #60a5fa)' 
-                      : '#fff'};
-                    color: ${this.messages[index].type === 'user' ? 'white' : '#1f2937'};
-                    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-                    position: relative;
-                    transition: transform 0.2s;
-                    line-height: 1.6;
-                  ">
-                    <!-- 头像装饰 -->
-                    <div style="
-                      position: absolute;
-                      ${this.messages[index].type === 'user' ? 'right: -2rem' : 'left: -2rem'};
-                      top: 50%;
-                      transform: translateY(-50%);
-                      width: 2.5rem;
-                      height: 2.5rem;
-                      background: ${this.messages[index].type === 'user' ? '#3b82f6' : '#fff'};
-                      border-radius: 50%;
-                      display: flex;
-                      align-items: center;
-                      justify-content: center;
-                      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-                    ">
-                      ${this.messages[index].type === 'user' ? '👤' : '🤖'}
-                    </div>
-                    
-                    <!-- 消息内容 -->
-                    <div style="
-                      font-size: 0.95rem;
-                      position: relative;
-                      max-height: 4.5em;
-                      overflow: hidden;
-                      mask-image: linear-gradient(to bottom, 
-                        black 60%, 
-                        transparent 100%
-                      );
-                    ">
-                      ${this.messages[index].content.replace(/[\r\n]+/g, ' ').slice(0, 120)}...
-                    </div>
+              ${sortedMessages.map(msg => {
+                return `
+                  <div>
+                    <!-- 根据消息类型显示不同内容 -->
+                    ${msg.type === 'user' ? 
+                      `<div style="display: flex;flex-wrap: nowrap;">
+                        <div style="width:20%"></div>
+                        <div class="user-bubble" style="
+                            background: #3b82f6;
+                            color: white;
+                            margin: 12px 0;
+                            padding: 12px 16px;
+                            border-radius: 12px;
+                            width: 80%;">${msg.content.length>60?msg.content.slice(0,60)+'...':msg.content}</div>
+                      </div>` : 
+                      `<div class="ai-bubble" style="
+                            background: #f8fafc;
+                            border: 1px solid #e5e7eb;
+                            margin: 12px 0;
+                            padding: 12px 16px;
+                            border-radius: 12px;
+                            width: 80%;
+                      ">${msg.content.length>60?msg.content.slice(0,60)+'...':msg.content}</div>`
+                    }
                   </div>
-                `).join('')}
+                `;
+              }).join('')}
               </div>
 
               <!-- 二维码区域 -->
@@ -828,17 +1080,127 @@ export default {
       })
     },
     async copyPosterImage() {
-      const blob = await fetch(this.posterImage).then(r => r.blob())
-      await navigator.clipboard.write([
-        new ClipboardItem({ 'image/png': blob })
-      ]).then(() => alert('复制成功')).catch(() => alert('复制失败'));
-    },
+      if (this.isCopying) return;
+      try {
+        this.isCopying = true;
+        if (!this.posterImage) {
+          alert('请先生成分享图片');
+          return;
+        }
 
+        // 现代浏览器方案
+        if (navigator.clipboard?.write) {
+          try {
+            const blob = await fetch(this.posterImage).then(r => r.blob());
+            await navigator.clipboard.write([
+              new ClipboardItem({ [blob.type]: blob })
+            ]);
+            alert('图片已复制到剪贴板');
+            return;
+          } catch (error) {
+            console.log('Modern API failed:', error);
+          }
+        }
+        // 传统方案：创建可复制元素
+        const tempDiv = document.createElement('div');
+        tempDiv.style.position = 'fixed';
+        tempDiv.style.left = '-9999px';
+        tempDiv.innerHTML = `<img src="${this.posterImage}">`;
+        document.body.appendChild(tempDiv);
+        // 创建选中范围
+        const range = document.createRange();
+        range.selectNode(tempDiv);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        alert('图片已复制（右键粘贴即可）');
+        // 执行复制
+        try {
+          const successful = document.execCommand('copy');
+          if (successful) {
+          } else {
+            this.showManualCopyDialog();
+          }
+        } finally {
+          document.body.removeChild(tempDiv);
+          window.getSelection().removeAllRanges();
+        }
+      } catch (error) {
+        console.error('复制失败:', error);
+        alert(`复制失败: ${error.message}`);
+      } finally{
+          this.isCopying = false;
+          this.posterImage = ''; // 无论成功失败都关闭蒙版
+          this.showBatchAction=false
+      }
+    },
+    // 获取图片Blob对象
+    async fetchImageBlob() {
+      try {
+        const response = await fetch(this.posterImage);
+        if (!response.ok) throw new Error('图片加载失败');
+        return await response.blob();
+      } catch (error) {
+        throw new Error('获取图片数据失败: ' + error.message);
+      }
+    },
+    // 写入剪贴板
+    async writeToClipboard(blob) {
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]);
+      } catch (error) {
+        // 处理Chrome的安全限制
+        if (this.copyRetryCount === 0) {
+          this.copyRetryCount++;
+          await this.delay(100);
+          return this.writeToClipboard(blob);
+        }
+        throw new Error('剪贴板写入被拒绝: ' + error.message);
+      }
+    },
+    // 显示手动复制对话框
+    showManualCopyDialog() {
+      const htmlContent = `
+        1. 右键点击下方图片
+        2. 选择"复制图像"
+        <img src="${this.posterImage}" 
+            style="max-width: 300px; margin-top: 12px;">
+      `
+      const newWindow = window.open()
+      newWindow.document.write(htmlContent)
+      newWindow.document.close()
+      
+      if (window.confirm('请在新窗口完成复制操作')) {
+        newWindow.close()
+      }
+    },
+    // 错误处理
+    handleCopyError(error) {
+      const errorMap = {
+        'NotAllowedError': '请允许剪贴板权限',
+        'TypeError': '图片数据异常，请重新生成',
+        'default': `复制失败: ${error.message}`
+      };
+
+      const msg = errorMap[error.name] || errorMap.default;
+      this.$message.error(msg);
+
+      // 自动切换到降级方案
+      if (!this.isClipboardSupported) {
+        this.showManualCopyDialog();
+      }
+    },
+      // 辅助方法：延迟
+    delay(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    },
     downloadPoster() {
       const link = document.createElement('a')
       link.download = `对话分享-${Date.now()}.png`
       link.href = this.posterImage
       link.click()
+      this.posterImage = ''; // 关闭蒙版
     },
     copySelectedLink() {
         if (this.selectedMessages.length === 0) {
@@ -884,16 +1246,17 @@ export default {
     stopResponse() {
       // 停止逻辑实现 //流式返回才有效
       //2.给Dify下停止响应命令-ii-ui
-      if (this.abortController) {
+      if (!this.abortController) {
+        console.warn('AbortController未初始化');
+        return;
+      }
+      try{
         this.abortController.abort();
         // 重置状态
         this.streamingMessages.forEach((_, id) => {
           this.updateMessageState(id, { loading: false, error: true });
         });
-        this.streamingMessages.clear();
-      }
-      this.isResponding = false
-      if(this.task_id){
+        if(this.task_id){
         this.$http.post('/dify/stop',{
           task_id:this.task_id,
           // user:'abc-123'
@@ -907,6 +1270,14 @@ export default {
             this.updateMessageState(this.lastAIMessageId, { loading: false });
           }
         }])
+      }
+      }catch(e){
+        console.error('中止请求失败:', e);
+      }finally{
+        // 添加状态清理
+        this.streamingMessages.clear();
+        this.isResponding = false;
+        this.abortController = null;
       }
     },
     // 添加ID生成方法
@@ -1022,6 +1393,41 @@ export default {
     handleTouchEnd() {
       clearTimeout(this.longPressTimer);
     },
+    handleRequestTimeout(requestId) {
+      const request = this.activeRequests.get(requestId);
+      if (!request) return;
+
+      // 终止请求和读取器
+      request.controller.abort();
+      this.updateMessageState(request.messageId, {
+        loading: false,
+        error: true,
+        content: '请求超时：服务器响应时间超过3秒'
+      });
+    },
+    handleAbortError(requestId) {
+      const request = this.activeRequests.get(requestId);
+      if (!request) return;
+
+      const isTimeout = request.controller.signal.aborted;
+      const errorMsg = isTimeout 
+        ? '请求已超时终止' 
+        : '用户主动取消';
+      
+      this.updateMessageState(request.messageId, {
+        loading: false,
+        error: true,
+        content: errorMsg
+      });
+    },
+    retryMessage(message) {
+      const index = this.messages.findIndex(m => m.id === message.id);
+      if (index > -1) {
+        this.messages.splice(index, 1);
+        this.inputMessage = message.originalContent; // 需要保存原始内容
+        this.sendMessage();
+      }
+    },
     async sendMessage() {
       const content = this.inputMessage.trim();
       if(!content) return;
@@ -1036,8 +1442,13 @@ export default {
       this.messages.push(userMessage);
     // 模拟AI响应
     //1.发送消息给Dify流式调用-ii-ui 本地
+    // 为每个请求创建独立控制器
+    const abortController = new AbortController();
+    let timeoutId = null;
+    const requestId = Symbol('request');
+    let aiMessage;
     try{
-        const aiMessage = {
+        aiMessage = {
           type: 'ai',
           content: '',
           id: this.generateUniqueId(), // 添加唯一ID // 确保唯一ID
@@ -1051,19 +1462,34 @@ export default {
           content: ''
         });
         this.lastAIMessageId = aiMessage.id;
-        // 创建中止控制器
-        this.abortController = new AbortController();
+        // 请求超时控制（从发起请求开始计算）
+        timeoutId = setTimeout(() => {
+          abortController.abort();
+          this.handleRequestTimeout(requestId);
+        }, 3000); // 严格3秒超时
+        // 存储当前请求
+        this.activeRequests.set(requestId, {
+          controller: abortController,
+          timeoutId,
+          messageId: aiMessage.id
+        });
         fetch(`${window.baseConfig.baseUrl}/dify/chat?query=${content}&response_mode=streaming&${this.conversation_id?'conversation_id='+this.conversation_id:'conversation_id='}`,{
               method: 'GET',
               headers: {
                 'Content-Type': 'application/json',
                 'Aittusertoken':localStorage.getItem('isToken')
                },
-              signal: this.abortController.signal
+              signal: abortController.signal
         }).then(response=>{
+                // 请求成功建立后重置超时（改为数据接收超时）
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => {
+                  this.handleStreamTimeout(requestId);
+                }, 10000); // 数据接收超时10秒
                 this.isResponding=true
                 // 获取 ReadableStream 的读取器
                 const reader = response.body.getReader();
+                // this.activeReaders.set(requestId, reader); // 存储reader
                 // 创建 TextDecoder 用于解码二进制数据（如文本流）
                 const decoder = new TextDecoder();
                 let buffer = '';
@@ -1134,7 +1560,7 @@ export default {
                                   id:self.conversation_id
                                 }
                                 self.addToHistory(history);
-                                self.renderChart(self.messages[index].id,self.messages[index].chartData)
+                                // self.renderChart(self.messages[index].id,self.messages[index].chartData)
                               }
                             }
 
@@ -1145,6 +1571,11 @@ export default {
                 function read() {
                     return reader.read().then(({ done, value }) => {
                     if (done) {
+                    // 重置数据接收超时
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                      self.handleStreamTimeout(requestId);
+                    }, 10000);
                         if (buffer) processChunk(buffer); // 处理剩余数据
                         return;
                     };
@@ -1157,12 +1588,30 @@ export default {
             // 开始读取
             return read();
         })
-    }catch(err){
-      this.$message.error(err)
+    }catch(error){
+      if (error.name === 'AbortError') {
+        this.handleAbortError(requestId);
+      } else {
+        this.handleGeneralError(error, aiMessage.id);
+      }
     }finally{
-      this.abortController = null;
-      this.inputMessage = '';
+          clearTimeout(timeoutId);
+          this.activeRequests.delete(requestId);
+          this.timeoutId = null;
+          this.inputMessage = '';
     }
+    },
+    handleStreamTimeout(requestId){
+      const request = this.activeRequests.get(requestId);
+      if (!request) return;
+
+      // 终止数据流
+      request.controller.abort();
+      this.updateMessageState(request.messageId, {
+        loading: false,
+        error: true,
+        content: '数据传输超时：超过10秒未收到新数据'
+      });
     },
     // 新增更新消息状态的方法
     updateMessageState(messageId, state) {
@@ -1244,8 +1693,45 @@ export default {
       this.showCopyMenu = -1;
     },
     shareMessage(zgxh) {
+        if (!zgxh) {
+          this.$message.error('该消息暂不可分享');
+          return;
+        }
         if (this.isPC) {
-            this.toggleBatchActions();
+            // 找到当前点击的消息索引
+            const currentIndex = this.messages.findIndex(m => m.zgxh === zgxh);
+            if (currentIndex === -1) return;
+
+            // 自动选择关联的问题和答案
+            const selected = new Set();
+            
+            // 处理用户消息
+            if (this.messages[currentIndex].type === 'user') {
+              selected.add(currentIndex);
+              // 查找后续的AI回复
+              for (let i = currentIndex + 1; i < this.messages.length; i++) {
+                if (this.messages[i].type === 'ai' && this.messages[i].zgxh) {
+                  selected.add(i);
+                  break;
+                }
+              }
+            }
+            
+            // 处理AI消息
+            if (this.messages[currentIndex].type === 'ai') {
+              selected.add(currentIndex);
+              // 查找前面的用户问题
+              for (let i = currentIndex - 1; i >= 0; i--) {
+                if (this.messages[i].type === 'user' && this.messages[i].zgxh) {
+                  selected.add(i);
+                  break;
+                }
+              }
+            }
+
+            // 更新选中状态
+            this.selectedMessages = Array.from(selected);
+            this.showBatchActions = true;
         } else {
             //移动端分享
             const shareUrl={
@@ -1268,6 +1754,36 @@ export default {
 
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+.manual-copy-guide {
+  line-height: 1.6;
+  color: #666;
+  
+  p {
+    margin: 8px 0;
+    padding-left: 8px;
+    position: relative;
+
+    &::before {
+      content: "•";
+      position: absolute;
+      left: -12px;
+      color: #3b82f6;
+    }
+  }
+}
+
+.copy-preview {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
 /* 优化弹窗尺寸 */
 .poster-preview-overlay {
   position: fixed;
@@ -2786,7 +3302,23 @@ input {
     border-radius: 8px;
     margin-top: 15px;
 }
+/* 增加超时提示样式 */
+.message-error {
+  color: #ef4444;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
 
+.timeout-retry {
+  color: #3b82f6;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 8px;
+  display: inline-block;
+}
 /* PC端样式 */
 @media (min-width: 768px) {
   .history-sidebar {
@@ -2858,5 +3390,49 @@ input {
         opacity: 0.6;
         cursor: not-allowed;
     }
+}
+/* 海报预览优化 */
+.poster-preview-container {
+/* 强制对话顺序 */
+.dialogue-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* 用户消息始终在前 */
+.dialogue-bubble.user {
+  order: 1;
+  margin-left: auto;
+  background: #3b82f6;
+  color: white;
+}
+
+/* AI消息在后 */
+.dialogue-bubble.ai {
+  order: 2;
+  margin-right: auto;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+/* 时间线装饰 */
+.dialogue-bubble.user::after {
+  content: '';
+  position: absolute;
+  right: -15px;
+  top: 50%;
+  width: 10px;
+  height: 2px;
+  background: #e5e7eb;
+}
+}
+/* 复制按钮状态指示 */
+.copy-btn {
+  transition: all 0.3s;
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
 }
 </style>
