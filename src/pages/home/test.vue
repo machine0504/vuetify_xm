@@ -125,13 +125,6 @@
               </template>
               <template v-else>
                   <div class="markdown-content" v-html="renderMarkdown(message.content)"></div>
-                  <!-- 图表容器 -->
-                  <!-- <div 
-                    v-if="message.chartData"
-                    class="chart-container"
-                    :ref="el => setChartRef(el, message.id)"
-                    style="height: 300px; margin: 20px 0;"
-                  ></div> -->
                   <!-- 功能建议列表 -->
                 <div class="feature-suggestions" v-if="isOpeningMessage(message) && openingFeatures.length">
                     <div 
@@ -318,7 +311,8 @@ import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import html2canvas from 'html2canvas'
 import QRCode from "qrcodejs2";
-// import echarts from 'echarts'
+import * as echarts from 'echarts';
+import _ from 'lodash'; // 用于配置合并
 
 
 
@@ -358,7 +352,6 @@ export default {
       activeRequests: new Map(), // 追踪进行中的请求
       timeoutId: null,
       isClipboardSupported: false,
-      copyRetryCount: 0,
       isCopying: false // 新增复制状态
     }
   },
@@ -375,151 +368,6 @@ export default {
         .filter(m => m.selectable)
         .map(m => m.index)
     },
-    sortedSelectedMessages() {
-      return [...this.selectedMessages]
-        .sort((a, b) => a - b)
-        .filter(index => 
-          this.isValidMessage(index) && 
-          this.messages[index].type === 'user'
-        );
-    },
-
-    orphanAIMessages() {
-      const pairedAI = new Set();
-      this.sortedSelectedMessages.forEach(userIndex => {
-        const aiIndex = this.findAIResponse(userIndex);
-        if (this.isValidMessage(aiIndex)) pairedAI.add(aiIndex);
-      });
-      
-      return [...this.selectedMessages]
-        .filter(index => 
-          this.isValidMessage(index) &&
-          this.messages[index].type === 'ai' && 
-          !pairedAI.has(index)
-        );
-    },
-      timelineMessages() {
-    const result = []
-    const processed = new Set()
-    
-    // 按时间排序所有选中消息
-    const timeSorted = [...this.selectedMessages]
-      .sort((a, b) => this.messages[a].timestamp - this.messages[b].timestamp)
-
-    // 构建消息时间线
-    timeSorted.forEach(index => {
-      if (processed.has(index)) return
-      
-      const msg = this.messages[index]
-      if (!msg.zgxh) {
-        result.push({ type: 'single', index })
-        processed.add(index)
-        return
-      }
-
-      // 寻找关联消息对
-      const pair = {}
-      if (msg.type === 'user') {
-        pair.question = index
-        pair.answer = this.messages.findIndex(m => 
-          m.zgxh === msg.zgxh && 
-          m.type === 'ai' && 
-          this.selectedMessages.includes(this.messages.indexOf(m))
-        )
-      } else {
-        pair.answer = index
-        pair.question = this.messages.findIndex(m => 
-          m.zgxh === msg.zgxh && 
-          m.type === 'user' && 
-          this.selectedMessages.includes(this.messages.indexOf(m))
-        )
-      }
-
-      // 验证配对有效性
-      if (pair.question > -1 && pair.answer > -1) {
-        result.push({
-          type: 'pair',
-          question: pair.question,
-          answer: pair.answer
-        })
-        processed.add(pair.question)
-        processed.add(pair.answer)
-      } else {
-        result.push({ type: 'single', index })
-        processed.add(index)
-      }
-    })
-
-    // 最终过滤处理
-    return result.filter(item => {
-      if (item.type === 'pair') {
-        return this.isValidMessage(item.question) && 
-              (item.answer === null || this.isValidMessage(item.answer))
-      }
-      return this.isValidMessage(item.index)
-    })
-  },
-    pairedMessages() {
-      const pairs = [];
-      const processed = new Set();
-      
-      // 按时间排序选中消息
-      const sorted = [...this.selectedMessages].sort((a, b) => a - b);
-      
-      sorted.forEach(index => {
-        if (processed.has(index)) return;
-        
-        const msg = this.messages[index];
-        if (!msg.zgxh) return;
-
-        // 查找关联消息
-        const pair = {
-          questionIndex: -1,
-          answerIndex: -1
-        };
-
-        if (msg.type === 'user') {
-          pair.questionIndex = index;
-          pair.answerIndex = this.messages.findIndex(m => 
-            m.zgxh === msg.zgxh && m.type === 'ai'
-          );
-        } else {
-          pair.answerIndex = index;
-          pair.questionIndex = this.messages.findIndex(m => 
-            m.zgxh === msg.zgxh && m.type === 'user'
-          );
-        }
-
-        // 验证索引有效性
-        if (pair.questionIndex > -1) processed.add(pair.questionIndex);
-        if (pair.answerIndex > -1) processed.add(pair.answerIndex);
-        
-        pairs.push(pair);
-      });
-
-      return pairs.sort((a, b) => {
-        const aTime = Math.max(
-          a.questionIndex > -1 ? this.messages[a.questionIndex].timestamp : 0,
-          a.answerIndex > -1 ? this.messages[a.answerIndex].timestamp : 0
-        );
-        const bTime = Math.max(
-          b.questionIndex > -1 ? this.messages[b.questionIndex].timestamp : 0,
-          b.answerIndex > -1 ? this.messages[b.answerIndex].timestamp : 0
-        );
-        return aTime - bTime;
-      });
-    },
-    standaloneMessages() {
-      const processed = new Set();
-      this.pairedMessages.forEach(pair => {
-        if (pair.questionIndex > -1) processed.add(pair.questionIndex);
-        if (pair.answerIndex > -1) processed.add(pair.answerIndex);
-      });
-      
-      return [...this.selectedMessages]
-        .filter(index => !processed.has(index))
-        .sort((a, b) => a - b);
-    }
   },
   async created(){
     await this.fetchOpeningData();
@@ -528,20 +376,9 @@ export default {
   mounted() {
     window.addEventListener('resize', this.handleResize);
     this.checkClipboardSupport();
-    // 在mounted中添加
-    window.debugRequests = () => {
-      console.log('Active Requests:', this.activeRequests);
-      this.activeRequests.forEach((v, k) => {
-        console.log(`Request ${k.description}:`, 
-          `TimeoutID: ${v.timeoutId}`,
-          `Aborted: ${v.controller.signal.aborted}`
-        );
-      });
-    }
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
-  // Object.keys(this.chartRefs).forEach(this.destroyChart);
     this.activeRequests.forEach(({ controller, timeoutId }) => {
       controller.abort();
       clearTimeout(timeoutId);
@@ -570,31 +407,6 @@ export default {
     }
   },
   methods: {
-    isValidMessage(index){
-      return (
-        Number.isInteger(index) &&
-        index >= 0 &&
-        index < this.messages.length &&
-        this.messages[index]
-      );
-    },
-    // 验证AI响应有效性
-    isValidAIResponse(userIndex) {
-      const aiIndex = this.findAIResponse(userIndex);
-      return this.isValidMessage(aiIndex);
-    },
-
-    // 加强版findAIResponse
-    findAIResponse(userIndex) {
-      if (!this.isValidMessage(userIndex)) return null;
-      
-      const userMsg = this.messages[userIndex];
-      if (!userMsg?.zgxh) return null;
-
-      return this.messages.findIndex(
-        msg => msg?.zgxh === userMsg.zgxh && msg?.type === 'ai'
-      );
-    },
     // 检测剪贴板支持情况
     checkClipboardSupport() {
       this.isClipboardSupported = !!(
@@ -603,73 +415,6 @@ export default {
         navigator.clipboard.write
       );
     },
-    setChartRef(el, messageId) {
-      if (el) {
-        this.$set(this.chartRefs, messageId, el)
-      }
-    },
-    renderChart(messageId, data) {
-      this.$nextTick(() => {
-        // 1. 获取 DOM 元素
-        const dom = this.chartRefs[messageId]
-        // 2. 检查有效性
-        if (!(dom instanceof HTMLElement)) {
-          console.error('无效的图表容器', dom)
-          return
-        }
-        // 3. 销毁旧实例
-        if (dom._echarts_instance) {
-          echarts.getInstanceByDom(dom)?.dispose()
-        }
-        // 4. 初始化新实例
-        const chart = echarts.init(dom);
-        // 5. 设置配置项
-        const option = {
-          color: ['#3b82f6', '#10b981'],
-          tooltip: { trigger: 'axis' },
-          grid: {
-            left: '3%',
-            right: '4%',
-            bottom: '10%',
-            containLabel: true
-          },
-          xAxis: {
-            type: 'category',
-            data: data.categories,
-            axisLine: { lineStyle: { color: '#e5e7eb' } },
-            splitLine: { show: false }
-          },
-          yAxis: {
-            type: 'value',
-            axisLine: { show: false },
-            splitLine: { lineStyle: { color: '#f3f4f6' } }
-          },
-          series: [{
-            type: 'bar',
-            name: '库存面积 (万㎡)',
-            data: data.area,
-            barWidth: '30%',
-            itemStyle: { borderRadius: [4, 4, 0, 0] }
-          }, {
-            type: 'line',
-            name: '库存套数 (套)',
-            data: data.count,
-            symbol: 'circle',
-            symbolSize: 8,
-            lineStyle: { width: 3 }
-          }]
-        };
-        chart.setOption(option);
-        // 6.添加窗口resize监听
-        const resizeHandler = () => chart.resize();
-        window.addEventListener('resize', resizeHandler);
-        // 7.清理监听器
-        this.$once('hook:beforeDestroy', () => {
-          window.removeEventListener('resize', resizeHandler);
-          chart.dispose();
-        });
-    });
-  },
     //时间戳转年月日时分秒
     timestampToDateTime(timestamp) {
         timestamp=timestamp*1000
@@ -1061,24 +806,6 @@ export default {
           </div>
         `;
     },
-    preloadResources() {
-      return new Promise((resolve) => {
-        // 确保所有图片加载完成
-        const images = this.$refs.posterTemplate.querySelectorAll('img')
-        let loaded = 0
-        
-        const checkLoad = () => {
-          if (++loaded === images.length) resolve()
-        }
-
-        images.forEach(img => {
-          if (img.complete) checkLoad()
-          else img.onload = checkLoad
-        })
-        
-        if (images.length === 0) resolve()
-      })
-    },
     async copyPosterImage() {
       if (this.isCopying) return;
       try {
@@ -1133,32 +860,6 @@ export default {
           this.showBatchAction=false
       }
     },
-    // 获取图片Blob对象
-    async fetchImageBlob() {
-      try {
-        const response = await fetch(this.posterImage);
-        if (!response.ok) throw new Error('图片加载失败');
-        return await response.blob();
-      } catch (error) {
-        throw new Error('获取图片数据失败: ' + error.message);
-      }
-    },
-    // 写入剪贴板
-    async writeToClipboard(blob) {
-      try {
-        await navigator.clipboard.write([
-          new ClipboardItem({ 'image/png': blob })
-        ]);
-      } catch (error) {
-        // 处理Chrome的安全限制
-        if (this.copyRetryCount === 0) {
-          this.copyRetryCount++;
-          await this.delay(100);
-          return this.writeToClipboard(blob);
-        }
-        throw new Error('剪贴板写入被拒绝: ' + error.message);
-      }
-    },
     // 显示手动复制对话框
     showManualCopyDialog() {
       const htmlContent = `
@@ -1174,26 +875,6 @@ export default {
       if (window.confirm('请在新窗口完成复制操作')) {
         newWindow.close()
       }
-    },
-    // 错误处理
-    handleCopyError(error) {
-      const errorMap = {
-        'NotAllowedError': '请允许剪贴板权限',
-        'TypeError': '图片数据异常，请重新生成',
-        'default': `复制失败: ${error.message}`
-      };
-
-      const msg = errorMap[error.name] || errorMap.default;
-      this.$message.error(msg);
-
-      // 自动切换到降级方案
-      if (!this.isClipboardSupported) {
-        this.showManualCopyDialog();
-      }
-    },
-      // 辅助方法：延迟
-    delay(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
     },
     downloadPoster() {
       const link = document.createElement('a')
@@ -1299,6 +980,8 @@ export default {
           this.conversation_id=''
           this.showBatchActions = false;
           this.fetchOpeningData()
+      }else{
+
       }
     },
     cancelBatchSelection(){
@@ -1312,6 +995,7 @@ export default {
         // userName:'abc-123',
         conversation_id:item.id
       }).then(res=>{
+        this.conversation_id=item.id
         console.log(8455,res)
         if(res.data&&res.data.length>0){
             // this.messages=[]
@@ -1343,23 +1027,153 @@ export default {
         this.showHistory = false;
       })
     },
-    toggleBatchActions(zgxh,obj) {
-      this.showBatchActions = !this.showBatchActions;
-      if (!this.showBatchActions) {
-        if(obj){
-          this.selectedMessages = []
-          this.selectedMessages.push(obj.zgxh)
-        }else{
-          this.selectedMessages = [];
-        }
-       
-      }
-    },
     renderMarkdown(content) {
-      return DOMPurify.sanitize(marked.parse(content,{
+      // return DOMPurify.sanitize(marked.parse(content,{
+      //   breaks: true,
+      //   gfm: true
+      // }));
+      // 自定义图表渲染规则
+      const renderer = new marked.Renderer();
+      const self = this;
+      console.log(999,renderer)
+      renderer.code = (code) => {
+        console.log('当前代码块语言标识符:',code); // 调试日志
+        // // 处理未定义语言的情况
+        if (typeof code.lang === 'undefined') {
+          return `
+            <div class="code-block">
+              <div class="code-header">未指定语言</div>
+              <pre><code>${DOMPurify.sanitize(code.code)}</code></pre>
+            </div>
+          `;
+        }
+        if (code.lang === 'echarts') {
+          try {
+            // 清理可能的转义字符
+            const cleanedCode = code.text.replace(/\\n/g, '\n')
+                                    .replace(/\\"/g, '"')
+                                    .replace(/^"|"$/g, '');
+            
+            // 生成唯一容器ID
+            const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
+            
+            // 存储图表配置
+            self.$nextTick(() => {
+              self.initChart(chartId, JSON.parse(cleanedCode));
+            });
+
+            return `<div id="${chartId}" class="chart-container" style="height:500px"></div>`;
+          } catch (error) {
+            console.error('图表解析失败:', error);
+            return `<div class="chart-error">图表配置解析错误：${error.message}</div>`;
+          }
+        }
+        // 默认代码块处理
+        return `
+          <div class="code-block">
+            <div class="code-header">${code.lang || 'text'}</div>
+            <pre><code class="language-${code.lang}">${DOMPurify.sanitize(code)}</code></pre>
+          </div>
+        `;
+      };
+
+      const html = marked.parse(content, {
         breaks: true,
-        gfm: true
-      }));
+        gfm: true,
+        renderer
+      });
+
+      return DOMPurify.sanitize(html);
+    },
+    renderAllCharts(){
+      document.querySelectorAll('.chart-container').forEach(container => {
+        try {
+          // 获取前一个代码块内容
+          const pre = container.previousElementSibling;
+          if (pre && pre.querySelector('code')) {
+            const configStr = pre.querySelector('code').textContent;
+            const config = JSON.parse(configStr);
+            this.initChart(container, config);
+          }
+        } catch (error) {
+          console.error('图表解析失败:', error);
+          container.innerHTML = `
+            <div class="chart-error">
+              <p>图表渲染失败</p>
+              <button @click="retryRenderChart(container)">重试</button>
+            </div>
+          `;
+        }
+      });
+    },
+    // 初始化图表
+    initChart(containerId, option) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      // 销毁旧实例
+      if (container._echarts_instance) {
+        echarts.getInstanceByDom(container)?.dispose();
+      }
+
+      const chart = echarts.init(container);
+      
+      // 增强默认配置
+      const baseOptions = {
+        color: ['#5470c6', '#91cc75'],
+        textStyle: {
+          fontFamily: 'inherit',
+          fontSize: 14
+        },
+        grid: {
+          containLabel: true,
+          left: '3%',
+          right: '4%',
+          bottom: '12%',
+          top: '15%'
+        },
+        toolbox: {
+          feature: {
+            saveAsImage: {
+              pixelRatio: 2,
+              title: '保存图片'
+            }
+          }
+        }
+      };
+
+      // 移动端适配
+      if (window.innerWidth < 768) {
+        console.log(9885,option)
+        option.legend = option.legend || {};
+        option.legend.top = 'bottom';
+        option.legend.itemGap = 5;
+        if(option.grid){
+          option.grid.bottom = '20%';
+        }
+      }
+
+      // 合并配置
+      const finalOption = _.merge({}, baseOptions, option);
+
+      // 设置图表
+      chart.setOption(finalOption);
+
+      // 设置自适应
+      const resizeHandler = () => chart.resize();
+      window.addEventListener('resize', resizeHandler);
+
+      // 清理监听
+      this.$once('hook:beforeDestroy', () => {
+        window.removeEventListener('resize', resizeHandler);
+        chart.dispose();
+      });
+
+      // 错误处理
+      chart.on('error', (error) => {
+        console.error('图表渲染错误:', error);
+        container.innerHTML = `<div class="chart-error">图表渲染失败：${error.message}</div>`;
+      });
     },
     handleResize() {
       this.viewportHeight = window.innerHeight;
@@ -1377,13 +1191,6 @@ export default {
         };
       }
     },
-    destroyChart(messageId) {
-      if (this.chartRefs[messageId]) {
-        const chart = echarts.getInstanceByDom(this.chartRefs[messageId]);
-        chart?.dispose();
-        delete this.chartRefs[messageId];
-      }
-    },
     handleTouchStart(index) {
       if (!this.isPC) {
         this.touchMoved = false;
@@ -1393,9 +1200,6 @@ export default {
           }
         }, 500);
       }
-    },
-    handleTouchMove() {
-      this.touchMoved = true;
     },
     handleTouchEnd() {
       clearTimeout(this.longPressTimer);
@@ -1434,6 +1238,9 @@ export default {
         this.inputMessage = message.originalContent; // 需要保存原始内容
         this.sendMessage();
       }
+      this.$nextTick(() => {
+        this.renderAllCharts();
+      });
     },
     async sendMessage() {
       const content = this.inputMessage.trim();
@@ -1567,7 +1374,6 @@ export default {
                                   id:self.conversation_id
                                 }
                                 self.addToHistory(history);
-                                // self.renderChart(self.messages[index].id,self.messages[index].chartData)
                               }
                             }
 
@@ -1629,12 +1435,6 @@ export default {
           ...state
         });
       }
-    },
-    scrollToBottom() {
-      this.$nextTick(() => {
-        const container = this.$refs.container
-        container.scrollTop = container.scrollHeight
-      })
     },
     scrollToAIMessage(msgId){
       const targetElement = this.$el.querySelector(`[data-msg-id="${msgId}"]`);
@@ -1761,6 +1561,66 @@ export default {
 
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+/* 覆盖默认字体 */
+.echarts * {
+  font-family: inherit !important;
+}
+
+/* 优化提示框 */
+.echarts-tooltip {
+  backdrop-filter: blur(4px);
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+/* 添加图表相关样式 */
+.chart-container {
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+
+.chart-container:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.chart-error {
+  padding: 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+.chart-error pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  background: rgba(0,0,0,0.05);
+  padding: 8px;
+  border-radius: 4px;
+}
+/* 添加代码块样式 */
+.code-block {
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.code-header {
+  padding: 0.5rem 1rem;
+  background: #e2e8f0;
+  border-radius: 8px 8px 0 0;
+  font-family: monospace;
+  color: #64748b;
+}
+
+pre code {
+  display: block;
+  padding: 1rem;
+  overflow-x: auto;
+}
 .manual-copy-guide {
   line-height: 1.6;
   color: #666;
@@ -2836,34 +2696,6 @@ export default {
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   word-wrap: break-word;
 }
-@media (max-width: 768px) {
-  .message-bubble {
-    border-radius: 1.2rem;
-    padding: 1rem;
-  }
-  .user .message-bubble::after,
-  .ai .message-bubble::before {
-    display: none;
-  }
-  .chat-container {
-    position: relative;
-    overflow: hidden;
-  }
-  .new-chat-btn {
-    right: 15px;
-    padding: 10px;
-    border-radius: 50%;
-  }
-  
-  .new-chat-btn span {
-    display: none;
-  }
-  .markdown-content table {
-    display: block;
-    overflow-x: auto;
-  }
-}
-
 .markdown-content h1, 
 .markdown-content h2, 
 .markdown-content h3 {
@@ -2902,6 +2734,40 @@ export default {
 
 /* 移动端适配 */
 @media (max-width: 768px) {
+  .new-chat-btn {
+    right: 15px;
+    padding: 10px;
+    border-radius: 50%;
+  }
+  
+  .new-chat-btn span {
+    display: none;
+  }
+  .markdown-content table {
+    display: block;
+    overflow-x: auto;
+  }
+  .chat-container {
+    position: relative;
+    overflow: hidden;
+  }
+  .message-bubble {
+    border-radius: 1.2rem;
+    padding: 1rem;
+  }
+  .user .message-bubble::after,
+  .ai .message-bubble::before {
+    display: none;
+  }
+  .chart-container {
+    height: 300px !important;
+    margin: 1rem 0;
+  }
+  
+  .echarts-tooltip {
+    max-width: 90% !important;
+    font-size: 12px !important;
+  }
   table {
       min-width: 500px;
       display: block;
