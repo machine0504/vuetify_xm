@@ -597,7 +597,7 @@ export default {
             conversation_id:this.conversation_id,
             zgxhs:zgxhs
         }).then(async res=>{
-            const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/?share_code=${res.split('share/')[1]}`
+            const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ailogin/share_code=${res.split('share/')[1]}`
 
             // 生成二维码
             this.qrDataURL = await this.generateQRCode(link);
@@ -896,7 +896,7 @@ export default {
             conversation_id:this.conversation_id,
             zgxhs:zgxhs
         }).then(res=>{
-           const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/?share_code=${res.split('share/')[1]}`
+           const link = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ailogin/share_code=${res.split('share/')[1]}`
            console.log(8855,link)
           //  navigator.clipboard.writeText(link).then(() => alert('复制成功')).catch(() => alert('复制失败'));
           // 兼容性写法
@@ -1550,7 +1550,7 @@ export default {
               conversation_id:this.conversation_id,
               zgxhs:zgxhs
             }).then(res=>{
-              shareUrl.imageUrl = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ai_share_info/?share_code=${res.split('share/')[1]}`
+              shareUrl.imageUrl = `${window.baseConfig.baseUrl.replace('ii-ui','ii/#')}/ailogin/share_code=${res.split('share/')[1]}`
               window.bitPlugins.bitShare({ imageUrl: shareUrl });
             })
         }

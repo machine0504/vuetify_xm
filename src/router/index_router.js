@@ -23,7 +23,7 @@ export default [{
     component: () => import('../pages/home/test'), 
 },
 {
-    path: '/ai_share_info',
+    path: '/ailogin',
     name: 'ai_share_info',
     component: () => import('../pages/home/ai_share_info'), 
 },
