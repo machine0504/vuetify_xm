@@ -28,7 +28,7 @@
                             </div>
                         </v-card-text>
                     </v-card>
-                    <up-load  :ywbh="ywbh"  :zjchange="change" :zjlbData="fileList"></up-load>
+                    <no_ywbh_fileup  :ywbh="ywbh"  :zjchange="change" :uoloadList="fileList" ></no_ywbh_fileup>
                 </v-tab-item>
 
                
@@ -39,11 +39,11 @@
 </template>
 
 <script>
-import upLoad from '@/components/uploads/zjdata';
+import no_ywbh_fileup from '@/components/no_ywbh_fileup/no_ywbh_fileup';
 
 export default {
     name:'clf_jjht',
-   components: { upLoad},
+   components: { no_ywbh_fileup},
     data(){
         return {
 			tab:'',
