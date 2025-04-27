@@ -286,14 +286,27 @@ export default {
                     this.suffix=false
                 }
             }, 1000);
-            this.$http.get(`/v1/user/account/forget/register?userPhone=${this.mobile}&type=forget`).then(res => {
-                this.$message.success("发送成功");
-            }).catch(err=>{
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            });
-
+                let allurl=`/v1/user/account/forget/register?userPhone=${this.mobile}&type=forget`
+                if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
+                    //加密处理
+                    let requestTime=Date.now()
+                    allurl=`/v1/user/account/forget/register?userPhone=${this.mobile}&type=forget&requestTime=${requestTime}`
+                    let urlObj = this.$bit.transformUrlToObj(allurl);
+                    let paramsObj = {...urlObj};
+                    let requestUrl=allurl.split( '?' )[ 0 ];
+                    let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+                    if(urlParamsStr.indexOf('?')!=-1){
+                        requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+                        allurl=requestUrl
+                    }
+                }
+                this.$http.get(allurl).then(res => {
+                    this.$message.success("发送成功");
+                }).catch(err=>{
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                });
         },
     }
 }

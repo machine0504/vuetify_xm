@@ -18,9 +18,9 @@ export default [{
     // }
 },
 {
-    path: '/new_test',
-    name: 'new_test',
-    component: () => import('../pages/home/test'), 
+    path: '/ai_chat',
+    name: 'ai_chat',
+    component: () => import('../pages/home/ai_chat')
 },
 {
     path: '/ai_share_info',

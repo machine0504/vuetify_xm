@@ -115,14 +115,22 @@ export default {
           this.suffix = false
         }
       }, 1000)
-      this.$http.post('/v1/user/updatePhone/sendCode',{
-        type: "phone", //验证方式：idcard
-        lxdh: this.olxdh, //旧手机号
-        target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
-        token: localStorage["isToken"],
-      }).then((res) => {
-        this.uuid = res;
-      })
+        let encrypt={
+          type: "phone", //验证方式：idcard
+          lxdh: this.olxdh, //旧手机号
+          target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
+          token: localStorage["isToken"],
+        }
+        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
+          encrypt.requestTime=Date.now()
+          let jsData=JSON.stringify(encrypt)
+          encrypt=jsData
+          //加密处理
+          encrypt=this.$bit.sm2EncryptionFn(encrypt)
+        }
+        this.$http.post('/v1/user/updatePhone/sendCode',{encrypt:encrypt}).then((res) => {
+          this.uuid = res;
+        })
     },
     async reset() {
       this.$refs.form.validate();

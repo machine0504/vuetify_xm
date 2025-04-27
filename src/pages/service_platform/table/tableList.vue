@@ -82,22 +82,32 @@ export default {
       isLoad: false,
       listData: [],
       headers: [
-        {
-          text: "资料下载", align: 'left', value: "wjmc"
-        },
-        {
-          text: "更新时间", align: 'right', value: "sxrq"
-        }
+        // {
+        //   text: "资料下载", align: 'left', value: "wjmc"
+        // },
+        // {
+        //   text: "更新时间", align: 'right', value: "sxrq"
+        // }
       ],
       pageSize: 30,
       currpageno: 1,
       total: 0,
       pageTotal: 0,
       page: 1,
-      wjmc:''
+      wjmc:'',
+      llywmc:''
     }
   },
   created() {
+    this.llywmc=this.$route.query.llywmc
+    this.headers=[
+        {
+          text: this.llywmc, align: 'left', value: "wjmc"
+        },
+        {
+          text: "更新时间", align: 'right', value: "sxrq"
+        }
+    ]
     if (this.city.indexOf('宝鸡') != -1) {
       this.data = BaoJi
     } else if (this.city.indexOf('北海') != -1) {
@@ -135,7 +145,7 @@ export default {
       this.$loading.show()
       this.isLoad = true
       this.$http.post('/file/file/file/list',{
-          llywmc:'资料下载',
+          llywmc:this.llywmc,
           currpageno:this.currpageno,
           pagesize:this.pageSize,
           wjmc:this.wjmc

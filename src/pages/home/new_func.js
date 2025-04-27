@@ -152,6 +152,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
                                     }else if(m.sjywmc.indexOf('智能客服')>=0){
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }else if(m.sjywmc.indexOf('企业资质')>=0){
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }else if(m.sjywmc.indexOf('企业信用')>=0){
+                                        m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
                                     }
                                     else if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
@@ -423,7 +427,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'智能聊天',
         sjywmc:'智能聊天',
         fn:()=>{
-            Vue.prototype.$bit.router.push(`/new_test`);
+            Vue.prototype.$bit.router.push(`/ai_chat`);
         },
         hdtb:'通用.png',
         xtmc:'一体化',
@@ -474,6 +478,28 @@ function customMenuAddGroup(menu){
         xtmc:'一体化',
         hdmc:'申请',
         ywdyxh:'zlxz'
+    }
+    let qyzz={
+        hdzsmc:'企业资质',
+        sjywmc:'企业资质',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/tableList?llywmc=企业资质');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'qyzz'
+    }
+    let qyxy={
+        hdzsmc:'企业信用',
+        sjywmc:'企业信用',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/tableList?llywmc=企业信用');
+        },
+        hdtb:'合同网签.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'qyxy'
     }
     //延安老旧小区办证
     let ljxqbz={
@@ -747,12 +773,16 @@ function customMenuAddGroup(menu){
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
                 }
-                //信息公示默认先在体验区测试
-                if(window.baseConfig.versionType.indexOf('体验') != -1){
+                //信息公示默认先在测试
+                if(window.baseConfig.lb.indexOf('测试') != -1){
                     menu[i].children.push(xxgs)
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
                     menu[i].children.push(zlxz)
+                    menu[i].children.push(qyzz)
+                    menu[i].children.push(qyxy)
+                }
+                if(window.baseConfig.versionType.indexOf('体验') != -1){
                     menu[i].children.push(chatAI)
                 }
                 if(window.baseConfig.versionType.indexOf('邢台') != -1&&window.baseConfig.lb.indexOf('测试') != -1){

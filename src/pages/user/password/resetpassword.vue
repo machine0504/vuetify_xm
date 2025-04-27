@@ -144,7 +144,21 @@ export default {
           this.suffix = false
         }
       }, 1000)
-      this.$http.get('/v1/user/account/update/send').then((res) => {
+      let allurl=`/v1/user/account/update/send`
+      if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
+          //加密处理
+          let requestTime=Date.now()
+          allurl=`/v1/user/account/update/send?requestTime=${requestTime}`
+          let urlObj = this.$bit.transformUrlToObj(allurl);
+          let paramsObj = {...urlObj};
+          let requestUrl=allurl.split( '?' )[ 0 ];
+          let urlParamsStr = this.$bit.transformObjToUrl(paramsObj);
+          if(urlParamsStr.indexOf('?')!=-1){
+              requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
+              allurl=requestUrl
+          }
+      }
+      this.$http.get(allurl).then((res) => {
         console.log(res)
       })
     },
