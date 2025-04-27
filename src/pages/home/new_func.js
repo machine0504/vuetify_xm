@@ -483,7 +483,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'企业资质',
         sjywmc:'企业资质',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/tableList?llywmc=企业资质');
+            Vue.prototype.$bit.router.push('/noticeList?llywmc=企业资质');
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
@@ -494,7 +494,7 @@ function customMenuAddGroup(menu){
         hdzsmc:'企业信用',
         sjywmc:'企业信用',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/tableList?llywmc=企业信用');
+            Vue.prototype.$bit.router.push('/noticeList?llywmc=企业信用');
         },
         hdtb:'合同网签.png',
         xtmc:'一体化',
