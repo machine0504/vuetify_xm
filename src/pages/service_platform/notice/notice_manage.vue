@@ -154,6 +154,15 @@ created() {
                     vm.$message.warning('请先选择插入位置');
                     return;
                   }
+                  // 新增Base64转换部分
+                  const file = input.files[0];
+                  const reader = new FileReader();
+                  // 创建Promise处理异步读取
+                  const base64Data = await new Promise((resolve, reject) => {
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = error => reject(error);
+                    reader.readAsDataURL(file);
+                  });
                   const formData = new FormData();
                   formData.append('file', input.files[0]);
                   //这里要新写一个接口

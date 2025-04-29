@@ -1,4 +1,5 @@
 <template>
+<div>
   <div class="chat-container">
     <!-- PC端新对话按钮 -->
     <button v-if="isPC" class="new-chat-btn" @click="startNewChat">
@@ -304,6 +305,20 @@
     </div>
     </div>
   </div>
+      <!-- 小火箭 -->
+    <transition name="rocket-fade">
+      <div 
+        class="back-to-top"
+        v-show="showBackToTop"
+        @click="handleScrollToTop"
+        :class="{ 'mobile': !isPC }"
+      >
+        <svg class="rocket-icon" viewBox="0 0 24 24">
+          <path d="M13 13v8h-2v-8H4l8-8 8 8h-7z"/>
+        </svg>
+      </div>
+    </transition>
+</div>
 </template>
 
 <script>
@@ -348,6 +363,9 @@ export default {
       qrDataURL:'',
       touchMoved:false,
       //
+      showBackToTop: false,
+      isPC: !('ontouchstart' in window),
+      scrollTimer: null,
       hbPreview:null,
       activeRequests: new Map(), // 追踪进行中的请求
       timeoutId: null,
@@ -375,10 +393,21 @@ export default {
   },
   mounted() {
     window.addEventListener('resize', this.handleResize);
+    // 添加防抖处理避免频繁触发
+    this.handleScroll = _.debounce(this.handleScroll, 100)
+    // 初始化时检查一次状态
+    this.$nextTick(() => {
+      this.scrollContainer = document.querySelector('.messages')
+      if (this.scrollContainer) {
+        this.scrollContainer.addEventListener('scroll', this.handleScroll)
+        this.handleScroll() // 初始检查
+      }
+    })
     this.checkClipboardSupport();
   },
   beforeDestroy() {
     window.removeEventListener('resize', this.handleResize);
+    window.removeEventListener('scroll', this.handleScroll)
     this.activeRequests.forEach(({ controller, timeoutId }) => {
       controller.abort();
       clearTimeout(timeoutId);
@@ -407,6 +436,23 @@ export default {
     }
   },
   methods: {
+    handleScroll() {
+      const container = document.querySelector('.messages')
+      if (!container) return
+      this.showBackToTop = container.scrollTop > 5000
+      console.log('当前滚动位置:', container.scrollTop) // 调试日志
+    },
+    handleScrollToTop(){
+      if (this.scrollContainer) {
+        this.scrollContainer.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        })
+      }
+    },
+    easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t
+    },
     // 检测剪贴板支持情况
     checkClipboardSupport() {
       this.isClipboardSupported = !!(
@@ -928,31 +974,31 @@ export default {
     stopResponse() {
       // 停止逻辑实现 //流式返回才有效
       //2.给Dify下停止响应命令-ii-ui
-      if (!this.abortController) {
-        console.warn('AbortController未初始化');
-        return;
-      }
+      // if (!this.abortController) {
+      //   console.warn('AbortController未初始化');
+      //   return;
+      // }
       try{
-        this.abortController.abort();
+        // this.abortController.abort();
         // 重置状态
         this.streamingMessages.forEach((_, id) => {
-          this.updateMessageState(id, { loading: false, error: true });
+          this.updateMessageState(id, { loading: false, error: true ,content: '响应已被中止'});
         });
         if(this.task_id){
-        this.$http.post('/dify/stop',{
-          task_id:this.task_id,
-          // user:'abc-123'
-        }).then(res=>{
-          this.updateMessageState(this.lastAIMessageId, { loading: false });
-        })
-      }else{
-        this.$confirm('task_id不存在!',[{
-          text:'知道了',
-          onPress:()=>{
-            this.updateMessageState(this.lastAIMessageId, { loading: false });
-          }
-        }])
-      }
+          this.$http.post('/dify/stop',{
+            task_id:this.task_id,
+            // user:'abc-123'
+          }).then(res=>{
+            this.updateMessageState(this.lastAIMessageId, { loading: false,error: true ,content: '响应已被中止' });
+          })
+        }else{
+          this.$confirm('task_id不存在!',[{
+            text:'知道了',
+            onPress:()=>{
+              this.updateMessageState(this.lastAIMessageId, { loading: false,error: true ,content: '响应已被中止' });
+            }
+          }])
+        }
       }catch(e){
         console.error('中止请求失败:', e);
       }finally{
@@ -1361,13 +1407,6 @@ export default {
                               self.updateMessageState(aiMessage.id, { loading: false });
                               const index = self.messages.findIndex(m => m.id === aiMessage.id);
                               if (index !== -1) {
-                                //加的测试echarts数据
-                                self.messages[index].chartData={
-                                    categories: ['朝阳区', '海淀区', '丰台区', '东城区', '西城区'],
-                                    area: [45, 32, 22, 12, 9],
-                                    count: [3200, 2400, 1600, 800, 500]
-                                }
-                                //
                                 const history={
                                   created_at:Date.now()/1000,
                                   name:content,
@@ -1561,6 +1600,98 @@ export default {
 
 <style lang="scss" scoped>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+.back-to-top {
+  position: fixed;
+  z-index: 99999; /* 提升层级 */
+  right: 40px;
+  bottom: 70px;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 9999;
+  /* 添加边缘检测 */
+  &:after {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    bottom: -10px;
+    left: -10px;
+  }
+  &:hover {
+    transform: scale(1.1) translateY(-3px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+    
+    .rocket-icon {
+      animation: rocket-fire 0.6s ease-in-out;
+    }
+  }
+
+  &.mobile {
+    right: 20px;
+    bottom: 80px;
+    width: 40px;
+    height: 40px;
+    
+    &:active {
+      transform: scale(0.95);
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+    }
+  }
+}
+
+.rocket-icon {
+  width: 24px;
+  height: 24px;
+  fill: white;
+  transition: transform 0.3s;
+}
+
+.rocket-fade-enter-active,
+.rocket-fade-leave-active {
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.rocket-fade-enter,
+.rocket-fade-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+@media (pointer: coarse) {
+  .back-to-top {
+    /* 增大点击区域 */
+    padding: 15px;
+    /* 防止移动端点击穿透 */
+    pointer-events: auto;
+  }
+}
+@keyframes rocket-fire {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+/* 新增火焰动画 */
+.flame {
+  animation: flame-burn 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes flame-burn {
+  from { opacity: 0.8; transform: scaleY(0.9); }
+  to { opacity: 1; transform: scaleY(1.1); }
+}
+
+/* 增强移动端反馈 */
+.back-to-top.mobile:active {
+  transform: scale(0.85);
+  transition: transform 0.15s;
+}
 /* 覆盖默认字体 */
 .echarts * {
   font-family: inherit !important;
@@ -2096,7 +2227,7 @@ pre code {
 /* 基础样式 */
 .stop-btn {
   position: fixed;
-  bottom: 100px;
+  bottom: 110px;
   right: 30px;
   display: inline-flex;
   align-items: center;
@@ -2734,6 +2865,17 @@ pre code {
 
 /* 移动端适配 */
 @media (max-width: 768px) {
+  .back-to-top {
+    right: 20px;
+    bottom: 100px;
+    width: 44px;
+    height: 44px;
+    
+    .rocket-icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
   .new-chat-btn {
     right: 15px;
     padding: 10px;
@@ -2748,8 +2890,8 @@ pre code {
     overflow-x: auto;
   }
   .chat-container {
-    position: relative;
-    overflow: hidden;
+    position: static; /* 移除relative定位 */
+    overflow: visible; /* 允许子元素溢出 */
   }
   .message-bubble {
     border-radius: 1.2rem;

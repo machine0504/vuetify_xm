@@ -251,7 +251,7 @@ export default {
               )
             } else {
               if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
-                this.$router.replace('/new_test')
+                this.$router.replace('/ai_chat')
                 return false
               }
               this.$router.replace('/index')
@@ -334,7 +334,7 @@ export default {
               )
             } else {
               if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
-                this.$router.replace('/new_test')
+                this.$router.replace('/ai_chat')
                 return false
               }
               this.$router.replace('/index')
@@ -429,7 +429,7 @@ export default {
               res.userinfo.dqdwlb = res.dqdwlb[0].dwlb
               await this.$store.commit('userInfo/set', res)
               if(this.$route.query.ai_share&&this.$route.query.ai_share == 'ai_share'){
-                this.$router.replace('/new_test')
+                this.$router.replace('/ai_chat')
                 return false
               }
               await this.$router.replace('/index')
