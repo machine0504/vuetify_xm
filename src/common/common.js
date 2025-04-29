@@ -6147,7 +6147,7 @@ const fileCheck = (ywbh,data)=>{
 				fileName:[]
 			}
 			if(window.baseConfig.versionType.indexOf( '盐城' ) >=0){
-				if(data.businessinfo.fwxzqhdm&&data.businessinfo.fwxzqhdm == '320982'&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc == 1){
+				if(data.businessinfo.fwxzqhdm&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc == 1&&window.baseConfig.lb.indexOf('测试')!=-1){
 					file.total.forEach(item=>{
 						if(item.wjmc=='购房凭证'){
                             item.sfbc = 1
