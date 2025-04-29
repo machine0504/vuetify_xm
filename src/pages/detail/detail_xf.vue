@@ -2281,16 +2281,18 @@ export default {
         let falseTab = null;
         if (this.tabArr.length > 0) {
           this.tabArr.forEach(val => {
-            if (this.$refs[val] && this.$refs[val].validate) {
-              if (!this.$refs[val].validate()) {
-                falseTab = falseTab ? falseTab : val;
-                returnValidate = false;
+            if(this.versionType.indexOf('北海')<0||val!='tab_zjlb_0'){
+              if (this.$refs[val] && this.$refs[val].validate) {
+                if (!this.$refs[val].validate()) {
+                  falseTab = falseTab ? falseTab : val;
+                  returnValidate = false;
+                }
               }
-            }
-            if (this.$refs[val] && this.$refs[val][0] && this.$refs[val][0].validate) {
-              if (!this.$refs[val][0].validate()) {
-                falseTab = falseTab ? falseTab : val;
-                returnValidate = false;
+              if (this.$refs[val] && this.$refs[val][0] && this.$refs[val][0].validate) {
+                if (!this.$refs[val][0].validate()) {
+                  falseTab = falseTab ? falseTab : val;
+                  returnValidate = false;
+                }
               }
             }
           });

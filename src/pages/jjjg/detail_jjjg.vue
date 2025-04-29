@@ -39,6 +39,9 @@
                                     <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='saveObj.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                     </v-col>
+                                    <v-col v-if="ywdy.hddy.sjywmc.indexOf('变更')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='saveObj.bgyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="备案变更内容" ></bit-input>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -54,6 +57,8 @@
                         </bit-title>
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
+                            
+                               
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty" required  :disabled='!canEdit' auto-grow label="机构名称" ></bit-input>
                                 </v-col>
@@ -61,7 +66,16 @@
                                     <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="统一社会信用代码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.jyfw'  :rules="formRules.NOEmpty"  disabled auto-grow label="经营范围" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dz'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="办公地址" ></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select :disabled="!canEdit" required :rules="formRules.NOEmpty" noDefault label="所在区县" :items="areaData" item-text="dickey" item-value="dicvalue" v-model="saveObj.otherInfo.dwxx.szqx"></bit-select>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-date :disabled='!canEdit'  :today="false" auto-grow date label="成立日期" :rules="formRules.NOEmpty" v-model='saveObj.otherInfo.dwxx.clrq'></bit-date>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.cdmj'  :rules="formRules.NOEmpty" suffix="㎡" required :disabled='!canEdit' auto-grow label="场地面积" ></bit-input>
@@ -86,7 +100,7 @@
                                     <bit-input v-model='saveObj.otherInfo.fddbr.lxdh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.bgdh'  :rules="formRules.NOEmpty"  required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.bgdh'   :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -105,7 +119,7 @@
                                     <bit-input v-model='saveObj.otherInfo.lxrxx.lxdh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="移动电话" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.lxrxx.bgdh'  :rules="formRules.NOEmpty"  required  :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.bgdh'   :disabled='!canEdit' auto-grow label="办公电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -187,6 +201,9 @@
                                 <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
                             <v-row class="pa-0 ma-0"  >
+                                <v-col v-if="ywdy.hddy.sjywmc=='经纪机构备案变更'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select :disabled="!canEdit"  noDefault label="变更状态" :items="bgzt" item-text="text" item-value="value" v-model="gr.bgzt"></bit-select>
+                                </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='gr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
                                 </v-col>
@@ -203,17 +220,23 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='gr.zw' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职务"></bit-input>
                                 </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-date :disabled='!canEdit'  :today="false" required auto-grow date label="任职时间" :rules="formRules.NOEmpty" v-model='gr.rzsj'></bit-date>
+                                </v-col>
                                 <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='gr.lxdh' required :rules="formRules.NOEmpty" auto-grow label="任职时间"></bit-input>
                                 </v-col> -->
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="专业职称"></bit-input>
+                                    <bit-input v-model='gr.zyzc' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="资格证名称"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='gr.zyzs' required :disabled='!canEdit' :rules="formRules.NOEmpty" auto-grow label="职称证书"></bit-input>
+                                    <bit-input v-model='gr.zyzs'  :disabled='!canEdit' auto-grow label="资格证号"></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select noDefault :disabled='!canEdit' label="人员类别" required :rules="formRules.NOEmpty" v-model="gr.grlb" :items="rylb" itemText="text"  itemValue="value"></bit-select>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="text" itemText="value" :rules="formRules.NOEmpty"></bit-select>
                                 </v-col>
                             </v-row>
                             
@@ -314,7 +337,23 @@ export default {
             jjjg_file:[],
             cyry_file:[],
             uploadAble:false,
-
+            areaData: [],
+            xuele:[{text:'小学',value:'小学'},
+                    {text:'初中',value:'初中'},
+                    {text:'中职',value:'中职'},
+                    {text:'高中',value:'高中'},
+                    {text:'高职',value:'高职'},
+                    {text:'大专',value:'大专'},
+                    {text:'本科',value:'本科'},
+                    {text:'硕士研究生',value:'硕士研究生'},
+                    {text:'博士研究生',value:'博士研究生'},
+                    {text:'其他',value:'其他'},
+                ],
+                bgzt:[
+                    {text:'新增',value:'新增'},
+                    {text:'删减',value:'删减'},
+                    {text:'变更',value:'变更'},
+                ]
         }
     },
     async mounted(){
@@ -333,7 +372,22 @@ export default {
         if(!(this.saveObj.otherInfo.zyfqrxx&&this.saveObj.otherInfo.zyfqrxx.length)){
             this.saveObj.otherInfo.zyfqrxx = [{}]
         }
-        
+        try {
+            let xzqh = JSON.parse(Vue.prototype.$bit.storage.getItem('allXZQH'))
+            xzqh.forEach(item=>{
+                if(item.dickey=='广西壮族自治区'){
+                    item.shiList.forEach(s=>{
+                        if(s.dickey == '北海市'){
+                            this.areaData = s.qxList
+                        }
+                    })
+                 
+                }
+            })
+        } catch (error) {
+            console.log(error)
+        }
+     
         this.btnTypeFn()
        
       
