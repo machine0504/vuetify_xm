@@ -156,6 +156,7 @@ created() {
                   }
                   // 新增Base64转换部分
                   const file = input.files[0];
+                  console.log(file)
                   const reader = new FileReader();
                   // 创建Promise处理异步读取
                   const base64Data = await new Promise((resolve, reject) => {
@@ -163,12 +164,14 @@ created() {
                     reader.onerror = error => reject(error);
                     reader.readAsDataURL(file);
                   });
-                  const formData = new FormData();
-                  formData.append('file', input.files[0]);
+                  let requestData={
+                    data:base64Data.split(',')[1],
+                    suffix:file.type.split('/')[1]
+                  }
                   //这里要新写一个接口
-                  const res = await vm.$http.post('/upload', formData);
+                  const res = await vm.$http.post('/file/file/only/save', requestData);
                   
-                  quill.insertEmbed(range.index, 'image', res.data.url);
+                  quill.insertEmbed(range.index, 'image', res);
                   quill.setSelection(range.index + 1);
                   
                 } catch (err) {
