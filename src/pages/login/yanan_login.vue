@@ -1,12 +1,24 @@
 <template>
     <div class="wrap" :class="$bit.deviceType == 'Mobile'?'mwrap':'pwrap'">
+        <!-- 新增延安特色顶部装饰 -->
+        <!-- <div class="yanan-header">
+            <img src="../../assets/yanan/red_flag.png" class="red-flag">
+            <h2 class="slogan">红色圣地 · 数字延安</h2>
+        </div> -->
         <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative">
+            <!-- 修改顶部文字样式 -->
             <div class="top_content">
                 <template v-if="$bit.deviceType == 'Mobile'">
-                    <div><span class="dl_text">登录账号</span></div>
-                    <div style="position:absolute;right:12px"><span class="zc_text" @click="register">注册账号</span></div>
+                <div><span class="dl_text yanan-red-text">用户登录</span></div>
+                <div style="position:absolute;right:12px">
+                    <span class="zc_text yanan-link" @click="register">账号注册</span>
+                </div>
                 </template>
             </div>
+            <!-- 添加延安标志 -->
+            <!-- <div class="yanan-logo">
+                <img src="../../assets/yanan/zhengwu.jpeg" alt="延安政务">
+            </div> -->
             <div class="aside_content">
                 <!-- <div class="img_logo">
                     <img src="../../assets/cq/new_login/logo.svg" alt="">
@@ -15,70 +27,44 @@
                     一体化
                 </div> -->
             </div>
-            <v-form ref="form" lazy-validation v-model="valid" :class="isChongQing?'cq_main_content':'nocq_main_content'">
+            <!-- 修改表单样式 -->
+            <v-form ref="form" lazy-validation v-model="valid" class="yanan-form">
                 <v-row>
-                    <v-col cols="12">
-                        <v-text-field
-                            v-model="username"
-                            placeholder="请输入手机号"
-                            prepend-inner-icon="mdi-cellphone-android"
-                            filled
-                            rounded
-                            dense
-                            color="#3B94FF"
-                            background-color="#fff"
-                            :rules="usernameRules"
-                        ></v-text-field>
-                        <v-text-field
-                            v-model="password"
-                            placeholder="请输入密码"
-                            prepend-inner-icon="mdi-lock"
-                            filled
-                            rounded
-                            dense
-                            color="#3B94FF"
-                            background-color="#fff"
-                            :rules="passwordRules"
-                            :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
-                            @click:append="pasShow = !pasShow"
-                            @click:prepend-inner="websocketFn"
-                        ></v-text-field>
-                        <template v-if="isChongQing">
-                            <v-text-field
-                                v-if="suffix"
-                                v-model="code"
-                                placeholder="请输入短信验证码"
-                                prepend-inner-icon="mdi-android-messages"
-                                filled
-                                rounded
-                                dense
-                                color="#3B94FF"
-                                background-color="#fff"
-                                :suffix="codeText"
-                            ></v-text-field>
-                            <v-text-field
-                                v-else
-                                v-model="code"
-                                placeholder="请输入短信验证码"
-                                prepend-inner-icon="mdi-android-messages"
-                                filled
-                                rounded
-                                dense
-                                color="#3B94FF"
-                                background-color="#fff"
-                                :rules="coderules"
-                                append-icon="mdi-email-send-outline"
-                                @click:append="sendCode"
-                            ></v-text-field>
-                        </template>
-                    </v-col>
+                <v-col cols="12">
+                    <!-- 修改输入框样式 -->
+                    <v-text-field
+                    class="yanan-input"
+                    v-model="username"
+                    placeholder="请输入手机号"
+                    prepend-inner-icon="mdi-cellphone-android"
+                    filled
+                    rounded
+                    dense
+                    color="#D32F2F"
+                    background-color="#fff"
+                    :rules="usernameRules"
+                    ></v-text-field>
+
+                    <!-- 修改密码输入框 -->
+                    <v-text-field
+                    class="yanan-input"
+                    v-model="password"
+                    placeholder="请输入密码"
+                    prepend-inner-icon="mdi-lock"
+                    filled
+                    rounded
+                    dense
+                    color="#D32F2F"
+                    background-color="#fff"
+                    :rules="passwordRules"
+                    :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" 
+                    :type="pasShow ? 'text' : 'password'"
+                    ></v-text-field>
+                </v-col>
                 </v-row>
             </v-form>
             <template v-if="$bit.deviceType == 'Mobile'">
                 <div class="ad_pas">
-                    <div class="android_app">
-                        <a :href="downUrl" download v-if="!cordova && downUrl">安卓app下载</a>
-                    </div>
                     <div class="forget_pas">
                         <span @click="forgetPassworld">忘记密码</span>
                     </div>
@@ -87,7 +73,7 @@
             <template v-else>
                 <div class="pc_ad_pas">
                     <div class="android_app">
-                        <a :href="downUrl" download v-if="!cordova && downUrl">安卓app下载</a>
+                        <a :href="downUrl" download v-if="!cordova && downUrl">安卓下载</a>
                     </div>
                     <div class="register_zh">
                         <span @click="register">注册账号</span>
@@ -97,31 +83,41 @@
                     </div>
                 </div>
             </template>
+             <!-- 修改底部登录方式 -->
             <div class="footer_content">
                 <div class="btn_wrap">
-                    <button class="btn" @click="login">登录</button>
+                    <button class="btn yanan-red-btn" @click="login">立即登录</button>
                 </div>
-                <div class="qt"> 
-                    <div class="slide"></div>
-                    <div class="qtlogin">其它登录方式</div>
-                    <div class="slide"></div>
+                
+                <div class="qt yanan-other-login">
+                    <div class="slide yanan-line"></div>
+                    <template v-if="$bit.deviceType == 'Mobile'">
+                        <div class="m_qtlogin">快捷登录</div>
+                    </template>
+                    <template v-else>
+                        <div class="p_qtlogin">快捷登录</div>
+                    </template>
+                    <div class="slide yanan-line"></div>
                 </div>
                 <div class="message">
                     <img src="../../assets/cq/new_login/短信.svg" alt="" @click="dxlogin">
-                    <img src="../../assets/cq/new_login/ah_zww.png" alt="" title="安徽政务网" @click="ahzwwlogin" v-if="versionType.indexOf('铜陵') != -1">
                     <img src="../../assets/cq/new_login/facelogin.svg" alt="" @click="facelogin" style="margin-left:20px;" v-if="cordova">
-                    <img src="../../assets/cq/new_login/ykb.svg" alt="" @click="ykbLogin" style="margin-left:20px;" v-if="isChongQing&&$bit.deviceType == 'PC'">
                     <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toYananThirdLogin" style="margin-left:20px;" v-if="isYanan">
-                    <img src="../../assets/cq/new_login/延安第三方登录.svg" alt="陕西政务服务网登录" @click="toBaojiThirdLogin" style="margin-left:20px;" v-if="isBaoJi">
                 </div>
-                <template v-if="dqCity">
+                <!-- 新增政务链接 -->
+                <template v-if="$bit.deviceType == 'PC'">
+                    <div class="yanan-gov-links">
+                        <a href="http://zwfw.yanan.gov.cn">政务服务网</a>
+                        <a href="http://12345.yanan.gov.cn">12345平台</a>
+                    </div>
+                </template>
+                <template v-if="dqCity&&$bit.deviceType == 'Mobile'">
                     <div class="city_wrap">
                         <div class="city">
-                            <span>当前城市:</span>
+                            <span style="color:#fff">当前城市:</span>
                             <a @click="showOverlayCity" class="dqcity">{{ dqCity }}
                                 <v-icon size="24" style="color: #1976d2">mdi-chevron-down</v-icon>
                             </a>
-                            <a  v-if="!isBaoJi&&!isChongQing" @click="goPlatformService" class="Platform">信息公示/资料下载</a>
                         </div>
                     </div>
                 </template>
@@ -413,13 +409,96 @@ export default {
 }
 </script>
 <style lang="scss" scoped>
+/* 主色调 */
+$yanan-red: #c62f2f;
+$yanan-dark-red: #a51f1f;
+$yanan-bg: #fff5f5;
+/* 延安红色主题 */
+.yanan-theme {
+  --primary-red: #D32F2F;
+  --secondary-red: #B71C1C;
+  --background-red: #FFF3F3;
+}
+/* 新增延安特色样式 */
+.yanan-header {
+  position: relative;
+  height: 80px;
+  .red-flag {
+    width: 100%;
+    height: 80px;
+    object-fit: cover;
+  }
+  .slogan {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+}
+.yanan-form {
+  background: rgba(255,255,255,0.9);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(211,47,47,0.1);
+}
+
+.yanan-red-btn {
+  background: linear-gradient(135deg, var(--primary-red), var(--secondary-red)) !important;
+  border-radius: 25px !important;
+  font-size: 18px !important;
+  letter-spacing: 2px !important;
+  &:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+  }
+}
+
+.yanan-gov-links {
+  margin-top: 20px;
+  text-align: center;
+  a {
+    color: var(--primary-red);
+    margin: 0 15px;
+    font-size: 14px;
+    &::before {
+      content: "✦";
+      margin-right: 5px;
+    }
+  }
+}
+
+.yanan-other-login {
+  .yanan-line {
+    background: var(--primary-red) !important;
+    height: 2px !important;
+  }
+  .p_qtlogin {
+    color: var(--primary-red) !important;
+    font-weight: bold;
+  }
+  .m_qtlogin {
+    color: #fff !important;
+    font-weight: bold;
+  }
+}
+
+.yanan-captcha {
+  display: flex;
+  align-items: center;
+  .captcha-img {
+    height: 40px;
+    margin-left: 10px;
+    border: 1px solid var(--primary-red);
+    border-radius: 4px;
+  }
+}
 .mwrap{
-    background-image: url(../../assets/cq/new_login/延安登录.png);
-    background-size: 100% 100%;
+    background: url('../../assets/yanan/mobile_bg1.png') no-repeat center/cover;
 }
 .pwrap{
-    background-image: url(../../assets/cq/new_login/延安登录PC.png);
-    background-size: 100% 100%;
+    background: url('../../assets/yanan/pc_bg2.png') no-repeat center/cover;
 }
 .wrap{
     width:100%;
@@ -478,31 +557,17 @@ export default {
         height: 5vh;
         display:flex;
         .forget_pas{
-            width: 50%;
+            width: 100%;
             display:flex;
             justify-content: flex-end;
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
                 font-weight: 400;
-                color: #3B94FF;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
                 display:block;
-            }
-        }
-         .android_app{
-            width: 50%;
-            a{
-                text-decoration: none;
-                display: flex;
-                align-items: center;
-                font-family: PingFang SC-Regular, PingFang SC;
-                font-weight: 400;
-                color: #3B94FF;
-                letter-spacing: 1px;
-                font-size: 14px;
-                cursor: pointer;
             }
         }
     }
@@ -514,8 +579,8 @@ export default {
         .forget_pas{
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
-                font-weight: 400;
-                color: #3B94FF;
+                font-weight: 600;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -525,8 +590,8 @@ export default {
         .register_zh{
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
-                font-weight: 400;
-                color: #3B94FF;
+                font-weight: 600;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -539,8 +604,8 @@ export default {
                 display: flex;
                 align-items: center;
                 font-family: PingFang SC-Regular, PingFang SC;
-                font-weight: 400;
-                color: #3B94FF;
+                font-weight: 600;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -558,8 +623,7 @@ export default {
                 width: 100%;
                 max-width: 400px;
                 height: 50px;
-                background: #3B94FF;
-                box-shadow: 0px 3px 10px 1px rgba(59,148,255,0.5000);
+                background: linear-gradient(135deg, $yanan-red, $yanan-dark-red)!important;
                 border-radius: 25px 25px 25px 25px;
                 opacity: 1;
                 color: #FFFFFF;
@@ -567,6 +631,7 @@ export default {
                 font-weight: 400;
                 font-family: PingFang SC-Regular, PingFang SC;
                 letter-spacing: 3px;
+                transition: all 0.3s ease;
             }
         }
         .qt{
