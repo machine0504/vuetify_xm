@@ -773,17 +773,15 @@ function customMenuAddGroup(menu){
                 if(grInfo.zjhm=='511022198203255536'||grInfo.zjhm=='510311199505042334'||grInfo.zjhm=='513021198907262174'){
                     menu[i].children.push(apitest)
                 }
-                //信息公示默认先在测试
-                if(window.baseConfig.lb.indexOf('测试') != -1){
-                    menu[i].children.push(xxgs)
-                    menu[i].children.push(bszn)
-                    menu[i].children.push(znkf)
-                    menu[i].children.push(zlxz)
-                    if(grInfo.dqdwlb != '有房家庭'){
-                        menu[i].children.push(qyzz)
-                        menu[i].children.push(qyxy)
-                    }
-                }
+                //信息公示等添加
+                menu[i].children.push(xxgs)
+                menu[i].children.push(bszn)
+                menu[i].children.push(znkf)
+                menu[i].children.push(zlxz)
+                // if(grInfo.dqdwlb != '有房家庭'){
+                //     menu[i].children.push(qyzz)
+                //     menu[i].children.push(qyxy)
+                // }
                 if(window.baseConfig.versionType.indexOf('体验') != -1){
                     menu[i].children.push(chatAI)
                 }

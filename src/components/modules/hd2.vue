@@ -301,13 +301,13 @@
                 <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
 
-              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="showDdgh&&ywdy.hddy.hdczqllb.indexOf('用益权') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方欠款金额" suffix="元" :required="canEdit('ddgh')" v-model="data.businessinfo.mfqkxx" :rules="canEdit('ddgh')?mfqkxxRules():[]"></bit-input>
               </v-col>
-              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="showDdgh&&ywdy.hddy.hdczqllb.indexOf('用益权') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户开户行" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhkhh"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
-              <v-col v-if="showDdgh" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="showDdgh&&ywdy.hddy.hdczqllb.indexOf('用益权') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户账号" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhxx"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

@@ -93,7 +93,7 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 						<v-btn v-if="ywdy.sjywmc.indexOf('变更')>=0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
-							注销
+							变更
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
@@ -308,7 +308,7 @@ export default {
 					tip:'',
 					btns:[
 						{
-							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445 ||this.ywxh==820485)?'变更':'注销',
+							text:(this.ywxh==19211||this.ywxh==16921||this.ywxh==820445 ||this.ywxh==820485||this.ywxh==820680)?'变更':'注销',
 							fn:async ()=>{
 								await this.applyFn();
 							}
