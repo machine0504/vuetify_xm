@@ -672,6 +672,10 @@ export default {
 							zxyy:'',
 							ywxlxh:this.ywdy.ywxl[0].ywdyxh
 						},
+						businessinfo:{
+							sfhhmzrc:res.businessinfo.sfhhmzrc,
+							btje:res.businessinfo.btje,
+						},
 						jd_f:null,
 						yd_f:null,
 						jd_gr:[],
