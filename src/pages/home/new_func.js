@@ -779,8 +779,10 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
                     menu[i].children.push(zlxz)
-                    menu[i].children.push(qyzz)
-                    menu[i].children.push(qyxy)
+                    if(grInfo.dqdwlb != '有房家庭'){
+                        menu[i].children.push(qyzz)
+                        menu[i].children.push(qyxy)
+                    }
                 }
                 if(window.baseConfig.versionType.indexOf('体验') != -1){
                     menu[i].children.push(chatAI)
