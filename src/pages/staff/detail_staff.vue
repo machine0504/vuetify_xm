@@ -348,7 +348,6 @@
     <v-dialog v-model="submitDio" max-width="90%">
       <v-card v-if="submitDio">
         <v-card-title class="headline">
-          {{click_item.bzmc}}
           <v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
             <v-icon>mdi-close</v-icon>
           </v-btn>
@@ -356,18 +355,18 @@
         <v-card-text>
           <v-form ref="formsubmit" v-model="valid">
             <v-card-text>
-              <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"  />
+              <bit-input label="请输入意见内容" v-model="yjnr"  />
             </v-card-text>
           </v-form>
         </v-card-text>
         <v-card-actions>
-          <!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+         
           <v-spacer></v-spacer>
-          <v-btn class='huituianniu' color="#f54743" rounded @click="huitui(click_item)">
+          <v-btn class='huituianniu' color="#f54743" rounded @click="huitui">
             回退
           </v-btn>
-          <v-btn class='tijiaoanniu' style='margin-left:30px' :disabled='!ShowTiJiao' rounded @click="tijiao(click_item)">
-            提交
+          <v-btn class='tijiaoanniu' style='margin-left:30px'  rounded @click="tijiao">
+            {{modulesData.hd.hdmc}}
           </v-btn>
 
         </v-card-actions>
@@ -446,6 +445,7 @@ export default {
       hCountNo:0,
       
       yjnr:'',
+      submitDio:false,
 
     };
   },
@@ -1535,21 +1535,21 @@ export default {
       }
 
       //邢台可以在详情页面提交和回退业务
-      if (false&&(this.ywdy.hddy.sjywmc == '期房买卖' || this.ywdy.hddy.sjywmc == '期房买卖抵') && this.versionType.indexOf('邢台') >= 0 && !this.sfzx) {
+      if (this.grInfo.dwinfo.dwlb =='住建/房管'&&(this.ywdy.hddy.sjywmc == '期房买卖' || this.ywdy.hddy.sjywmc == '期房买卖抵') && this.versionType.indexOf('邢台') >= 0 ) {
         this.btnType.btns =
           [
             {
               str: `回退`,
               color: '#FF9652',
               fn: async () => {
-
+                this.submitDio = true
               }
             },
             {
-              str: `提交`,
+              str: `${this.modulesData.hd.hdmc}`,
               color: '#FF9652',
               fn: async () => {
-                
+                this.submitDio = true
               }
             }
           ]
@@ -2056,6 +2056,33 @@ export default {
           
       }
     },
+    huitui(){
+      if (this.yjnr != '' && this.yjnr != null) {
+        this.$http.post('/workflow/back', { hdxh: this.ywxh, ywbh: this.ywbh, yijian: this.yjnr }).then(res => {
+          this.$loading.show()
+            this.dialog = false
+            this.$message.success('回退成功')
+            this.$router.replace('/yewuliucheng?ywxh='+this.ywxh)
+        })
+      } else {
+        this.$message.error('意见内容不能为空')
+      }
+    },
+    tijiao(){
+      if (this.yjnr != '' && this.yjnr != null) {
+        this.$loading.show()
+        this.$api.submitData({ hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+          this.$loading.show()
+          this.dialog = false
+          this.$router.replace('/yewuliucheng?ywxh='+this.ywxh)
+          this.$message.success('审核成功')
+        })
+      } else {
+        this.$message.error('意见内容不能为空')
+      }
+   
+    },
+
   }
 };
 </script>
