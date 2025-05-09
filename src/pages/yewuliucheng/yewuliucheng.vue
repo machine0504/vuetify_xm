@@ -573,9 +573,9 @@ export default {
     if(this.versionType.indexOf('济源')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵'||this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
       this.showSelecte = true
     }
-    if(this.versionType.indexOf('邢台')>=0&&(this.ywdy.hddy.sjywmc == '期房买卖'||this.ywdy.hddy.sjywmc == '期房买卖抵'||this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
-      this.showSelecte = true
-    }
+    if(this.versionType.indexOf('邢台')>=0 && this.ywdy.hddy.llywmc != '预售许可新建' && this.ywdy.hddy.llywmc != '现售许可新建' ){
+	  this.showSelecte = true
+	}
     this.searchFn()
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
