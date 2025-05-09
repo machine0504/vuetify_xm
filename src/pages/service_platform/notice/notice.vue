@@ -95,9 +95,11 @@ export default {
       })
     },
     timeCheck(time) {
-      var date = new Date(time).toJSON();
-      var newDate = new Date(+new Date(date) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '');
-      return newDate
+      if(time){
+        var date = new Date(time).toJSON();
+        var newDate = new Date(+new Date(date) + 8 * 3600 * 1000).toISOString().replace(/T/g, ' ').replace(/\.[\d]{3}Z/, '');
+        return newDate
+      }
     },
     print() {
       window.print();

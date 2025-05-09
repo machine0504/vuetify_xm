@@ -316,7 +316,7 @@
 					<span class="bit-hidden">{{ initTabFn(`tab_fj_1`) }}</span>
 				</v-tab>
 				<v-tab-item value="tab_fj_1" key="tab_fj_1">
-					<up-load notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动' && ywData.hd.hdwzh == '首活动'"></up-load>
+					<up-load :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywData.hd.ywxlxh" :uploadAble="ywdy.hddy.hdwzh == '首活动' && ywData.hd.hdwzh == '首活动'"></up-load>
 				</v-tab-item>
 			</template>
 		</v-tabs>
