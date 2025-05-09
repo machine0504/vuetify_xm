@@ -40,7 +40,7 @@
                                         <bit-input v-model='saveObj.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                     </v-col>
                                     <v-col v-if="ywdy.hddy.sjywmc.indexOf('变更')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='saveObj.bgyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="备案变更内容" ></bit-input>
+                                        <bit-input v-model='saveObj.bgnr'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="备案变更内容" ></bit-input>
                                     </v-col>
                                 </v-row>
                             </v-card-text>
@@ -66,7 +66,7 @@
                                     <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="统一社会信用代码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.dwxx.jyfw'  :rules="formRules.NOEmpty"  disabled auto-grow label="经营范围" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.jyfw'    disabled auto-grow label="经营范围" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dz'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="办公地址" ></bit-input>
@@ -237,6 +237,12 @@
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="text" itemText="value" :rules="formRules.NOEmpty"></bit-select>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.cyrybh'  disabled auto-grow label="从业人员编号"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.gzpbh'  disabled auto-grow label="工作牌编号"></bit-input>
                                 </v-col>
                             </v-row>
                             
