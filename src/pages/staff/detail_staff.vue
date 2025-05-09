@@ -343,6 +343,36 @@
 
     <!-- 按钮 -->
     <btn ref="btn" :btnType="btnType"></btn>
+
+
+    <v-dialog v-model="submitDio" max-width="90%">
+      <v-card v-if="submitDio">
+        <v-card-title class="headline">
+          {{click_item.bzmc}}
+          <v-btn icon color="red" absolute :right="true" @click="dialog = !dialog">
+            <v-icon>mdi-close</v-icon>
+          </v-btn>
+        </v-card-title>
+        <v-card-text>
+          <v-form ref="formsubmit" v-model="valid">
+            <v-card-text>
+              <text-area-auto-complete :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"  />
+            </v-card-text>
+          </v-form>
+        </v-card-text>
+        <v-card-actions>
+          <!-- v-if="ywxh!=21418&&ywxh!=80039" -->
+          <v-spacer></v-spacer>
+          <v-btn class='huituianniu' color="#f54743" rounded @click="huitui(click_item)">
+            回退
+          </v-btn>
+          <v-btn class='tijiaoanniu' style='margin-left:30px' :disabled='!ShowTiJiao' rounded @click="tijiao(click_item)">
+            提交
+          </v-btn>
+
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 <script>
@@ -414,7 +444,8 @@ export default {
 
       xzhlist: [],
       hCountNo:0,
-
+      
+      yjnr:'',
 
     };
   },
@@ -1502,6 +1533,27 @@ export default {
             }
           ]
       }
+
+      //邢台可以在详情页面提交和回退业务
+      if (false&&(this.ywdy.hddy.sjywmc == '期房买卖' || this.ywdy.hddy.sjywmc == '期房买卖抵') && this.versionType.indexOf('邢台') >= 0 && !this.sfzx) {
+        this.btnType.btns =
+          [
+            {
+              str: `回退`,
+              color: '#FF9652',
+              fn: async () => {
+
+              }
+            },
+            {
+              str: `提交`,
+              color: '#FF9652',
+              fn: async () => {
+                
+              }
+            }
+          ]
+      }
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {
@@ -2015,5 +2067,18 @@ export default {
   z-index: 4;
   top: 60px;
   left: 0;
+}
+
+.huituianniu {
+  background: #f54743 !important;
+  border-color: #f54743 !important;
+  color: #fff;
+  border-radius: 3px;
+}
+.tijiaoanniu {
+  background: #1d87d1 !important;
+  border-color: #1d87d1 !important;
+  color: #fff;
+  border-radius: 3px;
 }
 </style>

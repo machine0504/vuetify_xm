@@ -432,6 +432,8 @@ export default {
 		async init() {
 			await this.$loading.show();
 			this.hiddenLoadFn(true);
+			this.isLoad = true;
+			this.btnType = {}
 			await this.getYwdyFn(async () => {
 				await this.getDwInfo(async () => {
 					await this.getDetailDataFn(async () => {
