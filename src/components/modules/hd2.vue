@@ -477,10 +477,9 @@ export default {
      
     }
     if(this.versionType.indexOf('北海')>=0){
-      if(this.data.hd.gfmd&&!this.data.hd.gfmd){
+      if(this.data.hd.gfmd == null ||this.data.hd.gfmd == undefined || this.data.hd.gfmd == ''){
         this.data.hd.gfmd = '普通购房'
       }
-      
     }
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
