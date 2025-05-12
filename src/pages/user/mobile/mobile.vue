@@ -127,10 +127,14 @@ export default {
           encrypt=jsData
           //加密处理
           encrypt=this.$bit.sm2EncryptionFn(encrypt)
+          this.$http.post('/v1/user/updatePhone/sendCode',{encrypt:encrypt}).then((res) => {
+            this.uuid = res;
+          })
+        }else{
+          this.$http.post('/v1/user/updatePhone/sendCode',encrypt).then((res) => {
+            this.uuid = res;
+          })
         }
-        this.$http.post('/v1/user/updatePhone/sendCode',{encrypt:encrypt}).then((res) => {
-          this.uuid = res;
-        })
     },
     async reset() {
       this.$refs.form.validate();

@@ -162,16 +162,32 @@ export default {
                 this.suffix=false
             }
             }, 1000);
-            this.$http.post("/v1/user/sendVerificationCode", {
+            let encrypt={
                 phone: this.mobile,
                 type: "wjmm"
-            }).then(res => {
-                this.uuid = res;
-            }).catch(err=>{
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            });
+            }
+            if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
+                encrypt.requestTime=Date.now()
+                let jsData=JSON.stringify(encrypt)
+                encrypt=jsData
+                //加密处理
+                encrypt=this.$bit.sm2EncryptionFn(encrypt)
+                this.$http.post("/v1/user/sendVerificationCode",{encrypt:encrypt}).then(res => {
+                    this.uuid = res;
+                }).catch(err=>{
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                });
+            }else{
+                this.$http.post("/v1/user/sendVerificationCode",encrypt).then(res => {
+                    this.uuid = res;
+                }).catch(err=>{
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                });
+            }
         },
     }
 }
