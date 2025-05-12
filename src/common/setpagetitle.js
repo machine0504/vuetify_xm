@@ -14,6 +14,8 @@ export default function setPageTitle(pageTitle) {
         return '不动产服务一体化平台'
     }else if(window.baseConfig.versionType.indexOf('合浦')!=-1){
         return '合浦县商品房交易管理系统'
+    }else if(window.baseConfig.versionType.indexOf('延安')!=-1){
+        return '延安市不动产一体化系统'
     }
     else{
         return ''

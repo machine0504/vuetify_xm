@@ -5,7 +5,16 @@
             <img src="../../assets/yanan/red_flag.png" class="red-flag">
             <h2 class="slogan">红色圣地 · 数字延安</h2>
         </div> -->
-        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative">
+        <!-- 新增不动产统一标识 -->
+        <div class="property-logo">
+            <img src="../../assets/bdcLogo.png" alt="不动产统一标识">
+        </div>
+        <!-- 新增标题 -->
+        <div class="yanan-title">
+            <div class="title-text">延安市不动产一体化系统</div>
+            <div class="title-decoration"></div>
+        </div>
+        <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative;max-width:600px">
             <!-- 修改顶部文字样式 -->
             <div class="top_content">
                 <template v-if="$bit.deviceType == 'Mobile'">
@@ -28,7 +37,7 @@
                 </div> -->
             </div>
             <!-- 修改表单样式 -->
-            <v-form ref="form" lazy-validation v-model="valid" class="yanan-form">
+            <v-form ref="form" lazy-validation v-model="valid" class="yanan-form compact-for">
                 <v-row>
                 <v-col cols="12">
                     <!-- 修改输入框样式 -->
@@ -107,10 +116,26 @@
                 <!-- 新增政务链接 -->
                 <template v-if="$bit.deviceType == 'PC'">
                     <div class="yanan-gov-links">
-                        <a href="http://zwfw.yanan.gov.cn">政务服务网</a>
-                        <a href="http://12345.yanan.gov.cn">12345平台</a>
+                        <a href="http://zrzy.yanan.gov.cn" target="_blank">延安市自然资源局</a>
+                        <a href="http://www.yanan.gov.cn" target="_blank">延安市人民政府</a>
+                    </div>
+                    <div class="construction-info">
+                        <p>建设单位：延安市不动产登记服务中心 咨询电话：0911-2162606</p>
+                        <p>技术单位：西安必特思维软件技术有限公司</p>
                     </div>
                 </template>
+                <!-- 新增底部链接和信息 -->
+                <!-- <div class="yanan-footer-links">
+                    <div class="gov-links">
+                        <a href="http://zrzy.yanan.gov.cn" target="_blank">延安市自然资源局</a>
+                        <span class="divider">|</span>
+                        <a href="http://www.yanan.gov.cn" target="_blank">延安市人民政府</a>
+                    </div>
+                    <div class="construction-info">
+                        <p>建设单位：延安市不动产登记服务中心 咨询电话：0911-2162606</p>
+                        <p>技术单位：西安必特思维软件技术有限公司</p>
+                    </div>
+                </div> -->
                 <template v-if="dqCity&&$bit.deviceType == 'Mobile'">
                     <div class="city_wrap">
                         <div class="city">
@@ -413,6 +438,111 @@ export default {
 $yanan-red: #c62f2f;
 $yanan-dark-red: #a51f1f;
 $yanan-bg: #fff5f5;
+/* 新增不动产标识样式 */
+.property-logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+    img {
+        height: 40px;
+        @media (max-width: 768px) {
+            height: 30px;
+        }
+    }
+}
+/* 新增标题样式 */
+.yanan-title {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 100;
+
+    .title-text {
+        font-family: '华文行楷', cursive;  /* 使用书法字体 */
+        font-size: 2.5rem;
+        color: #c62f2f;  /* 延安红主色 */
+        text-shadow: 2px 2px 4px rgba(198, 47, 47, 0.3);
+        position: relative;
+        display: inline-block;
+        padding: 0 20px;
+        background: linear-gradient(to right, #fff 20%, #ffe8e8 50%, #fff 80%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: titleGlow 2s ease-in-out infinite alternate;
+
+        @media (max-width: 768px) {
+            font-size: 1.8rem;
+            padding: 0 15px;
+        }
+    }
+
+    .title-decoration {
+        height: 4px;
+        background: linear-gradient(to right, 
+            transparent 10%,
+            #c62f2f 40%,
+            #c62f2f 60%,
+            transparent 90%
+        );
+        margin: 8px auto;
+        width: 120%;
+        border-radius: 2px;
+        box-shadow: 0 2px 4px rgba(198, 47, 47, 0.2);
+    }
+
+    @keyframes titleGlow {
+        from {
+            text-shadow: 2px 2px 4px rgba(198, 47, 47, 0.3);
+        }
+        to {
+            text-shadow: 3px 3px 6px rgba(198, 47, 47, 0.5),
+                        -1px -1px 2px rgba(255, 255, 255, 0.8);
+        }
+    }
+}
+/* 新增底部链接样式 */
+// .yanan-footer-links {
+//     position: fixed;
+//     bottom: 20px;
+//     width: 100%;
+//     text-align: center;
+//     color: #666;
+
+//     .gov-links {
+//         margin-bottom: 10px;
+//         a {
+//             color: $yanan-red;
+//             font-size: 14px;
+//             margin: 0 15px;
+//             text-decoration: none;
+//             &:hover {
+//                 text-decoration: underline;
+//             }
+//         }
+//         .divider {
+//             color: #ccc;
+//         }
+//     }
+
+//     .construction-info {
+//         font-size: 12px;
+//         line-height: 1.5;
+//         p {
+//             margin: 4px 0;
+//         }
+//         @media (max-width: 768px) {
+//             font-size: 10px;
+//         }
+//     }
+// }
+
+/* 调整原有登录框高度 */
+.yanan-input ::v-deep .v-input__control {
+    height: 45px !important;
+}
 /* 延安红色主题 */
 .yanan-theme {
   --primary-red: #D32F2F;
@@ -467,6 +597,17 @@ $yanan-bg: #fff5f5;
       margin-right: 5px;
     }
   }
+}
+.construction-info {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    p {
+        margin: 4px 0;
+    }
+    @media (max-width: 768px) {
+        font-size: 10px;
+    }
 }
 
 .yanan-other-login {
