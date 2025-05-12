@@ -286,7 +286,7 @@
               </v-col>
 
               <v-col v-if="versionType.indexOf('盐城')>=0&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0 " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select noDefault :disabled="!canEdit()" label="是否黄海明珠人才" v-model="data.businessinfo.sfhhmzrc" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+                <bit-select noDefault :disabled="!canEdit()" label="是否使用黄海明珠人才购房凭证" v-model="data.businessinfo.sfhhmzrc" :items="shifou" itemText="text"  itemValue="value"></bit-select>
               </v-col>
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="formRules.moneyRules"></bit-input>
@@ -477,10 +477,9 @@ export default {
      
     }
     if(this.versionType.indexOf('北海')>=0){
-      if(this.data.hd.gfmd&&!this.data.hd.gfmd){
+      if(this.data.hd.gfmd == null ||this.data.hd.gfmd == undefined || this.data.hd.gfmd == ''){
         this.data.hd.gfmd = '普通购房'
       }
-      
     }
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
