@@ -95,8 +95,10 @@ export default {
   created() {
     if (this.city.indexOf('宝鸡') != -1) {
       this.data = BaoJi
-    } else if (this.city.indexOf('北海') != -1) {
+    } else if (this.city.indexOf('北海') != -1&&this.city.indexOf('合浦') == -1) {
       this.data = Beihai
+    } else if (this.city.indexOf('合浦') != -1){
+      this.data=HePu
     } else if (this.city.indexOf('延安') != -1) {
       this.data = Yanan
     } else if (this.city.indexOf('盐城') != -1) {

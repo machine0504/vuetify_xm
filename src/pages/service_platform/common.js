@@ -144,8 +144,7 @@ export const JiYuan = {
 
 export const HePu = {
     ...Currency,
-		codeApp: require('./baoji/images/code-app-currency.png'),
-    logo: require('./baoji/images/logo-beihai.png'),
+	codeApp: require('./baoji/images/code-app-currency.png'),
     codeGzh: '',
     title: '合浦县住房和城乡建设局',
 }
