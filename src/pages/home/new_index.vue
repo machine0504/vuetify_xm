@@ -117,7 +117,7 @@
         <div class="bottom_content_text">苏服办</div>
         <div class="bottom_content_text">本服务由盐城市数据局提供</div>
     </div>
-    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'Mobile'&&bh_bot_show">
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('合浦')==-1&&versionType.indexOf('北海')!=-1&&$bit.deviceType == 'Mobile'&&bh_bot_show">
       <div class="bh-left">
         <img src="../../assets/bh-sydw.png" alt="">
       </div>
@@ -126,13 +126,31 @@
         <div class="bh-bottom_content_text">通信地址:北海市北海大道建设大厦西一楼  邮编:536000</div>
       </div>
     </div>
-    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('北海')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('合浦')==-1&&versionType.indexOf('北海')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
       <div class="bh-left-pc">
         <img src="../../assets/bh-sydw.png" alt="">
       </div>
       <div class="bh-right-pc">
         <div class="bh-bottom_content_text">主办单位:北海市房地产交易中心</div>
         <div class="bh-bottom_content_text">通信地址:北海市北海大道建设大厦西一楼  邮编:536000</div>
+      </div>
+    </div>
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('合浦')!=-1&&$bit.deviceType == 'Mobile'&&bh_bot_show">
+      <div class="bh-left-pc">
+
+      </div>
+      <div class="bh-right">
+        <div class="bh-bottom_content_text">主办单位:合浦县住房和城乡建设局</div>
+        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编：536100</div>
+      </div>
+    </div>
+    <div :class="'bh-bottom_content'" v-if="versionType.indexOf('合浦')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
+      <div class="bh-left-pc">
+
+      </div>
+      <div class="bh-right-pc">
+        <div class="bh-bottom_content_text">主办单位:合浦县住房和城乡建设局</div>
+        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编：536100</div>
       </div>
     </div>
     <div style="width:100%;height:85px"></div>

@@ -1978,7 +1978,6 @@ export default {
         this.$refs.pageDetail.style.height = `calc(100% - ${
           btnHeight + 60 + noticeHeight
         }px)`;
-        this.loadOnceFn();
       }, 0);
       this.$loading.hide();
     },
