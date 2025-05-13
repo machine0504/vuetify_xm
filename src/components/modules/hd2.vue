@@ -565,8 +565,12 @@ export default {
           this.$forceUpdate()
         })
       }else{
-        if(this.data.yd_ql.syq[0].fkfs != '其他方式'){
-          this.data.yd_ql.syq[0].fkfs = null
+        if(this.data.hd.gfmd == '普通购房'){
+          
+          this.$nextTick(()=>{
+            this.data.yd_ql.syq[0].fkfs = null
+            this.$forceUpdate()
+          })
         }
       }
     },
