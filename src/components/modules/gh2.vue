@@ -534,11 +534,11 @@ export default {
                 ldgh.showYe = true
                 this.$forceUpdate()
               } else {
-                this.$message.error('未查询到户主信息！');
+                this.$message.error('未查询到用户号的信息！');
                 ldgh.showYe = true
               }
             } else {
-              this.$message.error('未查询到户主信息！');
+              this.$message.error('未查询到用户号的信息！');
               ldgh.showYe = true
             }
           }).catch(() => {
@@ -639,12 +639,12 @@ export default {
           ldgh.showYe = true
           this.$forceUpdate()
         } else {
-          this.$message.error('未查询到户主信息！');
+          this.$message.error('未查询到用户号的信息！');
           ldgh.dialogCompany = false
           ldgh.showYe = true
         }
       }).catch(() => {
-        this.$message.error('未查询到户主信息！');
+        this.$message.error('未查询到用户号的信息！');
         this.dialogCompany = false
         ldgh.dialogCompany = false
         ldgh.showYe = true
