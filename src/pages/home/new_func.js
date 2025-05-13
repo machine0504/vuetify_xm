@@ -13,7 +13,6 @@ function routerInterceptIgnoreFn(routerStr){
 }
 //给菜单添加点击事件
 function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
-   console.log('99999999')
     if(menu.length>0){
         let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
         menu.forEach(v=>{

@@ -66,7 +66,7 @@
                         style="display: flex;justify-content: center;"
                         >
                         <v-card
-                          @click="item1.fn"
+                          @click="list_click(item1)"
                           width="160px"
                           height="60px"
                           class="cont_col"
@@ -251,7 +251,7 @@ export default {
   },
   async created() {
     // await this.$http.post('/v2/business/validate/testLimit',{sleepTime:1800000})
-    await this.init()
+ 
   },
   beforeRouteEnter (to, from, next) {
     next(vm => {
@@ -270,6 +270,10 @@ export default {
     await this.init()
   },
   methods: {
+    list_click(item){
+      this.$loading.show()
+      item.fn()
+    },
     ragFlowFn(e,obj){
       e.stopPropagation();
       if(obj.quearr){
