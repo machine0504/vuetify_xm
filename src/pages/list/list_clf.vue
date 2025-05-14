@@ -238,6 +238,7 @@ export default {
         this.isMiddleman = true;
         this.showSelect = true;
       }
+      
     }
     console.log(this.isMiddleman)
     //行政区划
@@ -658,6 +659,8 @@ export default {
             await this.createPJYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
+          } else if(this.ywdy.hddy.sjywmc == "存量房房源发布"){
+            this.createGRMM(item)
           }else if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
             await this.createDYZXYWFn(item)
           } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
@@ -1159,6 +1162,10 @@ export default {
           indexModulesData = resModulesData;
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
           let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
+          if(this.ywdy.hddy.sjywmc == '存量房房源发布'){
+            this.$router.replace(`detail_ydfyfb?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+            return false
+          }
           this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)
         })
       })

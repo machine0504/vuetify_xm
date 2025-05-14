@@ -649,7 +649,9 @@ export default {
           this.$bit.router.push('/detailXian_Shou', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("房源委托") != -1) {
           this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('房源发布') != -1) {
+        } else if (item.llywmc.indexOf('存量房房源发布') != -1) {
+          this.$bit.router.push('/detail_ydfyfb', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf('房源发布') != -1) {
           this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('房源复核') != -1) {
           this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });

@@ -296,6 +296,13 @@ export default [
 			auth: true
 		}
 	},{
+		path: '/detail_ydfyfb',
+		name: 'detail_ydfyfb',
+		component: () => import('@/pages/jjjg/detail_ydfyfb.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/apply_jjjg',
 		name: 'apply_jjjg',
 		component: () => import('@/pages/jjjg/apply_jjjg.vue'),
