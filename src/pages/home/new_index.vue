@@ -250,6 +250,7 @@ export default {
     this.requestInfo = false
   },
   async created() {
+    await this.init()
     // await this.$http.post('/v2/business/validate/testLimit',{sleepTime:1800000})
  
   },
