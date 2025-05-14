@@ -6,14 +6,14 @@
             <h2 class="slogan">红色圣地 · 数字延安</h2>
         </div> -->
         <!-- 新增不动产统一标识 -->
-        <!-- <div class="property-logo">
+        <div class="property-logo">
             <img src="../../assets/bdcLogo.png" alt="不动产统一标识">
-        </div> -->
+        </div>
         <!-- 新增标题 -->
-        <!-- <div class="yanan-title">
+        <div class="yanan-title">
             <div class="title-text">延安市不动产一体化系统</div>
             <div class="title-decoration"></div>
-        </div> -->
+        </div>
         <v-container :fluid="$bit.deviceType == 'Mobile'?true:false" style="position:relative;max-width:600px">
             <!-- 修改顶部文字样式 -->
             <div class="top_content">
@@ -48,8 +48,8 @@
                     filled
                     rounded
                     dense
-                    color="#3B94FF"
-                    background-color="#F6F7F9"
+                    color="#D32F2F"
+                    background-color="#fff"
                     :rules="usernameRules"
                     ></v-text-field>
 
@@ -61,8 +61,8 @@
                     filled
                     rounded
                     dense
-                    color="#3B94FF"
-                    background-color="#F6F7F9"
+                    color="#D32F2F"
+                    background-color="#fff"
                     :rules="passwordRules"
                     :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" 
                     :type="pasShow ? 'text' : 'password'"
@@ -137,7 +137,7 @@
                 <template v-if="dqCity&&$bit.deviceType == 'Mobile'">
                     <div class="city_wrap">
                         <div class="city">
-                            <span style="color:#000">当前城市:</span>
+                            <span style="color:#fff">当前城市:</span>
                             <a @click="showOverlayCity" class="dqcity">{{ dqCity }}
                                 <v-icon size="24" style="color: #1976d2">mdi-chevron-down</v-icon>
                             </a>
@@ -336,34 +336,6 @@ export default {
                 }
             })
         },
-        //发送验证码
-        sendCode(){
-            //倒计时
-            let num = 120;
-            this.codeText = num + "秒";
-            this.suffix=true
-            this.timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-                let numStr = num > 9 ? num + "" : "0" + num;
-                this.codeText = numStr + "秒";
-            } else {
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            }
-            }, 1000);
-            this.$http.post("/v1/user/sendVerificationCode", {
-                phone: this.username,
-                type: "wjmm"
-            }).then(res => {
-                this.uuid = res;
-            }).catch(err=>{
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-            });
-        },
         //信息公示
         goPlatformService() {
             this.$router.push('/service_platform');
@@ -443,9 +415,13 @@ $yanan-bg: #fff5f5;
     left: 20px;
     z-index: 999;
     img {
-        height: 40px;
+        height: 50px;
+        width:50px;
+        border-radius: 25px;
         @media (max-width: 768px) {
-            height: 30px;
+            height: 40px;
+            width:40px;
+            border-radius: 20px;
         }
     }
 }
@@ -568,7 +544,7 @@ $yanan-bg: #fff5f5;
 }
 
 .yanan-red-btn {
-  background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%) !important;
+  background: linear-gradient(135deg, var(--primary-red), var(--secondary-red)) !important;
   border-radius: 25px !important;
   font-size: 18px !important;
   letter-spacing: 2px !important;
@@ -613,7 +589,7 @@ $yanan-bg: #fff5f5;
     font-weight: bold;
   }
   .m_qtlogin {
-    color: var(--primary-red) !important;
+    color: #fff !important;
     font-weight: bold;
   }
 }
@@ -629,12 +605,10 @@ $yanan-bg: #fff5f5;
   }
 }
 .mwrap{
-    background-image: url(../../assets/cq/new_login/延安登录.png);
-    background-size: 100% 100%;
+    background: url('../../assets/yanan/mobile_bg1.png') no-repeat center/cover;
 }
 .pwrap{
-    background-image: url(../../assets/cq/new_login/延安登录PC.png);
-    background-size: 100% 100%;
+    background: url('../../assets/yanan/pc_bg2.png') no-repeat center/cover;
 }
 .wrap{
     width:100%;
@@ -699,7 +673,7 @@ $yanan-bg: #fff5f5;
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
                 font-weight: 400;
-                color: #3B94FF;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -716,7 +690,7 @@ $yanan-bg: #fff5f5;
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
                 font-weight: 600;
-                color: #3B94FF;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -727,7 +701,7 @@ $yanan-bg: #fff5f5;
             span{
                 font-family: PingFang SC-Regular, PingFang SC;
                 font-weight: 600;
-                color: #3B94FF;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -741,7 +715,7 @@ $yanan-bg: #fff5f5;
                 align-items: center;
                 font-family: PingFang SC-Regular, PingFang SC;
                 font-weight: 600;
-                color: #3B94FF;
+                color: #fff;
                 letter-spacing: 1px;
                 font-size: 14px;
                 cursor: pointer;
@@ -759,7 +733,7 @@ $yanan-bg: #fff5f5;
                 width: 100%;
                 max-width: 400px;
                 height: 50px;
-                background: linear-gradient(90deg, #00C6FB 0%, #005BEA 100%) !important;
+                background: linear-gradient(135deg, $yanan-red, $yanan-dark-red)!important;
                 border-radius: 25px 25px 25px 25px;
                 opacity: 1;
                 color: #FFFFFF;
@@ -774,7 +748,7 @@ $yanan-bg: #fff5f5;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-top: 2vh;
+            margin-top: 8vh;
             height:2vh;
             .slide{
                 width: 30%;
