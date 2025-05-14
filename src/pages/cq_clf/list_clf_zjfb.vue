@@ -91,7 +91,7 @@
             </v-card>
         </div>
         <!-- //底部切换栏 -->
-	    <v-bottom-navigation v-if='ywxh!=80044&&ywxh!=80130'  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
+	    <v-bottom-navigation v-if='ywxh!=80044&&ywxh!=80130&&ywxh!=80033'  v-model="zt" @change="searchDataFn()" fixed color="blue lighten-1">
             <v-btn>
                 <span>进行中</span>
                 <v-icon>mdi-clipboard-arrow-right</v-icon>
@@ -104,7 +104,11 @@
 	  
 
        
-		
+        <div class='button-area'>
+            <v-btn   @click='zjfb'   class="ml-1 l0"  color="primary" >
+                房源发布新建
+            </v-btn>
+        </div>
 	</div>
 </template>
 
@@ -168,9 +172,10 @@ import { peopleInfo,addzjr } from './commonFn.js';
 		},
 		async created() {
             this.ywxh = this.$route.query.ywxh
-            if(this.ywxh==80042||this.ywxh==80110){
+            if(this.ywxh==80042||this.ywxh==80110||this.ywxh==80033){
                 this.zt=1
             }
+            
 		    this.searchDataFn()
 		},
         async mounted(){
@@ -181,6 +186,9 @@ import { peopleInfo,addzjr } from './commonFn.js';
         },
 		
 		methods: {
+            zjfb(){
+
+            },
             //搜索点击方法
             searchClickFn(){
                 this.$loading.show()
