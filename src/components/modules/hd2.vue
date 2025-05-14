@@ -121,7 +121,7 @@
                   </template>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select v-if="data.yd_ql.syq[0].fkfs == '其他方式'" :required="canEdit()" label="付款方式" disabled v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                      <bit-select v-if="data.hd.gfmd&&data.hd.gfmd == '工抵房'" :required="canEdit()" label="付款方式" disabled v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                       <bit-select v-else :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
                     <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1))">
@@ -566,7 +566,6 @@ export default {
         })
       }else{
         if(this.data.hd.gfmd == '普通购房'){
-          
           this.$nextTick(()=>{
             this.data.yd_ql.syq[0].fkfs = null
             this.$forceUpdate()

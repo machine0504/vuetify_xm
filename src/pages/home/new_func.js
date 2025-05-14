@@ -210,8 +210,15 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         Vue.prototype.$bit.router.push('/list_clf_zjjg')
                                     }
                                 }else if(m.llywmc.indexOf('房源发布')!=-1){
+                                    
                                     if (grInfo.dwinfo.dwlb == '经纪企业'){
-                                        Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
+                                        if(window.baseConfig.versionType.indexOf('北海') !== -1){
+                                            let shareConfig = {config3: `请分享二维码给卖方授权`}
+                                            Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                        }else{
+                                            Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})
+                                        }
+                                       
                                     }
                                 }else if (m.llywmc.indexOf('经纪服务合同网签新')!=-1){
                                     let shareConfig ={ config3: `请分享二维码给委托方授权`}
