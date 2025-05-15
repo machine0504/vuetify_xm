@@ -248,7 +248,11 @@ export default {
         }
       }
       await this.$http.get(allurl).then((res) => {
-        console.log(res);
+        console.log(res)
+      }).catch(err=>{
+          clearInterval(this.timer);
+          this.codeText = "";
+          this.suffix=false
       });
     },
     // 新增方法：启动倒计时

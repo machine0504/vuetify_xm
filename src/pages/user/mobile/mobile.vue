@@ -221,7 +221,11 @@ export default {
           encrypt=this.$bit.sm2EncryptionFn(encrypt)
           this.$http.post('/v1/user/updatePhone/sendCode',{encrypt:encrypt}).then((res) => {
             this.uuid = res;
-          })
+          }).catch(err=>{
+              clearInterval(this.timer);
+              this.codeText = "";
+              this.suffix=false
+          });
         }else{
           this.$http.post('/v1/user/updatePhone/sendCode',encrypt).then((res) => {
             this.uuid = res;
@@ -262,7 +266,7 @@ export default {
           console.error("获取验证码失败:", error);
         }
       }else{
-        this.$$message.error('手机号不能为空!')
+        this.$message.error('手机号不能为空!')
       }
     },
     async reset() {
