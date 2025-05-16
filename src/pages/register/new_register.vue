@@ -363,20 +363,20 @@ export default {
             //不是小程序环境
             await this.$api.getYwdy({ywmcxh: 16217},{ bitload: false }).then(async res => {
                 this.sfsmrz = res.hddy.sfsmrz;
-                if(!window.cordova&&this.sfsmrz==1){
-                    this.$confirm('请使用app进行人脸识别注册!',[{
-                        text:'暂不注册',
-                        onPress:()=>{
-                            this.$router.back()
-                        }
-                    },{
-                        text:'下载安卓app',
-                        onPress:()=>{
-                            this.$router.back()
-                            this.$refs.downurl.click();
-                        }
-                    }])
-                }
+                // if(!window.cordova&&this.sfsmrz==1){
+                //     this.$confirm('请使用app进行人脸识别注册!',[{
+                //         text:'暂不注册',
+                //         onPress:()=>{
+                //             this.$router.back()
+                //         }
+                //     },{
+                //         text:'下载安卓app',
+                //         onPress:()=>{
+                //             this.$router.back()
+                //             this.$refs.downurl.click();
+                //         }
+                //     }])
+                // }
             })
             await this.$loading.hide()
         }
@@ -616,13 +616,13 @@ export default {
         },
         // 新增方法：发送短信验证码（抽离原有逻辑）
         async sendSmsCode() {
-            let allurl = `/v1/user/account/forget/register?userPhone=${this.lxdh}&type=forget`;
+            let allurl = `/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register`;
             if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
                 // 添加图形验证码参数
                 allurl += `&imgCode=${this.imgCode}`;
                 // 原有加密逻辑
                 let requestTime = Date.now();
-                allurl = `/v1/user/account/forget/register?userPhone=${this.lxdh}&type=forget&imgCode=${this.imgCode}&requestTime=${requestTime}`;
+                allurl = `/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register&imgCode=${this.imgCode}&requestTime=${requestTime}`;
                 let urlObj = this.$bit.transformUrlToObj(allurl);
                 let paramsObj = {...urlObj};
                 let requestUrl=allurl.split( '?' )[ 0 ];
