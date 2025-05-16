@@ -1471,7 +1471,7 @@
 																}
 																await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this
 																	.ywbh).then(async res3 => {
-																	if (this.versionType.indexOf('盐城') >= 0) {
+																	/* if (this.versionType.indexOf('盐城') >= 0) {
 																		//更新输出
 																		await this.reloadHtFn(true)
 																		//更新合同
@@ -1482,7 +1482,7 @@
 																				}
 																			}
 																		});
-																	}
+																	} */
 																	console.log('提交先更新合同', 222222);
 																	await updateWdTb(this.ywbh); //更新輸出
 																	//签名判断
