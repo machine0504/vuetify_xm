@@ -253,6 +253,7 @@ export default {
           clearInterval(this.timer);
           this.codeText = "";
           this.suffix=false
+          this.dialogVisible=true
       });
     },
     // 新增方法：启动倒计时

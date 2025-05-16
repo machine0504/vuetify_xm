@@ -263,6 +263,7 @@ export default {
                     clearInterval(this.timer);
                     this.codeText = "";
                     this.suffix=false
+                    this.dialogVisible=true
                 });
             }else{
                 this.$http.post("/v1/user/sendVerificationCode",encrypt).then(res => {
