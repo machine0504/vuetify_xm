@@ -9,7 +9,10 @@
 			<!-- <v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn> -->
-			<v-btn v-if="sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
+			<v-btn v-if="versionType.indexOf('北海')>=0 && zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0.2%;" @click="printJkgzd" fixed  bottom right dark  color="green">
+				缴款告知单
+			</v-btn>
+			<v-btn v-if="zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn>
 			<div style="margin-left:13px;color:#ff5252;font-weight:bold">是否自愿接受资金监管</div>
@@ -291,7 +294,7 @@
 					</v-card>
 				</div>
 			</template>
-			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1)">
+			<template v-if="!zjjgxz && (versionType.indexOf('连云港')!=-1 || versionType.indexOf('邢台')!=-1 || versionType.indexOf('北海')!=-1)">
 				<div class="modules-content">
 					<template v-if="htlj.indexOf('editContractCol') != -1">
 						<htcol :isComponent="true" :urlStr="htlj" ></htcol>
@@ -824,7 +827,7 @@ export default {
 					}
 					this.time=this.time-1
 				}, 1000);
-				// this.zjjgxz=false
+				//this.zjjgxz=false
 			}
 		},
 		btnRefuse(){
@@ -1085,6 +1088,32 @@ export default {
                         console.log(res)
                     })
                 }
+			}
+			this.$router.push(allUrl) 
+		},
+		//20250517增加缴款告知单按钮
+		async printJkgzd(){
+			let pdfUrl=`/export/file/download?id=90&ywbh=${this.data.zjjg.zjjgywbh}`;
+			if(this.data.zjjg.zjjgywbh ==undefined || this.data.zjjg.zjjgywbh ==null || this.data.zjjg.zjjgywbh ==''){
+				pdfUrl = `/export/file/download?id=90&ywbh=${this.ywbh}`
+			}
+			pdfUrl = window.baseConfig.baseUrl + pdfUrl;
+			const allUrl = '/pdf-view?pdfUrl=' + encodeURIComponent(pdfUrl)
+			console.log(allUrl)
+			//资规-住建局展示合同给用户 一体机、ipad
+		    if(this.$bit.deviceType == 'PC'&&(JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('资规')!=-1||JSON.parse(this.$bit.storage.getItem("_userinfo")).dqdwlb.indexOf('住建')!=-1)&&window.baseConfig.versionType.indexOf('济源')==-1){
+				console.log(this.$root.$children[0].$refs.externalDevices)
+		        if(this.$root.$children[0].$refs.externalDevices){
+		            let externalDevices = this.$root.$children[0].$refs.externalDevices;
+		            let data={
+		                url:allUrl,
+		                uuid:this.$bit.uuid(),
+		                name:'ht'
+		            }
+		            externalDevices.seeHtorSqb(data).then(res=>{
+		                console.log(res)
+		            })
+		        }
 			}
 			this.$router.push(allUrl) 
 		},

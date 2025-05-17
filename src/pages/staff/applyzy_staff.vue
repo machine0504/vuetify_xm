@@ -202,37 +202,39 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
 					<template v-for="(ht, index) in htwh">
-						<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index" :title="ht.mc">
-							<img src="../../assets/new_staff/买卖合同选中.svg"
-								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
-							<img src="../../assets/new_staff/买卖合同.svg"
-								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
-							<img src="../../assets/new_staff/买卖合同选中.svg"
-								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
-							<img src="../../assets/new_staff/买卖合同.svg"
-								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
-							<img src="../../assets/new_staff/询问笔录（转入方）选中.svg"
-								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
-							<img src="../../assets/new_staff/询问笔录（转入方）.svg"
-								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
-							<img src="../../assets/new_staff/询问笔录（转出方）选中.svg"
-								v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
-							<img src="../../assets/new_staff/询问笔录（转出方）.svg"
-								v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
-							<span>{{ ht.mc }}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
-							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htyl>
-							</template>
-						</v-tab-item>
+						<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
+							<v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index" :title="ht.mc">
+								<img src="../../assets/new_staff/买卖合同选中.svg"
+									v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+								<img src="../../assets/new_staff/买卖合同.svg"
+									v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='买卖合同'">
+								<img src="../../assets/new_staff/买卖合同选中.svg"
+									v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
+								<img src="../../assets/new_staff/买卖合同.svg"
+									v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&ht.mc=='租赁合同'">
+								<img src="../../assets/new_staff/询问笔录（转入方）选中.svg"
+									v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+								<img src="../../assets/new_staff/询问笔录（转入方）.svg"
+									v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转入方)'||ht.mc=='询问笔录(抵押人)')">
+								<img src="../../assets/new_staff/询问笔录（转出方）选中.svg"
+									v-if="tab==`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
+								<img src="../../assets/new_staff/询问笔录（转出方）.svg"
+									v-if="tab!=`tab_htwh_${index}`&&$bit.deviceType == 'PC'&&(ht.mc=='询问笔录(转出方)'||ht.mc=='询问笔录(抵押权人)')">
+								<span>{{ ht.mc }}</span>
+								<span class="bit-hidden">{{initTabFn(`tab_htwh_${index}`)}}</span>
+							</v-tab>
+							<v-tab-item :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+								<template v-if="ht.lj.indexOf('editContractCol') != -1">
+									<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+								</template>
+								<template v-else-if="ht.lj.indexOf('editContract') != -1">
+									<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+								</template>
+								<template v-else>
+									<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htyl>
+								</template>
+							</v-tab-item>
+						</template>
 					</template>
 				</template>
 			</template>
@@ -241,23 +243,25 @@
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 				<template>
 					<template v-for="(ht, index) in htyl">
-						<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index" :title="ht.mc">
-							<img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
-							<img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
-							<span>{{ht.mc}}</span>
-							<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
-						</v-tab>
-						<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
-							</template>
-						</v-tab-item>
+						<template v-if="(giveupzjtg)||(ht.mc!='自愿放弃资管确认书')">
+							<v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index" :title="ht.mc">
+								<img src="../../assets/new_staff/买卖合同选中.svg" v-if="tab==`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
+								<img src="../../assets/new_staff/买卖合同.svg" v-if="tab!=`tab_htyl_${index}`&&$bit.deviceType == 'PC'">
+								<span>{{ht.mc}}</span>
+								<span class="bit-hidden">{{initTabFn(`tab_htyl_${index}`)}}</span>
+							</v-tab>
+							<v-tab-item :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+								<template v-if="ht.lj.indexOf('editContractCol') != -1">
+									<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+								</template>
+								<template v-else-if="ht.lj.indexOf('editContract') != -1">
+									<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htwh>
+								</template>
+								<template v-else>
+									<htyl :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htyl>
+								</template>
+							</v-tab-item>
+						</template>
 					</template>
 				</template>
 			</template>
@@ -290,7 +294,7 @@
 							<span class="bit-hidden">{{initTabFn(`tab_zjjg_0`)}}</span>
 						</v-tab>
 						<v-tab-item :value="`tab_zjjg_0`" :key="'index_zjjg0'">
-							<zjjg notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :ywbh="ywbh"
+							<zjjg @giveup="giveupclick" notitle :ref="`tab_zjjg_0`" title="资金监管" :data="modulesData" :ywdy="ywdy" :htwh="htwh" :htyl="htyl" :ywbh="ywbh"
 								:confirm="confirmData" :configName="configName"></zjjg>
 						</v-tab-item>
 					</template>
@@ -425,6 +429,8 @@
 				//抵押权 是否需要合并到 抵押权人上面
 				qlhb: false,
 				hasDy:false,
+				//自愿放弃资金托管确认书
+				giveupzjtg: false,
 			};
 		},
 		async activated() {
@@ -507,6 +513,10 @@
 			}
 		},
 		methods: {
+			//放弃资金托管显示确认书
+			giveupclick(data) {
+			  this.giveupzjtg = data
+			},
 			//新增20210115
 			editZj(data) {
 				this.uploadState = data
