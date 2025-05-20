@@ -1487,6 +1487,7 @@ export default {
 				}
 				//抵押权转移 目前已登发起
 				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+					
 					//20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
 						if(this.confirmData.isYD=='是'){
@@ -1884,9 +1885,13 @@ export default {
 							]
 						}
 					}else if(this.confirmData.isJD=='是'){
+						
 						if(this.confirmData.yd_qlrsfty=='同意'){
+							
 							if(this.confirmData.jd_qlrsfty=='同意'){
+								console.log('99999jjjjjj')
 								if(this.confirmData.isJDXgr=='是'){
+									
 									console.log('14')
 									this.btnType = {
 										tip: `请确认以上信息,如实无误!`,

@@ -52,7 +52,7 @@
                     <bit-select disabled label="业务细类名称" v-model="data.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                   </v-col>
                 </template>
-                <template v-else-if="(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')&&versionType.indexOf('北海')!=-1">
+                <template v-else-if="(ywdy.hddy.sjywmc=='期房买卖注销'||ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')&&versionType.indexOf('北海')!=-1">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input :disabled="!canEdit()" :required="canEdit()" uppercase auto-grow label="公积金支付购房首付款确认金额" v-model="data.businessinfo.gjjtqje" suffix="元" :rules="canEdit()?formRules.NOEmpty:[]"></bit-input>
                   </v-col>
@@ -95,7 +95,7 @@
               </template>
               <template v-else>
                 <!-- 所有权 -->
-                <template v-if="ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1)">
+                <template v-if="(ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1))||(versionType.indexOf('北海')!=-1&&ywdy.hddy.sjywmc=='期房买卖注销')">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2&&ywdy.hddy.llywmc.indexOf('补证换证') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更名') == -1">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()&&versionType.indexOf('宝鸡')==-1">
                       <bit-input-2 :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
@@ -297,7 +297,7 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
-              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖'||ywdy.hddy.sjywmc=='现房买卖' || ywdy.hddy.sjywmc=='现房买卖抵')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖注销'||ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖'||ywdy.hddy.sjywmc=='现房买卖' || ywdy.hddy.sjywmc=='现房买卖抵')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
 

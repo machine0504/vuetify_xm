@@ -674,6 +674,7 @@ export default {
 						},
 						businessinfo:{
 							sfhhmzrc:res.businessinfo.sfhhmzrc,
+							gjjtqje:res.businessinfo.gjjtqje,
 							btje:res.businessinfo.btje,
 						},
 						jd_f:null,

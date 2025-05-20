@@ -336,7 +336,8 @@ export default {
       //房屋是否抵押 
       hasDy:false,
 
-      tlqzzt:'否'
+      tlqzzt:'否',
+      sfdyr:'',
     };
   },
   async activated() {
@@ -809,6 +810,12 @@ export default {
       if (this.ywbh) {
         await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
           this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
+          res.items.forEach(item=>{
+            if(item.sfdyr&&item.sfdyr == '是'){
+              if(item.qlrsfty!='同意')
+              this.sfdyr = '是'
+            }
+          })
           console.log(this.confirmData)
           if (callback) {
             callback();
@@ -2016,6 +2023,54 @@ export default {
           }
         })
       }
+      //北海添加银行同意按钮
+      if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='存量房买卖抵(抵押)'){
+        let shareConfig5 = {
+          config1: '坐落:',
+          config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+          config11: '业务编号:',
+          config22: this.ywbh,
+          config3: `请贷款银行使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`,
+          config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        }
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('保存')>=0
+          })
+          
+          this.btnType.btns.push({
+            str: `分享二维码给贷款银行`,
+            color: '#FF9652',
+            fn: async () => {
+              if (this.formValidateFn()) {
+                this.saveHtcol();//保存合同字段
+                //pc下签字
+                if (this.$bit.deviceType == 'PC' ) {
+                  await this.$loading.show();
+                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                    // await this.$loading.hide();
+                    // this.qianZiScan = true
+                    // this.signType = 0
+                    // this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                    this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                  })
+                }
+                else {
+                    await this.$loading.show();
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                        await this.$loading.hide();
+                        this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
+                    })
+                }
+              }
+            }
+          })
+        }
+        
+       
+      }
+
+
 
       this.isLoad = false;
       //动态设置高度
