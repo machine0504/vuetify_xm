@@ -3118,41 +3118,25 @@ export default {
                 if (this.$bit.deviceType == 'PC' ) {
                   await this.$loading.show();
                   await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                    await this.$loading.hide();
-                    this.qianZiScan = true
-                    this.signType = 0
-                    this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                    // await this.$loading.hide();
+                    // this.qianZiScan = true
+                    // this.signType = 0
+                    // this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                    this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
                   })
                 }
                 else {
-                  await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                     await this.$loading.show();
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                      await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '所有权', grlb: '出让方' }).then(async res4 => {
                         await this.$loading.hide();
                         this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-                      })
                     })
-                  })
                 }
               }
             }
           })
          
-          if (this.confirmData.yd_brsfty == '同意'){
-            this.btnType.btns = this.btnType.btns.filter(item=>{
-              return item.str.indexOf('保存')>=0
-            })
-            this.btnType.btns.push(
-              {
-                str: `分享二维码给贷款银行`,
-                color: '#FF9652',
-                fn: async () => {
-                  this.$bit.shareCodeFn(shareConfig5, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_dyq`);
-                }
-              }
-            )
-          }
+         
         }
         
        
