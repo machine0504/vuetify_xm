@@ -52,15 +52,15 @@
         <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :height="resultRefH-1" :mobile-breakpoint="959" item-key="uuid" hide-default-footer fixed-header :single-expand="singleExpand" :expanded.sync="expanded" disable-pagination disable-filtering disable-sort v-tablePullLoading:[listLoad]="pullLoadingFn">
           <!-- 操作 -->
           <template v-slot:item.btns="{ item }">
-            <v-btn v-if="versionType.indexOf('盐城')<0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+            <v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
               楼盘表
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
             </v-btn>
 
-            <v-btn v-if="versionType.indexOf('盐城')>=0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goLpbFn(item)">
+            <!-- <v-btn v-if="versionType.indexOf('盐城')>=0" class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goLpbFn(item)">
               楼盘表
               <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-            </v-btn>
+            </v-btn> -->
           </template>
           <!-- 楼盘表 -->
           <template v-slot:expanded-item="{ headers,item }">
