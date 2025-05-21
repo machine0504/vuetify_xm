@@ -795,92 +795,6 @@ export default {
       return newArr1;
     },
     //获取定位
-    async geolocationFn() {
-      await this.$loading.hide();
-      //先自动切换到
-      try {
-        let lastcitytesttab = this.$bit.storage.getItem('lastCity')
-        if (lastcitytesttab) {
-          this.changeBaseUrlByTxl(lastcitytesttab)
-        }
-      } catch (e) {
-
-      }
-      if (window.AmapLocation) {
-        console.log('开始定位...');
-        // 进行定位
-        let config = {
-          // ios配置
-          locationTimeout: 10, // 定位Timeout(s)
-          reGeocodeTimeout: 10, // 地址信息Timeout(s)
-          iosAccuracy: 1000, // 精确度(m)
-          distanceFilter: 10, // 连续定位最小位移(m)
-          watchWithReGeocode: false, // 连续定位是否返回地址信息
-          iosBackground: true, // 后台定位
-          // android配置
-          interval: 2000, // 连续定位时间间隔（ms）
-          androidAccuracy: 1, // 精确度 0. Battery_Saving 1. Hight_Accuracy, 2. Device_Sensors
-          needAddress: true // 是否返回地址信息
-        }
-        window.AmapLocation.getCurrentPosition(config, res => {
-          console.log('定位成功====', res, res.city)
-          let hasDQ = false;
-          let geolocationVersionType = '';
-          let hasLast = false;
-          let lastCity = this.$bit.storage.getItem('lastCity');
-          this.$bit.storage.setItem('amapLocation', res.adCode + '');
-          window.dlshi = res.city ? res.city : '';
-          window.dlqx = res.district ? res.district : '';
-          this.cityOpts.forEach(val => {
-            if (val.versionType == res.city || val.versionType == (res.city + '').replace('市', '')) {
-              hasDQ = true;
-              geolocationVersionType = val.versionType;
-            }
-            if (val.versionType == lastCity || val.versionType == (lastCity + '').replace('市', '')) {
-              hasLast = true;
-            }
-          });
-          // if(hasLast&&lastCity==geolocationVersionType){
-          // 	this.changeBaseUrl(null,lastCity)
-          // } 
-          if (geolocationVersionType != window.baseConfig.versionType) {
-            this.$confirm(`定位显示您在:${res.city}!`, [
-              {
-                text: '不切换', onPress: () => {
-                  this.$loading.hide();
-                }
-              },
-              {
-                text: `切换到${res.city}`,
-                onPress: () => {
-                  this.changeBaseUrlByTxl(res.city)
-                }
-              }
-            ]);
-          } else {
-            this.$loading.hide();
-          }
-        },
-          e => {
-            console.log('定位失败====', JSON.stringify(e));
-            this.$loading.hide();
-          });
-
-
-      } else {
-        //如果没有用定位切换当前城市 则用
-        try {
-          let lastcitytest = this.$bit.storage.getItem('lastCity')
-          if (lastcitytest) {
-            this.changeBaseUrlByTxl(lastcitytest)
-          }
-        } catch (e) {
-
-        }
-        this.$loading.hide();
-        if (callback) { callback() }
-      }
-    },
     //APP环境切换-通讯录版
     async changeBaseUrlByTxl(cityname){
       this.cityOpts.forEach(v=>{
@@ -1397,17 +1311,14 @@ export default {
                             }
                           }
                           _this.appShow = true;
-                          _this.geolocationFn();
                         },
                         function (err) {
                           console.log('获取APP URL失败:', JSON.stringify(err));
                           _this.appShow = true;
-                          _this.geolocationFn();
                         }
                       );
                     } else {
                       _this.appShow = true;
-                      _this.geolocationFn();
                     }
                   }, 0);
                 }
@@ -1425,7 +1336,6 @@ export default {
           );
         } else {
           this.appShow = true;
-          _this.geolocationFn();
           return;
         }
       }
