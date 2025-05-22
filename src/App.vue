@@ -794,7 +794,6 @@ export default {
       });
       return newArr1;
     },
-    //获取定位
     //APP环境切换-通讯录版
     async changeBaseUrlByTxl(cityname){
       this.cityOpts.forEach(v=>{
