@@ -1490,8 +1490,9 @@ let translateBaseData = (data,htlx) => {
 		}
 	}
 	//20221119北海用户买卖合同中第五条（四）资金监管1、“资金监管账户名称”、“开户行为”、“账户”请设置不导入内容，填入“ /  ”  
+	//20250523北海廖提出显示资金账户信息
 	if(window.baseConfig.versionType.indexOf('北海') !== -1) {
-		if(sjywmc.indexOf('存量房') !== -1){
+		/* if(sjywmc.indexOf('存量房') !== -1){
 			if(zjtgResult.jgzizhm){
 				zjtgResult.jgzizhm = "/"
 			}
@@ -1501,7 +1502,8 @@ let translateBaseData = (data,htlx) => {
 			if(zjtgResult.jgzizh){
 				zjtgResult.jgzizh = "/"
 			}
-		}else if(sjywmc.indexOf('期房') !== -1){
+		}else */
+		if(sjywmc.indexOf('期房') !== -1){
 			if(zjtgResult.jgkhwd && zjtgResult.jgkhwd !=null){
 				zjtgResult.jgkhh = zjtgResult.jgkhwd
 			}
