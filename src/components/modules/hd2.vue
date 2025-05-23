@@ -310,6 +310,10 @@
               <v-col v-if="showDdgh&&ywdy.hddy.hdczqllb.indexOf('用益权') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户账号" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhxx"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
+
+              <!-- <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc.indexOf('存量房转移') != -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
+              </v-col> -->
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
                     <v-btn styl="margin-left:10px" @click="uploadVideo(item)" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
@@ -424,6 +428,7 @@ export default {
       showHxg:false,
       //带抵过户信息展示
       showDdgh:false,
+      zyzj:''
     };
   },
   async created() {
@@ -435,6 +440,9 @@ export default {
           this.showDdgh = true
         }
       })
+      if(this.ywdy.hddy.sjywmc.indexOf('存量房转移') != -1){
+        this.zyzj = ''
+      }
       
     }
     if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){

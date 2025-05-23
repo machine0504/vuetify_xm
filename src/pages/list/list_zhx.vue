@@ -673,9 +673,9 @@ export default {
 							ywxlxh:this.ywdy.ywxl[0].ywdyxh
 						},
 						businessinfo:{
-							sfhhmzrc:res.businessinfo.sfhhmzrc,
-							gjjtqje:res.businessinfo.gjjtqje,
-							btje:res.businessinfo.btje,
+							sfhhmzrc:res.businessinfo&&res.businessinfo.sfhhmzrc?res.businessinfo.sfhhmzrc:'',
+							gjjtqje:res.businessinfo&&res.businessinfo.gjjtqje?res.businessinfo.gjjtqje:'',
+							btje:res.businessinfo&&res.businessinfo.btje?res.businessinfo.btje:'',
 						},
 						jd_f:null,
 						yd_f:null,

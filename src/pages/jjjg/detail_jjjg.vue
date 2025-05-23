@@ -498,6 +498,16 @@ export default {
 		    this.$loading.hide()
 			
 		},
+        fileCheck(){
+            //从业人员修改
+            this.cyry_file.forEach(item=>{
+                
+            })
+            let fileCheck = {
+				isPass:true,
+				fileName:[]
+			}
+        },
     }
     
 }
