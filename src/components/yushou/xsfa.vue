@@ -173,7 +173,7 @@ export default {
 			this.data.jd_f.shi = (this.data.jd_f.qx+'').substring(0,4)+'00';
 		}
 		this.areaData = {sheng:this.data.jd_f.sheng,shi:this.data.jd_f.shi,qx:this.data.jd_f.qx};
-		console.log('组件获取的数据1:',this.data)
+		console.log('组件获取的数据12222:',this.data)
 		this.show = true;
 	},
 	methods: {
