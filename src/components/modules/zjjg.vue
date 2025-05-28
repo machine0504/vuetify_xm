@@ -136,6 +136,9 @@
 										></bit-input>
 									</v-col>
 								</template>
+								<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
+								</v-col>
 								<!-- 莫可衡20220429-005 -->
 								<template v-if="yd_gr_data.length>0&&(confirm.isYD=='是'||confirm.isStaff=='是'||confirm.isJJr=='是'||gzry||showInfo)">
 									<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -511,6 +514,8 @@ export default {
 			sellerCheckJszh:true,
 			buyCheckJszh:true,
 			zjjgSelecte:false,
+
+			zyzj:''
 		};
 	},
 	async created() {
@@ -526,6 +531,12 @@ export default {
 		if(dqdwlb.indexOf('住建')!=-1||dqdwlb.indexOf('资规')!=-1){
 			this.gzry=true
 		}
+
+		try {
+          this.zyzj = this.data.jd_ql.syq[0].cjjg - this.data.hd.dkje
+        } catch (error) {
+          this.zyzj = ''
+        }
 		//20230818判断监管协议输出是否显示
 		if(this.versionType.indexOf('北海')!=-1){
 		    if(window.baseConfig.lb.indexOf('测试')!=-1&&this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){
