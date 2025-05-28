@@ -28,9 +28,14 @@
       :style="versionType.indexOf('宝鸡')!=-1?{'background':'#CFD8DC'}:''"
       v-if="grInfo"
     >
-      <span class="grqch_span">{{ grInfo.grqch }}</span>
+      <span  class="grqch_span" v-desensitize="{ type: 'name', value: grInfo.grqch}"></span>
       <span class="line_span">|</span>
-      <span class="dwqch_span">{{ grInfo.dqdwlb == '有房家庭' ? '个人' :grInfo.dwinfo.dwqch}}</span>
+      <template v-if="grInfo.dqdwlb == '有房家庭'">
+        <span class="dwqch_span">个人</span>
+      </template>
+      <template v-else>
+        <span class="dwqch_span" v-desensitize="{ type: 'company', value: grInfo.dwinfo.dwqch }"></span>
+      </template>
     </div>
     <div style="position: absolute; top: 40px; right: 15%;z-index:99;cursor: pointer" @click="selectAppScanFn" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'&&grInfo&&grInfo.zjhm=='610302196611131019'">
       <v-icon color="#fff" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'" size="36" class="home_scan">mdi-credit-card-scan-outline</v-icon>
@@ -187,7 +192,9 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
-
+    <template v-if="versionType.indexOf('铜陵')!=-1">
+          <global-desensitize-control />
+    </template>
   </div>
 	
 </template>

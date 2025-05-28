@@ -19,6 +19,16 @@
     <template>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
         <v-data-table class="bit-table" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+        <!-- 操作者全称列 -->
+        <template v-slot:item.czzqc="{ item }">
+            <span v-if="$store.getters['desensitize/isShowAll']">{{ item.czzqc }}</span>
+            <span v-else>{{ $desensitize.name(item.czzqc) }}</span>
+        </template>
+        <!-- 操作者单位全称列 -->
+        <template v-slot:item.czzdwqc="{ item }">
+            <span v-if="$store.getters['desensitize/isShowAll']">{{ item.czzdwqc }}</span>
+            <span v-else>{{ $desensitize.company(item.czzdwqc) }}</span>
+        </template>
         </v-data-table>
       </div>
     </template>

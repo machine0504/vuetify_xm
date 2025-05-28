@@ -108,7 +108,11 @@
               </v-btn>
             </template>
           </template>
-
+          <!-- 权利人列 -->
+          <template v-slot:item.grqch="{ item }">
+              <span v-if="$store.getters['desensitize/isShowAll']">{{ item.grqch }}</span>
+              <span v-else>{{ $desensitize.name(item.grqch,true) }}</span>
+          </template>
           <!-- 是否已查封 -->
           <template v-slot:item.sfcf="{ item }">
             <!-- 业务办理 房 -->

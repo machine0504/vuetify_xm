@@ -7,7 +7,7 @@
       <v-img src="../../assets/cq/user_page_ren.svg" width="70px" height="70px"></v-img>
     </div>
     <div class="content_grqch">
-      <span>{{ grInfo.grqch }}</span>
+      <span v-desensitize="{ type: 'name', value: grInfo.grqch }"></span>
     </div>
     <div class="content_dwlb">
       <span>{{ dwlb }}</span>

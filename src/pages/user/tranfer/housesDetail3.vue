@@ -95,13 +95,13 @@
                           <bit-input disabled auto-grow label="角色" v-model="gr.grlb"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
-                          <bit-input disabled auto-grow label="全称" v-model="gr.grqch"></bit-input>
+                          <bit-input disabled auto-grow label="全称" :value="$store.getters['desensitize/isShowAll']?gr.grqch:$desensitize.name(gr.grqch)"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
                           <bit-input disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"  v-if="gr.grlb=='出让方'">
-                          <bit-input disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          <bit-input disabled auto-grow label="证件号码" :value="$store.getters['desensitize/isShowAll']?gr.zjhm:$desensitize.idCard(gr.zjhm)"></bit-input>
                         </v-col>
                       </v-row>
                     </v-card-text>
@@ -153,7 +153,7 @@
                                         <bit-input disabled auto-grow label="权利性质" v-model="ql.qlxz"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="全称" v-model="ql.grqch"></bit-input>
+                                        <bit-input disabled auto-grow label="全称" :value="$store.getters['desensitize/isShowAll']?ql.grqch:$desensitize.name(ql.grqch)"></bit-input>
                                       </v-col>
                                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input disabled auto-grow label="共有情况" v-model="ql.gyqk"></bit-input>

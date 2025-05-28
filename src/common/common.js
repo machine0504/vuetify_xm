@@ -6584,9 +6584,65 @@ const setAppName=(appname)=> {
         return appname
     }
 }
+  /**
+   * 姓名脱敏（保留第一个字符）
+   * 示例：张三 -> 张*  李小明 -> 李**
+   */
+const name_tm=(str)=> {
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if (!str) return ''
+		const length = str.length
+		if (length === 2) {
+		  return str[0] + '*'
+		}
+		if (length === 3) {
+		  return str[0] + '*' + str[2]
+		}
+		return str[0] + '*'.repeat(length - 1)
+	}else{
+		return str
+	}
+}
+  /**
+   * 身份证号脱敏（保留前6后4）
+   * 示例：510123199001011234 -> 510123********1234
+   */
 
+const idCard_tm=(str)=>{
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if (!str) return ''
+		return str.replace(/(\d{6})\d{8}(\d{4})/, '$1********$2')
+	}else{
+		return str
+	}
+}
+  /**
+   * 手机号脱敏（保留前3后4）
+   * 示例：13812345678 -> 138****5678
+   */
+const phone_tm=(str)=> {
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if (!str) return ''
+		return str.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
+	}else{
+		return str
+	}
+}
 
-
+  /**
+   * 企业名称脱敏（保留前2后2）
+   * 示例：北京某某科技有限公司 -> 北京****公司
+   */
+ const company_tm=(str)=> {
+	if(window.baseConfig.versionType.indexOf( '铜陵' ) != -1){
+		if (!str) return ''
+		const length = str.length
+		if (length <= 4) return str
+		return str.substring(0, 2) + '*'.repeat(length - 4) + str.substring(length - 2)
+	}else{
+		return str
+	}
+}
 export default {
 	sm2EncryptionFn,
 	session,
@@ -6681,5 +6737,9 @@ export default {
 	wxface,
 	chatIm,
 	desensitizeName,
-	setAppName
+	setAppName,
+	name_tm,
+	idCard_tm,
+	phone_tm,
+	company_tm
 }

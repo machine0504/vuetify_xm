@@ -31,6 +31,16 @@
                 <template v-slot:item.cjsj="{ item }">
                     <span>{{$bit.bitDateFormat(item.cjsj)}}</span>
                 </template>
+                <!-- 授权人列 -->
+                <template v-slot:item.cjrmc="{ item }">
+                    <span v-if="$store.getters['desensitize/isShowAll']">{{ item.cjrmc }}</span>
+                    <span v-else>{{ $desensitize.name(item.cjrmc) }}</span>
+                </template>
+                <!-- 被授权人列 -->
+                <template v-slot:item.jdgrqch="{ item }">
+                    <span v-if="$store.getters['desensitize/isShowAll']">{{ item.jdgrqch }}</span>
+                    <span v-else>{{ $desensitize.name(item.jdgrqch) }}</span>
+                </template>
                 <template v-slot:item.btns="{  item}">
 					<span style="width: 0 !important;"></span>
                 

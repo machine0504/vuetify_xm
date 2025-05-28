@@ -444,17 +444,26 @@ watch: {
         });
     },
     async submit1(peopleType){
-
-        if(this.ifAmazon == true){
-            this.sheet = !this.sheet;
-        }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
-            this.selectModel = "jianhang";//默认选中一个银行
-            this.sheet_tl = !this.sheet_tl;
-        }else{
-            this.pay1(peopleType);
-        }
-
-        
+        await this.$http.get(`/workflow/status/v2?ywbh=${this.ywbh}`).then(res=>{
+            if(res.jbxx.hdmc=='交款'){
+                if(this.ifAmazon == true){
+                    this.sheet = !this.sheet;
+                }else if(window.baseConfig.versionType.indexOf('铜陵')!=-1){//铜陵环境
+                    this.selectModel = "jianhang";//默认选中一个银行
+                    this.sheet_tl = !this.sheet_tl;
+                }else{
+                    this.pay1(peopleType);
+                }
+            }else{
+                this.$confirm('请查看业务办理进度,业务办理到交款步骤才能缴款!',[{
+                    text:'知道了',
+                    onPress:()=>{
+                        this.$router.push('/index')
+                    }
+                }])
+            }
+        })
+ 
     },
     async pay1(peopleType){
 

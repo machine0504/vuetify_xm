@@ -26,6 +26,24 @@
     <!-- 结果区域 -->
     <div class="result-area" ref="resultRef">
       <v-data-table class="bit-table-2" ref="bitTable2Ref" :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+          <!-- 现权利人列 -->
+        <template v-slot:item.newname="{ item }">
+          <span v-if="$store.getters['desensitize/isShowAll']">{{ item.newname }}</span>
+          <span v-else>{{ $desensitize.name(item.newname) }}</span>
+        </template>
+        <template v-slot:item.newName="{ item }">
+          <span v-if="$store.getters['desensitize/isShowAll']">{{ item.newName }}</span>
+          <span v-else>{{ $desensitize.name(item.newName) }}</span>
+        </template>
+        <!-- 原权利人列 -->
+        <template v-slot:item.oldname="{ item }">
+          <span v-if="$store.getters['desensitize/isShowAll']">{{ item.oldname }}</span>
+          <span v-else>{{ $desensitize.name(item.oldname) }}</span>
+        </template>
+        <template v-slot:item.watName="{ item }">
+          <span v-if="$store.getters['desensitize/isShowAll']">{{ item.watName }}</span>
+          <span v-else>{{ $desensitize.name(item.watName) }}</span>
+        </template>
       </v-data-table>
       <bit-pagenation :total="tablePageData.total" :pageSize="tablePageData.pageSize" :currentPage="tablePageData.currPageNo" @sizeChange="handleSizeChange" @currentPageChange="handleCurrentPageChange"></bit-pagenation>
     </div>
@@ -45,8 +63,8 @@ export default {
       headers: [
         { text: '业务编号', align: 'center', value: 'ywbh' },
         { text: '坐落', align: 'center', value: 'zl' },
-        { text: '现权利人', align: 'center', value: 'newname' },
-        { text: '原权利人', align: 'center', value: 'oldname' },
+        { text: '现权利人', align: 'center', value: 'newname'},
+        { text: '原权利人', align: 'center', value: 'oldname'},
         { text: '费用类别', align: 'center', value: 'type' },
         { text: '户号', align: 'center', value: 'lzh' },
         { text: '过户状态', align: 'center', value: 'statu' },
@@ -107,8 +125,8 @@ export default {
         this.headers = [
           { text: '业务编号', align: 'center', value: 'ywbh' },
           { text: '坐落', align: 'center', value: 'zl' },
-          { text: '现权利人', align: 'center', value: 'newName' },
-          { text: '原权利人', align: 'center', value: 'watName' },
+          { text: '现权利人', align: 'center', value: 'newName'},
+          { text: '原权利人', align: 'center', value: 'watName'},
           { text: '水户号', align: 'center', value: 'watLzh' },
           { text: '水过户状态', align: 'center', value: 'watStatus' },
           { text: '电户号', align: 'center', value: 'eleLzh' },
@@ -120,8 +138,8 @@ export default {
         this.headers = [
           { text: '业务编号', align: 'center', value: 'ywbh' },
           { text: '坐落', align: 'center', value: 'zl' },
-          { text: '现权利人', align: 'center', value: 'newname' },
-          { text: '原权利人', align: 'center', value: 'oldname' },
+          { text: '现权利人', align: 'center', value: 'newname'},
+          { text: '原权利人', align: 'center', value: 'oldname'},
           { text: '费用类别', align: 'center', value: 'type' },
           { text: '户号', align: 'center', value: 'lzh' },
           { text: '过户状态', align: 'center', value: 'statu' },

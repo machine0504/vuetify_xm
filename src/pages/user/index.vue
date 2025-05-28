@@ -4,7 +4,7 @@
       <v-row align="end" class="lightbox white--text pa-2 fill-height">
         <v-col>
           <div class="subheading" style="font-size: 22px">
-            欢迎您！{{ grqch }}
+            欢迎您！{{ $bit.name_tm(grqch) }}
           </div>
           <div style="font-size: 16px">用户类别:{{ dqjs }}</div>
         </v-col>

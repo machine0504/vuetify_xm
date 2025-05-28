@@ -54,6 +54,11 @@
       <div ref="resultDiv" class="result-div mt-1 mt-md-4 mt-lg-8" v-pullLoading:[listLoad]="pullLoadingFn">
         <v-data-table class="bit-table" :headers="headers" :items="listData" item-key="uuid" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort :show-select="showSelect" :single-select="false" v-model="selected">
           <template v-slot:header.data-table-select></template>
+          <!-- 权利人列 -->
+          <template v-slot:item.grqch="{ item }">
+              <span v-if="$store.getters['desensitize/isShowAll']">{{ item.grqch }}</span>
+              <span v-else>{{ $desensitize.name(item.grqch,true) }}</span>
+          </template>
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">
             <!-- 业务办理 房 -->

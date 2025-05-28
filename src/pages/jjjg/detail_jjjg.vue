@@ -359,6 +359,7 @@ export default {
                     {text:'新增',value:'新增'},
                     {text:'删减',value:'删减'},
                     {text:'变更',value:'变更'},
+                    {text:'无变化',value:'无变化'},
                 ]
         }
     },

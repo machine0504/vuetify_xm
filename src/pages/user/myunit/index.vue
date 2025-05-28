@@ -13,22 +13,22 @@
                 <v-text-field label="单位类别" dense prepend-icon="mdi-podium" v-model="dwlb" disabled></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="versionType.indexOf('重庆')==-1||grInfo.dqdwlb != '有房家庭'">
-                <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain" v-model="dwqch"></v-text-field>
+                <v-text-field label="单位名称" disabled dense prepend-icon="mdi-domain"  v-desensitize="{ type: 'company', value: dwqch }" :value="dwqch"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="fjdwqch">
-                <v-text-field label="父级单位名称" disabled dense prepend-icon="mdi-domain" v-model="fjdwqch"></v-text-field>
+                <v-text-field label="父级单位名称" disabled dense prepend-icon="mdi-domain"  v-desensitize="{ type: 'company', value: fjdwqch }" :value="fjdwqch"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6">
-                <v-text-field v-if="grInfo.dwinfo" :label="grInfo.dwinfo.zjlb" disabled dense prepend-icon="mdi-badge-account-horizontal-outline" :value="grInfo.dqdwlb.indexOf('有房家庭')!=-1?zjhm.replace(/^(.{6})(?:\w+)(.{4})$/,'\$1******\$2'):zjhm"></v-text-field>
+                <v-text-field v-if="grInfo.dwinfo" :label="grInfo.dwinfo.zjlb" disabled dense prepend-icon="mdi-badge-account-horizontal-outline" v-desensitize="{ type: grInfo.dqdwlb.indexOf('有房家庭')!=-1?'idCard':'company', value: zjhm }" :value="zjhm"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
-                <v-text-field v-if="grInfo.dwinfo" label="联系电话" disabled dense prepend-icon="mdi-tablet-android" :value="grInfo.lxdh.substring(0,3)+'****'+grInfo.lxdh.substring(7)"></v-text-field>
+                <v-text-field v-if="grInfo.dwinfo" label="联系电话" disabled dense prepend-icon="mdi-tablet-android" v-desensitize="{ type: 'phone', value: grInfo.lxdh }" :value="grInfo.lxdh"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'&&versionType.indexOf('重庆')==-1">
-                <v-text-field v-if="grInfo.dwinfo" label="微信号" dense prepend-icon="mdi-wechat" v-model="wxno" color="#9575cd" :rules="Wxnorules"></v-text-field>
+                <v-text-field v-if="grInfo.dwinfo" label="微信号" dense prepend-icon="mdi-wechat" color="#9575cd" :rules="Wxnorules" v-desensitize="{ type: 'phone', value: grInfo.lxdh }" :value="wxno" @input="handleWxnoInput"></v-text-field>
               </v-col>
               <v-col cols="12" sm="6" v-if="grInfo.dqdwlb == '有房家庭'">
-                <v-textarea dense prepend-icon="mdi-google-maps" label="联系地址" color="#9575cd" v-model="dz" :rules="Lxdzrules" auto-grow rows="1"></v-textarea>
+                <v-textarea dense prepend-icon="mdi-google-maps" label="联系地址"  color="#9575cd" v-desensitize="{ type: 'lxdz', value: dz }" :value="dz" @input="handleDzInput" :rules="Lxdzrules" auto-grow rows="1"></v-textarea>
               </v-col>
               <v-col cols="12" sm="6" v-if="(memberShow || adminshow) && sshy">
                 <v-text-field label="所属行业" dense prepend-icon="mdi-book-open-outline" v-model="sshy" disabled></v-text-field>
@@ -94,8 +94,7 @@
         <v-expansion-panels popout focusable>
           <v-expansion-panel v-for="(item, i) in memberData" :key="i" @click="sureMember(i, item.grxh, item.roleid, item.grdwj, item.grqch)">
             <v-expansion-panel-header :style="grInfo.grxh === item.grxh ? 'color:#6595f4' : ''">
-              {{ item.grqch }}
-              <span>({{ item.grdwj }})</span>
+            {{$store.getters['desensitize/isShowAll']?item.grqch:$desensitize.name(item.grqch)}}<span>({{ item.grdwj }})</span>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row>
@@ -106,7 +105,7 @@
                   <v-text-field dense disabled v-model="item.grxh" prepend-icon="mdi-book-open-outline" label="个人序号"></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
-                  <v-text-field dense disabled v-model="item.lxdh" prepend-icon="mdi-tablet-android" label="联系电话"></v-text-field>
+                  <v-text-field dense disabled  prepend-icon="mdi-tablet-android" label="联系电话" :value="$store.getters['desensitize/isShowAll']?item.lxdh:$desensitize.phone(item.lxdh)"></v-text-field>
                 </v-col>
               </v-row>
             </v-expansion-panel-content>
@@ -169,7 +168,7 @@
 												? item.dwqch.replace('有房家庭', '')
 												: item.dwqch.indexOf('有房单位') !== -1
 												? item.dwqch.replace('有房单位', '')
-												: item.dwqch)
+												: $store.getters['desensitize/isShowAll']?item.dwqch:$desensitize.company(item.dwqch))
 								"></v-list-item-title>
             </v-list-item-content>
             <v-chip @click="item.zt === '审核中'&&item.ywmcxh==7648 ? selectYj($event, item.ywbh, item.hdwzh) : loginFn(item.grxh, item.dwlb,item)" v-if="item.dwlb !== '消费者'" small text-color="white" :color="item.zt === '已审核' ? 'green' : item.hdwzh === '首活动' ? 'red' : 'orange'">
@@ -314,6 +313,12 @@ export default {
     })
   },
   methods: {
+    handleWxnoInput(val){
+      this.wxno=val
+    },
+    handleDzInput(val){
+      this.dz=val
+    },
     editBhfr(){
       this.$router.push('/editfr');
     },

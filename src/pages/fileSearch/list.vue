@@ -10,6 +10,11 @@
           <template v-slot:item.wt="{ item }">
             <span>{{item.wt? item.wt.length>20? item.wt.slice(0,60)+'...':item.wt:''}}</span>
           </template>
+          <!-- 发起人列 -->
+          <template v-slot:item.grqch="{ item }">
+            <span v-if="$store.getters['desensitize/isShowAll']">{{ item.grqch }}</span>
+            <span v-else>{{ $desensitize.name(item.grqch) }}</span>
+          </template>
           <template v-slot:item.btns="{ item }">
             <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.sm=='打回，不予办理'">
               打回
