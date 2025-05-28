@@ -279,8 +279,12 @@ export default {
   },
   methods: {
     list_click(item){
-      this.$loading.show()
-      item.fn()
+      if(this.versionType.indexOf('铜陵')>=0){
+        item.fn()
+      }else{
+        this.$loading.show()
+        item.fn()
+      }
     },
     ragFlowFn(e,obj){
       e.stopPropagation();
