@@ -200,13 +200,14 @@
 </template>
 <script>
 /* eslint-disable */
-import {menuAddClickFn,menuAddToMore,menuAddBlackBg,customMenuAddGroup} from './new_func';
+import {menuAddClickFn,menuAddToMore,customMenuAddGroup} from './new_func';
 import {http_no_response} from '@/common/http';
 import Notice from './components/slider.vue';
+import GlobalDesensitizeControl from '@/components/GlobalDesensitizeControl'
 import Vue from 'vue';
 export default {
   name:'home',
-  components: {Notice},
+  components: {Notice,GlobalDesensitizeControl},
   data() {
     return {
       //用户ID

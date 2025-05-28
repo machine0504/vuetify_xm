@@ -7,12 +7,9 @@ import store from './store/index';
 import '@/directives/index';
 
 import desensitize from '@/common/desensitize.js'
-Vue.prototype.$desensitize = desensitize;
-
-import GlobalDesensitizeControl from '@/components/GlobalDesensitizeControl'
 import desensitizeDirective from '@/directives/desensitize'
 
-Vue.component('GlobalDesensitizeControl', GlobalDesensitizeControl)
+Vue.prototype.$desensitize = desensitize;
 Vue.directive('desensitize', desensitizeDirective)
 
 //IM

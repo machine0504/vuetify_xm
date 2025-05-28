@@ -17,9 +17,9 @@
           <v-toolbar-title class="text-uppercase" style="display: flex;justify-content: flex-start;align-items:center ">
             <div class="lyg_app_rank1">
               <div>
-                <div class="lyg_app_name" @click="goUser($event)" :class="class_grqch" v-desensitize="{ type: 'name', value: grqch}"></div>
+                <div class="lyg_app_name" @click="goUser($event)" :class="class_grqch">{{grqch}}</div>
               </div>
-              <div class="lyg_app_rank_name name_len" v-desensitize="{ type: 'company', value: dqjs}"></div>
+              <div class="lyg_app_rank_name name_len">{{dqjs}}</div>
             </div>
           </v-toolbar-title>
           <v-spacer></v-spacer>

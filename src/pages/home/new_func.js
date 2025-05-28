@@ -68,7 +68,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         Vue.prototype.$bit.router.push(
                                             m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                             true
-                                        );
+                                        )
                                     })
                                 }
                                 else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc=='存量房国有建设用地使用权及房屋所有权注销登记'){
