@@ -6,7 +6,7 @@ import $ from 'jquery'
 
 import modulesConfig from '@/common/modulesConfig.js';
 
-
+import { updateExportYb, updateContractContentTb, updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
@@ -4423,6 +4423,9 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 											if(!throttleMark){
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
+													if(hddy.llywmc.indexOf( '存量房转移' ) >=0 && window.baseConfig.lb.indexOf( '测试' )!=-1){
+														await updateExportYb(this.ywbh, 'justht'); //更新合同为了获取资金监管信息
+													}
 												}
 											   //宝鸡银行提交时 校验人脸识别是否做了
 												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1){
