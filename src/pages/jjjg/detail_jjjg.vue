@@ -63,10 +63,10 @@
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty" required  :disabled='!canEdit' auto-grow label="机构名称" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  disabled auto-grow label="统一社会信用代码" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.zjhm'  :rules="formRules.NOEmpty"  required disabled auto-grow label="统一社会信用代码" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.dwxx.jyfw'    disabled auto-grow label="经营范围" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.jyfw' :rules="formRules.NOEmpty" required   :disabled='!canEdit' auto-grow label="经营范围" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dz'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="办公地址" ></bit-input>

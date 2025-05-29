@@ -533,10 +533,15 @@ export default {
 		}
 
 		try {
-          this.zyzj = this.data.jd_ql.syq[0].cjjg - this.data.hd.dkje
-        } catch (error) {
-          this.zyzj = ''
-        }
+			if((typeof this.data.jd_ql.syq[0].cjjg === 'number')&&(typeof this.data.hd.dkje === 'number')){
+				this.zyzj = this.data.jd_ql.syq[0].cjjg - this.data.hd.dkje
+			}else{
+				this.zyzj = ''
+			}
+			
+		} catch (error) {
+			this.zyzj = ''
+		}
 		//20230818判断监管协议输出是否显示
 		if(this.versionType.indexOf('北海')!=-1){
 		    if(window.baseConfig.lb.indexOf('测试')!=-1&&this.data.zjjg&&this.data.zjjg.jgxx&&this.data.zjjg.jgxx.cjjg&&(this.data.zjjg.jgxx.cjjg == null||this.data.zjjg.jgxx.cjjg==undefined||this.data.zjjg.jgxx.cjjg=='')){

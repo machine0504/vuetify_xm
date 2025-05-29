@@ -311,8 +311,8 @@
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户账号" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhxx"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
 
-              <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc.indexOf('存量房转移') != -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
+              <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc.indexOf('存量房买卖') != -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  disabled label="首付款金额" :disabled="!canEdit()" required  v-model="data.businessinfo.bhsfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
