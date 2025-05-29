@@ -18,8 +18,8 @@
      
       <div class="search-div" ref="searchDiv">
         <div class="r" v-if="this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1">
-          <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="原全称" placeholder="原全称"></bit-input>
-          <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="原证件号码" placeholder="原姓名"></bit-input>
+          <bit-input class="search-input" required :value="$store.getters['desensitize/isShowAll']?searchData.grqch:$desensitize.name(searchData.grqch,true)" auto-grow label="原全称" placeholder="原全称"></bit-input>
+          <bit-input class="search-input" required :value="$store.getters['desensitize/isShowAll']?searchData.zjhm:$desensitize.idCard(searchData.zjhm,true)" auto-grow label="原证件号码" placeholder="原姓名"></bit-input>
           <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="不动产单元号"></bit-input>
           <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
             <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>

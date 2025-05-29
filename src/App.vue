@@ -284,6 +284,9 @@
       </v-dialog>
       <!-- 聊天IM -->
       <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
+      <template v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing">
+          <global-desensitize-control />
+      </template>
       <div v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing" class='ALL-icon'>
           <div class="button-box">
             <div class="button-box-icon" >
@@ -296,7 +299,7 @@
 								lazy-src="./assets/loading.gif"
 							></v-img>
               </div>
-              <div v-if="$bit.deviceType == 'PC'" style="position: relative;"">
+              <div v-if="$bit.deviceType == 'PC'" style="position: relative;">
                 <input type="file" class="fileBtn" @change="handleFiles($event)" style="position: absolute; opacity:0;width:100%;height:110%;z-index:2;cursor: pointer;" capture="camera" accept=".png, .jpg, .jpeg" />
                 <v-img
 								width="30"
@@ -363,11 +366,13 @@ import externalDevices from '@/components/externalDevices/externalDevices.vue';
 import bitChat from '@/components/bitChat/bitChat.vue';
 import list_history from './pages/list/list_history';
 // import ChineseHelper from '@/common/ChineseHelper.js'
+import GlobalDesensitizeControl from '@/components/GlobalDesensitizeControl'
 export default {
   name: 'App',
   components: {
     externalDevices,
     bitChat,
+    GlobalDesensitizeControl
     //suxiaodengtab
   },
   data() {

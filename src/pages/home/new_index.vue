@@ -192,9 +192,6 @@
 						</v-expansion-panels>
 					</v-card>
 		</v-dialog>
-    <template v-if="versionType.indexOf('铜陵')!=-1">
-          <global-desensitize-control />
-    </template>
   </div>
 	
 </template>
@@ -203,11 +200,10 @@
 import {menuAddClickFn,menuAddToMore,customMenuAddGroup} from './new_func';
 import {http_no_response} from '@/common/http';
 import Notice from './components/slider.vue';
-import GlobalDesensitizeControl from '@/components/GlobalDesensitizeControl'
 import Vue from 'vue';
 export default {
   name:'home',
-  components: {Notice,GlobalDesensitizeControl},
+  components: {Notice},
   data() {
     return {
       //用户ID
