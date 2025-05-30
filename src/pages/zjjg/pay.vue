@@ -1353,6 +1353,7 @@ export default {
 		zhuanginfo(callback){
 		  if (this.$refs.form_hd_1.validate()) {
 			let jinEYanZheng = false
+			let addMoney = false
 			this.ywData.yd_f.zhlist.forEach(item=>{
 				
 				//item.jgzjzje = item.jgzjzje*10000
@@ -1374,9 +1375,8 @@ export default {
 						}
 						item.fzdFkyt = item.fkyt
 					} catch (error) {
-						
+
 					}
-					
 				}
 			})
 			if(jinEYanZheng){
@@ -1384,6 +1384,38 @@ export default {
 				this.$loading.hide()
 				return false 
 				
+			}
+
+			if(this.versionType.indexOf('济源')>=0){
+				try {
+					let a = 0 
+					let submitMoney = 0
+					this.ywData.yd_f.zhlist.forEach(item=>{
+						if(item.zdBqzcfs!=null&&item.zdBqzcfs!=''&&item.zdBqzcfs!=0){
+							submitMoney = item.zdBqzcfs
+							item.skdw.forEach(dw=>{
+								a = new Decimal(a).add(new Decimal(dw.skje)).toNumber()
+							})
+						}
+						if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
+							submitMoney = item.zdBqzcfs
+							item.skdw.forEach(dw=>{
+								a = new Decimal(a).add(new Decimal(dw.skje)).toNumber()
+							})
+						}
+					})
+					if(a == submitMoney){
+						addMoney = true
+					}
+				} catch (error) {
+					addMoney = true
+				}
+			
+			}
+			if(!addMoney){
+				this.$confirm('企业付款金额相加不等于本次付款金额', [{ text: '知道了' ,onPress:()=>{}},]);
+				this.$loading.hide()
+				return false 
 			}
 			
 			this.$http.post('/v2/business/saveFkData', this.ywData).then(async res => {
