@@ -1110,10 +1110,10 @@ export default {
             }
           }
         });
-      }else if(this.versionType.indexOf('邢台') != -1 && this.ywxh == 8094){
+      }/* else if(this.versionType.indexOf('邢台') != -1 && this.ywxh == 8094){
 		 let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=81&id=1604&ywbh=${item.ywbh}&mustupload=true`
 		 http_no_response.post(pdfUrl) 
-	  }
+	  } */
     },
 
     //签章点击方法
