@@ -190,7 +190,7 @@
 										></bit-input>
 									</v-col>
 
-									<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col v-if="versionType.indexOf('北海')>=0&&lb.indexOf('测试')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
 									</v-col>
 									<v-col class="pa-0 px-2" v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('邢台')<0" cols="12" sm="12" md="6" lg="4">
@@ -942,7 +942,8 @@ export default {
 			diyaren:{},
 			clfskfje:'',
 			ydyghxx:{},
-			zyzj:''
+			zyzj:'',
+			lb:window.baseConfig.lb,
 		};
 	},
 	async created() {
