@@ -234,7 +234,7 @@ export default {
             zjlbData:[],
 
             btnType:{},
-
+            showSubmit:false,
         
         }
     },
@@ -242,6 +242,7 @@ export default {
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
+        this.getRight()
         this.getYwdyFn(async ()=>{
             this.getDetailDataFn(()=>{
                 this.getHtFn(()=>{
@@ -253,6 +254,15 @@ export default {
         })
     },
     methods:{
+        getRight(){
+            this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
+                res.items.forEach(element => {
+                    if(element.qlrsfty == '同意'){
+                        this.showSubmit = true
+                    }
+                });
+            })
+        },
          //根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -331,8 +341,9 @@ export default {
                 }
                 return false
             }
-            if((this.ywdy.hddy.hdwzh=='首活动'&&this.grInfo.dqdwlb == '经纪企业')||(this.modulesData.zjr.length==0)){
-                this.btnType = {
+            if(this.ywdy.hddy.hdwzh=='首活动'){
+                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
+                    this.btnType = {
                         backFn:'否',
                         btns:[
                             {
@@ -374,6 +385,85 @@ export default {
                                 }
                             }
                         ]
+                    }
+                }
+                
+                 //经纪机构发起且卖方未同意
+                if(!this.showSubmit&&this.grInfo.dqdwlb == '经纪企业'){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `保存`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.$refs.submitform.validate()){
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData(this.modulesData).then(res=>{
+                                            this.$loading.hide()
+                                        })
+                                    }else{
+                                        this.tab = 'tab_yewu'
+                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
+                                
+                                }
+                            },
+                            {
+                                str: `分享二维码给委托人`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.$refs.submitform.validate()){
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData(this.modulesData).then(res=>{
+                                            this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                                        })
+                                    }else{
+                                        this.tab = 'tab_yewu'
+                                        this.$message.error('必填信息未填写完整，或格式错误')
+                                    }
+                                
+                                }
+                            }
+                        ]
+                    }
+                }
+                if(!this.showSubmit&&this.grInfo.dqdwlb == '有房家庭'&&this.modulesData.zjr.length>0){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: '不同意',
+                                color: 'primary',
+                                fn: async () => {
+                                    this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                }
+                            },
+                            {
+                                str: '同意',
+                                color: 'primary',
+                                fn: async () => {
+                                    if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
+                                        this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                    }
+                                    else{
+                                            await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                await this.$loading.show();
+                                                await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
+                                                    await this.$loading.hide();
+                                                    this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                                })
+                                            })
+                                       
+                                    }
+                                }
+                            }
+                        ]
+
+                    }
+                 
                 }
             }
            

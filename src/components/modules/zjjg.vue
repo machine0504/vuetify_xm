@@ -136,7 +136,7 @@
 										></bit-input>
 									</v-col>
 								</template>
-								<v-col v-if="versionType.indexOf('北海')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+								<v-col v-if="versionType.indexOf('北海')>=0&&lb.indexOf('测试')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
 								</v-col>
 								<!-- 莫可衡20220429-005 -->
@@ -515,7 +515,8 @@ export default {
 			buyCheckJszh:true,
 			zjjgSelecte:false,
 
-			zyzj:''
+			zyzj:'',
+			lb:window.baseConfig.lb,
 		};
 	},
 	async created() {

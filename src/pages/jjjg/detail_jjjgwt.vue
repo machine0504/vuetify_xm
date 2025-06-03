@@ -186,6 +186,8 @@ export default {
 
             btnType:{},
 
+            showSubmit:false,
+
         
         }
     },
@@ -193,6 +195,8 @@ export default {
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
+        
+       
         this.getYwdyFn(async ()=>{
             this.getDetailDataFn(()=>{
                 this.getHtFn(()=>{
@@ -204,6 +208,7 @@ export default {
         })
     },
     methods:{
+    
          //根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -326,6 +331,7 @@ export default {
                             }
                         ]
                 }
+                
             }
            
         },

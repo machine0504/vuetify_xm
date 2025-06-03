@@ -1147,7 +1147,19 @@ export default {
     },
     //个人发起直接生成业务
     async createGRMM(item) {
-
+      let zjrObj = {}
+      if(this.zjrData.dwinfo){
+        zjrObj = {
+          dwlb: this.zjrData.dwinfo.dwlb,
+          dwqch: this.zjrData.dwinfo.dwqch,
+          dwxh: this.zjrData.dwinfo.dwxh,
+          grqch: this.zjrData.userinfo.grqch,
+          grxh: this.zjrData.userinfo.grxh,
+          zjhm: this.zjrData.userinfo.zjhm,
+          zjlb: this.zjrData.userinfo.zjlb,
+          zjrlb: '经纪企业'
+        }
+      }
       await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
@@ -1160,11 +1172,17 @@ export default {
         if (this.sjly) {
           indexModulesData.hd.sjly = this.sjly;
         }
+       
         indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
         indexModulesData.sfcjdyyw = item.sfcjdyyw;
         this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
           indexModulesData = resModulesData;
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+        
+          if(this.zjrData.dwinfo){
+            indexModulesData.zjr = []
+            indexModulesData.zjr.push(zjrObj);
+          }
           let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
           if(this.ywdy.hddy.sjywmc == '存量房房源发布'){
             this.$router.replace(`detail_ydfyfb?ywbh=${ywbh}&ywxh=${this.ywxh}`)
