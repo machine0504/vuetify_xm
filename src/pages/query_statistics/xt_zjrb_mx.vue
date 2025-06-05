@@ -103,8 +103,16 @@
 				      {dickey:'新建商品房交易情况',dicvalue:'113'},
 				      {dickey:'二手房网签情况',dicvalue:'114'},
 				      {dickey:'商品房项目情况表',dicvalue:'115'}]
+			}else if(this.versionType.indexOf('济源') != -1){
+				this.mxlx=[{dickey:'存量房日报',dicvalue:'70'},
+				      {dickey:'新建商品房日报',dicvalue:'71'},
+				      {dickey:'月报数据情况表',dicvalue:'72'},
+				      {dickey:'商品房上市供应情况表',dicvalue:'73'},
+					  {dickey:'商品房上市供应情况同环比分析表',dicvalue:'74'},
+					  {dickey:'商品房上市供应情况同环比分析表(住宅)',dicvalue:'75'},
+					  {dickey:'商品房上市供应情况同环比分析表(现售)',dicvalue:'76'}]
 			}
-		   this.searchFndata()
+		    this.searchFndata()
 		},
 		methods: {
             searchFndata(){
@@ -127,6 +135,8 @@
 						this.searchInfo.qxmc='130500';
 					}else if (this.versionType.indexOf('北海') != -1){
 						this.searchInfo.qxmc='450500';
+					}else if (this.versionType.indexOf('济源') != -1){
+						this.searchInfo.qxmc='419001';
 					}
 					this.searchInfo.jd='';
 				}
@@ -146,7 +156,8 @@
 					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
 					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139' || this.searchInfo.bblx=='140' || this.searchInfo.bblx=='141' 
 					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144' || this.searchInfo.bblx=='111'
-					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147'){//月报
+					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147' || this.searchInfo.bblx=='72' || this.searchInfo.bblx=='73'
+					|| this.searchInfo.bblx=='74' || this.searchInfo.bblx=='75' || this.searchInfo.bblx=='76'){//月报
 						dayDate = kssj.substring(0,7);
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);
