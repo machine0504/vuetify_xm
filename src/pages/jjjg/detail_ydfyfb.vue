@@ -1,198 +1,233 @@
 <template>
     <div>
         <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
-            <v-tabs
-                v-model="tab"
-                class="bit-tabs"
-                :class="{ vertical: $bit.deviceType == 'PC' }"
-                dark
-                center-active
-                :centered="false"
-                :vertical="$bit.deviceType == 'PC' ? true : false"
-                :grow="$bit.deviceType == 'PC' ? false : true"
-                :prev-icon="undefined"
-                :next-icon="undefined"
-		    >
-                <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
-					<span>业务</span>
-				</v-tab>
-                <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
-                    <div class="modules-content" style="margin-top: 20px;">
-                        <v-form ref="submitform" lazy-validation>
-                        <v-card outlined>
-                            <v-card-text class="pa-2 pb-3 pt-1">
-                                <v-row class="pa-0 ma-0">
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
-                                    </v-col>
-                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
-                                    </v-col>
-                                </v-row>
-                            </v-card-text>
-                        </v-card>
-                        </v-form>
-                    </div>
-                </v-tab-item>
-
-                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
-					<span>权利人</span>
-				</v-tab>
-                <v-tab-item  value="tab_diyaren" key="tab_diyaren">
-                   
-                    <div class="modules-div">
-                        <div>
-                            <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
-                            <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
-                                <v-card v-if="gr.qllb=='所有权'" outlined>
-                                    <v-card-text class="pa-1 pb-3 pt-1">
-                                        <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="姓名" v-model="gr.grqch" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
-                                        </v-row>
-                                    </v-card-text>
-                              
-                                </v-card>
-                            </div>
-                        </div>
-					</div>
-
-                 
-                </v-tab-item>
-                
-                <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
-					<span>委托期限</span>
-				</v-tab>
-                <v-tab-item  value="tab_qixian" key="tab_qixian">
-                   
-                    <div class="modules-div">
-                        <div>
-                            <div class="bit-title"><bit-title title="委托期限"></bit-title></div>
-                                <v-card  outlined>
-                                    <v-card-text class="pa-1 pb-3 pt-1">
-                                        <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="开始日期" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="结束日期" disabled></bit-input></v-col>
-                                          
-                                        </v-row>
-                                    </v-card-text>
-                              
-                                </v-card>
-                        </div>
-					</div>
-
-                 
-                </v-tab-item>
-
-                <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
-					<span>房地产经纪机构</span>
-				</v-tab>
-                <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
-                   
-                    <div class="modules-div">
-                        <div>
-                            <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
-                            <div  v-for="(gr, index) in modulesData.zjr"  :key="'index1_'+index" class="modules-content">
-                                <v-card v-if="gr.zjrlb=='经纪企业'" outlined>
-                                    <v-card-text class="pa-1 pb-3 pt-1">
-                                        <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="经纪机构名称" v-model="gr.dwqch" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员姓名" v-model="gr.grqch" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh" disabled></bit-input></v-col>
-                                        </v-row>
-                                    </v-card-text>
-                              
-                                </v-card>
-                            </div>
-                        </div>
-					</div>
-
-                 
-                </v-tab-item>
-                
-                <v-tab href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
-					<span>房屋信息</span>
-				</v-tab>
-                <v-tab-item  value="tab_fangwu" key="tab_fangwu">
-                   
-                    <div class="modules-div">
-                        <div>
-                            <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
-                            <div  v-for="(h, index) in modulesData.yd_f.zhlist[0].hlist"  :key="'index1_'+index" class="modules-content">
-                                <v-card outlined>
-                                    <v-card-text class="pa-1 pb-3 pt-1">
-                                        <v-row class="pa-0 ma-0">
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="拟售价格" v-model="h.dwqch" disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="小区名称"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="规划用途"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="户型"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="坐落"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="建筑面积"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="套内面积"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="朝向"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="装修水平"  disabled></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="房源详情"  disabled></bit-input></v-col>
-                                        </v-row>
-                                    </v-card-text>
-                              
-                                </v-card>
-                            </div>
-                        </div>
-					</div>
-
-                 
-                </v-tab-item>
-
-                
-                
-                <!-- 这里是合同维护页签 -->
-                <template v-for="(ht, index) in htwh">
-                     <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
-					    <span>{{ht.mc}}</span>
-                    </v-tab>
-                    <v-tab-item :eager='true' :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
-                        <template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-							</template>
-                    </v-tab-item>
-                </template>
-
-                <!-- 这里是合同预览页签 -->
-               <template v-for="(ht, index) in htyl">
-						<v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-							<span>{{ht.mc}}</span>
-						</v-tab>
-						<v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-							<template v-if="ht.lj.indexOf('editContractCol') != -1">
-								<htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
-							</template>
-							<template v-else-if="ht.lj.indexOf('editContract') != -1">
-								<htwh :isComponent="true" :urlStr="ht.lj"></htwh>
-							</template>
-							<template v-else>
-								<htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-							</template>
-						</v-tab-item>
-					</template>
-                     <v-tab href="#tab_fujian"  key="tab_fujian" title="上传附件">
-                        <span>上传附件</span>
-                    </v-tab>
-                    <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
-                            <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
-                    </v-tab-item>
-            </v-tabs>
            
+                <v-tabs
+                    v-model="tab"
+                    class="bit-tabs"
+                    :class="{ vertical: $bit.deviceType == 'PC' }"
+                    dark
+                    center-active
+                    :centered="false"
+                    :vertical="$bit.deviceType == 'PC' ? true : false"
+                    :grow="$bit.deviceType == 'PC' ? false : true"
+                    :prev-icon="undefined"
+                    :next-icon="undefined"
+                >
+                    <v-tab href="#tab_yewu"  key="tab_yewu" title="业务">
+                        <span>业务</span>
+                    </v-tab>
+                    <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
+                        <div class="modules-content" style="margin-top: 20px;">
+                        
+                            <v-card outlined>
+                                <v-card-text class="pa-2 pb-3 pt-1">
+                                    <v-row class="pa-0 ma-0">
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="业务编号" v-model="ywbh"></bit-input></v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input disabled auto-grow label="业务名称" :value="nameExit(ywdy.ywdy.hdmc)"></bit-input>
+                                        </v-col>
+                                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                            <div v-if="modulesData.hd.hdwzh=='尾活动'&&modulesData.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
+                                <div class="bit-title">
+                                    <bit-title title="房源核验码"></bit-title>
+                                </div>
+                                <div  >
+                                    FYHY{{ywbh}}
+                                </div>
+                                <div class="bit-title">
+                                    <bit-title title="房源核验二维码(微信)"></bit-title>
+                                </div>
+                                <div  id='qfcodeurl' class='id-box'>
+                                    <img v-if="versionType.indexOf('重庆')<0" :src='shareUrl'>
+                                </div>
+                            </div>
+                        </div>
+                    </v-tab-item>
+
+                    <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
+                        <span>权利人</span>
+                    </v-tab>
+                    <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    
+                        <div class="modules-div">
+                            <div>
+                                <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
+                                    <v-card v-if="gr.qllb=='所有权'" outlined>
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="姓名" v-model="gr.grqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                
+                                    </v-card>
+                                </div>
+                            </div>
+                        </div>
+
+                    
+                    </v-tab-item>
+                    
+                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
+                        <span>委托期限</span>
+                    </v-tab>
+                    <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
+                    
+                        <div class="modules-div">
+                            <div>
+                                <div class="bit-title"><bit-title title="委托期限"></bit-title></div>
+                                <v-form ref="submitform1" lazy-validation>
+                                    <v-card  outlined>
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required  :today="false" auto-grow date label="结束日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                
+                                    </v-card>
+                                </v-form>
+                            </div>
+                        </div>
+
+                    
+                    </v-tab-item>
+
+                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
+                        <span>房地产经纪机构</span>
+                    </v-tab>
+                    <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
+                    
+                        <div class="modules-div">
+                            <div>
+                                <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <div  v-for="(gr, index) in modulesData.zjr"  :key="'index1_'+index" class="modules-content">
+                                    <v-card v-if="gr.zjrlb=='经纪企业'" outlined>
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="经纪机构名称" v-model="gr.dwqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员姓名" v-model="gr.grqch" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh" disabled></bit-input></v-col>
+                                            </v-row>
+                                        </v-card-text>
+                                
+                                    </v-card>
+                                </div>
+                            </div>
+                        </div>
+
+                    
+                    </v-tab-item>
+                    
+                    <v-tab href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
+                        <span>房屋信息</span>
+                    </v-tab>
+                    <v-tab-item :eager='showTabItem'  value="tab_fangwu" key="tab_fangwu">
+                        <v-form ref="submitform2" lazy-validation>
+                        <div class="modules-div">
+                            <div>
+                                <div class="bit-title"><bit-title title="房屋信息"></bit-title></div>
+                                <v-card outlined >
+                                    <v-card-text v-for="zh in modulesData.yd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
+                                        <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0" style="margin-top:30px"  >
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="委托售价"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow label="规划用途" v-model='h.ghyt'></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input auto-grow :noDefault='true' required label="户型 " v-model="h.hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow label="坐落" v-model='h.zl'></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow label="建筑面积" v-model='h.jzmj'></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow label="套内面积" v-model='h.tnjzmj'></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-select auto-grow :noDefault='true' required label="房屋朝向" v-model="h.chx" :disabled='!canEdit' :items="$selectList.fwcx" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-select auto-grow :noDefault='true' required label="装修水平" v-model="h.zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow label="房源详情" ></bit-input>
+                                            </v-col>
+
+                                            
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </div>
+                        </div>
+                        </v-form>
+
+                    
+                    </v-tab-item>
+
+                    
+                    
+                    <!-- 这里是合同维护页签 -->
+                    <template v-for="(ht, index) in htwh">
+                        <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+                            <span>{{ht.mc}}</span>
+                        </v-tab>
+                        <v-tab-item :eager='true' :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+                            <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                    <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+                                </template>
+                                <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                    <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                                </template>
+                                <template v-else>
+                                    <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                </template>
+                        </v-tab-item>
+                    </template>
+
+                    <!-- 这里是合同预览页签 -->
+                <template v-for="(ht, index) in htyl">
+                            <v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                                <span>{{ht.mc}}</span>
+                            </v-tab>
+                            <v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                                <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                    <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+                                </template>
+                                <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                    <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                                </template>
+                                <template v-else>
+                                    <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                                </template>
+                            </v-tab-item>
+                        </template>
+                        <v-tab href="#tab_fujian"  key="tab_fujian" title="上传附件">
+                            <span>上传附件</span>
+                        </v-tab>
+                        <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                                <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
+                        </v-tab-item>
+                </v-tabs>
+         
         </div>
          <btn ref="btn" :btnType="btnType"></btn>
     </div>
@@ -235,6 +270,8 @@ export default {
 
             btnType:{},
             showSubmit:false,
+            modulesData:{},
+            isCreatePeople:false,
         
         }
     },
@@ -246,10 +283,11 @@ export default {
         this.getYwdyFn(async ()=>{
             this.getDetailDataFn(()=>{
                 this.getHtFn(()=>{
-                    this.ifShow = false
+                    this.getfujian()
+                    this.btnTypeFn()
+                   
                 })
-                this.getfujian()
-                this.btnTypeFn()
+               
             })
         })
     },
@@ -257,7 +295,7 @@ export default {
         getRight(){
             this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res=>{
                 res.items.forEach(element => {
-                    if(element.qlrsfty == '同意'){
+                    if(element.qlrsfty == '同意'&&element.qllb == '所有权'){
                         this.showSubmit = true
                     }
                 });
@@ -292,6 +330,13 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = res
+                
+                if(this.grInfo.dqdwlb == '经纪企业'){
+                    this.modulesData.zjr.forEach(item=>{
+
+                    })
+                }
+                
 			})
 			if (callback) {
 				callback();
@@ -334,7 +379,13 @@ export default {
         },
   
         btnTypeFn(){
-            
+            let shareConfig2={
+				config1: '坐落:',
+				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config11: '业务编号:',
+				config22: this.ywbh,
+				config3: `请委托人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
+			}
             if(this.ywdy.hddy.hdwzh!='首活动'){
                 this.btnType = {
                    backFn:'否',
@@ -350,7 +401,7 @@ export default {
                                 str: `保存`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    if(this.$refs.submitform.validate()){
+                                    if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
@@ -367,16 +418,25 @@ export default {
                                 str: `提交`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    if(this.$refs.submitform.validate()){
-                                        //这里添加业务序号
-                                        this.$loading.show()
-                                        this.$api.saveData(this.modulesData).then(res=>{
-                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                    if(this.validateFn()){
+                                        if(this.$bit.deviceType=='PC'){
+                                            this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                        }else{
+                                            //这里添加业务序号
+                                            this.$loading.show()
+                                            this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
-                                                this.$message.success('提交业务成功')
-                                                this.$router.push({path:"/index"})
+                                                this.$api.saveData(this.modulesData).then(res=>{
+                                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                                        this.$loading.show()
+                                                        this.$message.success('提交业务成功')
+                                                        this.$router.push({path:"/index"})
+                                                    })
+                                                })
                                             })
-                                        })
+                                           
+                                        }
+                                        
                                     }else{
                                         this.tab = 'tab_yewu'
                                         this.$message.error('必填信息未填写完整，或格式错误')
@@ -404,7 +464,6 @@ export default {
                                             this.$loading.hide()
                                         })
                                     }else{
-                                        this.tab = 'tab_yewu'
                                         this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
@@ -414,14 +473,13 @@ export default {
                                 str: `分享二维码给委托人`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    if(this.$refs.submitform.validate()){
+                                    if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                         })
                                     }else{
-                                        this.tab = 'tab_yewu'
                                         this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
@@ -466,9 +524,56 @@ export default {
                  
                 }
             }
+
+            this.ifShow = false
+            let that = this
+            setTimeout(()=>{
+                if(that.modulesData.hd.hdwzh=='尾活动'&&that.modulesData.hd.zt==1&&that.ywdy.hddy.sjywmc.indexOf('注销')<0){
+                    that.initerweima()
+                }
+              
+            },50)
            
         },
+
+        //生成二维码的方法
+		initerweima(){
+                let urltext = window.baseConfig.baseUrl
+            	let url = urltext.split('/ii-ui')[0] 
+				if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('北海')>=0){
+                    let wxtext = ''
+					wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+                    new QRCode( document.getElementById('qfcodeurl'), {
+                        text: wxtext,
+                        width: 200,
+                        height: 200,
+                        colorDark: "#333333", //二维码颜色
+                        colorLight: "#ffffff", //二维码背景色
+                        correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
+                    });
+				}else {
+                    let wxtext = ''
+                    wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
+                    let codeUrl = encodeURIComponent(wxtext);
+			        this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
+				}
+				
+		},
         
+
+        validateFn(){
+            let form  = true
+            if(!this.$refs.submitform1.validate()){
+                this.tab = 'tab_qixian'
+                form =  false
+            }
+            if(!this.$refs.submitform2.validate()){
+                this.tab = 'tab_fangwu'
+                form =  false
+            }
+            return form
+        },
 
     }
 }
