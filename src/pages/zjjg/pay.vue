@@ -1412,7 +1412,8 @@ export default {
 				}
 			
 			}
-			if(!addMoney){
+
+			if(!addMoney&&this.versionType.indexOf('济源')>=0){
 				this.$confirm('企业付款金额相加不等于本次付款金额', [{ text: '知道了' ,onPress:()=>{}},]);
 				this.$loading.hide()
 				return false 
