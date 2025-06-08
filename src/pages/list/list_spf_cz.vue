@@ -29,10 +29,10 @@
             </template>
             <template v-slot:item.btns="{item}">
                 <div style="text-align:right">
-                <v-btn v-if="ywxh!=820767" @click='apply(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="ywxh!=820767&&versionType.indexOf('济源')<0" @click='apply(item)'  class="ml-1 l0"  color="primary" >
                     发起冲正
                 </v-btn>
-                <v-btn v-if="versionType.indexOf('北海')<0&&versionType.indexOf('北海')<0" @click='showdialog(item)'  class="ml-1 l0"  color="primary" >
+                <v-btn v-if="versionType.indexOf('北海')<0&&versionType.indexOf('济源')<0" @click='showdialog(item)'  class="ml-1 l0"  color="primary" >
                     发起调账
                 </v-btn>
                 
