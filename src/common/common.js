@@ -821,8 +821,66 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 	zhData.wqlCount = wqlCount;
 	
 	//20220927 房排序
+	let modelSelete = false
+	//跃层兼容
+	
+	let InitJson = JSON.parse(JSON.stringify(zhData.dy))
+	if(hasYC&&dqCity.indexOf('北海')>=0){
+		try {
+			let maxLength = 0
+			let fh = []
+			zhData.dy.forEach(dy=>{
+				dy.c.forEach(c=>{
+					if(c.h.length>maxLength){
+						maxLength = c.h.length
+					}
+				})
+				for(let i = 0 ;i<dy.c.length;i++){
+					if(dy.c[i].h.length<maxLength){
+						let Number = maxLength - dy.c[i].h.length
+						let concatArr = []
+						for(let j = 0;j<Number;j++){
+							concatArr.push('')
+						}
+						dy.c[i].h = dy.c[i].h.concat(concatArr)
+					}
+				}
+			})
+			zhData.dy.forEach(dy=>{
+				let c = dy.c.reverse();
+				for(let i = 0 ;i<c.length;i++){
+					//先循环层
+					for(let j = 0 ;j<c[i].h.length;j++){
+						//查询层中房屋 跃层位置
+						if(c[i].h[j].qsc&&c[i].h[j].zhzhc&&c[i].h[j]!=''){
+							if(fh.indexOf(c[i].h[j].fh)<0){
+								fh.push(c[i].h[j].fh)
+								if(c[i].qsc!=c[i].h[j].zhzhc){
+									let spliceH = {...c[i].h[j]}
+									let spliceLength = c[i].h[j].zhzhc - c[i].qsc
+									for(let k = 1;k<spliceLength-1;k++){
+										dy.c[i+k].h.splice(j,0,'')
+									}
+									c[i].h[j]= ''
+									dy.c[i+spliceLength].h.splice(j,0,spliceH)
+								}
+							}
+							
+						}
+					}
+					
+				}
+				dy.c.reverse()
+			})
+		} catch (error) {
+			modelSelete = true	
+		}
+	}
+    if(modelSelete){
+		zhData.dy = InitJson
+	}
 	//这个循环没有跃层时没必要
-	if(hasYC&&dqCity.indexOf('北海')<0){
+	if(hasYC&&(dqCity.indexOf('北海')<0||modelSelete)){
 		zhData.dy.forEach(dy=>{
 			let c = dy.c.reverse();
 			c.forEach((c1,i1)=>{
@@ -853,60 +911,8 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 		})
 		
 	}
-	//跃层兼容
-	if(hasYC&&dqCity.indexOf('北海')>=0){
-		let maxLength = 0
-		let fh = []
-		zhData.dy.forEach(dy=>{
-			dy.c.forEach(c=>{
-				if(c.h.length>maxLength){
-					maxLength = c.h.length
-				}
-			})
-			for(let i = 0 ;i<dy.c.length;i++){
-				if(dy.c[i].h.length<maxLength){
-					let Number = maxLength - dy.c[i].h.length
-					let concatArr = []
-					for(let j = 0;j<Number;j++){
-						concatArr.push('')
-					}
-					dy.c[i].h = dy.c[i].h.concat(concatArr)
-				}
-			}
-		})
 	
-		zhData.dy.forEach(dy=>{
-			let c = dy.c.reverse();
-			for(let i = 0 ;i<c.length;i++){
-				//先循环层
-				for(let j = 0 ;j<c[i].h.length;j++){
-					//查询层中房屋 跃层位置
-					if(c[i].h[j].qsc&&c[i].h[j].zhzhc&&c[i].h[j]!=''){
-						if(fh.indexOf(c[i].h[j].fh)<0){
-							fh.push(c[i].h[j].fh)
-							if(c[i].qsc!=c[i].h[j].zhzhc){
-								let spliceH = {...c[i].h[j]}
-								let spliceLength = c[i].h[j].zhzhc - c[i].qsc
-								for(let k = 1;k<spliceLength-1;k++){
-									dy.c[i+k].h.splice(j,0,'')
-								}
-								c[i].h[j]= ''
-								dy.c[i+spliceLength].h.splice(j,0,spliceH)
-							}
-						}
-						
-					}
-				}
-				
-			}
-			dy.c.reverse()
-		})
-        
-		
-		//去除多余元素
 
-	
-	}
 	zhData.dy.forEach( valDy => {
 		if ( !valDy.sfyx ) {
 			valDy.sfyx = '0';
