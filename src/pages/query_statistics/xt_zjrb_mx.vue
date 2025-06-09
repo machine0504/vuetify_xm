@@ -18,7 +18,11 @@
 					    <bit-select :rules="formRules.NOEmpty" label="季度" :noDefault='true'  v-model="searchInfo.jd" :items="jdlx" item-text="dickey" 
 						item-value="dicvalue"></bit-select>
 					</v-col>
-					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					<v-col v-if="searchInfo.bblx=='72'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					  <bit-date :rules="formRules.NOEmpty" label="开始时间" auto-grow v-model="searchInfo.kssj" :today="false"></bit-date>
+					  <bit-date :rules="formRules.NOEmpty" label="结束时间" auto-grow v-model="searchInfo.jssj" :today="true"></bit-date>
+					</v-col>
+					<v-col v-else-if="searchInfo.bblx!='72'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 						<bit-date :rules="formRules.NOEmpty" label="选择日期" auto-grow v-model="searchInfo.kssj" hint="涉及月/年报表:可选择到某月/某年的任意一天,系统自动按月/年筛选" :today="false"></bit-date>
 					</v-col>
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
@@ -156,13 +160,14 @@
 					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
 					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139' || this.searchInfo.bblx=='140' || this.searchInfo.bblx=='141' 
 					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144' || this.searchInfo.bblx=='111'
-					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147' || this.searchInfo.bblx=='72' || this.searchInfo.bblx=='73'
+					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147' || this.searchInfo.bblx=='73'
 					|| this.searchInfo.bblx=='74' || this.searchInfo.bblx=='75' || this.searchInfo.bblx=='76'){//月报
 						dayDate = kssj.substring(0,7);
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);
 					}
-					http_no_response.post(url,{ dayDate: dayDate,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc,jd:this.searchInfo.jd }).then(res=>{
+					let jssj =this.searchInfo.jssj.toString();
+					http_no_response.post(url,{ dayDate: dayDate,dayEndDate: jssj,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc,jd:this.searchInfo.jd }).then(res=>{
 						this.html = ''
 						this.showhtml = true
 						this.html = res.data.htmlStr
