@@ -142,10 +142,10 @@
 								<div class="select-icon"></div>
 								<div class="select-text">
 									项目信息
-									<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+									<v-icon @click="show1=!show1" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 								</div>
 							</div>
-							<div class="modules-content"  v-if="showXiangMu">
+							<div class="modules-content"  v-if="showXiangMu&&show1">
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0">
@@ -443,19 +443,19 @@
 									<div class="select-icon"></div>
 									<div class="select-text">
 										{{ zh.lh }}
-										<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+										<v-icon @click="show10=!show10" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 									</div>
 								</div>
-								<div class="modules-content mt-2" style='padding-bottom:100px' v-if='zh.lh==showzhuang' :key="'indext2_'+indext" >
+								<div v-show="show10" class="modules-content mt-2" style='padding-bottom:100px' v-if='zh.lh==showzhuang' :key="'indext2_'+indext" >
 									<v-card outlined >
 										<v-card-text class="pa-1 pb-1 pt-1">
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													业务信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													业务信息<v-icon @click="show2=!show2" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show2"  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-select :disabled="!canEditFn()" label="资金类别" required :items="zjlbARR" itemText="dickey" itemValue="id" @change='selectchange($event,indext)' returnItem noDefault :rules="formRules.NOEmpty" v-model='zh.zjlb'></bit-select>
 												</v-col>
@@ -479,10 +479,10 @@
 											<div v-if="zh.zjlb=='重点'" class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													付款节点信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													付款节点信息<v-icon @click="show3=!show3" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row v-if="zh.zjlb=='重点'" class="pa-0 ma-0">
+											<v-row v-if="zh.zjlb=='重点'&&show3" class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
 													<bit-select
 													    :disabled="!canEditFn()"
@@ -505,10 +505,10 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													资金监管网签到账信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													资金监管网签到账信息<v-icon @click="show4=!show4" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show4"  class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.bqsrjy' auto-grow label="网签到账总金额" suffix="万元"></bit-input></v-col>
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled v-model='zh.wqhtzje' auto-grow label="网签合同备案总金额" suffix="万元"></bit-input></v-col>
 											</v-row>
@@ -516,10 +516,10 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													监管资金拨付信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													监管资金拨付信息<v-icon @click="show5=!show5" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show5"  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  uppercase auto-grow label="已申请拨付总金额" v-model="zh.ybfzje" suffix="万元" disabled></bit-input>
 												</v-col>
@@ -534,10 +534,10 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													网签监管资金余额信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													网签监管资金余额信息<v-icon @click="show9=!show9" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show9"  class="pa-0 ma-0">
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input  uppercase auto-grow label="网签监管资金总余额" v-model="zh.yszjye" suffix="万元" disabled></bit-input>
 												</v-col>
@@ -552,10 +552,10 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													监管资金退款信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													监管资金退款信息<v-icon @click="show8=!show8" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show8"  class="pa-0 ma-0">
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input auto-grow uppercase label="幢协议监管重点金额" v-model="jianguanzi[indext].zijin" disabled suffix="万元"></bit-input>
 												</v-col> -->
@@ -567,10 +567,10 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													监管账户信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													监管账户信息<v-icon @click="show6=!show6" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
+											<v-row v-show="show6"  class="pa-0 ma-0">
 												<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhsjzdz"  required label="监管账户实际到账金额"  suffix="万元" :disabled="!canEditFn()" ></bit-input></v-col> -->
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow v-model="zh.zhssye " label="监管账户实时余额"  disabled suffix="万元" ></bit-input></v-col>
 											</v-row>
@@ -578,108 +578,111 @@
 											<div class="select-title">
 												<div class="select-icon"></div>
 												<div class="select-text">
-													本次付款信息<v-icon style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
+													本次付款信息<v-icon @click="show7=!show7" style="color:#000;font-size:17px">mdi-chevron-right</v-icon>
 												</div>
 											</div>
-											<v-row  class="pa-0 ma-0">
-												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付的重点监管资金额'"  v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
-												</v-col>
-												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														v-model="zh.zdBqzcfs"
-														:rules="formRules.moneyRules"
-														auto-grow
-														required
-														uppercase
-													    v-if='!canEditFn()'
-														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
-														disabled
-														suffix="万元"
-													></bit-input>
-													<bit-input
-														v-model="zh.zdBqzcfs"
-														:rules="formRules.moneyRules"
-														auto-grow
-														required
-														
-														v-else
-														uppercase
-														@input="watchMoneyInput($event, indext)"
-														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
-														suffix="万元"
-													></bit-input>
-												</v-col>
-												<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余重点资金余额'"  suffix="万元"></bit-input>
-												</v-col>
-
-												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input  required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付非重点金额'"  v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
-												</v-col>
-												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input
-														:rules="formRules.moneyRules"
-														v-model="zh.fzdBqzcfs"
-														disabled
-														required
-														uppercase
-														v-if='!canEditFn()'
-														@input="watchfeiMoneyInput($event, indext)"
-														auto-grow
-														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
-														suffix="万元"
-													></bit-input>
-													<bit-input
-													    v-else
-														:rules="formRules.moneyRules"
-														v-model="zh.fzdBqzcfs"
-														required
-														uppercase
-														@input="watchfeiMoneyInput($event, indext)"
-														auto-grow
-														:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
-														suffix="万元"
-													></bit-input>
-												</v-col>
-												<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-													<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" 	:label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余非重点金余额'"  ></bit-input>
-												</v-col>
-											</v-row>
-											<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addskdw(zh)">
-												<v-icon size="36">mdi-plus-circle</v-icon>
-											</v-btn>
-											<div v-for="(item,index) in zh.skdw" :key="index+'kfqy'">
-												<div style="margin-left: 20px;" class="tool-btn-div" v-if="canEditFn()">
-													<v-btn title="移除" class="del-btn" depressed text color="error" @click="delskdw(zh,index)">
-														<v-icon size="36">mdi-minus-circle</v-icon>
-													</v-btn>
-												</div>
-												<v-row>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input  auto-grow label="收款企业全称"  v-model="item.dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+											<div v-show="show7">
+												<v-row   class="pa-0 ma-0">
+													<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付的重点监管资金额'"  v-model="zh.zdSqzcjy" disabled suffix="万元"></bit-input>
 													</v-col>
-													<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-autocomplete
-															:disabled="!canEditFn()"
-															label="收款企业开户行"
-															placeholder='请输入收款企业开户行'
+													<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input
+															v-model="zh.zdBqzcfs"
+															:rules="formRules.moneyRules"
 															auto-grow
-															v-model="item.khh"
-															:items="yinhang"
-															itemText="dwqch"
-															itemValue="dwqch"
-															:listheight='150'
-															></bit-autocomplete>
+															required
+															uppercase
+															v-if='!canEditFn()'
+															:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
+															disabled
+															suffix="万元"
+														></bit-input>
+														<bit-input
+															v-model="zh.zdBqzcfs"
+															:rules="formRules.moneyRules"
+															auto-grow
+															required
+															
+															v-else
+															uppercase
+															@input="watchMoneyInput($event, indext)"
+															:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付重点金额'"
+															suffix="万元"
+														></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input  :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="item.yhzh" auto-grow label="收款企业账号"></bit-input>
+													<v-col v-if="zh.zjlb=='重点'||zh.zjlb=='调款-重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled required uppercase v-model="zh.zdBqzcjy" auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余重点资金余额'"  suffix="万元"></bit-input>
 													</v-col>
-													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-														<bit-input suffix="万元"  :rules="formRules.moneyRules" :disabled="!canEditFn()" v-model="item.skje" auto-grow label="收款金额"></bit-input>
+
+													<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input  required uppercase auto-grow :label="zh.zjlb.indexOf('调款')>=0?'本次可支付金额':'本次可支付非重点金额'"  v-model="zh.fzdSqzcjy" suffix="万元" disabled></bit-input>
+													</v-col>
+													<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input
+															:rules="formRules.moneyRules"
+															v-model="zh.fzdBqzcfs"
+															disabled
+															required
+															uppercase
+															v-if='!canEditFn()'
+															@input="watchfeiMoneyInput($event, indext)"
+															auto-grow
+															:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
+															suffix="万元"
+														></bit-input>
+														<bit-input
+															v-else
+															:rules="formRules.moneyRules"
+															v-model="zh.fzdBqzcfs"
+															required
+															uppercase
+															@input="watchfeiMoneyInput($event, indext)"
+															auto-grow
+															:label="zh.zjlb.indexOf('调款')>=0?'本次支付金额':'本次支付非重点金额'"
+															suffix="万元"
+														></bit-input>
+													</v-col>
+													<v-col v-if="zh.zjlb=='非重点'||zh.zjlb=='调款-非重点'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+														<bit-input disabled required uppercase v-model="zh.fzdBqzcjy" auto-grow suffix="万元" 	:label="zh.zjlb.indexOf('调款')>=0?'本次剩余金额':'本次剩余非重点金余额'"  ></bit-input>
 													</v-col>
 												</v-row>
+												<v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addskdw(zh)">
+													<v-icon size="36">mdi-plus-circle</v-icon>
+												</v-btn>
+												<div  v-for="(item,index) in zh.skdw" :key="index+'kfqy'">
+													<div style="margin-left: 20px;" class="tool-btn-div" v-if="canEditFn()">
+														<v-btn title="移除" class="del-btn" depressed text color="error" @click="delskdw(zh,index)">
+															<v-icon size="36">mdi-minus-circle</v-icon>
+														</v-btn>
+													</div>
+													<v-row>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input  auto-grow label="收款企业全称"  v-model="item.dwqch" :disabled="!canEditFn()" :rules="formRules.NOEmpty"></bit-input>
+														</v-col>
+														<v-col   class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-autocomplete
+																:disabled="!canEditFn()"
+																label="收款企业开户行"
+																placeholder='请输入收款企业开户行'
+																auto-grow
+																v-model="item.khh"
+																:items="yinhang"
+																itemText="dwqch"
+																itemValue="dwqch"
+																:listheight='150'
+																></bit-autocomplete>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input  :rules="formRules.NOEmpty" :disabled="!canEditFn()" v-model="item.yhzh" auto-grow label="收款企业账号"></bit-input>
+														</v-col>
+														<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+															<bit-input suffix="万元"  :rules="formRules.moneyRules" :disabled="!canEditFn()" v-model="item.skje" auto-grow label="收款金额"></bit-input>
+														</v-col>
+													</v-row>
+												</div>
 											</div>
+											
 										</v-card-text>
 									</v-card>
 								</div>
@@ -838,7 +841,17 @@ export default {
 			jgfsArr:[
 				{text:'按幢',value:'azh'},
 				{text:'按户',value:'ah'},
-			]
+			],
+			show1:true,
+			show2:true,
+			show3:true,
+			show4:true,
+			show5:true,
+			show6:true,
+			show7:true,
+			show8:true,
+			show9:true,
+			show10:true,
 		};
 	},
 	async mounted() {

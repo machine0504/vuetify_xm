@@ -1137,23 +1137,52 @@ export default {
     },
     //回退
     huitui(item) {
-      if (this.yjnr != '' && this.yjnr != null) {
-        this.$http.post('/workflow/back', { hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
-          this.$loading.show()
-          if (this.isChongQing) {
-            this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
-              this.searchFn()
-              this.$message.success('回退成功')
-              this.dialog = false
-            })
-          } else {
-            setTimeout(() => {
-              this.searchFn()
-            }, 500);
-            this.dialog = false
-            this.$message.success('回退成功')
-          }
+      //v2/business/batch/back
+      let ywbh = []
+      try {
+        this.selected.forEach(item => {
+          ywbh.push({ ywbh: item.ywbh, hdxh: this.ywxh, yijian: this.yjnr })
         })
+      } catch (error) {
+        ywbh = []
+      }
+      if (this.yjnr != '' && this.yjnr != null) {
+        if(ywbh.length>1){
+          this.$http.post('v2/business/batch/back', { submitRequests: ywbh }).then(res=>{
+            this.$loading.show()
+            if (this.isChongQing) {
+              this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
+                this.searchFn()
+                this.$message.success('回退成功')
+                this.dialog = false
+              })
+            } else {
+              setTimeout(() => {
+                this.searchFn()
+              }, 500);
+              this.dialog = false
+              this.$message.success('回退成功')
+            }
+          })
+        }else{
+          this.$http.post('/workflow/back', { hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+            this.$loading.show()
+            if (this.isChongQing) {
+              this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
+                this.searchFn()
+                this.$message.success('回退成功')
+                this.dialog = false
+              })
+            } else {
+              setTimeout(() => {
+                this.searchFn()
+              }, 500);
+              this.dialog = false
+              this.$message.success('回退成功')
+            }
+          })
+        }
+      
       } else {
         this.$message.error('意见内容不能为空')
       }
