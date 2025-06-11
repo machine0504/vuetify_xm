@@ -88,6 +88,18 @@ export const queryContractDataByYwbh = (data) => {
 
 }
 
+// 合同校验内容获取
+export const queryContractValidate = (data) => {
+    return new Promise((resolve,reject) => {
+        http_noLoadingAndErrorMsg.post('/queryContractValidate', data).then((result) => {
+            console.log('result', result)
+            resolve(result)
+        }).catch(error => {
+            reject(error)
+        })
+    })
+}
+
 export const queryContractDataByYwbh_noLoadingAndErrorMsg = (data) => {
     return new Promise((resolve,reject) => {
         http_noLoadingAndErrorMsg.post('/queryContractDataByYwbh', data).then((result) => {
