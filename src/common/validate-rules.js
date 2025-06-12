@@ -164,6 +164,11 @@ export const NUMRules = [
 	v => !!v || '不能为空',
 	v => /^\d+$|^\d+[.]?\d+$/.test( v ) || '只能输入数字',
 ]
+//只能输入数字 包括负数
+export const NUMRulesAndNegative = [
+	v => !!v || '不能为空',
+	v => /^-?\d+$|^\d+[.]?\d+$/.test( v ) || '只能输入数字',
+]
 
 //面积数字
 export const mjRules = [
