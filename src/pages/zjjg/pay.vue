@@ -1410,8 +1410,8 @@ export default {
 								a = new Decimal(a).add(new Decimal(dw.skje)).toNumber()
 							})
 						}
-						if(item.fzdBqzcfs!=null&&item.fzbqzcfs!=''&&item.fzdBqzcfs!=0){
-							submitMoney = item.zdBqzcfs
+						if(item.fzdBqzcfs!=null&&item.fzdBqzcfs!=''&&item.fzdBqzcfs!=0){
+							submitMoney = item.fzdBqzcfs
 							item.skdw.forEach(dw=>{
 								a = new Decimal(a).add(new Decimal(dw.skje)).toNumber()
 							})
