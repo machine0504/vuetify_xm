@@ -5,7 +5,7 @@
             <v-card-text  style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <v-textarea rows="1" auto-grow  :rules="validateRules.NOEmpty" label="请输入意见内容" v-model="yjnr"></v-textarea>
-                    <v-select   label="是否出证" :rules="validateRules.NOEmpty"  v-model="modulesData.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></v-select>
+                    <v-select   label="是否重新制证" :rules="validateRules.NOEmpty"  v-model="modulesData.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></v-select>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -46,7 +46,7 @@ export default {
         async dialog(nval){
             if(this.dialog==true){
                 this.modulesData = {}
-                this.modulesData = await   this.$api.queryDetailData({ ywbh: this.ywbh })
+                this.modulesData = await  this.$http.post("/v2/business/queryJjjgbaData", {ywbh:this.ywbh }, { bitload: false })
                 this.showdio = this.dialog
             }
         },
@@ -80,7 +80,7 @@ export default {
                 return false
             }
             this.$loading.show()
-            await  this.$api.saveData(this.modulesData)
+            await this.$http.post("/v2/business/saveJjjgbaData", {...this.modulesData }, { bitload: false })
             this.$loading.show()
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                 this.$loading.hide()
