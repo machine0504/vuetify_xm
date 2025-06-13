@@ -9,11 +9,11 @@
     <transition name="fade">
       <div v-if="showAll" key="show" class="control-icon">
         <span class="open">👁️</span>
-        <span class="tip">敏感信息已展示</span>
+        <span class="tip">脱敏信息已展示</span>
       </div>
       <div v-else key="hide" class="control-icon">
         <span class="close">🔒</span>
-        <span class="tip">点击查看敏感信息</span>
+        <span class="tip">点击查看脱敏信息</span>
       </div>
     </transition>
   </div>

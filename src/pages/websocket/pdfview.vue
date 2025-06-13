@@ -49,6 +49,7 @@ export default {
       if (window.cordova) {
         this.signshow=false
           await window.bitPlugins.bitKyc({
+              ywbh: this.$route.query.ywbh,
               grqch:this.$route.query.grInfo.grqch,
               zjhm: this.$route.query.grInfo.zjhm,
               options: { sycj: "mdm" },

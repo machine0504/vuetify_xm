@@ -608,7 +608,7 @@ $yanan-bg: #fff5f5;
     background: url('../../assets/yanan/mobile_bg1.png') no-repeat center/cover;
 }
 .pwrap{
-    background: url('../../assets/yanan/pc_bg2.png') no-repeat center/cover;
+    background: url('../../assets/yanan/pc5.jpg') no-repeat center/cover;
 }
 .wrap{
     width:100%;

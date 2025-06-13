@@ -5140,7 +5140,7 @@ const autoUpLoadFn = async (arr, ywbh) => {
         if (validArr.length === 0) {
             return; // 无文件需上传
         }
-
+		console.log(888,validArr)
         // 并行上传
         const results = await Promise.all(
             validArr.map(val => 

@@ -493,6 +493,30 @@ export default {
     closeFn() {
       this.peripheralDialog = false;
     },
+    //上传附件和签名
+    async uploadQmAndFace(obj,ywbh){
+        await this.$loading.show();
+        let arr = [
+          {
+            zjmc: "电子签名",
+            czzt: obj.value.gr.grqch,
+            czztdm: obj.value.gr.zjhm,
+            suffix: "png",
+            imgdata: obj.value.img,
+          },
+        ];
+        arr.unshift({
+          zjmc: "现场照",
+          czzt: obj.value.gr.grqch,
+          czztdm: obj.value.gr.zjhm,
+          imgdata: obj.value.cameraImage,
+        });
+        this.$bit.autoUpLoadFn(arr, ywbh).then(async (res) => {
+          console.log(res)
+          this.closeFn();
+          this.resDataResetFn();
+        });
+    },
     //取消 操作
     async cancelFn() {
       if (this.deviceType == "pingban") {
@@ -991,8 +1015,10 @@ export default {
                       this.resData.resMouseImg = res.value.cameraImage;
                     }
                     this.resData.confirmBtn = () => {
-                      this.closeFn();
-                      this.resDataResetFn();
+                      //优化一下功能 工作人员点确定在上传签字图片和人脸照片
+                      this.uploadQmAndFace(res,data.ywbh)
+                      // this.closeFn();
+                      // this.resDataResetFn();
                     };
                     this.resData.isRes = true;
                     this.openFn();

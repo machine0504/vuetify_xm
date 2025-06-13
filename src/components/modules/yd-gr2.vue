@@ -805,30 +805,30 @@ export default {
           };
           await this.externalDevices.pdfshowAndsignature(params).then(async (res1) => {
             console.log("返回的数据:", res1);
-            await this.$loading.show();
-            let arr = [
-              {
-                zjmc: "电子签名",
-                czzt: gr.grqch,
-                czztdm: gr.zjhm,
-                suffix: "png",
-                imgdata: res1.value.img,
-              },
-            ];
-            arr.unshift({
-              zjmc: "现场照",
-              czzt: gr.grqch,
-              czztdm: gr.zjhm,
-              imgdata: res1.value.cameraImage,
-            });
-            this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
+            // await this.$loading.show();
+            // let arr = [
+            //   {
+            //     zjmc: "电子签名",
+            //     czzt: gr.grqch,
+            //     czztdm: gr.zjhm,
+            //     suffix: "png",
+            //     imgdata: res1.value.img,
+            //   },
+            // ];
+            // arr.unshift({
+            //   zjmc: "现场照",
+            //   czzt: gr.grqch,
+            //   czztdm: gr.zjhm,
+            //   imgdata: res1.value.cameraImage,
+            // });
+            // this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
               try {
                 this.$parent.$parent.$children[this.$parent.$parent.$children.length - 1].$children[0].refresh();
                 await this.$loading.hide();
               } catch (e) {
                 await this.$loading.hide();
               }
-            });
+            // });
           }).catch(err => {
             console.log(err)
           });

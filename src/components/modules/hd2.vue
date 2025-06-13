@@ -451,7 +451,7 @@ export default {
       
     }
     if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
-      if(this.data&&this.versionType.indexOf('北海')>=0){
+      if(this.data&&(this.versionType.indexOf('北海')>=0||this.versionType.indexOf('济源')>=0)){
       //组装领证人选择项-北海
       //1.ydgr
       let lzr=[]
