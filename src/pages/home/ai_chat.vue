@@ -1412,6 +1412,7 @@ export default {
                                   name:content,
                                   id:self.conversation_id
                                 }
+                                console.log(995555,history)
                                 self.addToHistory(history);
                               }
                             }
@@ -1500,10 +1501,11 @@ export default {
       }
     },
     addToHistory(message) {
+      console.log(89955,message)
       this.historyList.unshift({
         created_at: message.created_at,
         name: message.name.length>30?message.name.substring(0, 30) + '...':message.name,
-        conversation_id: message.conversation_id
+        id: message.id
       });
     },
     toggleSelectAll() {
