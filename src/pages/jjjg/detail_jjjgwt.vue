@@ -38,6 +38,9 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                     </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select  disabled label="是否出证"  v-model="modulesData.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></bit-select>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -186,6 +189,8 @@ export default {
 
             btnType:{},
 
+            showSubmit:false,
+
         
         }
     },
@@ -193,6 +198,8 @@ export default {
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
+        
+       
         this.getYwdyFn(async ()=>{
             this.getDetailDataFn(()=>{
                 this.getHtFn(()=>{
@@ -204,6 +211,7 @@ export default {
         })
     },
     methods:{
+    
          //根据ywxh获取ywdy
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
@@ -326,6 +334,7 @@ export default {
                             }
                         ]
                 }
+                
             }
            
         },

@@ -657,6 +657,7 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import lpb from '@/components/modules/lpb.vue';
 import upLoad from '@/components/uploads/zjdata';
+import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
   components: { btn, upLoad, lpb },
@@ -666,6 +667,7 @@ export default {
       formRules,
       tab: 'tab_hd_0',
       tabArr: [],
+	  updateExportYb,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
       versionType: window.baseConfig.versionType,
       isLoad: true,
@@ -951,6 +953,7 @@ export default {
                   }
                 }else{
                   this.submitfn()
+				  updateExportYb(this.ywbh, '')
                 }
               }
             }
@@ -1240,6 +1243,7 @@ export default {
                       }
                     }else{
                       this.submitfn()
+					  updateExportYb(this.ywbh, '')
                     }
                   }
                 }

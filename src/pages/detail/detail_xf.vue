@@ -2111,8 +2111,8 @@ export default {
           }
         }
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('现房买卖注销')!=-1){
-						console.log('注销 已登');
+
+      if(this.ywdy.hddy.sjywmc.indexOf('现房买卖注销')!=-1&& this.ywdy.hddy.hdmc == '申请' && this.modulesData.hd.hdmc == '申请'){
 						if(this.confirmData.isYD=='是'){
 							if(this.confirmData.isFQR=='是'){
 								if(this.confirmData.yd_qlrsfty=='同意'){

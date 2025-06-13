@@ -777,7 +777,7 @@ export default {
         esobj.dyqr = true
       }
       let str = '/bms/search/pageSearch'
-        if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0){
+        if(this.versionType.indexOf('盐城')>=0&&(this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||this.ywdy.hddy.sjywmc.indexOf('现房买卖注销')>=0)){
           str = '/bms/search/pageSearchNew'
         }
       this.$http.post(str, esobj).then(res => {
@@ -1110,10 +1110,10 @@ export default {
             }
           }
         });
-      }else if(this.versionType.indexOf('邢台') != -1 && this.ywxh == 8094){
+      }/* else if(this.versionType.indexOf('邢台') != -1 && this.ywxh == 8094){
 		 let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=81&id=1604&ywbh=${item.ywbh}&mustupload=true`
 		 http_no_response.post(pdfUrl) 
-	  }
+	  } */
     },
 
     //签章点击方法
@@ -1137,23 +1137,52 @@ export default {
     },
     //回退
     huitui(item) {
-      if (this.yjnr != '' && this.yjnr != null) {
-        this.$http.post('/workflow/back', { hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
-          this.$loading.show()
-          if (this.isChongQing) {
-            this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
-              this.searchFn()
-              this.$message.success('回退成功')
-              this.dialog = false
-            })
-          } else {
-            setTimeout(() => {
-              this.searchFn()
-            }, 500);
-            this.dialog = false
-            this.$message.success('回退成功')
-          }
+      //v2/business/batch/back
+      let ywbh = []
+      try {
+        this.selected.forEach(item => {
+          ywbh.push({ ywbh: item.ywbh, hdxh: this.ywxh, yijian: this.yjnr })
         })
+      } catch (error) {
+        ywbh = []
+      }
+      if (this.yjnr != '' && this.yjnr != null) {
+        if(ywbh.length>1){
+          this.$http.post('v2/business/batch/back', { submitRequests: ywbh }).then(res=>{
+            this.$loading.show()
+            if (this.isChongQing) {
+              this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
+                this.searchFn()
+                this.$message.success('回退成功')
+                this.dialog = false
+              })
+            } else {
+              setTimeout(() => {
+                this.searchFn()
+              }, 500);
+              this.dialog = false
+              this.$message.success('回退成功')
+            }
+          })
+        }else{
+          this.$http.post('/workflow/back', { hdxh: this.ywxh, ywbh: item.ywbh, yijian: this.yjnr }).then(res => {
+            this.$loading.show()
+            if (this.isChongQing) {
+              this.$http.post('/jgdzqz/ywht', { ywbh: item.ywbh }).then(res => {
+                this.searchFn()
+                this.$message.success('回退成功')
+                this.dialog = false
+              })
+            } else {
+              setTimeout(() => {
+                this.searchFn()
+              }, 500);
+              this.dialog = false
+              this.$message.success('回退成功')
+            }
+          })
+        }
+      
       } else {
         this.$message.error('意见内容不能为空')
       }
@@ -1321,6 +1350,8 @@ export default {
         }else if (item.llywmc.indexOf('存量房资金监管注销') != -1) {
           this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("现售备案新建") != -1) {
+          this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案变更") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         }else if (item.llywmc.indexOf("现售备案注销") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });

@@ -170,6 +170,7 @@ import printCss from '@/pages/ctt/ht/edit-template/printCss'
 import {
     getWdListByWdlbforYw,
     newQueryContractHistoryData,
+	queryContractValidate,
     newSaveContractHistoryData,
     queryContractBaseData,
     queryContractDataByYwbh,
@@ -1671,6 +1672,7 @@ export default {
 				}else{
 					this.baocunHTData(tmpYwInfo,isMsg);
 				}
+				
 			}else if(window.baseConfig.versionType.indexOf('北海') !== -1 && this.wdmc && tmpYwInfo.htlx.indexOf('HTMB-MMHT-CLFW-ZX') !== -1 ){
 				if(tmpYwInfo.inputCfg['ht-input-257'].value=='3'){
 					let checkClfHtInfo = {}

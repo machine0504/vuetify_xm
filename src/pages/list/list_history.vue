@@ -587,6 +587,8 @@ export default {
           this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         }else if (item.llywmc.indexOf("现售备案新建") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案变更") != -1) {
+          this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         }else if (item.llywmc.indexOf("现售备案注销") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管') != -1) {

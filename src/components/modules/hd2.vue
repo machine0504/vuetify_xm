@@ -104,7 +104,7 @@
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount>=2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount<2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
@@ -297,7 +297,7 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
-              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖注销'||ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖'||ywdy.hddy.sjywmc=='现房买卖' || ywdy.hddy.sjywmc=='现房买卖抵')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖注销'||ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
 
@@ -311,8 +311,8 @@
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方贷款银行收款账户账号" :required="canEdit('ddgh')" v-model="data.businessinfo.yhskzhxx"  :rules="canEdit('ddgh')?formRules.NOEmpty:[]"></bit-input>
               </v-col>
 
-              <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc.indexOf('存量房转移') != -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input  disabled label="自有资金"  v-model="zyzj" ></bit-input>
+              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc.indexOf('存量房买卖') != -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  disabled label="首付款金额" :disabled="!canEdit()" required  v-model="data.businessinfo.bhsfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
@@ -545,13 +545,14 @@ export default {
         this.data.businessinfo.gjjtqje = 0
       }
     }
+
     if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1) {
       this.fkfsData = [{ dickey: '分期付款' }];
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
-      // if (this.versionType.indexOf('北海') != -1) {
-      //   this.fkfsData=[{ dickey: '一次性付款' },{ dickey: '分期付款' },{ dickey: '按揭贷款' }];
-      // }
+    }
+    if(this.versionType.indexOf('邢台')>=0){
+      this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
     }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {
