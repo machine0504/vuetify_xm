@@ -4447,14 +4447,14 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 													if(hddy.llywmc.indexOf( '存量房转移' ) >=0 && window.baseConfig.lb.indexOf( '测试' )!=-1){
-														await updateExportYb(this.ywbh, 'justht'); //更新合同为了获取资金监管信息
+														await updateExportYb(ywbh, 'justht'); //更新合同为了获取资金监管信息
 													}
 												}
 											   //宝鸡银行提交时 校验人脸识别是否做了
 												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1){
 													let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-													if(grInfo.dqdwlb.indexOf('银行')!=-1){
-														await jyFaceList(ywbh,modulesData)
+													if(grInfo.dqdwlb.injyFaceListdexOf('银行')!=-1){
+														await (ywbh,modulesData)
 													}
 												}
 												throttleMark = 1;

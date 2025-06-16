@@ -1441,7 +1441,7 @@ export default {
                   //目前串案 就只有买卖抵 买方分享二维码给银行
                   console.log('3')
                   this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
+                    tip: `请确认以上信息,如实无误2!`,
                     btns: [
                       {
                         str: `分享二维码给${this.configName.jdStr}`,
@@ -1474,6 +1474,8 @@ export default {
                       }
                     ]
                   }
+                 
+                
                 } else {
                   console.log('3-1')
                   this.btnType = {
@@ -1724,6 +1726,7 @@ export default {
             }
           }
         }
+        
         //抵起押权转移
         if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意
@@ -2539,7 +2542,7 @@ export default {
         if (this.ywdy.hddy.hdczqllb == '限制权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
 
         }
-
+        
         //串案提示
         if (isCA && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh != '首活动') {
           this.btnType = {
@@ -2672,7 +2675,6 @@ export default {
         }
 
       }
-
       //这里添加邢台存量房 房屋未完成房源发布则不允许保存数据
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1 &&
         !this.isHouseInfo &&
@@ -2681,7 +2683,6 @@ export default {
         (this.modulesData.hd.ywxlxh == '18176' || this.modulesData.hd.ywxlxh == '17789')) {
         this.btnType = { tip: `请确认以上信息,如实无误!`, backFn: '否', btns: [{ str: `请先完成房源发布`, color: '#808080', }] }
       }
-
       //20220811 买卖抵 买卖不在申请步骤时，查询是否有抵押业务 若无则显示按钮“生成抵押业务”
       if (this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1 && this.ywdy.hddy.hdmc != '申请' && this.modulesData.hd.hdmc != '申请') {
         await this.$http.post('/v1/business/queryCanCreateDyywByMmywbh', { ywbh: this.ywbh }, { bitload: false, errorHandle: false }).then(async res => {
@@ -2880,7 +2881,12 @@ export default {
         this.modulesData.zjjg.jgzhmc) {
         try {
           this.btnType.btns = this.btnType.btns.filter(item => {
-            return item.str == '提交管理部门' || item.str == '提交管理部门审核'
+            return item.str == '提交管理部门' || item.str == '提交管理部门审核' || item.str == '下一步'
+          })
+          this.btnType.btns.forEach(item=>{
+            if(item.str=='下一步'){
+              item.str = '提交管理部门'
+            }
           })
         } catch (e) { }
 
@@ -2898,7 +2904,6 @@ export default {
             }
           ]
       }
-      
       if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 1
       }
@@ -3141,7 +3146,7 @@ export default {
         
        
       }
-
+     
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {

@@ -46,7 +46,6 @@ export default {
         async dialog(nval){
             if(this.dialog==true){
                 this.modulesData = {}
-                this.modulesData = await  this.$http.post("/v2/business/queryJjjgbaData", {ywbh:this.ywbh }, { bitload: false })
                 this.showdio = this.dialog
             }
         },
@@ -80,7 +79,7 @@ export default {
                 return false
             }
             this.$loading.show()
-            await this.$http.post("/v2/business/saveJjjgbaData", {...this.modulesData }, { bitload: false })
+            await this.$http.post("/v2/business/jjjgbabgSfcxcz", {sfcz: this.modulesData.sfcz,ywbh:this.ywbh}, { bitload: false })
             this.$loading.show()
             this.$api.submitData({hdxh:this.$route.query.ywxh,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
                 this.$loading.hide()
