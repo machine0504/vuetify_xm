@@ -1221,10 +1221,15 @@ const cancellationmodulesDataFn = async ( data, hddy ) => {
 //返回modulesConfig 
 const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 	console.log(99955566,ywdy,ywxl)
+	console.log(ywdy.hddy.xtmc == '一体化')
 	return new Promise( ( resolve, reject ) => {
 		if ( ywdy.hddy.xtmc == '一体化' ) {
 			let returnConfig;
+		
 			for ( var i = 0; i < modulesConfig.modulesConfig.length; i++ ) {
+				
+					console.log(modulesConfig.modulesConfig[i].sjywmc)
+				
 				if ( ( ywxl == '17789' || ywxl == '18208' ) && window.baseConfig.versionType.indexOf( '连云港' ) != -1 ) {
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ][ `ywxl_${ywxl}` ];
@@ -1234,6 +1239,7 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 					if(modulesConfig.modulesConfig[ i ].llywmc=='存量房租赁：网签资管备案|收款|登记新建'){
 						console.log(128976,modulesConfig.modulesConfig[ i ].sjywmc)
 					}
+					
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ];
 						break;
