@@ -4073,23 +4073,6 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			await gyfejy(modulesData)
 		}
 	}
-	// 盐城商品房交付日期校验
-	if (window.baseConfig.versionType.indexOf('盐城') !== -1) {
-		if (hddy.sjywmc.indexOf('期房买卖') >= 0 || hddy.sjywmc.indexOf('现房买卖') >= 0) {
-			try {
-				const ywInfo = await queryContractValidate({ ywbh: ywbh});
-				if (ywInfo && ywInfo.jfsjstr != 'existJfsj') {
-					Vue.prototype.$loading.hide();
-					Vue.prototype.$confirm('请维护买卖合同条款中的商品房交付日期!', [
-						{ text: '知道了' }
-					]);
-					return false; 
-				}
-			} catch (error) {
-							 
-			}
-		}
-	} 
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
 			ywbh: ywbh
