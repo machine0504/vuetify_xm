@@ -1199,7 +1199,8 @@ export default {
     seePDF(item, wjxh) {
       if (window.baseConfig.versionType.indexOf('盐城') >= 0 && item.wjmc == '税票') {
             this.wszmlj = window.baseConfig.baseUrl +`/file/downloadpdf?id=${wjxh}`
-            this.getNumPages(`/file/downloadpdf?id=${wjxh}`);
+            let encrypt= this.$bit.sm2EncryptionFn(`id=${wjxh}`)
+            this.getNumPages(`/file/downloadpdf?encrypt=${encrypt}`);
             this.dialogwszm = true
           }else{
             //20230521 PC端预览pdf为打开一个新的窗口

@@ -1315,6 +1315,38 @@ const modulesConfig = [
 		"needShare": "否"
 	},
 	{
+		"ywxh": "18431",
+		"llywmc": "商品期房限制备案/登记变更",
+		"sjywmc": "期房限制备案续封",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "将登限制权",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "被限制人",
+			"qllb": "限制权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "限制权"
+		}
+		],
+		"needShare": "否"
+	},
+	{
 		"ywxh": "15931",
 		"llywmc": "现售许可新建",
 		"sjywmc": "现售许可新建",

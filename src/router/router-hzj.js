@@ -502,6 +502,12 @@ export default [
 	
 	},
 	{
+		path: '/bh_zhcxtj',
+		name: 'bh_zhcxtj',
+		component: ( ) => import( '@/pages/query_statistics/comprehensive_query_statistics.vue' ),
+	
+	},
+	{
 		path: '/list_zjjg_cx',
 		name: 'list_zjjg_cx',
 		component: ( ) => import( '@/pages/cq_clf/list_zjjg_cx.vue' ),

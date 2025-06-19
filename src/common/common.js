@@ -1221,10 +1221,15 @@ const cancellationmodulesDataFn = async ( data, hddy ) => {
 //返回modulesConfig 
 const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 	console.log(99955566,ywdy,ywxl)
+	console.log(ywdy.hddy.xtmc == '一体化')
 	return new Promise( ( resolve, reject ) => {
 		if ( ywdy.hddy.xtmc == '一体化' ) {
 			let returnConfig;
+		
 			for ( var i = 0; i < modulesConfig.modulesConfig.length; i++ ) {
+				
+					console.log(modulesConfig.modulesConfig[i].sjywmc)
+				
 				if ( ( ywxl == '17789' || ywxl == '18208' ) && window.baseConfig.versionType.indexOf( '连云港' ) != -1 ) {
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ][ `ywxl_${ywxl}` ];
@@ -1234,6 +1239,7 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 					if(modulesConfig.modulesConfig[ i ].llywmc=='存量房租赁：网签资管备案|收款|登记新建'){
 						console.log(128976,modulesConfig.modulesConfig[ i ].sjywmc)
 					}
+					
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ];
 						break;
@@ -4067,23 +4073,6 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 			await gyfejy(modulesData)
 		}
 	}
-	// 盐城商品房交付日期校验
-	if (window.baseConfig.versionType.indexOf('盐城') !== -1) {
-		if (hddy.sjywmc.indexOf('期房买卖') >= 0 || hddy.sjywmc.indexOf('现房买卖') >= 0) {
-			try {
-				const ywInfo = await queryContractValidate({ ywbh: ywbh});
-				if (ywInfo && ywInfo.jfsjstr != 'existJfsj') {
-					Vue.prototype.$loading.hide();
-					Vue.prototype.$confirm('请维护买卖合同条款中的商品房交付日期!', [
-						{ text: '知道了' }
-					]);
-					return false; 
-				}
-			} catch (error) {
-							 
-			}
-		}
-	} 
 	if(window.baseConfig.versionType.indexOf('延安')!=-1&&(hddy.ywdyxh==17949||hddy.ywdyxh==17984)){
 		await Vue.prototype.$http.post(`/v1/business/updateFwzkb`, {
 			ywbh: ywbh
@@ -4447,14 +4436,14 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 												if ( window.baseConfig.versionType.indexOf( '北海' ) >=0){
 													await zjjgComFn( modulesData, ywxh, ywbh, hddy );
 													if(hddy.llywmc.indexOf( '存量房转移' ) >=0 && window.baseConfig.lb.indexOf( '测试' )!=-1){
-														await updateExportYb(this.ywbh, 'justht'); //更新合同为了获取资金监管信息
+														await updateExportYb(ywbh, 'justht'); //更新合同为了获取资金监管信息
 													}
 												}
 											   //宝鸡银行提交时 校验人脸识别是否做了
 												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1){
 													let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-													if(grInfo.dqdwlb.indexOf('银行')!=-1){
-														await jyFaceList(ywbh,modulesData)
+													if(grInfo.dqdwlb.injyFaceListdexOf('银行')!=-1){
+														await (ywbh,modulesData)
 													}
 												}
 												throttleMark = 1;

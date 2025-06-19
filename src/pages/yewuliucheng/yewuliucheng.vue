@@ -316,6 +316,7 @@
     <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
     <fuhe :dialog='showsubmitfuhe' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitfuhe=false'></fuhe>
     <tk_submit :dialog='showsubmittk' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmittk=false'></tk_submit>
+    <jjjg_submit :dialog='showsubmitjjjg' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjjjg=false'></jjjg_submit>
     <xsxksp :dialog='showsubmitxsxksp' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitxsxksp=false'></xsxksp>
     <!-- 特殊的按钮弹窗 -->
     <jinchuzhang :dialog='liushuidio' :jyzjls='jyzjlsarr' @cancel="liushuidio=false"></jinchuzhang>
@@ -335,6 +336,7 @@ import jinchuzhang from './jinchuzhang.vue'
 import fuhe from './fuhe.vue'
 import xsxksp from './xsxksp.vue'
 import tk_submit from './tk_submit.vue'
+import jjjg_submit from './jjjg_submit.vue'
 import { http_no_response } from '@/common/http'
 
 export default {
@@ -348,7 +350,8 @@ export default {
     jinchuzhang,
     fuhe,
     tk_submit,
-    xsxksp
+    xsxksp,
+    jjjg_submit
   },
   computed: {
     listcomputed: function () {
@@ -451,6 +454,7 @@ export default {
     showsubmitfuhe: false,
     showsubmittk: false,
     showsubmitxsxksp:false,
+    showsubmitjjjg:false,
 
     submitywbh: "",
     checkbox: false,
@@ -1249,6 +1253,10 @@ export default {
       }
       if ((this.ywxh == '8096' || this.ywxh == '8117') &&this.versionType.indexOf('北海')>=0) {
         this.showsubmitxsxksp = true
+        return false
+      }
+      if (this.ywxh == '820945' ) {
+        this.showsubmitjjjg = true
         return false
       }
 

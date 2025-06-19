@@ -42,6 +42,9 @@
                                     <v-col v-if="ywdy.hddy.sjywmc.indexOf('变更')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-input v-model='saveObj.bgnr'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="备案变更内容" ></bit-input>
                                     </v-col>
+                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-select  disabled label="是否重新制证" noDefault  v-model="saveObj.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></bit-select>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
