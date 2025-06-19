@@ -1052,7 +1052,8 @@ export default {
                 this.messages.push({
                   type: 'user',
                   content: content,
-                  id: this.generateUniqueId(), // 添加唯一ID
+                  id: this.generateUniqueId(),
+                  zgxh:v.zgxh // 添加唯一ID
                 });
                 // this.messages.push({ type: 'user', content: v.query ,id:this.generateUniqueId()})
               }
@@ -1063,7 +1064,8 @@ export default {
                   id: this.generateUniqueId(), // 添加唯一ID // 确保唯一ID
                   timestamp: Date.now(),
                   loading: false,  // 新增加载状态
-                  error: false
+                  error: false,
+                  zgxh:v.zgxh
                 };
                 this.messages.push(aiMessage);
                 this.lastAIMessageId = aiMessage.id;
