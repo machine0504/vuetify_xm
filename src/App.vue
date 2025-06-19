@@ -284,7 +284,8 @@
       </v-dialog>
       <!-- 聊天IM -->
       <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
-      <template v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing">
+      <!-- 全局脱敏 -->
+      <template v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing&&JSON.parse($bit.storage.getItem('_userinfo')).dqdwlb=='有房家庭'">
           <global-desensitize-control />
       </template>
       <div v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing" class='ALL-icon'>

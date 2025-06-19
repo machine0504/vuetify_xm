@@ -231,7 +231,7 @@
                   </template>
                   <template v-else>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select required :disabled="!canEdit()" label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
+                      <bit-select required label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
                     </v-col>
                   </template>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿')||!data.hd.zhyt">
@@ -431,6 +431,19 @@ export default {
       zyzj:''
     };
   },
+  watch: {
+    // 监听起始日期变化
+    'data.yd_ql.yyq.0.qlqsrq'(newVal) {
+      this.syncArrayValues('qlqsrq', newVal);
+    },
+    // 监听结束日期变化
+    'data.yd_ql.yyq.0.qljsrq'(newVal) {
+      this.syncArrayValues('qljsrq', newVal);
+    },
+    'data.yd_ql.yyq.0.cjjg'(newVal) {
+      this.syncArrayValues('cjjg', newVal);
+    }
+  },
   async created() {
     console.log(5554,this.data)
     //带抵过户信息展示判断
@@ -569,9 +582,16 @@ export default {
       })
     }
   },
-  watch: {},
   mounted() { },
   methods: {
+    // 同步数组内所有元素的指定属性值
+    syncArrayValues(field, value) {
+      this.data.yd_ql.yyq.forEach((item, index) => {
+        if (index !== 0) { // 跳过第一个元素（触发源）
+          this.$set(item, field, value); // 确保响应式更新
+        }
+      });
+    },
     gdfxz(){
       if(this.data.hd.gfmd == '工抵房'){
         this.$nextTick(()=>{
