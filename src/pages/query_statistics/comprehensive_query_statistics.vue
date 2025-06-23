@@ -72,19 +72,19 @@
                 outlined
               ></v-select>
             </v-col>
-			<v-col cols="12" sm="6" md="4">
-			  <v-select 
-			    v-model="searchInfo.qxmc" 
-			    item-text="dickey"
-			    item-value="dickey"  
-				:items="xzqhdmArr"
-				:noDefault='true'
-			    dense 
-			    label="所属区县"
-			    outlined
-			    class="business-type-select"
-			  ></v-select>
-			</v-col>
+      <v-col cols="12" sm="6" md="4">
+        <v-select 
+          v-model="searchInfo.qxmc" 
+          item-text="dickey"
+          item-value="dickey"  
+          :items="xzqhdmArr"
+          :noDefault='true'
+          dense 
+          label="所属区县"
+          outlined
+          class="business-type-select"
+        ></v-select>
+      </v-col>
             
             <v-col cols="12" sm="6" md="4">
               <v-select 
@@ -102,27 +102,27 @@
         </v-row>
         
         <!-- 日期查询区域 -->
-		<div class="date-query-type" v-if="queryType === 'comprehensive'">
-		  <span>查询日期：</span>
-		  <div class="date-radio-group">
-			<label class="date-radio">
-			  <input 
-				type="radio" 
-				v-model="dateQueryType" 
-				value="netSign" 
-			  /> 按网签时间查询
-			</label>
-			<label class="date-radio">
-			  <input 
-				type="radio" 
-				v-model="dateQueryType" 
-				value="record" 
-				checked 
-			  /> 按备案时间查询
-			</label>
-		  </div>
-		</div>
-		
+    <div class="date-query-type" v-if="queryType === 'comprehensive'">
+      <span>查询日期：</span>
+      <div class="date-radio-group">
+        <label class="date-radio">
+          <input 
+            type="radio" 
+            v-model="dateQueryType" 
+            value="netSign" 
+          /> 按网签时间查询
+        </label>
+        <label class="date-radio">
+          <input 
+            type="radio" 
+            v-model="dateQueryType" 
+            value="record" 
+            checked 
+          /> 按备案时间查询
+        </label>
+      </div>
+    </div>
+    
         <div class="date-query-type" v-if="queryType === 'comprehensive'">
           <v-row dense>
             <v-col cols="12" sm="6" md="4">
@@ -184,12 +184,12 @@
           
           
         </div>
-		<!-- 操作按钮放在右下角 -->
-		<div class="action-buttons">
-		  <v-btn outlined @click="reset" class="mr-2">重置</v-btn>
-		  <v-btn color="primary" @click="search" class="mr-2">查询</v-btn>
-		  <v-btn color="primary" @click="exportExcel">导出</v-btn>
-		</div>
+    <!-- 操作按钮放在右下角 -->
+    <div class="action-buttons">
+      <v-btn outlined @click="reset" class="mr-2">重置</v-btn>
+      <v-btn color="primary" @click="search" class="mr-2">查询</v-btn>
+      
+    </div>
       </v-card-text>
     </v-card>
 
@@ -213,10 +213,10 @@
                 </v-icon>
               </div>
               <v-list dense v-show="!collapsed.object">
-                <v-list-item v-for="item in objectInfoFields" :key="item.text">
+                <v-list-item v-for="item in objectInfoFields" :key="item.field">
                   <v-checkbox 
                     :label="item.text" 
-                    :value="item.text" 
+                    :value="item.field" 
                     v-model="selectedFields" 
                     hide-details
                     dense
@@ -238,10 +238,10 @@
                 </v-icon>
               </div>
               <v-list dense v-show="!collapsed.subject">
-                <v-list-item v-for="item in subjectInfoFields" :key="item.text">
+                <v-list-item v-for="item in subjectInfoFields" :key="item.field">
                   <v-checkbox 
                     :label="item.text" 
-                    :value="item.text" 
+                    :value="item.field" 
                     v-model="selectedFields" 
                     hide-details
                     dense
@@ -263,10 +263,10 @@
                 </v-icon>
               </div>
               <v-list dense v-show="!collapsed.business">
-                <v-list-item v-for="item in businessInfoFields" :key="item.text">
+                <v-list-item v-for="item in businessInfoFields" :key="item.field">
                   <v-checkbox 
                     :label="item.text" 
-                    :value="item.text" 
+                    :value="item.field" 
                     v-model="selectedFields" 
                     hide-details
                     dense
@@ -288,10 +288,10 @@
                 </v-icon>
               </div>
               <v-list dense v-show="!collapsed.summary">
-                <v-list-item v-for="item in summaryInfoFields" :key="item.text">
+                <v-list-item v-for="item in summaryFields" :key="item.field">
                   <v-checkbox 
                     :label="item.text" 
-                    :value="item.text" 
+                    :value="item.field" 
                     v-model="selectedFields" 
                     hide-details
                     dense
@@ -308,56 +308,232 @@
     <v-card class="results-section">
       <v-card-title class="section-title">
         <v-icon left>mdi-table</v-icon>查询结果
+        <v-spacer></v-spacer>
+        <v-btn 
+          color="primary" 
+          @click="initiateExport"
+          :disabled="tableData.length === 0 || exportInProgress"
+        >
+          <v-icon left>mdi-file-excel</v-icon>
+          {{ exportInProgress ? '导出中...' : '导出' }}
+        </v-btn>
+		<v-btn v-if="fileInfo && fileInfo.fileuuid" color="primary" @click="downloadExportedFile" class="ml-4">
+		  <v-icon left>mdi-file-word</v-icon>
+			下载Excel
+		</v-btn>
       </v-card-title>
       <v-divider></v-divider>
       <v-card-text>
         <div class="result-container">
-          <div v-if="showhtml" class="html-content">
-            <div class="scroll-controls">
-              <div class="scroll-hint">温馨提示：表格宽度超出屏幕，可使用下方滚动条左右查看！</div>
-              <div class="scroll-bar" @click="scrollTable">
-                <div class="scroll-bar-handle"></div>
+          <div v-if="tableData.length > 0" class="table-wrapper">
+            <!-- 表格标题行 -->
+            <div class="table-title-row">
+              {{ queryType === 'comprehensive' ? '综合查询统计' : '项目查询统计' }}
+            </div>
+            
+            <!-- 汇总信息行 - 仅当勾选汇总字段且为综合查询时显示 -->
+            <div class="summary-row" v-if="queryType === 'comprehensive' && isSummaryFieldsSelected">
+              <div class="summary-cell">
+                <span class="summary-value">{{ summaryData }}</span>
               </div>
             </div>
-            <div v-html="html"></div>
+            
+            <!-- 表格容器 -->
+            <div class="table-container-wrapper">
+              <div class="table-container">
+                <table class="custom-data-table">
+                  <thead>
+                    <tr>
+					  <th>序号</th>
+                      <th v-for="header in visibleHeaders" :key="header.value">
+                        {{ header.text }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+					 <!-- 数据行 -->
+                    <tr v-for="(item, index) in tableData" :key="index">
+                      <td>{{ getRowNumber(index) }}</td>
+					  <td v-for="header in visibleHeaders" :key="header.value">
+                        {{ item[header.value] }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="custom-pagination-container">
+              <div class="pagination-wrapper">
+                <v-pagination
+                  v-model="currentPage"
+                  :length="totalPages"
+                  :total-visible="5"
+                  previous-text="上一页"
+                  next-text="下一页"
+                  @input="handlePageChange"
+                ></v-pagination>
+              </div>
+              
+              <!-- <div class="page-size-selector">
+				<v-select 
+				  v-model="currentPageSize" 
+				  :items="pageSizeOptions" 
+				  dense 
+				  label="每页显示条目数"
+				  @change="handlePageChange"
+				  class="custom-page-size-select"
+				 
+				:menu-props="{ 
+				    attach: null, 
+				    offsetY: true, 
+				    position: 'bottom',
+					overflow: 'visible', 
+					nudgeBottom: -10  
+				  }" 	
+				></v-select>	
+              </div> -->
+            </div>
+				
           </div>
           <div v-else class="empty-state">
             <v-icon large color="grey lighten-1">mdi-database-search</v-icon>
-            <div class="empty-text">请设置查询条件并点击"查询"按钮获取数据</div>
+            <div class="empty-text">
+              {{ tableLoading ? '数据加载中...' : '请设置查询条件并点击"查询"按钮获取数据' }}
+            </div>
           </div>
         </div>
       </v-card-text>
     </v-card>
+
+    <!-- 导出进度弹窗 -->
+    <v-dialog v-model="exportDialog" max-width="500" persistent>
+      <v-card>
+        <v-card-title class="headline">导出进度</v-card-title>
+        <v-card-text>
+          <v-progress-linear
+            v-model="exportProgress"
+            height="25"
+            color="light-blue"
+          >
+            <template v-slot:default="{ value }">
+              <strong>{{ Math.ceil(value) }}%</strong>
+            </template>
+          </v-progress-linear>
+          <div class="export-status mt-3">
+            {{ exportStatus }}
+          </div>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn 
+            color="primary" 
+            text 
+            @click="cancelExport"
+            v-if="!exportCompleted"
+          >
+            取消
+          </v-btn>
+          <v-spacer></v-spacer>
+          <v-btn 
+            color="primary" 
+            text 
+            @click="downloadExportedFile"
+            v-if="exportCompleted"
+          >
+            下载文件
+          </v-btn>
+          <v-btn 
+            color="primary" 
+            text 
+            @click="exportDialog = false"
+            v-if="exportCompleted"
+          >
+            关闭
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
 <script>
 import { http_no_response } from '@/common/http'
-import ProgressBar from '@/components/ExportProgress/ExportProgress.vue'
+
 export default {
   name: 'reportforms',
-  components: { ProgressBar },
   data() {
+    // 修改字段定义，每个字段包含text（显示名称）和value（字段名）
+    const objectInfoFields = [
+      { text: '区县名称', field: 'countyName' }, 
+      { text: '街道号', field: 'streetNo' }, 
+      { text: '项目名称', field: 'projectName' }, 
+      { text: '楼幢号', field: 'buildingNo' }, 
+      { text: '单元号', field: 'unitNo' }, 
+      { text: '房号', field: 'roomNo' }, 
+      { text: '总层数', field: 'totalFloors' }, 
+      { text: '所在楼层', field: 'floor' }, 
+      { text: '坐落', field: 'location' }, 
+      { text: '建筑结构', field: 'structure' }, 
+      { text: '建筑面积', field: 'area' }, 
+      { text: '规划用途', field: 'purpose' }, 
+      { text: '房屋性质', field: 'propertyType' }, 
+      { text: '户型', field: 'layout' }, 
+      { text: '装修水平', field: 'decoration' }, 
+      { text: '拟售单价', field: 'unitPrice' }, 
+      { text: '拟售总价', field: 'nstotalPrice' }
+    ];
+    
+    const subjectInfoFields = [
+      { text: '出卖人名称', field: 'sellerName' }, 
+      { text: '出卖人证件号码', field: 'sellerId' }, 
+      { text: '出卖人联系方式', field: 'sellerPhone' }, 
+      { text: '买受人名称', field: 'buyerName' }, 
+      { text: '买受人证件号码', field: 'buyerId' }, 
+      { text: '买受人联系方式', field: 'buyerPhone' }, 
+      { text: '买受人户籍', field: 'buyerResidence' }, 
+      { text: '买受人性质', field: 'buyerType' }
+    ];
+    
+    const businessInfoFields = [
+      { text: '业务编号', field: 'businessNo' }, 
+      { text: '业务类型', field: 'businessType' }, 
+      { text: '合同编号', field: 'contractNo' }, 
+      { text: '成交总价', field: 'totalPrice' }, 
+      { text: '签约均价', field: 'avgPrice' }, 
+      { text: '网签时间', field: 'signDate' }, 
+      { text: '备案时间', field: 'recordDate' }, 
+      { text: '备案证明号', field: 'recordNo' }, 
+      { text: '经办人', field: 'handler' }, 
+      { text: '审核人', field: 'reviewer' }, 
+      { text: '限制情况', field: 'restriction' }
+    ];
+    
+     // 单独定义汇总字段
+    const summaryFields = [
+      { text: '汇总清单套数', field: 'totalUnits' }, 
+      { text: '面积及金额', field: 'totalAreaAmount' }
+    ];
+
     const defaultSelectedFields = [
-      '区县名称', '项目名称', '楼幢号', '单元号', '坐落', '建筑结构', 
-      '建筑面积', '规划用途', '房屋性质', '户型', '装修水平', '拟售单价',
-      '出卖人名称', '出卖人证件号码', '买受人名称', '买受人证件号码',
-      '业务编号', '业务类型', '合同编号', '成交总价', '签约均价', 
-      '网签时间', '备案时间', '备案证明号',
-      '汇总清单套数', '面积及金额'
+      'countyName', 'projectName', 'buildingNo', 'unitNo', 'location', 'structure', 
+      'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
+      'sellerName', 'sellerId', 'buyerName', 'buyerId',
+      'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
+      'signDate', 'recordDate', 'recordNo',
+      'totalUnits', 'totalAreaAmount'
     ];
 
     return {
       queryType: 'comprehensive', // 'comprehensive'或'project'
       selectedFields: defaultSelectedFields, // 默认选中常用字段
-      collapsed: {
+	  collapsed: {
         object: false, // 客体信息折叠状态
         subject: false, // 主体信息折叠状态
         business: false, // 业务信息折叠状态
         summary: false // 汇总信息折叠状态
       },
-	  versionType:window.baseConfig.versionType,
-	  xzqhdmArr:[],
+    versionType: window.baseConfig.versionType,
+    xzqhdmArr:[],
       searchInfo: {
         developer: '',
         projectName: '',
@@ -373,49 +549,89 @@ export default {
         { label: '已备案', value: '已备案' }
       ],
       businessTypeOptions: ['所有', '期房买卖', '现房买卖', '存量房买卖'],
-	  dateQueryType: 'record', // 'netSign'或'record'
-		startDateMenu: false,
-		endDateMenu: false,
-		objectInfoFields: [
-		  { text: '区县名称' }, { text: '街道号' }, { text: '项目名称' }, 
-		  { text: '楼幢号' }, { text: '单元号' }, { text: '房号' }, 
-		  { text: '总层数' }, { text: '所在楼层' }, { text: '坐落' }, 
-		  { text: '建筑结构' }, { text: '建筑面积' }, { text: '规划用途' }, 
-		  { text: '房屋性质' }, { text: '户型' }, { text: '装修水平' }, 
-		  { text: '拟售单价' }, { text: '拟售总价' }
-		],
-		subjectInfoFields: [
-		  { text: '出卖人名称' }, { text: '出卖人证件号码' }, { text: '出卖人联系方式' }, 
-		  { text: '买受人名称' }, { text: '买受人证件号码' }, { text: '买受人联系方式' }, 
-		  { text: '买受人户籍' }, { text: '买受人性质' }
-		],
-		businessInfoFields: [
-		  { text: '业务编号' }, { text: '业务类型' }, { text: '合同编号' }, 
-		  { text: '成交总价' }, { text: '签约均价' }, { text: '网签时间' }, 
-		  { text: '备案时间' }, { text: '备案证明号' }, { text: '经办人' }, 
-		  { text: '审核人' }, { text: '限制情况' }
-		],
-		summaryInfoFields: [
-		  { text: '汇总清单套数' }, { text: '面积及金额' }
-		],
-		showhtml: false,
-		html: '',
-		fileInfo: {},
-		progressBarVisible: false
+    dateQueryType: 'record', // 'netSign'或'record'
+    startDateMenu: false,
+    endDateMenu: false,
+    objectInfoFields,
+    subjectInfoFields,
+    businessInfoFields,
+    summaryFields,
+    
+    // 表格相关数据
+    tableData: [],
+    tableLoading: false,
+    totalItems: 0,
+    itemsPerPage: 100,
+    currentPage: 1,
+    options: {},
+    tableHeight: '65vh',
+	pageSizeOptions: [10, 20, 50, 100], // 支持的每页显示条目数
+	currentPageSize: 10, // 当前每页显示条目数
+    
+    // 新增汇总数据
+    summaryData: null,
+	fileInfo: {},
+    
+    // 导出相关状态
+    exportInProgress: false,
+    exportDialog: false,
+    exportProgress: 0,
+    exportStatus: '准备导出...',
+    exportCompleted: false,
+    exportTaskId: null,
+    exportFileUrl: null,
+    exportPolling: null
     };
   },
+  computed: {
+    // 动态生成表头（不包含汇总字段）
+    visibleHeaders() {
+      return this.objectInfoFields
+        .concat(this.subjectInfoFields)
+        .concat(this.businessInfoFields)
+        .filter(field => this.selectedFields.includes(field.field))
+        .map(field => ({
+          text: field.text,
+          value: field.field,
+          sortable: false
+        }));
+    },
+    // 检查是否勾选了汇总字段
+    isSummaryFieldsSelected() {
+      return this.selectedFields.includes('totalUnits') || 
+             this.selectedFields.includes('totalAreaAmount');
+    }
+  },
   async created() {
-  	if(this.versionType.indexOf('北海') != -1){
-  		this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
-  	}
-	this.searchInfo.bblx = '117';
+    if(this.versionType.indexOf('北海') != -1){
+      this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
+    }else if(this.versionType.indexOf('邢台') != -1){
+    this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
+    }
+    this.searchInfo.bblx = '117';
+    
+    // 添加窗口大小变化监听器
+    window.addEventListener('resize', this.handleResize);
+  },
+  beforeDestroy() {
+    // 移除监听器
+    window.removeEventListener('resize', this.handleResize);
+  },
+  watch: {
+    options: {
+      handler(newVal) {
+        this.itemsPerPage = newVal.itemsPerPage;
+        this.currentPage = newVal.page;
+        this.search();
+      },
+      deep: true
+    }
   },
   methods: {
     switchQueryType(type) {
+	  this.reset();//重置参数
       this.queryType = type;
-      this.searchInfo.bblx = type === 'comprehensive' ? '117' : '118';
-      this.showhtml = false;
-      this.html = '';
+	  this.searchInfo.bblx = type === 'comprehensive' ? '117' : '118';
       
       // 自动折叠字段选择区域
       if (type === 'comprehensive') {
@@ -427,83 +643,279 @@ export default {
         };
       }
     },
+	 // 新增序号计算方法
+    getRowNumber(index) {
+      return (this.currentPage - 1) * this.itemsPerPage + index + 1;
+    },
+	// 在methods中添加
+	handlePageSizeChange(size) {
+	  this.itemsPerPage = size;
+	  this.currentPage = 1;
+	  this.search();
+	},
     
-    search() {
-      // 模拟查询请求
-      this.$loading.show()
-      this.progressBarVisible = true
-      this.showhtml = false
-      const url = '/export/preExcel';
+    async search() {
+      this.tableLoading = true;
       // 构建请求参数
       const params = {
         kfqy: this.searchInfo.developer,
         xmmc: this.searchInfo.projectName,
         lzh: this.searchInfo.building,
-        tempid: this.searchInfo.bblx
-      }
+        tempid: this.searchInfo.bblx,
+        currentPage: this.currentPage,
+        itemsPerPage: this.itemsPerPage,
+        selectedFields: this.selectedFields.join(',') // 传递选中的字段
+      };
       
       // 综合查询特有的参数
       if (this.queryType === 'comprehensive') {
-        params.ywzt = this.searchInfo.businessStatus
-        params.ywlx = this.searchInfo.businessType
-		params.qxmc = this.searchInfo.qxmc
+        params.ywzt = this.searchInfo.businessStatus;
+        params.ywlx = this.searchInfo.businessType;
+        params.qxmc = this.searchInfo.qxmc;
         
         // 根据选择的日期类型设置参数
         if (this.dateQueryType === 'netSign') {
-          params.wqkssj = this.searchInfo.startDate
-          params.wqjssj = this.searchInfo.endDate
+          params.wqkssj = this.searchInfo.startDate;
+          params.wqjssj = this.searchInfo.endDate;
         } else {
-          params.bakssj = this.searchInfo.startDate
-          params.bajssj = this.searchInfo.endDate
+          params.bakssj = this.searchInfo.startDate;
+          params.bajssj = this.searchInfo.endDate;
         }
-        
-        // 添加选中字段
-        params.selectedFields = this.selectedFields
       }
       
-      http_no_response.post(url, params).then(res => {
-        this.html = ''
-        this.showhtml = true
-        this.html = res.data.htmlStr
-        this.fileInfo = { fileuuid: res.data.fileuuid }
-        this.$loading.hide()
-        this.progressBarVisible = false
-        
-        // 自动折叠字段选择区域以腾出空间
-        this.collapsed = {
-          object: true,
-          subject: true,
-          business: true,
-          summary: true
-        }
-      }).catch(error => {
-        console.error('查询失败:', error)
-        this.$loading.hide()
-        this.progressBarVisible = false
-        this.showhtml = false
-      })
+      try {
+		this.$http.post("/zhcxtj/getChcxtjData", params).then(resp => {
+			console.log("分页返回数据", resp);
+			this.tableData = resp.rows || [];
+			this.totalItems = resp.total || 0;
+			this.summaryData = resp.summaryData;
+			this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+			// 关键日志：检查总条数和总页数计算
+			console.log('后端返回总条数:', this.totalItems);
+			console.log('每页显示条数:', this.itemsPerPage);
+			console.log('计算得到总页数:', this.totalPages);
+			
+			this.totalPages = Math.max(1, this.totalPages);
+		})
+		// 自动折叠字段选择区域以腾出空间
+		this.collapsed = {
+		  object: true,
+		  subject: true,
+		  business: true,
+		  summary: true
+		};
+		this.fileInfo= {};
+		// 滚动到结果区域
+        this.$nextTick(() => {
+          const resultsSection = document.querySelector('.results-section');
+          if (resultsSection) {
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      } catch (error) {
+        console.error('查询失败:', error);
+        this.$message.error('查询失败，请重试');
+      } finally {
+        this.tableLoading = false;
+      }
     },
     
-    exportExcel(){
-        if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
-    		this.$loading.show();
-            this.progressBarVisible = true;
-            http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
-                let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
-                let objectUrl = URL.createObjectURL(blob);
-                let aLink =  document.createElement('a');//新添加的  尝试
-                let evt = document.createEvent("HTMLEvents");
-                evt.initEvent("click",true,true);
-                aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
-                aLink.href= objectUrl;
-                aLink.click() 
-    			this.$loading.hide();
-                this.progressBarVisible = false;
-            })
-        }else{
-             this.$message.error('请先查询信息')
-        }
+    // 处理分页变化
+    handlePageChange(page) {
+      this.currentPage = page;
+      this.search();
     },
+    
+    // 初始化导出流程
+    async initiateExport() {
+      this.exportInProgress = true;
+      this.exportDialog = true;
+      this.exportProgress = 0;
+      this.exportStatus = '正在准备导出任务...';
+      this.exportCompleted = false;
+	  this.fileInfo= {};
+      await this.$loading.show();
+      // 构建导出参数
+      const exportParams = {
+        kfqy: this.searchInfo.developer,
+        xmmc: this.searchInfo.projectName,
+        lzh: this.searchInfo.building,
+        tempid: this.searchInfo.bblx,
+        selectedFields: this.selectedFields.join(','),
+        dateType: this.dateQueryType,
+        queryType: this.queryType
+      };
+	  // 综合查询特有的参数
+	  if (this.queryType === 'comprehensive') {
+	    exportParams.ywzt = this.searchInfo.businessStatus;
+	    exportParams.ywlx = this.searchInfo.businessType;
+	    exportParams.qxmc = this.searchInfo.qxmc;
+	    
+	    // 根据选择的日期类型设置参数
+	    if (this.dateQueryType === 'netSign') {
+	      exportParams.wqkssj = this.searchInfo.startDate;
+	      exportParams.wqjssj = this.searchInfo.endDate;
+	    } else {
+	      exportParams.bakssj = this.searchInfo.startDate;
+	      exportParams.bajssj = this.searchInfo.endDate;
+	    }
+	  }
+      
+      // 调用后端创建导出任务
+	  this.$http.post("/zhcxtj/zhcxtjExportAsync", exportParams).then(async resp => {
+		  console.log("初始化导出流程返回数据", resp);
+          this.exportTaskId = resp;
+          this.exportStatus = '导出任务已创建，正在处理，请稍后...';
+		  await this.$loading.hide();
+          this.monitorExportProgress();
+        }).catch(async error => {
+          console.error('导出任务创建失败:', error);
+          this.exportStatus = '导出任务创建失败: ' + error.message;
+          this.exportInProgress = false;
+        });
+    },
+    
+    async monitorExportProgress() {
+      // 清除可能存在的旧定时器
+      if (this.exportPolling) {
+        clearInterval(this.exportPolling);
+        this.exportPolling = null;
+      }
+    
+      const exportParams = {
+        kfqy: this.searchInfo.developer,
+        xmmc: this.searchInfo.projectName,
+        lzh: this.searchInfo.building,
+        tempid: this.searchInfo.bblx,
+        selectedFields: this.selectedFields.join(','),
+        dateType: this.dateQueryType,
+        queryType: this.queryType,
+        taskId: this.exportTaskId
+      };
+	  // 综合查询特有的参数
+	  if (this.queryType === 'comprehensive') {
+	    exportParams.ywzt = this.searchInfo.businessStatus;
+	    exportParams.ywlx = this.searchInfo.businessType;
+	    exportParams.qxmc = this.searchInfo.qxmc;
+	    
+	    // 根据选择的日期类型设置参数
+	    if (this.dateQueryType === 'netSign') {
+	      exportParams.wqkssj = this.searchInfo.startDate;
+	      exportParams.wqjssj = this.searchInfo.endDate;
+	    } else {
+	      exportParams.bakssj = this.searchInfo.startDate;
+	      exportParams.bajssj = this.searchInfo.endDate;
+	    }
+	  }
+    
+      this.exportPolling = setInterval(async () => {
+        // 检查任务是否已完成/取消/无ID
+        if (this.exportCompleted || !this.exportTaskId) {
+          clearInterval(this.exportPolling);
+          this.exportPolling = null;
+          return;
+        }
+    
+        try {
+          const res = await http_no_response.post("/zhcxtj/zhcxtjExportProgress", exportParams);
+          // 处理服务器返回的不同状态
+          switch(res.data.data.status) {
+            case 'COMPLETED':
+              this.exportCompleted = true;
+              this.fileInfo = { fileuuid: res.data.data.fileuuid };
+			  this.exportProgress = res.data.data.percentage;
+              this.exportStatus = '导出完成，文件已就绪...';
+              break;
+              
+            case 'CANCELLED': // 新增取消状态处理
+              this.exportStatus = '导出已取消';
+              this.exportInProgress = false;
+              break;
+              
+            case 'FAILED':
+              this.exportStatus = `导出失败: ${res.data.data.message}`;
+              this.exportInProgress = false;
+              break;
+              
+            default: // PROCESSING 状态
+              this.exportProgress = res.data.data.percentage;
+              this.exportStatus = res.data.data.message;
+          }
+    
+          // 完成或失败时清除轮询
+          if (['COMPLETED', 'CANCELLED', 'FAILED'].includes(res.data.data.status)) {
+            clearInterval(this.exportPolling);
+            this.exportPolling = null;
+          }
+          
+        } catch (error) {
+          console.error('获取导出进度失败:', error);
+          this.exportStatus = '获取导出进度失败';
+          clearInterval(this.exportPolling);
+          this.exportPolling = null;
+          await this.$loading.hide();
+        }
+      }, 2000);
+    },
+    
+    // 下载导出的文件
+    downloadExportedFile() {
+      if(this.fileInfo.fileuuid!=''&&this.fileInfo.fileuuid!=null&&this.fileInfo.fileuuid!=undefined){
+      	this.$loading.show();
+          http_no_response.get(`/export/downloadExcelAfterQuery?fileuuid=${this.fileInfo.fileuuid}&filename=${this.fileInfo.fileuuid}&tempid=${this.searchInfo.bblx}`,{responseType: 'arraybuffer'}).then(res=>{
+              let blob =  new Blob([res.data],{ type: 'application/vnd.ms-excel;charset=utf-8;'})
+              let objectUrl = URL.createObjectURL(blob);
+              let aLink =  document.createElement('a');//新添加的  尝试
+              let evt = document.createEvent("HTMLEvents");
+              evt.initEvent("click",true,true);
+              aLink.download = this.fileInfo.fileuuid;//新添加的  尝试
+              aLink.href= objectUrl;
+              aLink.click() 
+      		  this.$loading.hide();
+			  this.exportInProgress = false;
+          })
+      }else{
+           this.$message.error('请先查询信息')
+      }
+    },
+    
+    // 取消导出
+    cancelExport() {
+      // 先停止进度轮询
+      if (this.exportPolling) {
+        clearInterval(this.exportPolling);
+        this.exportPolling = null;
+      }
+      
+      // 如果有任务ID才请求取消
+      if (this.exportTaskId) {
+        this.$http.post("/zhcxtj/cancelZhcxtjExport", { 
+          taskId: this.exportTaskId 
+        }).then(res => {
+          // 统一处理取消后的状态
+          this.handleExportCancellation('导出已取消');
+        }).catch(error => {
+          console.error('取消导出失败:', error);
+          this.handleExportCancellation('取消导出失败');
+        });
+      } else {
+        // 没有任务ID直接关闭
+        this.handleExportCancellation('导出已取消');
+      }
+    },
+	
+	// 处理取消后的通用操作
+	handleExportCancellation(message) {
+	  this.exportStatus = message;
+	  this.exportInProgress = false;
+	  
+	  // 延迟关闭对话框，让用户看到取消信息
+	  setTimeout(() => {
+	    this.exportDialog = false;
+	    // 重置任务ID防止重复操作
+	    this.exportTaskId = null;
+	  }, 1500);
+	},
     
     reset() {
       this.searchInfo = {
@@ -515,23 +927,27 @@ export default {
         startDate: '',
         endDate: '',
         bblx: this.queryType === 'comprehensive' ? '117' : '118'
-      }
+      };
       
       // 重置为默认选中常用字段
       if (this.queryType === 'comprehensive') {
         this.selectedFields = [
-          '区县名称', '项目名称', '楼幢号', '单元号', '坐落', '建筑结构', 
-          '建筑面积', '规划用途', '房屋性质', '户型', '装修水平', '拟售单价',
-          '出卖人名称', '出卖人证件号码', '买受人名称', '买受人证件号码',
-          '业务编号', '业务类型', '合同编号', '成交总价', '签约均价', 
-          '网签时间', '备案时间', '备案证明号',
-          '汇总清单套数', '面积及金额'
+          'countyName', 'projectName', 'buildingNo', 'unitNo', 'location', 'structure', 
+          'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
+          'sellerName', 'sellerId', 'buyerName', 'buyerId',
+          'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
+          'signDate', 'recordDate', 'recordNo',
+          'totalUnits', 'totalAreaAmount'
         ];
       }
       
-      this.showhtml = false;
-      this.html = '';
-      this.fileInfo = {};
+      this.tableData = [];
+      this.currentPage = 1;
+      this.itemsPerPage = 500;
+      this.totalItems = 0;
+      this.totalPages = 1;
+	  
+	  this.fileInfo = {};
       
       // 展开所有字段分组
       this.collapsed = {
@@ -540,14 +956,7 @@ export default {
         business: false,
         summary: false
       };
-    },
-    
-    scrollTable() {
-      // 在实际应用中，这里会实现表格滚动逻辑
-      alert('在实际应用中，这里会控制表格的水平滚动');
-    },
-    
-    
+    },   
   }
 }
 </script>
@@ -558,6 +967,171 @@ export default {
   --secondary-color: #f0f4ff;
   --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   --border-radius: 8px;
+}
+
+/* 分页容器：左右分布 */
+.custom-pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 12px 0;
+  position: relative; /* 为下拉菜单提供定位基准 */
+}
+
+/* 分页按钮包装器：居中 */
+.pagination-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* 下拉框包装器：靠右 */
+.page-size-selector {
+  flex-shrink: 0; /* 不收缩 */
+  width: auto;
+}
+
+/* 针对当前下拉组件的样式隔离 */
+.custom-page-size-select {
+  /* 给父容器设置定位上下文 */
+  position: relative; 
+  /* 提升组件层级，避免被表格遮挡 */
+  z-index: 1000; 
+
+  /* 下拉菜单样式修正 */
+  .v-menu {
+    /* 强制绝对定位，相对于 .custom-page-size-select */
+    position: absolute !important; 
+    /* 菜单在下拉框正下方 */
+    top: 100% !important; 
+    left: 0 !important;
+    /* 覆盖默认偏移，保证对齐 */
+    transform: none !important; 
+    /* 确保层级高于表格 */
+    z-index: 1001; 
+    /* 防溢出优化，超出父容器时自动调整 */
+    overflow: visible !important; 
+  }
+}
+
+/* 新增汇总行表格样式 */
+.summary-row-table {
+  background-color: #f0f4ff;
+  font-weight: bold;
+}
+
+.summary-cell-table {
+  text-align: center;
+  padding: 12px 0;
+  border-top: 2px solid #e0e0e0;
+}
+
+/* 表格标题行 */
+.table-title-row {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 16px 0;
+  background: #f0f4ff;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* 汇总信息行 */
+.summary-row {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  background: #f9f9f9;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-cell {
+  margin: 0 20px;
+  font-size: 15px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: #e8f4ff;
+}
+
+.summary-cell .summary-value {
+  font-weight: bold;
+  color: #2C60DB;
+}
+
+
+/* 自定义表格样式 */
+.custom-data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.custom-data-table th {
+  background-color: #f5f7fa;
+  font-weight: bold; /* 文字加粗 */
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 2px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  white-space: nowrap; /* 禁止文字折行 */
+  min-width: 120px; /* 最小宽度，避免文字挤压 */
+}
+
+.custom-data-table th:nth-child(1) { min-width: 60px; } /* 序号列 */
+.custom-data-table th:nth-child(2) { min-width: 100px; } /* 区县名称 */
+/* 根据实际字段调整其他列宽度 */
+
+.custom-data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e0e0e0;
+  white-space: nowrap;
+}
+
+.custom-data-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.custom-data-table tr:hover {
+  background-color: #f0f4ff;
+}
+
+/* 表格容器高度优化 */
+.table-container-wrapper {
+  overflow: auto;
+  flex: 1; /* 关键修改：占据剩余空间 */
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+}
+
+.table-container {
+  min-width: 100%;
+  display: inline-block;
+}
+
+/* 分页控件样式 */
+.pagination-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 0;
+  flex-wrap: wrap;
+}
+
+/* 结果容器样式 */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.table-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 * {
@@ -573,13 +1147,14 @@ body {
   line-height: 1.6;
 }
 
+/* 修复页面容器高度问题 */
 .page-container {
-  padding: 16px;
-  height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  overflow: auto;
+  min-height: 100vh; /* 改为最小高度 */
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto; /* 允许整个页面垂直滚动 */
 }
 
 .header {
@@ -612,6 +1187,7 @@ body {
     color: #091E40;
   }
 }
+
 
 .query-type {
   display: flex;
@@ -684,12 +1260,17 @@ body {
   color: white;
 }
 
-.query-section, 
-.fields-section, 
+.query-section,
+.fields-section {
+  flex-shrink: 0;
+}
+
+/* 结果区域高度自适应 */
 .results-section {
-  border-radius: var(--border-radius);
-  box-shadow: var(--card-shadow);
-  background: white;
+  flex: 1 1 auto; /* 关键修改：允许区域伸缩 */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 内部滚动由子元素控制 */
 }
 
 .section-title {
@@ -765,15 +1346,17 @@ body {
   flex-direction: column;
 }
 
+/* 结果容器高度调整 */
 .result-container {
-  flex: 1;
-  overflow: auto;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  padding: 8px;
-  background: white;
-  min-height: 300px;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* 确保高度填充 */
+}
+
+.table-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* 确保高度填充 */
 }
 
 .html-content {
@@ -817,6 +1400,7 @@ body {
   left: 0;
 }
 
+/* 空状态样式 */
 .empty-state {
   flex: 1;
   display: flex;
@@ -832,7 +1416,11 @@ body {
   margin-top: 16px;
   font-size: 0.95rem;
 }
-
+.export-status {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
 .action-buttons {
   display: flex;
   gap: 8px;
@@ -840,9 +1428,6 @@ body {
   margin-top: 15px;
 }
 
-.hidden {
-  display: none;
-}
 
 .business-type-select {
   margin-top: 10px;
@@ -884,18 +1469,34 @@ body {
 
 /* 移动端适配 */
 @media (max-width: 960px) {
-  .fields-section .field-group {
-    margin-bottom: 16px;
-  }
-  
-  .header {
+  .summary-row {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
   
-  .query-type-toggle {
-    margin-top: 10px;
-    margin-left: 0;
+  .summary-cell {
+    margin: 5px 0;
+  }
+  
+  .custom-data-table th,
+  .custom-data-table td {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  
+  .custom-pagination-container {
+      flex-direction: column;
+      gap: 12px;
+    }
+	
+    .page-size-selector {
+       width: 100%;
+       max-width: 240px;
+     }
+    
+  /* 移动端调整表格容器高度 */
+  .table-container-wrapper {
+    max-height: 50vh;
   }
 }
 </style>
