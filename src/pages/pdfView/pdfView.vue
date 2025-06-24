@@ -259,14 +259,14 @@ export default {
 		let config = {
 			responseType: 'arraybuffer',
 		}
-		if(this.isChongQing){
+		if(this.isChongQing || this.isTongling){
 		    config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : ''}
 		}
 		if(this.isComponent){
 		    this.allurl = window.baseConfig.baseUrl+this.urlStr
 		    //this.allurl = `${this.allurl}&token=${token}` 
 			this.ht_ywbh=this.ywbh;
-			if(this.isChongQing && this.wd_mc && this.wd_mc=='买卖合同'){
+			if((this.isChongQing || this.isTongling) && this.wd_mc && this.wd_mc=='买卖合同'){
 				config.headers = {AITTUSERTOKEN:window.localStorage.getItem('isToken') ? window.localStorage.getItem('isToken') : '',pass:"1"}
 			} else if(this.isBeiHai && this.allurl && this.allurl.indexOf('id=52125')!=-1){
 				this.isAppear = true
