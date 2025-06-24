@@ -62,8 +62,8 @@
                     <span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
                     <v-row class="pa-0 ma-0">
                       <!-- 权利人 -->
-                      <template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方'|| gr.grlb == '限制方'">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || (gr.grlb == '承租方'&&versionType.indexOf('铜陵')<0)|| gr.grlb == '限制方'">
                           <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
                           <bit-select v-else disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
                         </v-col>

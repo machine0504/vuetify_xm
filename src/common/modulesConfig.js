@@ -2544,8 +2544,29 @@ const modulesConfig = [
 	{
 		"ywxh": "16141",
 		"llywmc": "存量房租赁：网签资管备案|收款|登记新建",
-		"sjywmc": "房屋租赁备案",
-		"sort": [{
+		"sjywmc": window.baseConfig.versionType.indexOf( '铜陵' ) != -1?"居住权登记":"房屋租赁备案",
+		"sort": window.baseConfig.versionType.indexOf( '铜陵' ) != -1?[{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "用益权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "居住权人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_gr",
+			"showName":"房屋所有权人",
+			"qllb": "用益权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "用益权"
+		},
+		]
+		:[{
 			"module": "hd",
 			"showName": "业务",
 			"qllb": "用益权"

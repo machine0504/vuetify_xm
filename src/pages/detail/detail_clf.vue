@@ -6,7 +6,7 @@
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
-      <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
+      <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex" :ywxlxh="modulesData.hd.ywxlxh"></bitstepper>
     </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs page-bottom" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
       <!-- 2020-12-22 最新排序 -->
@@ -1660,7 +1660,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人`,
+                        str: `分享二维码给共有人1`,
                         color: '#FF9652',
                         fn: async () => {
                           this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`, false);
@@ -1669,57 +1669,111 @@ export default {
                     ]
                   }
                 } else {
-                  console.log('8')
-                  this.btnType = {
-                    tip: `请确认以上信息,如实无误!`,
-                    btns: [
-                      {
-                      str: `保存`,
-                      color: '#FF9652',
-                      fn: async () => {
-                        if (this.formValidateFn()) {
-                          await this.$loading.show();
-                          await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                            await this.$loading.hide();
-                            await this.$confirm('保存成功!', [{ text: '知道了' }]);
-                          }).catch(async err => {
-                            await this.$loading.hide();
-                            await this.$confirm('保存失败!', [{ text: '知道了' }])
-                          })
-                        }
-                      }
-                    },
-                      {
-                        str: `分享二维码给共有人`,
+                  //铜陵继承业务
+                  if(this.modulesData.hd.ywxlxh=='92276'&&this.versionType.indexOf('铜陵')!=-1){
+                    console.log('xxxxx-xxxxx')
+                    this.btnType = {
+                      tip: `请确认以上信息,如实无误!`,
+                      btns: [
+                        {
+                        str: `保存`,
                         color: '#FF9652',
                         fn: async () => {
                           if (this.formValidateFn()) {
-                            this.saveHtcol();//保存合同字段
-                            //pc下签字
-                            if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
-                              await this.$loading.show();
-                              await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                                await this.$loading.hide();
+                            await this.$loading.show();
+                            await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                              await this.$loading.hide();
+                              await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                            }).catch(async err => {
+                              await this.$loading.hide();
+                              await this.$confirm('保存失败!', [{ text: '知道了' }])
+                            })
+                          }
+                        }
+                      },
+                        {
+                          str: `提交管理部门审核`,
+                          color: '#FF9652',
+                          fn: async () => {
+                            if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+                              if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
                                 this.qianZiScan = true
-                                this.signType = 0
-                                this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
-                              })
-                            }
-                            else {
-                              await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
-                                await this.$loading.show();
-                                await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
-                                  await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '所有权', grlb: '出让方' }).then(async res4 => {
+                                this.signType = 1
+                              }
+                              else {
+                                await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                                  await this.$loading.show();
+                                  //更新輸出
+                                  await updateWdTb(this.ywbh);
+                                  await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
                                     await this.$loading.hide();
-                                    this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+                                    await this.$confirm('提交成功!', [{
+                                      text: '知道了', onPress: async () => {
+                                        await this.$bit.router.replace('/list_history');
+                                      }
+                                    }
+                                    ]);
                                   })
                                 })
-                              })
+                              }
                             }
                           }
                         }
-                      }
-                    ]
+                      ]
+                    }
+                  }else{
+                    console.log('8')
+                    this.btnType = {
+                      tip: `请确认以上信息,如实无误!`,
+                      btns: [
+                        {
+                        str: `保存`,
+                        color: '#FF9652',
+                        fn: async () => {
+                          if (this.formValidateFn()) {
+                            await this.$loading.show();
+                            await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                              await this.$loading.hide();
+                              await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                            }).catch(async err => {
+                              await this.$loading.hide();
+                              await this.$confirm('保存失败!', [{ text: '知道了' }])
+                            })
+                          }
+                        }
+                      },
+                        {
+                          str: `分享二维码给共有人2`,
+                          color: '#FF9652',
+                          fn: async () => {
+                            if (this.formValidateFn()) {
+                              this.saveHtcol();//保存合同字段
+                              //pc下签字
+                              if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                                await this.$loading.show();
+                                await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                                  await this.$loading.hide();
+                                  this.qianZiScan = true
+                                  this.signType = 0
+                                  this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                                })
+                              }
+                              else {
+                                await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                                  await this.$loading.show();
+                                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                                    await this.$bit.ywConfirm(this.ywbh, { sfyd: '已登', qllb: '所有权', grlb: '出让方' }).then(async res4 => {
+                                      await this.$loading.hide();
+                                      this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+                                    })
+                                  })
+                                })
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
                   }
                 }
               }
@@ -2474,7 +2528,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人`,
+                        str: `分享二维码给共有人3`,
                         color: '#FF9652',
                         fn: async () => {
                           this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`, false);
@@ -2504,7 +2558,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人`,
+                        str: `分享二维码给共有人4`,
                         color: '#FF9652',
                         fn: async () => {
                           if (this.formValidateFn()) {

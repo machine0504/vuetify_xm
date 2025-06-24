@@ -195,63 +195,73 @@
                 </template>
                 <!-- 用益权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('用益权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <template v-if="isStaff==='是'&&$bitconfig.showWY()">
-                      <bit-input-2 :disabled="!canEdit()" required uppercase auto-grow label="出租价格" v-model="data.yd_ql.yyq[0].cjjg" suffix="万元" :rules="formRules.moneyRules"></bit-input-2>
+                  <template v-if="versionType.indexOf('铜陵')==-1">
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <template v-if="isStaff==='是'&&$bitconfig.showWY()">
+                          <bit-input-2 :disabled="!canEdit()" required uppercase auto-grow label="出租价格" v-model="data.yd_ql.yyq[0].cjjg" suffix="万元" :rules="formRules.moneyRules"></bit-input-2>
+                        </template>
+                        <template v-else>
+                          <bit-input :disabled="!canEdit()" required uppercase auto-grow label="出租价格" v-model="data.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                        </template>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input :disabled="!canEdit()" required auto-grow label="租赁面积" v-model="data.hd.zlmj" :rules="formRules.NOEmpty" suffix="㎡"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="formRules.NOEmpty"></bit-date>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-date :disabled="!canEdit()" required auto-grow date label="出租结束日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
+                      </v-col>
+                      <template v-if="grInfo.dwinfo.dwlb.indexOf('住建') != -1 || grInfo.dwinfo.dwlb.indexOf('资规') != -1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select-3 required :disabled="!canEdit()" label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn" append-icon="mdi-refresh"  @click:append="refreshData"></bit-select-3>
+                        </v-col>
+                      </template>
+                      <template v-else>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select required label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
+                        </v-col>
+                      </template>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿')||!data.hd.zhyt">
+                        <bit-select required :disabled="!canEdit()" label="租后用途" v-model="data.hd.zhyt" :items="zhytItems" itemText="text" itemValue="value" :rules="formRules.NOEmpty"></bit-select>
+                        <!-- <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input> -->
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
+                        <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty" append-icon="mdi-refresh" @click:append="resetZhyt"></bit-input>
+                      </v-col>
                     </template>
-                    <template v-else>
-                      <bit-input :disabled="!canEdit()" required uppercase auto-grow label="出租价格" v-model="data.yd_ql.yyq[0].cjjg" suffix="元" :rules="formRules.moneyRules"></bit-input>
+                     <template v-else>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-date :disabled="!canEdit()" required auto-grow date label="居住权起始时间" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-date :disabled="!canEdit()" required auto-grow date label="居住权终止时间" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+                        </v-col>
                     </template>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required auto-grow label="租赁面积" v-model="data.hd.zlmj" :rules="formRules.NOEmpty" suffix="㎡"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                     <bit-input :disabled="!canEdit()" required auto-grow label="租赁部位" v-model="data.hd.zlbw" :rules="formRules.NOEmpty"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required :today="true" auto-grow date label="合同生效日期" placeholder="请选择日期" v-model="data.yd_ql.yyq[0].htsxrq" :max="data.yd_ql.yyq[0].htzzrq" :rules="formRules.NOEmpty"></bit-date>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租起始日期" v-model="data.yd_ql.yyq[0].qlqsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-date :disabled="!canEdit()" required auto-grow date label="出租结束日期" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" required uppercase auto-grow label="月租金" v-model="data.hd.yzj" suffix="元" :rules="formRules.moneyRules"></bit-input>
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input :disabled="!canEdit()" uppercase auto-grow label="年租金" v-model="data.hd.nzj" suffix="元"></bit-input>
-                  </v-col>
-                  <template v-if="grInfo.dwinfo.dwlb.indexOf('住建') != -1 || grInfo.dwinfo.dwlb.indexOf('资规') != -1">
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select-3 required :disabled="!canEdit()" label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn" append-icon="mdi-refresh"  @click:append="refreshData"></bit-select-3>
-                    </v-col>
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                        </v-col>
+                      </template>
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('变更')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="变更内容" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                        </v-col>
+                      </template>
                   </template>
-                  <template v-else>
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-select required label="领证人" v-model="data.hd.lzr" :items="lzrItems" itemText="grqch" itemValue="zjhm" :rules="formRules.NOEmpty" @change="lzrFn"></bit-select>
-                    </v-col>
-                  </template>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="(data.hd.zhyt=='居住'||data.hd.zhyt=='商业'||data.hd.zhyt=='办公'||data.hd.zhyt=='民宿')||!data.hd.zhyt">
-                    <bit-select required :disabled="!canEdit()" label="租后用途" v-model="data.hd.zhyt" :items="zhytItems" itemText="text" itemValue="value" :rules="formRules.NOEmpty"></bit-select>
-                    <!-- <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty"></bit-input> -->
-                  </v-col>
-                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-else>
-                    <bit-input :disabled="!canEdit()" required  auto-grow label="租后用途" v-model="data.hd.zhyt" :rules="formRules.NOEmpty" append-icon="mdi-refresh" @click:append="resetZhyt"></bit-input>
-                  </v-col>
-                  <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
-                    </v-col>
-                  </template>
-                  <template v-if="ywdy.hddy.sjywmc.indexOf('变更')!=-1">
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="变更内容" v-model="data.yd_ql.yyq[0].sm" :rules="formRules.NOEmpty"></bit-input>
-                    </v-col>
-                  </template>
-                </template>
                 <!-- 限制权 -->
                 <template v-if="ywdy.hddy.hdczqllb.indexOf('限制权') != -1 && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
                   <template v-if="versionType.indexOf('邢台')!=-1">
@@ -615,7 +625,7 @@ export default {
     },
     refreshData(){
       if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁')!=-1){
-        if(this.data&&this.versionType.indexOf('北海')>=0){
+        if(this.data&&(this.versionType.indexOf('北海')>=0||this.versionType.indexOf('济源')>=0)){
         //组装领证人选择项-北海
         //1.ydgr
         let lzr=[]

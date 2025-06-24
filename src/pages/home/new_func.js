@@ -611,6 +611,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'tlfypj'
     }
+    //铜陵经公证继承转移登记
+    let gzjc={
+        hdzsmc:'经公证继承转移登记',
+        sjywmc:'经公证继承转移登记',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=92276')
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'gzjc'
+    }
     //铜陵其他登记
     let tlqtdj={
         hdzsmc:'其他登记',
@@ -748,6 +760,7 @@ function customMenuAddGroup(menu){
             else if(v.fzmc=='存量房业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(grInfo.dqdwlb=='有房家庭'||grInfo.dqdwlb=='有房单位')){
                     menu[i].children.push(tlfypj)
+                    menu[i].children.push(gzjc)
                 }
                 if(window.baseConfig.versionType.indexOf('宝鸡') != -1&&grInfo.dqdwlb=='有房单位'){
                     menu[i].children.push(sqbdczy)

@@ -38,6 +38,12 @@ export default {
                 return {}
             }
         },
+        ywxlxh:{
+            type:Number|String,
+            default:()=>{
+                return '0'
+            }
+        },
         tlqzzt:{
             type:String,
             default:()=>{
@@ -63,14 +69,26 @@ export default {
   
     methods:{
         init(){
+            
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
-                this.itemList = [
-                    {text:'不动产申请',value:0},
-                    {text:'转出方信息采集',value:1},
-                    {text:'转入方信息采集',value:2},
-                    {text:'提交',value:3},
-                    {text:'收到短信缴纳税费',value:4},
-                ]
+                if(this.ywxlxh&&this.ywxlxh=='92276'){
+                    this.itemList = [
+                        {text:'不动产申请',value:0},
+                        {text:'转入方信息采集',value:1},
+                        {text:'电子签署',value:2},
+                        {text:'提交',value:3},
+                        {text:'收到短信缴纳税费',value:4},
+                    ]
+                }else{
+                    this.itemList = [
+                        {text:'不动产申请',value:0},
+                        {text:'转出方信息采集',value:1},
+                        {text:'转入方信息采集',value:2},
+                        {text:'提交',value:3},
+                        {text:'收到短信缴纳税费',value:4},
+                    ]
+                }
+
             }
             if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
                 this.itemList = [
@@ -83,14 +101,24 @@ export default {
             }
             if(this.tlqzzt == '是'){
                 if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
-                    this.itemList = [
-                        {text:'不动产申请',value:0},
-                        {text:'转出方信息采集',value:1},
-                        {text:'转入方信息采集',value:2},
-                        {text:'电子签署',value:3},
-                        {text:'提交',value:4},
-                        {text:'收到短信缴纳税费',value:5},
-                    ]
+                    if(this.ywxlxh&&this.ywxlxh=='92276'){
+                        this.itemList = [
+                            {text:'不动产申请',value:0},
+                            {text:'转入方信息采集',value:1},
+                            {text:'电子签署',value:2},
+                            {text:'提交',value:3},
+                            {text:'收到短信缴纳税费',value:4},
+                        ]
+                    }else{
+                        this.itemList = [
+                            {text:'不动产申请',value:0},
+                            {text:'转出方信息采集',value:1},
+                            {text:'转入方信息采集',value:2},
+                            {text:'电子签署',value:3},
+                            {text:'提交',value:4},
+                            {text:'收到短信缴纳税费',value:5},
+                        ]
+                    }
                 }
                 if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
                     this.itemList = [

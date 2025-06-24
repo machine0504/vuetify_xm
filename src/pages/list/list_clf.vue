@@ -2,7 +2,7 @@
   <div class="page-list px-4 py-3" v-if="!isLoad">
     <!-- 铜陵进度条 -->
     <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
-      <bitstepper :ywdy="ywdy" :stepperIndex="0"></bitstepper>
+      <bitstepper :ywdy="ywdy" :stepperIndex="0" :ywxlxh="ywxlxh"></bitstepper>
     </div>
     <!-- 提示信息 -->
     <template>
@@ -71,7 +71,6 @@
 							<bit-input class="search-input" v-model="searchData.djywzmzshm" auto-grow label="不动产证书号" placeholder="请输入不动产证书号"></bit-input>
 						</template>
 						<template v-else>
-							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
 							<bit-input class="search-input"  v-model="searchData.pjsbh" auto-grow label="判决书编号" placeholder="请输入判决书编号"></bit-input>
 						</template>
 					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
@@ -80,6 +79,20 @@
 					  </v-btn>
 					</div>
 				</template> 
+        <template v-if="ywxlxh&&(ywxlxh=='92276')">
+          <div class="r" >
+							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="义务人名称" placeholder="请输入全称"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入坐落"></bit-input>
+					</div>
+          <div class="r" >
+            <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+					    <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+					    搜索
+					  </v-btn>
+					</div>
+        </template>
       </div>
     </template>
     <!-- 多选 -->
@@ -316,7 +329,7 @@ export default {
             //20220517 判决将登发起 
             //查询条件为原权利人之一姓名+证件号码+坐落（判断三个信息均与系统完全匹配）、判决书编号（目前只要求不为空，后期有共享接口再进行信息核验）
             if (this.grInfo.dwinfo.dwlb.indexOf('有房家庭') != -1) {
-              if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200')) {
+              if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')) {
                 this.searchData.grqch = '';
                 this.searchData.zjhm = '';
                 this.searchData.dqdwlb = '';
@@ -349,7 +362,7 @@ export default {
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
-                if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200')) {
+                if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')) {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
@@ -529,6 +542,25 @@ export default {
         //   return false;
         // }
       }
+      if (this.ywxlxh === '92276'){
+        if (!this.searchData.grqch) {
+          await this.$message.warning('请输入义务人名称');
+          return false;
+        }
+        if (!this.searchData.zjhm) {
+          await this.$message.warning('请输入证件号码');
+          return false;
+        }
+        if (!this.searchData.zl) {
+          await this.$message.warning('请输入坐落');
+          return false;
+        }
+        if (!this.searchData.hdjdydm) {
+          await this.$message.warning('不动产单元号');
+          return false;
+        }
+
+      }
       if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
           if(!this.searchData.hdjdydm){
             await this.$message.warning('请输入不动产单元号');
@@ -658,7 +690,7 @@ export default {
           item.sfcjdyyw = '是';
         }
         this.$http.post('/v2/business/validateCanDone', yzData).then(async res => {
-          if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200')) {
+          if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')) {
             //判决
             await this.createPJYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
@@ -1222,7 +1254,11 @@ export default {
           await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res => {
             await this.$loading.hide();
             await this.$message.success('业务生成成功!');
-            this.$router.replace(`detail_clf?ywbh=${res}&ywxh=${this.ywxh}`)
+            if(this.ywxlxh === '92276'){
+                this.$router.replace(`detail_clf?ywbh=${res}&ywxh=${this.ywxh}&&ywxlxh=${this.ywxlxh}`)
+            }else{
+                this.$router.replace(`detail_clf?ywbh=${res}&ywxh=${this.ywxh}`)
+            }
           })
         })
       })

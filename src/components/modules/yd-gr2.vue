@@ -63,7 +63,7 @@
                       <!-- 权利人 -->
                       <template v-if="gr.grlb == '出让方' || gr.grlb == '抵押人' || gr.grlb == '出租方' || gr.grlb == '被限制方'">
                         <template v-if="ywdy.hddy.sjywmc.indexOf('房屋租赁备案')!=-1">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&ywdy.hddy.hdczqllb != '抵押权'">
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="versionType.indexOf('重庆')<0&&versionType.indexOf('铜陵')<0&&ywdy.hddy.hdczqllb != '抵押权'">
                             <bit-select auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue" disabled></bit-select>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
