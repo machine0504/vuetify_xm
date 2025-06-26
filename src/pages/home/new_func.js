@@ -38,6 +38,10 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
                                     }
+                                }else if(m.sjywmc == '存量房房源发布'&&(dwlb.indexOf('有房家庭')!=-1)){
+                                  
+                                    m.hddyymxh = m.hddyymxh.replace('list_clf_gr_fb', 'list_clf');
+
                                 }else if(m.sjywmc == '存量房银行更名'&&(dwlb.indexOf('担保')!=-1)){
                                     if (m.xtmc == '一体化') {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');
