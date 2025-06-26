@@ -104,7 +104,7 @@
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount<2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                  <template v-if="versionType.indexOf('北海')<0&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount<2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
@@ -118,6 +118,11 @@
                         </template>
                       </v-col>
                     </template>
+                    <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1">
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select :required="canEdit()" label="贷款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].dklb" :items="dklbData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
+                        </v-col>
+                      </template>
                   </template>
                   <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1||ywdy.hddy.llywmc.indexOf('现房')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -576,6 +581,7 @@ export default {
     }
     if(this.versionType.indexOf('邢台')>=0){
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
+      this.fkfsData.push({ dickey: '按揭贷款' })
     }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {

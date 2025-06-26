@@ -310,8 +310,7 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn v-else-if="
-                  ywdy.hddy.sjywmc == '期房限制备案新建' &&
-                  versionType.indexOf('北海') >= 0
+                  ywdy.hddy.sjywmc == '期房限制备案新建' 
                 " class="ml-1 l0" color="primary" @click="switchExpandFn(item)">
                 楼盘表
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
@@ -1131,8 +1130,7 @@ export default {
       }
       // }
       if (
-        this.ywdy.hddy.sjywmc == "期房限制备案新建" &&
-        this.versionType.indexOf("北海") >= 0
+        this.ywdy.hddy.sjywmc == "期房限制备案新建" 
       ) {
         this.showSelect = true;
       }
