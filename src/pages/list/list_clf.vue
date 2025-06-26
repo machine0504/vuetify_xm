@@ -543,6 +543,7 @@ export default {
         // }
       }
       if (this.ywxlxh === '92276'){
+        this.searchData.ywxlxh='92276'
         if (!this.searchData.grqch) {
           await this.$message.warning('请输入义务人名称');
           return false;

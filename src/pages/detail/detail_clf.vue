@@ -213,7 +213,7 @@
 
       <!-- 水电气 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="$bitconfig.showGH(ywdy.hddy)">
+        <template v-if="$bitconfig.showGH(ywdy.hddy)&&modulesData.hd.ywxlxh&&modulesData.hd.ywxlxh!='92276'">
           <template>
             <v-tab :href="`#tab_gh_0`">
               <span>联动过户</span>

@@ -165,7 +165,14 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                 );
                             }else if(dwlb.indexOf('经纪企业')!=-1){
                                 let grInfo = JSON.parse(Vue.prototype.$bit.storage.getItem('_userinfo'));
-                                if(routerInterceptIgnoreFn(m.hddyymxh)){
+                                if(m.sjywmc=='房屋租赁备案注销'||m.sjywmc=='房屋租赁备案变更'){
+                                    let shareConfig ={}
+                                    shareConfig = {
+                                        config3: `请分享二维码给出租方授权`
+                                    }
+                                     Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
+                                }
+                                else if(routerInterceptIgnoreFn(m.hddyymxh)){
                                     Vue.prototype.$bit.router.push(
                                         m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
                                         true

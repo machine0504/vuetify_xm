@@ -54,7 +54,13 @@ export default {
       isShow: false,
       headers: [],
       listData: [],
+      ywdyxh:''
     };
+  },
+  created(){
+    if(this.$route.query.ywxh){
+      this.ywdyxh=this.$route.query.ywxh
+    }
   },
   async mounted() {
     await this.init();
@@ -114,7 +120,7 @@ export default {
       } else {
         obj = {
           txrxh: this.grInfo.grxh,
-          ywdyxh: 82002
+          ywdyxh: this.ywdyxh
         }
         this.$http.post("/wyd/getCdzmListByTxrxh", obj).then(async res => {
           this.listData = res
@@ -124,16 +130,16 @@ export default {
     },
     goQuesDetail(item) {
       if (item) {
-        this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&&type=1`)
+        this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=1&ywdyxh=${this.ywdyxh}`)
       } else {
-        this.$router.push(`/file_search_apply`)
+        this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
       }
     },
     edit(item) {
-      this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&&type=2`)
+      this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=2&ywdyxh=${this.ywdyxh}`)
     },
     answer(item) {
-      this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&&type=3`)
+      this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=3&ywdyxh=${this.ywdyxh}`)
     },
     tijiao(item) {
       this.$confirm("提交后不可修改，是否继续?", [{
@@ -145,7 +151,7 @@ export default {
         text: "确认",
         onPress: () => {
           this.$loading.show();
-          this.$api.submitData({ hdxh: 82002, ywbh: item.ywbh, yijian: "同意" }).then(res => {
+          this.$api.submitData({ hdxh: this.ywdyxh, ywbh: item.ywbh, yijian: "同意" }).then(res => {
             this.$message.success('提交成功')
             this.$loading.hide()
             this.getList()
