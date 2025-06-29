@@ -33,7 +33,7 @@
 					  </v-btn>
 					</div>
 				</template>
-        <template v-else-if="ywxh&&ywxh=='15941'">
+        <template v-else-if="ywxh&&(ywxh=='15941'||ywxh=='81055')">
 					<div class="r">
 					  <!-- 面对面 -->
 					  <template>

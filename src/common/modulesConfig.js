@@ -987,6 +987,33 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "92300",
+		"llywmc": "不动产注销预购商品房预告登记",
+		"sjywmc": "不动产注销预购商品房预告登记",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "买方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "卖方",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "17011",
 		"llywmc": "商品现房抵押：网签资管备案|收款|登记新建",
 		"sjywmc": "现房按揭",

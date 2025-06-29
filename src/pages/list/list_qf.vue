@@ -14,16 +14,27 @@
       <div class="search-div" ref="searchDiv">
         <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
           <div class="r" v-if="ywdy.hddy.hdczqllb!='抵押权'">
-            <bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
-              <template v-slot:bitappend>
-                <template>
-                  <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="esSearchFn">
-                    <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-                    搜索
-                  </v-btn>
+            <template v-if="versionType.indexOf('铜陵')>=0">
+              <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+              <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+                <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+                搜索
+              </v-btn>
+            </template>
+            <template v-else>
+              <bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">
+                <template v-slot:bitappend>
+                  <template>
+                    <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="esSearchFn">
+                      <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                      搜索
+                    </v-btn>
+                  </template>
                 </template>
-              </template>
-            </bit-input>
+              </bit-input>
+            </template>
           </div>
           <div class="r" v-else>
             <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled :value="$store.getters['desensitize/isShowAll']?searchData.grqch:$desensitize.name(searchData.grqch,true)" auto-grow label="全称" placeholder="请输入全称"></bit-input>
@@ -387,22 +398,47 @@ export default {
           }
         })
       } else {
-        url = '/bms/search/queryFangInEs';
-        postData = { ...{ dwqch: this.searchData.grqch, dwzjhm: this.searchData.zjhm, query: this.searchData.query }, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
-        await this.$http.post(url, postData, { bitload: false }).then(async res => {
-          if (this.pageData.currPageNo == 1) {
-            this.listData = res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val });
-          } else {
-            this.listData = [...this.listData, ...res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val })];
-          }
-          this.listLoad = false;
-          if (btnFn) {
-            this.btnTypeFn();
-          } else {
+        //不动产预购商品房注销登记 2025.6.27
+        if(versionType.indexOf('铜陵')>=0&&this.$route.query.ywxh=='92300'){
+          await this.$http.post('/spqf/business/house/list',{
+            ...this.searchData,
+            ywxh: this.ywxh,
+            ...this.pageData,
+            houseType: "",
+            ...{
+              dqdwlb: this.grInfo.dqdwlb,
+              llywmc: this.ywdy.hddy.llywmc
+            },
+          },{
+            bitload: false
+          }).then(async res=>{
+            console.log(res)
+              this.listData = res.filter((val) => {
+                val.uuid = this.$bit.uuid();
+                return val;
+              });
             this.isLoad = false;
+            this.listLoad = false;
             await this.$loading.hide();
-          }
-        })
+          })
+        }else{
+          url = '/bms/search/queryFangInEs';
+          postData = { ...{ dwqch: this.searchData.grqch, dwzjhm: this.searchData.zjhm, query: this.searchData.query }, ywxh: this.ywxh, ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } };
+          await this.$http.post(url, postData, { bitload: false }).then(async res => {
+            if (this.pageData.currPageNo == 1) {
+              this.listData = res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val });
+            } else {
+              this.listData = [...this.listData, ...res.rows.filter(val => { val.uuid = this.$bit.uuid(); return val })];
+            }
+            this.listLoad = false;
+            if (btnFn) {
+              this.btnTypeFn();
+            } else {
+              this.isLoad = false;
+              await this.$loading.hide();
+            }
+          })
+        }
       }
     },
     //中途上车 购房人发起

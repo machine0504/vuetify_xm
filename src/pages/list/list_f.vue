@@ -239,7 +239,7 @@ export default {
 				}else if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
-				}else if(this.ywdy.hddy.sjywmc == '首次登记'&&this.versionType.indexOf('铜陵')>=0){
+				}else if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记')&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
 				}else{
@@ -310,7 +310,7 @@ export default {
 					required:true,
 					rules:'NOEmpty'
 				})
-			}if(this.ywdy.hddy.sjywmc == '首次登记'&&this.versionType.indexOf('铜陵')>=0){
+			}if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记')&&this.versionType.indexOf('铜陵')>=0){
 				this.pageSetData.searchArea.keywordArr.push({
 					label:'宗地代码',
 					value:'zddm',
@@ -442,14 +442,14 @@ export default {
 
 			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 				if(this.tablePageData.currPageNo==1){
-					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}else{
 						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
 					}
 					
 				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
 					}else{
 						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
@@ -652,13 +652,13 @@ export default {
 											})
 										})
 								}else{
-                                    if(this.ywdy.hddy.sjywmc == '首次登记'){
+                                    if(this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'){
 										indexModulesData =  this.scdjDataChange(indexModulesData)
 									}
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 										await this.$loading.hide();
 										await this.$message.success('业务生成成功!');
-										if(this.ywdy.hddy.sjywmc == '首次登记'){
+										if(this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'){
                                             await this.$bit.router.push('/detail_scdj',{ywbh:res1,ywxh:this.ywxh});
 										}else{
                                             await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
