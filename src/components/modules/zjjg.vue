@@ -534,12 +534,7 @@ export default {
 		}
 
 		try {
-			if((typeof this.data.jd_ql.syq[0].cjjg === 'number')&&(typeof this.data.hd.dkje === 'number')){
-				this.zyzj = this.data.jd_ql.syq[0].cjjg - this.data.hd.dkje
-			}else{
-				this.zyzj = ''
-			}
-			
+			this.zyzj = parseFloat(this.data.jd_ql.syq[0].cjjg ) - 	parseFloat(this.data.hd.dkje)
 		} catch (error) {
 			this.zyzj = ''
 		}

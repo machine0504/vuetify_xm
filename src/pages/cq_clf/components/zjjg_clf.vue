@@ -956,14 +956,9 @@ export default {
 				this.hqydyghxx(this.maimaidata.ywbh)
 			}
 			try {
-				if((typeof this.maimaidata.jd_ql.syq[0].cjjg === 'number')&&(typeof this.maimaidata.hd.dkje === 'number')){
-					this.zyzj = this.maimaidata.jd_ql.syq[0].cjjg - this.maimaidata.hd.dkje
-				}else{
-					this.zyzj = ''
-				}
-			 
+				this.zyzj = parseFloat(this.data.jd_ql.syq[0].cjjg ) - 	parseFloat(this.data.hd.dkje)
 			} catch (error) {
-			  this.zyzj = ''
+				this.zyzj = ''
 			}
 	},
 	async mounted() {
