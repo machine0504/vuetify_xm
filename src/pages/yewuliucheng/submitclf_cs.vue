@@ -232,7 +232,7 @@ export default {
             }
             let data = {}
             this.$loading.show()
-            this.$api.saveData(data).then(async res => {
+            this.$api.saveData(this.data).then(async res => {
                 await this.$api.queryhtpage({ywbh:this.ywbh})
                 this.$loading.show()
                 this.$api.submitData({hdxh:18656,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
