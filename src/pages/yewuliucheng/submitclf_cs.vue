@@ -2,26 +2,37 @@
     <div>
         <v-dialog v-model="showdio" max-width="90%">
             <v-card>
-            <v-card-text style='padding-top:20px'>
+            <v-card-text v-if='data&&data.zjjg&&data.zjjg.jdzhxx.yhzh&&data.zjjg.jdzhxx.yhzh' style='padding-top:20px'>
                 <v-form ref="submit_form" >
-                    <bit-input
-                            auto-grow
-                            label="请输入意见内容"
-                            v-model="yjnr"
-                        ></bit-input>
+                    <bit-input auto-grow label="请输入意见内容" v-model="yjnr"></bit-input>
+                    <bit-input required auto-grow  label="出卖人银行账号"  v-model="data.zjjg.ydzhxx.yhzh" :rules="validateRules.NOEmpty"></bit-input>
+                    <bit-input required auto-grow  label="买受人银行账号"  v-model="data.zjjg.jdzhxx.yhzh" :rules="validateRules.NOEmpty"></bit-input>
                         <div class='info-file'>
-                            <div class='img-show' v-for="(item,index) in imgSrcArr" :key="'img'+index">
+                            <div class='img-show' v-for="(item,index) in imgSrcArrpay" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
                                 <img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
                             </div>
                             <div class='input' >
                                 <label for='jindu'></label>
-                                <input  @change="uploadFile1($event)" type="file" id="jindu"
+                                <input  @change="uploadFile11($event)" type="file" id="jindu"
                                     accept="image/*" 
                                     />
                             </div>
                         </div>
-                         <div class='loudong-title'>楼栋图片(工作人员上传)</div>
+                        <div  class='loudong-title'>转入方银行卡</div>
+                        <div class='info-file'>
+                            <div class='img-show' v-for="(item,index) in imgSrcArrmai" :key="'img'+index">
+                                <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
+                                <img class='show-img-item' v-lazy="compressImg(item, 0)" :large="item.zjlj" :preview="item.fjwjxh" :preview-text="item.wjmc" :src='item.zjlj' />
+                            </div>
+                            <div class='input' >
+                                <label for='filemai'></label>
+                                <input  @change="uploadFilemai($event)" type="file" id="filemai"
+                                    accept="image/*" 
+                                    />
+                            </div>
+                        </div>
+                        <div  class='loudong-title'>转出方银行卡</div>
                 </v-form>
             </v-card-text>
             <v-card-actions>
@@ -67,16 +78,30 @@ export default {
         },
     },
     watch:{
-        dialog(nval){
+        async dialog(nval){
             if(this.dialog==true){
+              
                 this.showdio = true
             }
            
         },
-        showdio(){
+        async showdio(){
             if(this.showdio == true){
                  if(this.ywbh!=''){
-                     this.refresh()
+                    this.data =  await this.$api.queryDetailData({ywbh:this.ywbh})
+                    let imgobj =  await this.$api.getZjList({ ywbh: this.ywbh })
+                    imgobj.total.forEach(item=>{
+                        if(item.wjmc=='转入方银行卡'){
+                            this.imgSrcArrpay = item.uploadList
+                            this.payxh =  item.wjxh
+                            this.payzjmc = item.wjmc
+                        }
+                        if(item.wjmc=='转出方银行卡'){
+                            this.imgSrcArrmai = item.uploadList
+                            this.maixh =  item.wjxh
+                            this.maizjmc = item.wjmc
+                        }
+                    })
                 }
             }else{
                 this.$emit("cancel");
@@ -95,7 +120,13 @@ export default {
             validateRules: {
 				...validateRules
 			},
-            imgSrcArr:[],
+            imgSrcArrpay:[],
+            payxh:'',
+            payzjmc:'',
+
+            imgSrcArrmai:[],
+            maixh:'',
+            maizjmc:'',
 
             showdio:false,
 
@@ -104,28 +135,13 @@ export default {
             ShowTiJiao:true,
 
             htsxrq:null,
+            data:{},
 
         }
     },
     
     methods:{
         
-        async refresh() {
-            this.$loading.show()
-            await this.$api.queryDetailData({ywbh:this.ywbh}).then(res=>{
-                    this.$loading.hide()
-                    this.$api.getZjList({ ywbh: res.glywbh }).then((res) => {
-                        this.$loading.hide()
-                        res.total.forEach(item=>{
-                            if(item.wjmc=='出卖人银行卡'||item.wjmc=='买受人银行卡'){
-                                this.imgSrcArr = item.uploadList
-                            }
-                        })
-                        this.$forceUpdate();
-                    });
-			    })
-          
-        },
         compressImg(item, id) {
             if (item.zjlj && id == 0) {
                 let a = item.zjlj;
@@ -144,7 +160,7 @@ export default {
         },
 
         //上传现场照片
-        uploadFile1(e){
+        uploadFile11(e){
             let file = Array.from(e.target.files);
             file.forEach(file=>{
                 let reader = new FileReader();
@@ -157,16 +173,49 @@ export default {
                     imgdata:valueUrl.split('base64,')[1],
                     sjly: "现场拍摄",
                     ywbh: that.ywbh,
-                    zjmc: "现场勘察照片",
-                    zjxh: 5647
+                    zjmc: that.payzjmc ,
+                    zjxh: that.payxh
                     }).then(res=>{
                         that.$loading.show()
                         that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
                             that.$loading.hide()
                             res.total.forEach(item=>{
-                                if(item.wjmc=='楼栋图片（工作人员上传）'){
-                                    that.imgSrcArr = []
-                                    that.imgSrcArr = item.uploadList
+                                if(item.wjmc=='转入方银行卡'){
+                                    that.imgSrcArrpay = []
+                                    that.imgSrcArrpay = item.uploadList
+                                }
+                            })
+                            that.$previewRefresh();
+                            that.$forceUpdate();
+                        });
+                    })
+                }
+            })
+        },
+        uploadFilemai(e){
+            console.log(e)
+            let file = Array.from(e.target.files);
+            file.forEach(file=>{
+                let reader = new FileReader();
+                reader.readAsDataURL(file);
+                const that = this;
+                reader.onload =  function (){
+                    let valueUrl = this.result;
+                    that.$http
+                    .post("/file/upload", {
+                    imgdata:valueUrl.split('base64,')[1],
+                    sjly: "现场拍摄",
+                    ywbh: that.ywbh,
+                    zjmc: that.maizjmc ,
+                    zjxh: that.maixh
+                    }).then(res=>{
+                        that.$loading.show()
+                        that.$api.getZjList({ ywbh: that.ywbh }).then((res) => {
+                            that.$loading.hide()
+                            res.total.forEach(item=>{
+                                if(item.wjmc=='转出方银行卡'){
+                                    that.imgSrcArrmai  = []
+                                    that.imgSrcArrmai  = item.uploadList
                                 }
                             })
                             that.$previewRefresh();
