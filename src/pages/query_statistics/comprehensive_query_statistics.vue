@@ -61,43 +61,42 @@
           
           <!-- 综合查询统计特有的条件 -->
           <template v-if="queryType === 'comprehensive'">
-            <v-col cols="12" sm="6" md="4">
-              <v-select 
-                v-model="searchInfo.businessStatus" 
-                :items="businessStatusOptions" 
-                item-text="label" 
-                item-value="value" 
-                dense 
-                label="业务状态"
-                outlined
-              ></v-select>
-            </v-col>
-      <v-col cols="12" sm="6" md="4">
-        <v-select 
-          v-model="searchInfo.qxmc" 
-          item-text="dickey"
-          item-value="dickey"  
-          :items="xzqhdmArr"
-          :noDefault='true'
-          dense 
-          label="所属区县"
-          outlined
-          class="business-type-select"
-        ></v-select>
-      </v-col>
-            
-            <v-col cols="12" sm="6" md="4">
-              <v-select 
-                v-model="searchInfo.businessType" 
-                :items="businessTypeOptions" 
-                item-text="label"
-                item-value="value" 
-                dense 
-                label="业务类型"
-                outlined
-                class="business-type-select"
-              ></v-select>
-            </v-col>
+				<v-col cols="12" sm="6" md="4">
+				  <v-select 
+					v-model="searchInfo.businessStatus" 
+					:items="businessStatusOptions" 
+					item-text="label" 
+					item-value="value" 
+					dense 
+					label="业务状态"
+					outlined
+				  ></v-select>
+				</v-col>
+			    <v-col cols="12" sm="6" md="4">
+				  <v-select 
+					  v-model="searchInfo.qxmc" 
+					  item-text="dickey"
+					  item-value="dickey"  
+					  :items="xzqhdmArr"
+					  :noDefault='true'
+					  dense 
+					  label="所属区县"
+					  outlined
+					  class="business-type-select"
+				   ></v-select>
+			    </v-col>
+				<v-col cols="12" sm="6" md="4">
+				  <v-select 
+					v-model="searchInfo.businessType" 
+					:items="businessTypeOptions" 
+					item-text="label"
+					item-value="value" 
+					dense 
+					label="业务类型"
+					outlined
+					class="business-type-select"
+				  ></v-select>
+				</v-col>
           </template>
         </v-row>
         
@@ -180,7 +179,20 @@
                 ></v-date-picker>
               </v-menu>
             </v-col>
+			<v-col cols="12" sm="6" md="4">
+			  <v-select 
+				v-model="searchInfo.hdfqqd" 
+				:items="hdfqqdOptions" 
+				item-text="label"
+				item-value="value" 
+				dense 
+				label="数据来源"
+				outlined
+				class="business-type-select"
+			  ></v-select>
+			</v-col>
           </v-row>
+		  
           
           
         </div>
@@ -503,6 +515,7 @@ export default {
       { text: '网签时间', field: 'signDate' }, 
       { text: '备案时间', field: 'recordDate' }, 
       { text: '备案证明号', field: 'recordNo' }, 
+	  { text: '数据来源', field: 'hdfqqd' },
       { text: '经办人', field: 'handler' }, 
       { text: '审核人', field: 'reviewer' }, 
       { text: '限制情况', field: 'restriction' }
@@ -519,7 +532,7 @@ export default {
       'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
       'sellerName', 'sellerId', 'buyerName', 'buyerId',
       'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
-      'signDate', 'recordDate', 'recordNo',
+      'signDate', 'recordDate', 'recordNo','hdfqqd',
       'totalUnits', 'totalAreaAmount'
     ];
 
@@ -540,6 +553,7 @@ export default {
         building: '',
         businessStatus: '',
         businessType: '所有',
+		hdfqqd: '所有',
         startDate: '',
         endDate: '',
         bblx: this.queryType === 'comprehensive' ? '117' : '118'
@@ -548,7 +562,8 @@ export default {
         { label: '已网签', value: '已网签' },
         { label: '已备案', value: '已备案' }
       ],
-      businessTypeOptions: ['所有', '期房买卖', '现房买卖', '存量房买卖'],
+      businessTypeOptions: ['所有','期房买卖和现房买卖','期房买卖', '现房买卖', '存量房买卖'],
+	  hdfqqdOptions: ['所有', '云TT', 'TT'],
     dateQueryType: 'record', // 'netSign'或'record'
     startDateMenu: false,
     endDateMenu: false,
@@ -671,6 +686,7 @@ export default {
       if (this.queryType === 'comprehensive') {
         params.ywzt = this.searchInfo.businessStatus;
         params.ywlx = this.searchInfo.businessType;
+		params.hdfqqd = this.searchInfo.hdfqqd;
         params.qxmc = this.searchInfo.qxmc;
         
         // 根据选择的日期类型设置参数
@@ -749,6 +765,7 @@ export default {
 	  if (this.queryType === 'comprehensive') {
 	    exportParams.ywzt = this.searchInfo.businessStatus;
 	    exportParams.ywlx = this.searchInfo.businessType;
+		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
 	    
 	    // 根据选择的日期类型设置参数
@@ -796,6 +813,7 @@ export default {
 	  if (this.queryType === 'comprehensive') {
 	    exportParams.ywzt = this.searchInfo.businessStatus;
 	    exportParams.ywlx = this.searchInfo.businessType;
+		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
 	    
 	    // 根据选择的日期类型设置参数
@@ -924,6 +942,7 @@ export default {
         building: '',
         businessStatus: '',
         businessType: '所有',
+		hdfqqd:'所有',
         startDate: '',
         endDate: '',
         bblx: this.queryType === 'comprehensive' ? '117' : '118'
@@ -936,7 +955,7 @@ export default {
           'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
           'sellerName', 'sellerId', 'buyerName', 'buyerId',
           'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
-          'signDate', 'recordDate', 'recordNo',
+          'signDate', 'recordDate', 'recordNo','hdfqqd',
           'totalUnits', 'totalAreaAmount'
         ];
       }
