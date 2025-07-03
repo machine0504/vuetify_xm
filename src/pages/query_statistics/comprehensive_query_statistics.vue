@@ -435,7 +435,7 @@
 							  <v-icon small>
 								{{ 
 								  currentSortField === header.value ? 
-								  (currentSortOrder === 'ASC' ? 'mdi-sort-ascending' : 'mdi-sort-descending') : 
+								  (currentSortOrder === 'shengxu' ? 'mdi-sort-ascending' : 'mdi-sort-descending') : 
 								  'mdi-sort'
 								}}
 							  </v-icon>
@@ -670,14 +670,14 @@ export default {
 	fileInfo: {},
 	
 	// 排序相关属性
-    sortRules: [{ field: 'signDate', order: 'DESC' }],         // 当前排序规则数组
+    sortRules: [{ field: 'signDate', sortDir: 'jiangxu' }],         // 当前排序规则数组
     sortFieldOptions: [    // 可排序字段选项
       { text: '坐落', value: 'location' },
       { text: '网签时间', value: 'signDate' },
       { text: '备案时间', value: 'recordDate' }
     ],
     currentSortField: 'signDate',   // 当前排序字段
-	currentSortOrder: 'DESC',       // 当前排序方向
+	currentSortOrder: 'jiangxu',       // 当前排序方向
 	sortableFields: ['location', 'signDate', 'recordDate'], // 可排序字段列表
     
     // 导出相关状态
@@ -749,7 +749,7 @@ export default {
 	    if (!exists) {
 	      this.sortRules.push({
 	        field: this.sortField,
-	        order: this.sortOrder
+	        sortDir: this.sortOrder
 	      });
 	    } else {
 	      this.$message.warning('该字段已添加排序规则');
@@ -777,7 +777,7 @@ export default {
 	    const rule = this.sortRules.find(r => r.field === field);
 	    if (!rule) return 'mdi-sort';
 	    
-	    return rule.order === 'ASC' ? 'mdi-sort-ascending' : 'mdi-sort-descending';
+	    return rule.sortDir === 'shengxu' ? 'mdi-sort-ascending' : 'mdi-sort-descending';
 	  },
 	  
 	  // 点击表头切换排序
@@ -787,15 +787,15 @@ export default {
 	      
 	      if (this.currentSortField === field) {
 	        // 相同字段切换排序方向
-	        this.currentSortOrder = this.currentSortOrder === 'ASC' ? 'DESC' : 'ASC';
+	        this.currentSortOrder = this.currentSortOrder === 'shengxu' ? 'jiangxu' : 'shengxu';
 	      } else {
 	        // 新字段设置默认排序方向
 	        this.currentSortField = field;
-	        this.currentSortOrder = 'DESC';
+	        this.currentSortOrder = 'jiangxu';
 	      }
 	      this.sortRules.push({
 	        field: this.currentSortField,
-	        order: this.currentSortOrder
+	        sortDir: this.currentSortOrder
 	      });
 	      this.search();
 	    },
@@ -1133,7 +1133,7 @@ export default {
         ];
       }
 	  
-	  this.sortRules= [{ field: 'signDate', order: 'DESC' }],
+	  this.sortRules= [{ field: 'signDate', sortDir: 'jiangxu' }],
       
       this.tableData = [];
       this.currentPage = 1;
