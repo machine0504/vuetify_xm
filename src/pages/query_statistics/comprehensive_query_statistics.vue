@@ -61,43 +61,42 @@
           
           <!-- 综合查询统计特有的条件 -->
           <template v-if="queryType === 'comprehensive'">
-            <v-col cols="12" sm="6" md="4">
-              <v-select 
-                v-model="searchInfo.businessStatus" 
-                :items="businessStatusOptions" 
-                item-text="label" 
-                item-value="value" 
-                dense 
-                label="业务状态"
-                outlined
-              ></v-select>
-            </v-col>
-      <v-col cols="12" sm="6" md="4">
-        <v-select 
-          v-model="searchInfo.qxmc" 
-          item-text="dickey"
-          item-value="dickey"  
-          :items="xzqhdmArr"
-          :noDefault='true'
-          dense 
-          label="所属区县"
-          outlined
-          class="business-type-select"
-        ></v-select>
-      </v-col>
-            
-            <v-col cols="12" sm="6" md="4">
-              <v-select 
-                v-model="searchInfo.businessType" 
-                :items="businessTypeOptions" 
-                item-text="label"
-                item-value="value" 
-                dense 
-                label="业务类型"
-                outlined
-                class="business-type-select"
-              ></v-select>
-            </v-col>
+				<v-col cols="12" sm="6" md="4">
+				  <v-select 
+					v-model="searchInfo.businessStatus" 
+					:items="businessStatusOptions" 
+					item-text="label" 
+					item-value="value" 
+					dense 
+					label="业务状态"
+					outlined
+				  ></v-select>
+				</v-col>
+			    <v-col cols="12" sm="6" md="4">
+				  <v-select 
+					  v-model="searchInfo.qxmc" 
+					  item-text="dickey"
+					  item-value="dickey"  
+					  :items="xzqhdmArr"
+					  :noDefault='true'
+					  dense 
+					  label="所属区县"
+					  outlined
+					  class="business-type-select"
+				   ></v-select>
+			    </v-col>
+				<v-col cols="12" sm="6" md="4">
+				  <v-select 
+					v-model="searchInfo.businessType" 
+					:items="businessTypeOptions" 
+					item-text="label"
+					item-value="value" 
+					dense 
+					label="业务类型"
+					outlined
+					class="business-type-select"
+				  ></v-select>
+				</v-col>
           </template>
         </v-row>
         
@@ -180,7 +179,20 @@
                 ></v-date-picker>
               </v-menu>
             </v-col>
+			<v-col cols="12" sm="6" md="4">
+			  <v-select 
+				v-model="searchInfo.hdfqqd" 
+				:items="hdfqqdOptions" 
+				item-text="label"
+				item-value="value" 
+				dense 
+				label="数据来源"
+				outlined
+				class="business-type-select"
+			  ></v-select>
+			</v-col>
           </v-row>
+		  
           
           
         </div>
@@ -303,6 +315,74 @@
         </v-row>
       </v-card-text>
     </v-card>
+	
+	<!-- 排序控制区域 -->
+	<!-- <v-card class="sort-section" v-if="queryType === 'comprehensive' && tableData.length > 0">
+	  <v-card-title class="section-title">
+	    <v-icon left>mdi-sort</v-icon>排序设置
+	  </v-card-title>
+	  <v-divider></v-divider>
+	  <v-card-text>
+	    <div class="sort-controls">
+			<v-row dense>
+			  <v-col cols="12" sm="6" md="4">
+				  <v-select
+					v-model="sortField"
+					:items="sortFieldOptions"
+					item-text="text"
+					item-value="value"
+					label="排序字段"
+					dense
+					outlined
+					class="sort-field-select"
+				  ></v-select>
+			  </v-col>
+			  <v-col cols="12" sm="6" md="4">
+			  <v-radio-group 
+				v-model="sortOrder"
+				row
+				dense
+				class="sort-order-group"
+			  >
+				<v-radio
+				  label="升序"
+				  value="ASC"
+				  color="primary"
+				></v-radio>
+				<v-radio
+				  label="降序"
+				  value="DESC"
+				  color="primary"
+				></v-radio>
+			  </v-radio-group>
+			  </v-col>
+			  <v-col cols="12" sm="6" md="4">
+			  <v-btn
+				color="primary"
+				@click="addSortRule"
+				class="add-sort-btn"
+				small
+			  >
+				<v-icon left>mdi-plus</v-icon>
+				添加排序
+			  </v-btn>
+	          </v-col>
+			</v-row>
+		 </div>
+	    <div class="current-sort-rules" v-if="sortRules.length > 0">
+	      <div class="sort-rule-item" v-for="(rule, index) in sortRules" :key="index">
+	        <v-chip
+	          close
+	          @click:close="removeSortRule(index)"
+	          color="primary"
+	          text-color="white"
+	        >
+	          {{ getSortFieldText(rule.field) }} ({{ rule.order === 'ASC' ? '升序' : '降序' }})
+	        </v-chip>
+	      </div>
+	    </div>
+	  </v-card-text>
+	</v-card> -->
 
     <!-- 结果展示模块 -->
     <v-card class="results-section">
@@ -346,7 +426,21 @@
                     <tr>
 					  <th>序号</th>
                       <th v-for="header in visibleHeaders" :key="header.value">
-                        {{ header.text }}
+                        <div class="header-cell">
+						  {{ header.text }}
+						   <!-- 修改排序图标逻辑 -->
+							<span v-if="isSortableField(header.value)" 
+								  class="sort-icon" 
+								  @click="toggleHeaderSort(header.value)">
+							  <v-icon small>
+								{{ 
+								  currentSortField === header.value ? 
+								  (currentSortOrder === 'shengxu' ? 'mdi-sort-ascending' : 'mdi-sort-descending') : 
+								  'mdi-sort'
+								}}
+							  </v-icon>
+							</span>	
+						</div>
                       </th>
                     </tr>
                   </thead>
@@ -503,6 +597,7 @@ export default {
       { text: '网签时间', field: 'signDate' }, 
       { text: '备案时间', field: 'recordDate' }, 
       { text: '备案证明号', field: 'recordNo' }, 
+	  { text: '数据来源', field: 'hdfqqd' },
       { text: '经办人', field: 'handler' }, 
       { text: '审核人', field: 'reviewer' }, 
       { text: '限制情况', field: 'restriction' }
@@ -519,7 +614,7 @@ export default {
       'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
       'sellerName', 'sellerId', 'buyerName', 'buyerId',
       'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
-      'signDate', 'recordDate', 'recordNo',
+      'signDate', 'recordDate', 'recordNo','hdfqqd',
       'totalUnits', 'totalAreaAmount'
     ];
 
@@ -540,6 +635,7 @@ export default {
         building: '',
         businessStatus: '',
         businessType: '所有',
+		hdfqqd: '所有',
         startDate: '',
         endDate: '',
         bblx: this.queryType === 'comprehensive' ? '117' : '118'
@@ -548,7 +644,8 @@ export default {
         { label: '已网签', value: '已网签' },
         { label: '已备案', value: '已备案' }
       ],
-      businessTypeOptions: ['所有', '期房买卖', '现房买卖', '存量房买卖'],
+      businessTypeOptions: ['所有','期房买卖和现房买卖','期房买卖', '现房买卖', '存量房买卖'],
+	  hdfqqdOptions: ['所有', '云TT', 'TT'],
     dateQueryType: 'record', // 'netSign'或'record'
     startDateMenu: false,
     endDateMenu: false,
@@ -571,6 +668,17 @@ export default {
     // 新增汇总数据
     summaryData: null,
 	fileInfo: {},
+	
+	// 排序相关属性
+    sortRules: [{ field: 'signDate', sortDir: 'jiangxu' }],         // 当前排序规则数组
+    sortFieldOptions: [    // 可排序字段选项
+      { text: '坐落', value: 'location' },
+      { text: '网签时间', value: 'signDate' },
+      { text: '备案时间', value: 'recordDate' }
+    ],
+    currentSortField: 'signDate',   // 当前排序字段
+	currentSortOrder: 'jiangxu',       // 当前排序方向
+	sortableFields: ['location', 'signDate', 'recordDate'], // 可排序字段列表
     
     // 导出相关状态
     exportInProgress: false,
@@ -600,7 +708,11 @@ export default {
     isSummaryFieldsSelected() {
       return this.selectedFields.includes('totalUnits') || 
              this.selectedFields.includes('totalAreaAmount');
-    }
+    },
+	// 合并排序规则为后端需要的格式
+	sortRulesJson() {
+		return JSON.stringify(this.sortRules);
+	}
   },
   async created() {
     if(this.versionType.indexOf('北海') != -1){
@@ -628,6 +740,67 @@ export default {
     }
   },
   methods: {
+	/* 排序相关方法 */  
+	// 添加排序规则
+	  addSortRule() {
+	    // 检查是否已存在相同的排序字段
+	    const exists = this.sortRules.some(rule => rule.field === this.sortField);
+	    
+	    if (!exists) {
+	      this.sortRules.push({
+	        field: this.sortField,
+	        sortDir: this.sortOrder
+	      });
+	    } else {
+	      this.$message.warning('该字段已添加排序规则');
+	    }
+	  },
+	  
+	  // 移除排序规则
+	  removeSortRule(index) {
+	    this.sortRules.splice(index, 1);
+	  },
+	  
+	  // 获取字段的显示文本
+	  getSortFieldText(field) {
+	    const fieldObj = this.sortFieldOptions.find(f => f.value === field);
+	    return fieldObj ? fieldObj.text : field;
+	  },
+	  
+	  // 检查字段是否可排序
+	  isSortableField(field) {
+	      return this.sortableFields.includes(field);
+	  },
+	  
+	  // 获取字段的排序图标
+	  getSortIcon(field) {
+	    const rule = this.sortRules.find(r => r.field === field);
+	    if (!rule) return 'mdi-sort';
+	    
+	    return rule.sortDir === 'shengxu' ? 'mdi-sort-ascending' : 'mdi-sort-descending';
+	  },
+	  
+	  // 点击表头切换排序
+	  toggleHeaderSort(field) {
+		  this.sortRules = [];
+	      if (!this.isSortableField(field)) return;
+	      
+	      if (this.currentSortField === field) {
+	        // 相同字段切换排序方向
+	        this.currentSortOrder = this.currentSortOrder === 'shengxu' ? 'jiangxu' : 'shengxu';
+	      } else {
+	        // 新字段设置默认排序方向
+	        this.currentSortField = field;
+	        this.currentSortOrder = 'jiangxu';
+	      }
+	      this.sortRules.push({
+	        field: this.currentSortField,
+	        sortDir: this.currentSortOrder
+	      });
+	      this.search();
+	    },
+	/* 排序相关方法结束 */
+	
     switchQueryType(type) {
 	  this.reset();//重置参数
       this.queryType = type;
@@ -671,7 +844,13 @@ export default {
       if (this.queryType === 'comprehensive') {
         params.ywzt = this.searchInfo.businessStatus;
         params.ywlx = this.searchInfo.businessType;
+		params.hdfqqd = this.searchInfo.hdfqqd;
         params.qxmc = this.searchInfo.qxmc;
+		
+		// 添加排序参数
+		if (this.sortRules.length > 0) {
+		  params.sortRules = this.sortRulesJson;
+		}
         
         // 根据选择的日期类型设置参数
         if (this.dateQueryType === 'netSign') {
@@ -749,7 +928,13 @@ export default {
 	  if (this.queryType === 'comprehensive') {
 	    exportParams.ywzt = this.searchInfo.businessStatus;
 	    exportParams.ywlx = this.searchInfo.businessType;
+		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
+		
+		// 添加排序参数
+		if (this.sortRules.length > 0) {
+		  exportParams.sortRules = this.sortRulesJson;
+		}	
 	    
 	    // 根据选择的日期类型设置参数
 	    if (this.dateQueryType === 'netSign') {
@@ -796,7 +981,13 @@ export default {
 	  if (this.queryType === 'comprehensive') {
 	    exportParams.ywzt = this.searchInfo.businessStatus;
 	    exportParams.ywlx = this.searchInfo.businessType;
+		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
+		
+		// 添加排序参数
+		if (this.sortRules.length > 0) {
+		  exportParams.sortRules = this.sortRulesJson;
+		}
 	    
 	    // 根据选择的日期类型设置参数
 	    if (this.dateQueryType === 'netSign') {
@@ -924,6 +1115,7 @@ export default {
         building: '',
         businessStatus: '',
         businessType: '所有',
+		hdfqqd:'所有',
         startDate: '',
         endDate: '',
         bblx: this.queryType === 'comprehensive' ? '117' : '118'
@@ -936,10 +1128,12 @@ export default {
           'area', 'purpose', 'propertyType', 'layout', 'decoration', 'unitPrice',
           'sellerName', 'sellerId', 'buyerName', 'buyerId',
           'businessNo', 'businessType', 'contractNo', 'totalPrice', 'avgPrice', 
-          'signDate', 'recordDate', 'recordNo',
+          'signDate', 'recordDate', 'recordNo','hdfqqd',
           'totalUnits', 'totalAreaAmount'
         ];
       }
+	  
+	  this.sortRules= [{ field: 'signDate', sortDir: 'jiangxu' }],
       
       this.tableData = [];
       this.currentPage = 1;
@@ -1467,6 +1661,65 @@ body {
   }
 }
 
+/* 排序控制区域样式 */
+.sort-section {
+  margin-top: 16px;
+}
+
+.sort-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sort-field-select {
+  min-width: 140px;
+  flex: 1;
+}
+
+.sort-order-group {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.add-sort-btn {
+  flex: 0 0 auto;
+  height: 40px !important;
+}
+
+.current-sort-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sort-rule-item {
+  display: flex;
+  align-items: center;
+}
+
+/* 表头排序图标样式 */
+.header-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sort-icon {
+  cursor: pointer;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.3s;
+}
+
+.sort-icon:hover {
+  color: #2C60DB;
+}
+
+
 /* 移动端适配 */
 @media (max-width: 960px) {
   .summary-row {
@@ -1497,6 +1750,20 @@ body {
   /* 移动端调整表格容器高度 */
   .table-container-wrapper {
     max-height: 50vh;
+  }
+  
+  /* 排序相关 */
+  .sort-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .sort-order-group {
+    justify-content: center;
+  }
+  
+  .add-sort-btn {
+    align-self: center;
   }
 }
 </style>

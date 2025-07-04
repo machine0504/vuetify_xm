@@ -316,6 +316,7 @@
     <submitjghsgd :dialog='showsubmitjghsgd' :qianzhangArray='qianzhangkeywordArr' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjghsgd=false'></submitjghsgd>
     <fuhe :dialog='showsubmitfuhe' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitfuhe=false'></fuhe>
     <tk_submit :dialog='showsubmittk' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmittk=false'></tk_submit>
+    <submitclf_cs :dialog='showsubmitbhzjjg' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitbhzjjg=false'></submitclf_cs>
     <jjjg_submit :dialog='showsubmitjjjg' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitjjjg=false'></jjjg_submit>
     <xsxksp :dialog='showsubmitxsxksp' :ywbh='submitywbh' @newInfo='searchFn' @cancel='showsubmitxsxksp=false'></xsxksp>
     <!-- 特殊的按钮弹窗 -->
@@ -329,6 +330,7 @@ import validateRules from '@/common/validate-rules'
 import TextAreaAutoComplete from '@/components/history/TextAreaAutoComplete'
 import submit from './submit.vue'
 import submitjd from './submitjd.vue'
+import submitclf_cs from './submitclf_cs.vue'
 import yushoufangan from './yushoufangan.vue'
 import submitjghsgd from './submitjghsgd.vue'
 import qianziqianzhang from './qianzhang.js'
@@ -345,6 +347,7 @@ export default {
     TextAreaAutoComplete,
     submit,
     submitjd,
+    submitclf_cs,
     yushoufangan,
     submitjghsgd,
     jinchuzhang,
@@ -455,6 +458,7 @@ export default {
     showsubmittk: false,
     showsubmitxsxksp:false,
     showsubmitjjjg:false,
+    showsubmitbhzjjg:false,
 
     submitywbh: "",
     checkbox: false,
@@ -1244,6 +1248,10 @@ export default {
       //期房退款需要打开的对话框
       if (this.ywxh == '82050') {
         this.showsubmittk = true
+        return false
+      }
+      if (this.ywxh == '18656') {
+        this.showsubmitbhzjjg = true
         return false
       }
 

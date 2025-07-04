@@ -291,7 +291,9 @@ export default {
 
       //北海附件需要保存一个原始值
       fileInfo: [],
-      sfdyr:''
+      sfdyr:'',
+
+      ddsfbj:false,
 
     };
   },
@@ -389,6 +391,12 @@ export default {
           if (((this.ywdy.hddy.sjywmc == '存量房买卖抵(买卖)' || this.ywdy.hddy.sjywmc == '存量房转移（买卖）')) && this.versionType.indexOf('北海') >= 0) {
             let zxjy = await this.$http.get('/validate/validate/is/delete?ywbh=' + this.ywbh)
             this.sfzx = zxjy.isPass
+          }
+          if ((this.ywdy.hddy.sjywmc == '存量房买卖抵(买卖)') && this.versionType.indexOf('北海') >= 0) {
+           let sfbjdyyw = await this.$http.post('v2/business/queryDyYwZtByMmyw',{ywbh:this.ywbh})
+           if(sfbjdyyw.zt == 1){
+            this.ddsfbj = true
+           }
           }
           await this.getPageConfigFn(async () => {
             await this.getDetailDataFn(async () => {
@@ -577,6 +585,9 @@ export default {
       //7.买卖抵时 抵押有经纪人分享二维码给抵押权人
       this.btnType = {};
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
+      if(this.ddsfbj){
+        isCA = false
+      }
       console.log('同意状态:', this.confirmData)
       if (this.confirmData.isJJr == '是' && this.confirmData.isFQR == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
         if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {
