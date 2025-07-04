@@ -45,7 +45,7 @@
 							</v-btn>
 						</template>
 						<template v-if="pageSetData.searchArea.keywordArr.length==0">
-							<template v-if="ywdy.hddy.sjywmc == '期转现新建'&&this.versionType.indexOf('济源')>=0">
+							<template v-if="ywdy.hddy.sjywmc == '期转现新建'&&versionType.indexOf('济源')>=0">
                                 <bit-autocomplete class="search-input" required  label="项目名称" v-model="searchData.xmmc" select :items="xmQuery" :text="xmInfo.xmmc"       @change='autoXmChange'      item-text="xmmc"  item-value="xmmc"   auto-grow></bit-autocomplete>
 							</template>
 							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
@@ -85,13 +85,21 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
-						楼盘表
-						<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+					<template v-if="ywxh!='81055'">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
+							楼盘表
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 					<template v-if="ywxh==='8093'">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="toXApplyFn(item)">
 							期转现
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
+					<template v-if="ywxh=='81055'">
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn1(item)">
+							申请
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
@@ -112,7 +120,7 @@
 				</v-data-table>
 			</div>
 			<!-- 按钮区域 -->
-			<div class="btn-area" ref="btnRef">
+			<div class="btn-area" ref="btnRef" v-if="ywxh!='81055'">
 				<div class="btn-tip" v-if="pageSetData.btnArea.show">
 					<span>{{pageSetData.btnArea.tip}}</span>
 				</div>
@@ -351,11 +359,18 @@ export default {
 		},
 		//列表头部
 		headersFn(){
-			this.headers = [
-				{ text: '幢', align: 'center', value: 'lh' },
-				{ text: '坐落', align: 'center', value: 'zl' },
-				{ text: '操作', align: 'center nowrap', value: 'btns' },
-			];
+			if(this.ywxh=='81055'){
+				this.headers = [
+					{ text: '坐落', align: 'center', value: 'ZL' },
+					{ text: '操作', align: 'center nowrap', value: 'btns' },
+				];
+			}else{
+				this.headers = [
+					{ text: '幢', align: 'center', value: 'lh' },
+					{ text: '坐落', align: 'center', value: 'zl' },
+					{ text: '操作', align: 'center nowrap', value: 'btns' },
+				];
+			}
 		},
 		//switchExpandFn
 		async switchExpandFn(item){
@@ -436,30 +451,49 @@ export default {
 			getListData = {...this.searchData,...this.tablePageData,ywxh:this.ywxh,dqdwlb:this.grInfo.dwinfo.dwlb,sjywmc:this.ywdy.hddy.sjywmc,llywmc:this.ywdy.hddy.llywmc}
 			if(this.ywdy.hddy.llywmc.indexOf('')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
 				url = '/businesslpb/getLpbZh1';
-			}else{
+			}
+			else{
 				url = '/v2/business/bdc/house/list';
 			}
-
-			await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
-				if(this.tablePageData.currPageNo==1){
-					if(this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
-						this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+			if(this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1&&this.versionType.indexOf('铜陵')>=0){
+				await this.$api.getAdi('bdc-tdxx-get',{
+					pageSize:20,
+					pageNum:1,
+					zddm:this.searchData.zddm,
+					grqch:this.searchData.grqch,
+					zjhm:this.searchData.zjhm
+				},{bitload:false}).then(async res=>{
+					this.listData = res.fwxx[0].KTT_ZDJBXX.filter(val=>{
+						val.uuid = this.$bit.uuid();
+						return val
+					});
+					console.log(res)
+					this.listLoad = false;
+					this.isLoad = false;
+					await this.$loading.hide();
+				})
+			}else{
+				await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
+					if(this.tablePageData.currPageNo==1){
+						if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+							this.listData = res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+						}else{
+							this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+						}
+						
 					}else{
-						this.listData = res.filter(val=>{val.uuid = this.$bit.uuid(); return val});
+						if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
+							this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+						}else{
+							this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
+						}
+						
 					}
-					
-				}else{
-					if(this.ywdy.hddy.llywmc.indexOf('首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.llywmc.indexOf('期转现')!=-1){
-						this.listData = [...this.listData,...res.zh1.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-					}else{
-						this.listData = [...this.listData,...res.filter(val=>{val.uuid = this.$bit.uuid(); return val})];
-					}
-					
-				}
-				this.listLoad = false;
-				this.isLoad = false;
-				await this.$loading.hide();
-			})	
+					this.listLoad = false;
+					this.isLoad = false;
+					await this.$loading.hide();
+				})	
+			}
 		},
 		//处理选择的房屋信息
 		dealSelectHFn(){
@@ -652,13 +686,13 @@ export default {
 											})
 										})
 								}else{
-                                    if(this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'){
+                                    if(this.ywdy.hddy.sjywmc == '首次登记'){
 										indexModulesData =  this.scdjDataChange(indexModulesData)
 									}
 									await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 										await this.$loading.hide();
 										await this.$message.success('业务生成成功!');
-										if(this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'){
+										if(this.ywdy.hddy.sjywmc == '首次登记'){
                                             await this.$bit.router.push('/detail_scdj',{ywbh:res1,ywxh:this.ywxh});
 										}else{
                                             await this.$bit.router.push('/detail_qf',{ywbh:res1,ywxh:this.ywxh});
@@ -676,6 +710,13 @@ export default {
 				}
 			}
 			
+		},
+		//申请业务
+		async applyFn1(item){
+			console.log(item)
+			await this.$http.post("/v2/business/validateCanDone",{ywxh:this.ywxh,fwxx:item},{bitload:false}).then(async response=>{
+
+			})
 		},
 		lzjy(sendData){
 			return new Promise((reslove,reject)=>{

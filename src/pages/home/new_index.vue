@@ -146,7 +146,7 @@
       </div>
       <div class="bh-right">
         <div class="bh-bottom_content_text">主办单位:合浦县住房和城乡建设局</div>
-        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编：536100</div>
+        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编:536100</div>
       </div>
     </div>
     <div :class="'bh-bottom_content'" v-if="versionType.indexOf('合浦')!=-1&&$bit.deviceType == 'PC'&&bh_bot_show">
@@ -155,7 +155,7 @@
       </div>
       <div class="bh-right-pc">
         <div class="bh-bottom_content_text">主办单位:合浦县住房和城乡建设局</div>
-        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编：536100</div>
+        <div class="bh-bottom_content_text">通信地址:合浦县廉州镇爱卫东街8号 邮编:536100</div>
       </div>
     </div>
     <div style="width:100%;height:85px"></div>

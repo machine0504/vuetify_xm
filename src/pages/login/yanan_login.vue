@@ -10,7 +10,7 @@
             <img src="../../assets/bdcLogo.png" alt="不动产统一标识">
         </div>
         <!-- 新增标题 -->
-        <div class="yanan-title">
+        <div class="yanan-title" v-if="$bit.deviceType != 'Mobile'">
             <div class="title-text">延安市不动产一体化系统</div>
             <div class="title-decoration"></div>
         </div>
@@ -558,7 +558,7 @@ $yanan-bg: #fff5f5;
   margin-top: 20px;
   text-align: center;
   a {
-    color: var(--primary-red);
+    color: #fff;
     margin: 0 15px;
     font-size: 14px;
     &::before {
@@ -571,6 +571,7 @@ $yanan-bg: #fff5f5;
     font-size: 12px;
     line-height: 1.5;
     text-align: center;
+    color: #fff;
     p {
         margin: 4px 0;
     }
@@ -608,7 +609,7 @@ $yanan-bg: #fff5f5;
     background: url('../../assets/yanan/mobile_bg1.png') no-repeat center/cover;
 }
 .pwrap{
-    background: url('../../assets/yanan/pc5.jpg') no-repeat center/cover;
+    background: url('../../assets/yanan/pc4.jpg') no-repeat center/cover;
 }
 .wrap{
     width:100%;

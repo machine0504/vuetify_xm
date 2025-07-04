@@ -738,7 +738,7 @@ export default {
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品期房
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					//注销
@@ -856,6 +856,68 @@ export default {
 											}
 										}
 									}
+								}
+							}
+						}else{
+							//预购商品房注销登记 由将登发起 且不需要已登同意
+							if(this.ywxh=='92300'){
+								if(this.confirmData.isFQR=='是'){
+									if(this.confirmData.jd_qlrsfty=='同意'){
+										console.log('0-0-9')
+										this.btnType = {
+											tip: `请确认以上信息,如实无误!`,
+											btns:[
+												{
+													str: `提交管理部门审核`,
+													color: '#FF9652',
+													fn: async () => {
+														await this.$loading.show();
+														await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+															await this.$loading.hide();
+															await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																await this.$bit.router.replace('/list_history');
+															}}])
+														})
+													}
+												}
+											]
+										}
+									}else{
+										if(this.confirmData.jdQlrLen==1){
+												this.btnType = {
+													tip: `请确认以上信息,如实无误!`,
+													btns:[
+														{
+															str: `提交管理部门审核`,
+															color: '#FF9652',
+															fn: async () => {
+																await this.$loading.show();
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																		await this.$bit.router.replace('/list_history');
+																	}}])
+																})
+															}
+														}
+													]
+												}
+											}else{
+											console.log('0-9')
+											this.btnType = {
+												tip: `请确认以上信息,如实无误!`,
+												btns:[
+													{
+														str: `分享二维码给共有人`,
+														color: '#FF9652',
+														fn: async () => {
+															this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														}
+													}
+												]
+											}
+										}
+									}	
 								}
 							}
 						}

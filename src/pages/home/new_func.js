@@ -161,6 +161,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
                                     }else if(m.sjywmc.indexOf('企业信用')>=0){
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
+                                    }else if(m.sjywmc.indexOf('不动产注销预购商品房预告登记')>=0){
+                                         m.hddyymxh = m.hddyymxh.replace('list_qf', 'list_staff');
                                     }
                                     else if (m.xtmc == '一体化') {
                                         if(m.sjywmc=='国有建设用地使用权首次登记'){

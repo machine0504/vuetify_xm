@@ -609,7 +609,7 @@
 			},
 			//根据ywxh获取pageConfig
 			async getPageConfigFn(callback, ywxlxh) {
-				console.log(this.pageConfig)
+				console.log(584555522,this.pageConfig)
 				if (!ywxlxh && this.ywdy.ywxl[0]) {
 					ywxlxh = this.ywdy.ywxl[0].ywdyxh;
 				} else {
@@ -663,7 +663,7 @@
 						if(this.ywdy.hddy.llywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
 							url = '/businesslpb/getHouseDetail';
 						}
-					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1) {
+					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywxh=='92300') {
 						if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
 							url = '/zxyw/business/house/info';
 						} else if (val.ywxl && (val.ywxl.indexOf('已认购') != -1 || val.ywxl.indexOf('已网签') != -1 || val.ywxl.indexOf(

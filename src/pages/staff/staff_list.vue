@@ -84,6 +84,19 @@
             </v-btn>
           </div>
         </template>
+        <template v-else-if="ywxh&&ywxh=='92300'">
+          <div class="r">
+            <!-- 商品房预告登记注销 -->
+            <template>
+              <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+            </template>
+            <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn6">
+              <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+              搜索
+            </v-btn>
+          </div>
+        </template>
         <template v-else-if="
             ywdy.hddy.llywmc.indexOf('期房限制') != -1 &&
             $bit.isStaffFn() === '是'
@@ -291,7 +304,7 @@
             <!-- 业务办理 房 -->
             <template v-if="
                 (ywdy.hddy.llywmc.indexOf('存量房') != -1 ||
-                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1||(versionType.indexOf('铜陵') != -1 &&ywxh&&(ywxh=='15851'||ywxh=='17011'))
+                ywdy.hddy.llywmc.indexOf('现房') != -1)&&ywdy.hddy.sjywmc.indexOf('现房限制') == -1||(versionType.indexOf('铜陵') != -1 &&ywxh&&(ywxh=='15851'||ywxh=='17011'||ywxh=='92300'))
               ">
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)">
                 申请
@@ -513,7 +526,7 @@ export default {
           await this.getListDataFn1(this.searchData);
         } else if (this.ywdy.hddy.llywmc.indexOf("存量房") != -1) {
           await this.getListDataCLFFn(this.searchData, true);
-        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1) {
+        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||(ywxh&&ywxh=='92300')) {
           await this.getListDataQFFn(this.searchData, true);
         } else if (this.ywdy.hddy.llywmc.indexOf("现房") != -1) {
           await this.getListDataXFFn(this.searchData, true);
@@ -1086,7 +1099,7 @@ export default {
         this.showSelect = true;
       }
       if( this.ywdy.hddy.hdczqllb == "抵押权" &&
-          this.ywdy.hddy.llywmc.indexOf("注销") != -1&&this.ywdy.hddy.llywmc!="不动产在建工程抵押注销"){
+          this.ywdy.hddy.llywmc.indexOf("注销") != -1&&this.ywdy.hddy.llywmc!="不动产在建工程抵押注销"||(this.ywxh&&this.ywxh=='92300')){
               this.headers = [
               {text: "权利人",align: "center",sortable: false,class: "bit-table-header",value: "grqch",},
               {text: "坐落",align: "center",sortable: false,class: "bit-table-header",value: "zl",},
@@ -1255,7 +1268,7 @@ export default {
     },
     //期房获取数据
     async getListDataQFFn(searchObj, connect) {
-      if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='15851'){
+      if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&(this.ywxh=='15851'||this.ywxh=='92300')){
         //铜陵期房预抵押
         await this.$http.post('/spqf/business/house/list',{
           ...searchObj,
@@ -1285,11 +1298,27 @@ export default {
               return val;
             });
           }
+          console.log(5666855,this.listData)
           this.isLoad = false;
           this.listLoad = false;
           await this.$loading.hide();
         })
-      }else{
+      }else if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='81055'){
+        //铜陵土地出让
+        await this.$api.getAdi('bdc-tdxx-get',{
+					pageSize:20,
+					pageNum:1,
+					zddm:this.searchData.zddm,
+					grqch:this.searchData.grqch,
+					zjhm:this.searchData.zjhm
+				},{bitload:false}).then(async res=>{
+					console.log(res)
+					this.listLoad = false;
+					this.isLoad = false;
+					await this.$loading.hide();
+				})
+      }
+      else{
         let url;
         if (
 			  this.ywdy.hddy.hdczqllb == "抵押权" &&
@@ -1469,7 +1498,7 @@ export default {
           }
         }
         await this.getListDataCLFFn(this.searchData);
-      } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1) {
+      } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||this.ywxh=='92300') {
         await this.getListDataQFFn(this.searchData);
       } else if (this.ywdy.hddy.llywmc.indexOf("现房") != -1) {
         await this.getListDataXFFn(this.searchData);

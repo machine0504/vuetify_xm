@@ -15,13 +15,18 @@
         <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
           <div class="r" v-if="ywdy.hddy.hdczqllb!='抵押权'">
             <template v-if="versionType.indexOf('铜陵')>=0">
-              <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-              <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
-              <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
-                <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
-                搜索
-              </v-btn>
+              <template v-if="$route.query.ywxh=='92300'">
+
+              </template>
+              <template v-else>
+                <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+                <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+                <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+                  <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+                  搜索
+                </v-btn>
+              </template>
             </template>
             <template v-else>
               <bit-input class="search-input bit-search-input" v-model="searchData.query" auto-grow label="关键词" placeholder="请输入关键词">

@@ -529,7 +529,7 @@ export default {
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      }else if(item.llywmc.indexOf('不动产注销预购商品房预告登记') != -1){
+      }else if(item.llywmc.indexOf('不动产注销预购商品房预告登记') != -1&&this.$bit.isStaffFn(item, item) !== '是'){
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
@@ -556,11 +556,11 @@ export default {
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('户新建') != -1) {
         this.$bit.router.push('/detail_zhxj', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
-		  if(this.versionType.indexOf('宝鸡') != -1){
-			 this.$bit.router.push('/ownershipSearchbj', { ywbh: item.ywbh, ywxh: item.hddyxh })
-		  }else{
-			 this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh }) 
-		  }  
+        if(this.versionType.indexOf('宝鸡') != -1){
+        this.$bit.router.push('/ownershipSearchbj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+        }else{
+        this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh }) 
+        }  
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案变更') != -1) {
