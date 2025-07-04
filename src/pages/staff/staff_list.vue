@@ -313,7 +313,7 @@
             </template>
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
               <v-btn v-if="
-                  ywdy.hddy.sjywmc == '期房预抵押注销' " 
+                  ywdy.hddy.sjywmc == '期房预抵押注销'||ywxh=='81055' " 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
@@ -1114,21 +1114,15 @@ export default {
             }
       }
       if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
-        this.headers = [{
-              text: "幢",
-              align: "center",
-              sortable: false,
-              class: "bit-table-header",
-              width: "25%",
-              value: "lh",
-            },
+        if(this.ywxh=='81055'){
+          this.headers = [
             {
               text: "坐落",
               align: "center",
               sortable: false,
               class: "bit-table-header",
               width: "30%",
-              value: "zl",
+              value: "ZL",
             },
             {
               text: "操作",
@@ -1139,7 +1133,34 @@ export default {
               value: "btns",
             },
             ];
-        this.showSelect = true;
+        }else{
+            this.headers = [{
+                text: "幢",
+                align: "center",
+                sortable: false,
+                class: "bit-table-header",
+                width: "25%",
+                value: "lh",
+              },
+              {
+                text: "坐落",
+                align: "center",
+                sortable: false,
+                class: "bit-table-header",
+                width: "30%",
+                value: "zl",
+              },
+              {
+                text: "操作",
+                align: "center",
+                sortable: false,
+                class: "bit-table-header",
+                width: "25%",
+                value: "btns",
+              },
+              ];
+          this.showSelect = true;
+        }
       }
       // }
       if (
@@ -1312,7 +1333,10 @@ export default {
 					grqch:this.searchData.grqch,
 					zjhm:this.searchData.zjhm
 				},{bitload:false}).then(async res=>{
-					console.log(res)
+					this.listData = res.fwxx[0].KTT_ZDJBXX.filter(val=>{
+						val.uuid = this.$bit.uuid();
+						return val
+					});
 					this.listLoad = false;
 					this.isLoad = false;
 					await this.$loading.hide();
