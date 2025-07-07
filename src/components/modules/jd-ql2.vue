@@ -199,11 +199,11 @@
                     <bit-select :disabled="!tl_gr?(!canEdit(ql)&&+ql.sfyx!=1):!tl_gr" :required="canEdit(ql)" :noDefault="+data.ywxh!=17984" auto-grow label="是否禁止抵押财产转让" v-model="ql.sfjzdycczr" :items="[{dickey:'是',dicvalue:'是'},{dickey:'否',dicvalue:'否'}]" itemValue="dickey" itemText="dickey" :rules="canEdit(ql)?formRules.NOEmpty:[]"></bit-select>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input v-if="versionType.indexOf('铜陵')>=0"  :disabled="!tl_gr?!hthEdit(ql):!tl_gr" :required="canEdit(ql)" :rules="canEdit(ql)?formRules.NOEmpty:[]" auto-grow label="抵押合同号" v-model="data.hd.dyhth"></bit-input>
+                    <bit-input v-if="versionType.indexOf('铜陵')>=0"  :disabled="!tl_gr?!hthEdit(ql,'dyhth'):!tl_gr" :required="canEdit(ql)" :rules="canEdit(ql)?formRules.NOEmpty:[]" auto-grow label="抵押合同号" v-model="data.hd.dyhth"></bit-input>
                     <bit-input v-else  :disabled="!tl_gr?!hthEdit(ql):!tl_gr"   auto-grow label="抵押合同号" v-model="data.hd.dyhth"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                    <bit-input v-if="versionType.indexOf('铜陵')>=0" :disabled="!tl_gr?!hthEdit(ql):!tl_gr" :required="canEdit(ql)" :rules="canEdit(ql)?formRules.NOEmpty:[]" auto-grow label="借款合同号" v-model="data.hd.jkhth"></bit-input>
+                    <bit-input v-if="versionType.indexOf('铜陵')>=0" :disabled="!tl_gr?!hthEdit(ql,'dyhth'):!tl_gr" :required="canEdit(ql)" :rules="canEdit(ql)?formRules.NOEmpty:[]" auto-grow label="借款合同号" v-model="data.hd.jkhth"></bit-input>
                     <bit-input v-else :disabled="!tl_gr?!hthEdit(ql):!tl_gr"   auto-grow label="借款合同号" v-model="data.hd.jkhth"></bit-input>
                   </v-col>
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -921,7 +921,12 @@ export default {
     },
     //20210424 对于只有备案、没有预告、没有预抵的情况:请把共有情况放开，可以由经纪人录入
     //抵押合同 借款合同 注销时可修改
-    hthEdit(ql) {
+    hthEdit(ql,zd) {
+      if(this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.confirm.isJD=='是'){
+        if(this.versionType.indexOf('铜陵')>=0 && zd == 'dyhth'){
+          return true
+        }
+      }
       if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
         if (this.ywdy.hddy.hdczqllb == '抵押权') {
           return this.$bit.canEditJDFn(this.data, this.confirm);
