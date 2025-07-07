@@ -56,8 +56,7 @@
           <template v-slot:header.data-table-select></template>
           <!-- 权利人列 -->
           <template v-slot:item.grqch="{ item }">
-              <span v-if="$store.getters['desensitize/isShowAll']">{{ item.grqch }}</span>
-              <span v-else>{{ $desensitize.name(item.grqch,true) }}</span>
+						<span v-desensitize="{ type: 'name', value: item.grqch }"></span>
           </template>
           <!-- 按钮 -->
           <template v-slot:item.btns="{ item }">

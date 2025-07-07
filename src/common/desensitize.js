@@ -4,8 +4,8 @@ export default {
      * 姓名脱敏（保留第一个字符）
      * 示例：张三 -> 张*  李小明 -> 李**
      */
-    name(str,val=false) {
-        if (window.baseConfig.versionType.indexOf('铜陵') != -1&&val) {
+    name(str) {
+        if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
             let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
             if(grInfo.dqdwlb=='有房家庭'){
                 if (!str) return '';
@@ -35,8 +35,8 @@ export default {
      * 示例：510123199001011234 -> 510123********1234
      */
 
-    idCard(str,val=false) {
-        if (window.baseConfig.versionType.indexOf('铜陵') != -1&&val) {
+    idCard(str) {
+        if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
             let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
             if(grInfo.dqdwlb=='有房家庭'){
                 if (!str) return ''

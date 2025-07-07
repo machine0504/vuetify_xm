@@ -285,9 +285,9 @@
       <!-- 聊天IM -->
       <bitChat :isOpen="isOpen" @CloseOpen="CloseOpen" ref="bitChatRef"></bitChat>
       <!-- 全局脱敏 -->
-      <template v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing&&JSON.parse($bit.storage.getItem('_userinfo'))&&JSON.parse($bit.storage.getItem('_userinfo')).dqdwlb=='有房家庭'">
+      <!-- <template v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing&&JSON.parse($bit.storage.getItem('_userinfo'))&&JSON.parse($bit.storage.getItem('_userinfo')).dqdwlb=='有房家庭'">
           <global-desensitize-control />
-      </template>
+      </template> -->
       <div v-if="$route.path!='/third-login-tls-mobile'&&$route.path!='/login'&&isTongLing" class='ALL-icon'>
           <div class="button-box">
             <div class="button-box-icon" >

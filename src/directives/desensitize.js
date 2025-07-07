@@ -1,180 +1,139 @@
-// directives/desensitize.js
+// main.js
+import Vue from 'vue';
+
+const stateMap = new WeakMap();
+
 export default {
-    bind(el, binding, vnode) {
-        // 查找实际的 input 元素
-        const input = el.querySelector('input') || el.querySelector('textarea')
-        if (input) {
-            // 在 input 元素上存储原始值
-            input._originalValue = binding.value.value
-            input._desensitizeType = binding.value.type
-            // 初始化处理
-            updateInputDisplay(input, binding.value.type, vnode)
+    bind(el, binding) {
+        // 创建容器
+        const container = document.createElement('span');
+        container.className = 'desensitize-container';
+        container.style.cssText = `
+            display: inline-flex;
+            align-items: center;
+            width: 100%;
+        `;
 
-            // 监听全局状态变化
-            input._unwatch = vnode.context.$store.watch(
-                state => state.desensitize.showAll,
-                showAll => updateInputDisplay(input, binding.value.type, vnode, showAll)
-            )
+        // 文本显示
+        const textSpan = document.createElement('span');
+        textSpan.className = 'desensitize-text';
+        textSpan.style.flexGrow = '1';
+        textSpan.style.overflow = 'hidden';
+        textSpan.style.textOverflow = 'ellipsis';
+
+        // 切换按钮
+        const toggleBtn = document.createElement('span');
+        toggleBtn.className = 'desensitize-toggle';
+        toggleBtn.innerHTML = '⤵️';
+        toggleBtn.style.cssText = `
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+            color: #666;
+            transition: all 0.3s;
+            line-height: 1;
+            padding: 2px;
+            flex-shrink: 0;
+        `;
+
+        // 状态管理
+        const state = {
+            isHidden: true,
+            value: binding.value.value,
+            type: binding.value.type,
+            toggle: function() {
+                this.isHidden = !this.isHidden;
+                this.updateDisplay();
+            },
+            updateDisplay: function() {
+                textSpan.textContent = this.isHidden
+                    ? Vue.prototype.$desensitize[this.type](this.value)
+                    : this.value;
+                    
+                if (window.baseConfig?.versionType?.includes('铜陵')) {
+                    toggleBtn.innerHTML = this.isHidden ? '⤵️' : '⤴️';
+                    toggleBtn.style.color = this.isHidden ? '#666' : '#67C23A';
+                }
+            }
+        };
+
+        // 初始显示
+        state.updateDisplay();
+
+        // 存储状态
+        stateMap.set(container, state);
+
+        // 事件处理（铜陵版本）
+        if (window.baseConfig?.versionType?.includes('铜陵')) {
+            toggleBtn.addEventListener('click', function(e) {
+                e.stopPropagation(); // 阻止事件冒泡
+                state.toggle();
+            });
+        }
+
+        // 组装容器
+        container.appendChild(textSpan);
+        container.appendChild(toggleBtn);
+
+        // 特殊处理 v-text-field
+        const inputSlot = el.querySelector('.v-text-field__slot');
+        if (inputSlot) {
+            // Vuetify 文本字段处理
+            const input = inputSlot.querySelector('input, textarea');
+            if (input) {
+                // 隐藏原始输入框
+                input.style.opacity = '0';
+                input.style.position = 'absolute';
+                input.style.zIndex = '-1';
+                
+                // 将容器插入到输入框前
+                inputSlot.insertBefore(container, input);
+            } else {
+                inputSlot.appendChild(container);
+            }
         } else {
-
-            const { type, value } = binding.value
-            const showAll = vnode.context.$store.getters['desensitize/isShowAll']
-
-            el.originalValue = value
-            el.desensitizeType = type
-
-            updateDisplay(el, showAll)
-
-            // 监听状态变化
-            el.unwatch = vnode.context.$store.watch(
-                (state) => state.desensitize.showAll,
-                (newVal) => updateDisplay(el, newVal)
-            )
-        }
-
-    },
-    update(el, binding, vnode) {
-        const input = el.querySelector('input') || el.querySelector('textarea')
-        if (input) {
-            // 更新数据源
-            input._originalValue = binding.value.value
-            updateInputDisplay(input, binding.value.type, vnode)
+            // 普通元素处理
+            el.appendChild(container);
         }
     },
+
+    update(el, binding) {
+        const container = el.querySelector('.desensitize-container');
+        if (!container) return;
+
+        const state = stateMap.get(container);
+        if (!state) return;
+
+        // 更新值
+        state.value = binding.value.value;
+        state.type = binding.value.type;
+        state.updateDisplay();
+    },
+
     unbind(el) {
-        const input = el.querySelector('input') || el.querySelector('textarea')
-        if (input && input._unwatch) {
-            input._unwatch()
-            delete input._originalValue
-            delete input._desensitizeType
-        } else {
-            el.unwatch && el.unwatch()
+        const container = el.querySelector('.desensitize-container');
+        if (!container) return;
+
+        const state = stateMap.get(container);
+        if (state) {
+            // 清理事件监听器
+            const btn = container.querySelector('.desensitize-toggle');
+            if (btn) {
+                btn.removeEventListener('click', state.toggle);
+            }
+            
+            // 恢复 v-text-field 原始状态
+            const inputSlot = el.querySelector('.v-text-field__slot');
+            if (inputSlot) {
+                const input = inputSlot.querySelector('input, textarea');
+                if (input) {
+                    input.style.opacity = '';
+                    input.style.position = '';
+                    input.style.zIndex = '';
+                }
+            }
         }
+        
+        stateMap.delete(container);
     }
-}
-function updateDisplay(el, showAll) {
-    const desensitize = {
-        /**
-         * 姓名脱敏（保留第一个字符）
-         * 示例：张三 -> 张*  李小明 -> 李**
-         */
-        name(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str) return ''
-                const length = str.length
-                if (length === 2) {
-                    return str[0] + '*'
-                }
-                if (length === 3) {
-                    return str[0] + '*' + str[2]
-                }
-                return str[0] + '*'.repeat(length - 1)
-            } else {
-                return str
-            }
-        },
-        /**
-         * 身份证号脱敏（保留前6后4）
-         * 示例：510123199001011234 -> 510123********1234
-         */
-
-        idCard(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str) return ''
-                return str.replace(/(\d{6})\d{8}(\d{4})/, '$1********$2')
-            } else {
-                return str
-            }
-        },
-        /**
-         * 手机号脱敏（保留前3后4）
-         * 示例：13812345678 -> 138****5678
-         */
-        phone(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str) return ''
-                return str.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2')
-            } else {
-                return str
-            }
-        },
-
-        /**
-         * 企业名称脱敏（保留前2后2）
-         * 示例：北京某某科技有限公司 -> 北京****公司
-         */
-        company(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str) return ''
-                const length = str.length
-                if (length <= 4) return str
-                return str.substring(0, 2) + '*'.repeat(length - 4) + str.substring(length - 2)
-            } else {
-                return str
-            }
-        },
-        /**
-         * 统一社会信用代码脱敏
-         * @param {string} str 18位社会信用代码
-         * @returns {string} 脱敏后的信用代码 (格式：前4位 + 10个* + 后4位)
-         */
-        tyxydm(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str || typeof str !== 'string') return ''
-
-                // 标准长度处理（18位）
-                if (str.length === 18) {
-                    return str.replace(/(\d{4})(\d{10})([\dA-HJ-NPQRTUWXY]{4})/, '$1**********$3')
-                }
-
-                // 非标准长度处理（保留前25%后25%，中间脱敏）
-                const keepLength = Math.floor(str.length * 0.25)
-                const regex = new RegExp(`(.{${keepLength}}).+(.{${keepLength}})$`)
-                return str.replace(regex, (_, prefix, suffix) =>
-                    prefix + '*'.repeat(str.length - keepLength * 2) + suffix
-                )
-            } else {
-                return str
-            }
-        },
-        /**
-     * 联系地址脱敏
-     * @param {string} str 
-     * @returns {string}
-     */
-        lxdz(str) {
-            if (window.baseConfig.versionType.indexOf('铜陵') != -1&&false) {
-                if (!str || typeof str !== 'string') return ''
-
-                // 方案一：保留省市信息+部分脱敏
-                const method1 = str.replace(
-                    /^([\u4e00-\u9fa5]{2,4}[省市县区])(.+)/,
-                    (_, area, detail) => area + detail.replace(/./g, '*')
-                )
-
-                // 方案二：分段脱敏（保留前6字符）
-                const method2 = str.replace(
-                    /^(.{6})(.*)/,
-                    (_, keep, hide) => keep + hide.replace(/[^\s]/g, '*')
-                )
-
-                // 自动选择最佳方案（地址长度>10用方案1，否则方案2）
-                return str.length > 10 ? method1 : method2
-            } else {
-                return str
-            }
-        },
-    }
-
-    el.textContent = showAll
-        ? el.originalValue
-        : desensitize[el.desensitizeType](el.originalValue)
-}
-function updateInputDisplay(input, type, vnode, showAll) {
-    const shouldShowAll = showAll ?? vnode.context.$store.getters['desensitize/isShowAll']
-    const desensitize = vnode.context.$desensitize
-
-    input.value = shouldShowAll
-        ? input._originalValue
-        : desensitize[type](input._originalValue)
 }

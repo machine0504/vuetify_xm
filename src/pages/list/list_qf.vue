@@ -42,11 +42,11 @@
             </template>
           </div>
           <div class="r" v-else>
-            <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled :value="$store.getters['desensitize/isShowAll']?searchData.grqch:$desensitize.name(searchData.grqch,true)" auto-grow label="全称" placeholder="请输入全称"></bit-input>
-            <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true"  v-desensitize="{ type: 'name', value: searchData.grqch }" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 
-            <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled  :value="$store.getters['desensitize/isShowAll']?searchData.zjhm:$desensitize.idCard(searchData.zjhm,true)" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-            <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true"   v-desensitize="{ type: 'idCard', value: searchData.zjhm }" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 
             <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
             <bit-input v-if=" versionType.indexOf('铜陵') != -1" class="search-input" v-model="searchData.jyywzmzshm"  auto-grow label="备案号" placeholder="请输入备案号"></bit-input>
@@ -60,10 +60,10 @@
         <template v-if="versionType.indexOf('铜陵')>=0&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0">
           <div class="r" >
             <template>
-              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled :value="$store.getters['desensitize/isShowAll']?searchData.grqch:$desensitize.name(searchData.grqch,true)"  auto-grow label="全称" placeholder="请输入全称"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true"   v-desensitize="{ type: 'name', value: searchData.grqch }" auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
 
-              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" disabled :value="$store.getters['desensitize/isShowAll']?searchData.zjhm:$desensitize.idCard(searchData.zjhm,true)" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'" class="search-input" :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true"   v-desensitize="{ type: 'idCard', value: searchData.zjhm }" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
               <bit-input v-if="versionType.indexOf('铜陵')<0||grInfo.dqdwlb != '有房家庭'" class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
 
               <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
@@ -159,8 +159,7 @@
 
           <!-- 权利人列 -->
           <template v-slot:item.grqch="{ item }">
-              <span v-if="$store.getters['desensitize/isShowAll']">{{ item.grqch }}</span>
-              <span v-else>{{ $desensitize.name(item.grqch,true) }}</span>
+            <span v-desensitize="{ type: 'name', value: item.grqch }"></span>
           </template>
           <!-- 是否已落宗 -->
           <template v-slot:item.hdjdydm="{ item }">

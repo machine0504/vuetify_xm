@@ -28,13 +28,13 @@
       :style="versionType.indexOf('宝鸡')!=-1?{'background':'#CFD8DC'}:''"
       v-if="grInfo"
     >
-      <span  class="grqch_span" v-desensitize="{ type: 'name', value: grInfo.grqch}"></span>
+      <span class="grqch_span">{{grInfo.grqch}}</span>
       <span class="line_span">|</span>
       <template v-if="grInfo.dqdwlb == '有房家庭'">
         <span class="dwqch_span">个人</span>
       </template>
       <template v-else>
-        <span class="dwqch_span" v-desensitize="{ type: 'company', value: grInfo.dwinfo.dwqch }"></span>
+        <span class="dwqch_span">{{grInfo.dwinfo.dwqch}}</span>
       </template>
     </div>
     <div style="position: absolute; top: 40px; right: 15%;z-index:99;cursor: pointer" @click="selectAppScanFn" v-if="versionType.indexOf('宝鸡')!=-1&&$bit.deviceType == 'PC'&&grInfo&&grInfo.zjhm=='610302196611131019'">
