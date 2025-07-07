@@ -1227,9 +1227,6 @@ const returnModulesConfigFn = async ( ywdy, ywxh, ywxl ) => {
 			let returnConfig;
 		
 			for ( var i = 0; i < modulesConfig.modulesConfig.length; i++ ) {
-				
-					console.log(modulesConfig.modulesConfig[i].sjywmc)
-				
 				if ( ( ywxl == '17789' || ywxl == '18208' ) && window.baseConfig.versionType.indexOf( '连云港' ) != -1 ) {
 					if ( modulesConfig.modulesConfig[ i ].llywmc == ywdy.hddy.llywmc && modulesConfig.modulesConfig[ i ].sjywmc == ywdy.hddy.sjywmc ) {
 						returnConfig = modulesConfig.modulesConfig[ i ][ `ywxl_${ywxl}` ];

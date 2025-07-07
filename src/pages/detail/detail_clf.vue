@@ -1297,22 +1297,6 @@ export default {
                       color: '#FF9652',
                       fn: async () => {
                         if (this.formValidateFn()) {
-
-                          let validateJe = true
-                          try {
-                            if(this.modulesData.businessinfo.bhsfkje==null||this.modulesData.businessinfo.bhsfkje ==  undefined || this.modulesData.businessinfo.bhsfkje == ''){
-                                validateJe = false
-                              }
-                              if(this.modulesData.businessinfo.bhsfkje <this.modulesData.businessinfo.bhmmcjjjg  - this.modulesData.yd_ql.syq[0].cjjg   ){
-                                validateJe = false
-                              }
-                            } catch (error) {
-                              validateJe = false
-                            }
-                            if(!validateJe == false){
-                              this.$message.error('请等待首付款足额到账!')
-                              return false
-                          } 
                           this.saveHtcol();//保存合同字段
                           //pc下签字
                           if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
@@ -2095,10 +2079,23 @@ export default {
                       }
                     },
                   {
+                    //测试位置
                     str: `分享二维码给${this.configName.jdStr}`,
                     color: '#FF9652',
                     fn: async () => {
                       if (this.formValidateFn()) {
+                            let validateJe = true
+                            try {
+                                if(this.modulesData.businessinfo.bhsfkje <this.modulesData.zjjg.cjjg    ){
+                                  validateJe = false
+                                }
+                            } catch (error) {
+                              validateJe = false
+                            }
+                            if(!validateJe == false){
+                              this.$message.error('请等待首付款足额到账!')
+                              return false
+                            } 
                             await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
                               await this.$loading.show();
                               await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
