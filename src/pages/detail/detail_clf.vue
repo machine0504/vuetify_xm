@@ -2084,15 +2084,16 @@ export default {
                     color: '#FF9652',
                     fn: async () => {
                       if (this.formValidateFn()) {
-                            let validateJe = true
+                            let validateJe = false
                             try {
-                                if(this.modulesData.businessinfo.bhsfkje <this.modulesData.zjjg.cjjg    ){
-                                  validateJe = false
-                                }
+                              console.log(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye)
+                              if(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye){
+                                validateJe = true
+                              }
                             } catch (error) {
-                              validateJe = false
+                              validateJe = true
                             }
-                            if(!validateJe == false){
+                            if(validateJe){
                               this.$message.error('请等待首付款足额到账!')
                               return false
                             } 
