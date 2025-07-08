@@ -19,7 +19,7 @@
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                         <v-row class="pa-0 ma-0"  >
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                <bit-input :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true" v-desensitize="{ type: 'name', value: saveObj.yd_gr[0].grqch }" :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input>
+                                <bit-input :disabled="versionType.indexOf('铜陵')>=0&&grInfo.dqdwlb == '有房家庭'?false:true" v-desensitize="{ type: 'name', value: saveObj.yd_gr[0].grqch }" :rules="formRules.NOEmpty"  auto-grow label="姓名" :value="saveObj.yd_gr[0].grqch"></bit-input>
                             </v-col>
                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                 <bit-select disabled  noDefault auto-grow v-model='saveObj.yd_gr[0].zjlb'   label="证件名称"  :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>

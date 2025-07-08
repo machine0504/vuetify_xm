@@ -24,7 +24,7 @@ export default {
         // 切换按钮
         const toggleBtn = document.createElement('span');
         toggleBtn.className = 'desensitize-toggle';
-        toggleBtn.innerHTML = '⤵️';
+        toggleBtn.innerHTML = '◕_◕';
         toggleBtn.style.cssText = `
             cursor: pointer;
             font-size: 16px;
@@ -51,7 +51,7 @@ export default {
                     : this.value;
                     
                 if (window.baseConfig?.versionType?.includes('铜陵')) {
-                    toggleBtn.innerHTML = this.isHidden ? '⤵️' : '⤴️';
+                    toggleBtn.innerHTML = this.isHidden ? '◕_◕' : '◡_◡';
                     toggleBtn.style.color = this.isHidden ? '#666' : '#67C23A';
                 }
             }

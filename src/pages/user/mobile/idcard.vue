@@ -211,7 +211,6 @@ export default {
           target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
           token: localStorage["isToken"],
         }
-        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
           encrypt.requestTime=Date.now()
           encrypt.imgCode=this.imgCode
           let jsData=JSON.stringify(encrypt)
@@ -226,11 +225,6 @@ export default {
               this.suffix=false
               this.dialogVisible=true
           });
-        }else{
-          this.$http.post('/v1/user/updatePhone/sendCode',encrypt).then((res) => {
-            this.uuid = res;
-          })
-        }
     },
     // 新增方法：启动倒计时
     startCountdown() {
@@ -251,16 +245,9 @@ export default {
     async sendCode() {
       if(this.nlxdh){
         try {
-          // 宝鸡版本需要图形验证码
-          if (window.baseConfig.versionType.indexOf("宝鸡") != -1) {
             // 先获取图形验证码
             await this.getImageCode();
             this.dialogVisible = true;
-          } else {
-            // 其他版本直接发送
-            this.startCountdown();
-            await this.sendSmsCode();
-          }
         } catch (error) {
           console.error("获取验证码失败:", error);
         }

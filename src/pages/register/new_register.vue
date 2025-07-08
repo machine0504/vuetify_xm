@@ -617,7 +617,6 @@ export default {
         // 新增方法：发送短信验证码（抽离原有逻辑）
         async sendSmsCode() {
             let allurl = `/v1/user/account/forget/register?userPhone=${this.lxdh}&type=register`;
-            if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
                 // 添加图形验证码参数
                 allurl += `&imgCode=${this.imgCode}`;
                 // 原有加密逻辑
@@ -631,15 +630,14 @@ export default {
                     requestUrl += '?encrypt='+this.$bit.sm2EncryptionFn(urlParamsStr.replace('?',''));
                     allurl=requestUrl
                 }
-            }
-            await this.$http.get(allurl).then(res => {
-                this.$message.success("发送成功");
-            }).catch(err=>{
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-                this.dialogVisible=true
-            });
+                await this.$http.get(allurl).then(res => {
+                    this.$message.success("发送成功");
+                }).catch(err=>{
+                    clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix=false
+                    this.dialogVisible=true
+                });
         },
          // 新增方法：启动倒计时
         startCountdown() {
@@ -661,16 +659,10 @@ export default {
         async sendCode(){
             if(this.lxdh){
                 try {
-                    // 宝鸡版本需要图形验证码
-                    if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+
                     // 先获取图形验证码
                     await this.getImageCode();
                     this.dialogVisible = true;
-                    } else {
-                    // 其他版本直接发送
-                    this.startCountdown();
-                    await this.sendSmsCode();
-                    }
                 } catch (error) {
                     console.error('获取验证码失败:', error);
                 }

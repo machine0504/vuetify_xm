@@ -253,16 +253,10 @@ export default {
     async sendCode() {
       if(this.nlxdh){
         try {
-          // 宝鸡版本需要图形验证码
-          if (window.baseConfig.versionType.indexOf("宝鸡") != -1) {
             // 先获取图形验证码
             await this.getImageCode();
             this.dialogVisible = true;
-          } else {
-            // 其他版本直接发送
-            this.startCountdown();
-            await this.sendSmsCode();
-          }
+
         } catch (error) {
           console.error("获取验证码失败:", error);
         }

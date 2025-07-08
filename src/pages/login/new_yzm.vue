@@ -250,30 +250,20 @@ export default {
                 phone: this.mobile,
                 type: "wjmm"
             }
-            if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
-                encrypt.requestTime=Date.now()
-                encrypt.imgCode=this.imgCode
-                let jsData=JSON.stringify(encrypt)
-                encrypt=jsData
-                //加密处理
-                encrypt=this.$bit.sm2EncryptionFn(encrypt)
-                this.$http.post("/v1/user/sendVerificationCode",{encrypt:encrypt}).then(res => {
-                    this.uuid = res;
-                }).catch(err=>{
-                    clearInterval(this.timer);
-                    this.codeText = "";
-                    this.suffix=false
-                    this.dialogVisible=true
-                });
-            }else{
-                this.$http.post("/v1/user/sendVerificationCode",encrypt).then(res => {
-                    this.uuid = res;
-                }).catch(err=>{
-                    clearInterval(this.timer);
-                    this.codeText = "";
-                    this.suffix=false
-                });
-            }
+            encrypt.requestTime=Date.now()
+            encrypt.imgCode=this.imgCode
+            let jsData=JSON.stringify(encrypt)
+            encrypt=jsData
+            //加密处理
+            encrypt=this.$bit.sm2EncryptionFn(encrypt)
+            this.$http.post("/v1/user/sendVerificationCode",{encrypt:encrypt}).then(res => {
+                this.uuid = res;
+            }).catch(err=>{
+                clearInterval(this.timer);
+                this.codeText = "";
+                this.suffix=false
+                this.dialogVisible=true
+            });
         },
          // 新增方法：启动倒计时
         startCountdown() {
@@ -295,16 +285,9 @@ export default {
         async sendCode(){
             if(this.mobile){
                 try {
-                    // 宝鸡版本需要图形验证码
-                    if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
                     // 先获取图形验证码
                     await this.getImageCode();
                     this.dialogVisible = true;
-                    } else {
-                    // 其他版本直接发送
-                    this.startCountdown();
-                    await this.sendSmsCode();
-                    }
                 } catch (error) {
                     console.error('获取验证码失败:', error);
                 }
