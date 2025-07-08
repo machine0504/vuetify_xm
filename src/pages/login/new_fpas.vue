@@ -110,7 +110,7 @@
                     <button class="btn_dis" type="button" v-else>确定</button>
                 </div>
             </div>
-                  <!-- 新增图形验证码弹窗 -->
+            <!-- 新增图形验证码弹窗 -->
             <v-dialog 
                 v-model="dialogVisible" 
                 max-width="500"

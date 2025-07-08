@@ -53,6 +53,75 @@
         <div>
             <button class="do" style="background:#0670c3" @click="returnpage">返回</button>
         </div>
+            <!-- 新增图形验证码弹窗 -->
+            <v-dialog 
+                v-model="dialogVisible" 
+                max-width="500"
+                content-class="verify-dialog"
+            >
+                <v-card class="verify-card">
+                <v-card-title class="dialog-title">
+                    安全验证
+                    <v-icon class="ml-2" color="#2699FF">mdi-shield-check</v-icon>
+                </v-card-title>
+                
+                <v-card-text class="verify-content">
+                    <!-- 验证码图片 -->
+                    <div class="image-wrapper">
+                    <v-img 
+                        :src="imgUrl" 
+                        class="verify-image"
+                        @click="refreshImageCode"
+                    >
+                        <template v-slot:placeholder>
+                        <v-row class="fill-height" justify="center" align="center">
+                            <v-progress-circular indeterminate color="#2699FF"/>
+                        </v-row>
+                        </template>
+                    </v-img>
+                    <div class="refresh-hint">
+                        <v-icon small color="#999">mdi-autorenew</v-icon>
+                        <span>点击图片刷新验证码</span>
+                    </div>
+                    </div>
+
+                    <!-- 输入框 -->
+                    <v-text-field
+                    v-model="imgCode"
+                    outlined
+                    placeholder="请输入图中的验证码"
+                    color="#2699FF"
+                    hide-details
+                    class="verify-input"
+                    @keyup.enter="handleVerifyCode"
+                    >
+                    <template v-slot:prepend-inner>
+                        <v-icon color="#2699FF">mdi-image-filter-center-focus</v-icon>
+                    </template>
+                    </v-text-field>
+                </v-card-text>
+
+                <v-card-actions class="dialog-actions">
+                    <v-btn 
+                    depressed
+                    color="#2699FF"
+                    dark
+                    class="action-btn"
+                    @click="handleVerifyCode"
+                    >
+                    确认发送
+                    </v-btn>
+                    <v-btn 
+                    text 
+                    color="#999" 
+                    class="action-btn"
+                    @click="dialogVisible = false"
+                    >
+                    取消
+                    </v-btn>
+                </v-card-actions>
+                </v-card>
+            </v-dialog>
     </div>
 </template>
 <script>
@@ -68,12 +137,19 @@ export default {
             suffix:false,
             codeText:'',
             timer:null,
+            imgUrl:'',
+            dialogVisible: false,
+            imgCode: '', // 用户输入的图形验证码
         }
     },
     created(){
 
     },
     methods:{
+         refreshImageCode() {
+            this.imgUrl = window.baseConfig.baseUrl + 
+            `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(this.mobile)}&time=${Date.now()}`;
+        },
         returnpage(){
             this.$router.push('/login')
         },
@@ -106,33 +182,79 @@ export default {
                 })
             }
         },
-        //发送验证码
-        sendCode(){
-            //倒计时
-            let num = 120;
-            this.codeText = num + "秒";
-            this.suffix=true
-            this.timer = setInterval(() => {
-            --num;
-            if (num > 0) {
-                let numStr = num > 9 ? num + "" : "0" + num;
-                this.codeText = numStr + "秒";
-            } else {
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
+        // 新增方法：处理验证码验证
+        async handleVerifyCode() {
+            if (!this.imgCode) {
+                this.$message.error('请输入图形验证码');
+                return;
             }
-            }, 1000);
-            this.$http.post("/v1/user/sendVerificationCode", {
+            try {
+                // 这里需要根据实际情况验证图形验证码
+                // 示例使用简单的非空验证，实际情况可能需要调用API验证
+                if (this.imgCode) {
+                    this.dialogVisible = false;
+                    this.startCountdown();
+                    await this.sendSmsCode();
+                }
+            } catch (error) {
+                console.error('验证码验证失败:', error);
+                this.imgUrl += '&t=' + Date.now(); // 刷新验证码
+            }
+        },
+        // 新增方法：获取图形验证码
+        async getImageCode() {
+            this.imgUrl = window.baseConfig.baseUrl + `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(this.mobile)}&time=${Date.now()}`;
+        },
+        // 新增方法：发送短信验证码（抽离原有逻辑）
+        async sendSmsCode() {
+            let encrypt={
                 phone: this.mobile,
                 type: "wjmm"
-            }).then(res => {
+            }
+            encrypt.requestTime=Date.now()
+            encrypt.imgCode=this.imgCode
+            let jsData=JSON.stringify(encrypt)
+            encrypt=jsData
+            //加密处理
+            encrypt=this.$bit.sm2EncryptionFn(encrypt)
+            this.$http.post("/v1/user/sendVerificationCode",{encrypt:encrypt}).then(res => {
                 this.uuid = res;
             }).catch(err=>{
                 clearInterval(this.timer);
                 this.codeText = "";
                 this.suffix=false
+                this.dialogVisible=true
             });
+        },
+         // 新增方法：启动倒计时
+        startCountdown() {
+            let num = 120;
+            this.codeText = num + "秒";
+            this.suffix = true;
+            this.timer = setInterval(() => {
+                --num;
+                if (num > 0) {
+                    this.codeText = num > 9 ? `${num}秒` : `0${num}秒`;
+                } else {
+                clearInterval(this.timer);
+                    this.codeText = "";
+                    this.suffix = false;
+                }
+            }, 1000);
+        },
+        //发送验证码
+        async sendCode(){
+            if(this.mobile){
+                try {
+                    // 先获取图形验证码
+                    await this.getImageCode();
+                    this.dialogVisible = true;
+                } catch (error) {
+                    console.error('获取验证码失败:', error);
+                }
+            }else{
+                this.$message.error('请先输入手机号!')
+            }
         },
     }
 }

@@ -181,12 +181,21 @@ export default {
     async getYwbh() {
       this.isLoad = true
       await this.$loading.show();
-      await this.$http.post('/wyd/saveCdzm', {}).then(async res => {
-        console.log(res)
-        this.ywbh = res.ywbh
-        this.isLoad = false
-        this.$loading.hide()
-      })
+      if(this.ywdyxh=='85002'){
+        await this.$http.post('/wyd/saveLhrcx', {}).then(async res => {
+          console.log(res)
+          this.ywbh = res.ywbh
+          this.isLoad = false
+          this.$loading.hide()
+        })
+      }else{
+        await this.$http.post('/wyd/saveCdzm', {}).then(async res => {
+          console.log(res)
+          this.ywbh = res.ywbh
+          this.isLoad = false
+          this.$loading.hide()
+        })
+      }
     },
     //获取资料上传列表
     async getZjlbFn(callback) {
@@ -271,18 +280,33 @@ export default {
       if (!isUploaded) {
         return
       }
-      await this.$http.post('/wyd/saveCdzm', {
-        "ywbh": this.ywbh,
-        "txsj": this.currentDate,
-        "xzqhxh": this.range,
-        "cqzh": this.cqzh,
-        "wtfl": this.classification,
-        "xh": this.xh,
-        "wt": this.content,
-      }).then(async res => {
-        this.$message.success(`保存成功`);
-        this.back()
-      })
+      if(this.ywdyxh=='85002'){
+        await this.$http.post('/wyd/saveLhrcx', {
+          "ywbh": this.ywbh,
+          "txsj": this.currentDate,
+          "xzqhxh": this.range,
+          "cqzh": this.cqzh,
+          "wtfl": this.classification,
+          "xh": this.xh,
+          "wt": this.content,
+        }).then(async res => {
+          this.$message.success(`保存成功`);
+          this.back()
+        })
+      }else{
+        await this.$http.post('/wyd/saveCdzm', {
+          "ywbh": this.ywbh,
+          "txsj": this.currentDate,
+          "xzqhxh": this.range,
+          "cqzh": this.cqzh,
+          "wtfl": this.classification,
+          "xh": this.xh,
+          "wt": this.content,
+        }).then(async res => {
+          this.$message.success(`保存成功`);
+          this.back()
+        })
+      }
     },
     //获取详情
     async getDetail() {

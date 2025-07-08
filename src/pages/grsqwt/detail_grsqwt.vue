@@ -39,19 +39,19 @@
                             <v-card-text class="pa-1 pb-3 pt-1"  >
                                     <v-row class="pa-0 ma-0"  >
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input disabled :value="$store.getters['desensitize/isShowAll']?saveObj.yd_gr[0].grqch:$desensitize.name(saveObj.yd_gr[0].grqch)"   :rules="formRules.NOEmpty"  auto-grow label="委托人姓名" ></bit-input>
+                                            <bit-input disabled v-model="saveObj.yd_gr[0].grqch"  :rules="formRules.NOEmpty"  auto-grow label="委托人姓名" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select disabled  noDefault auto-grow v-model='saveObj.yd_gr[0].zjlb'   label="委托人证件名称"  :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input disabled :value="$store.getters['desensitize/isShowAll']?saveObj.yd_gr[0].zjhm:$desensitize.idCard(saveObj.yd_gr[0].zjhm)"    auto-grow label="委托人证件号码" ></bit-input>
+                                            <bit-input disabled v-model="saveObj.yd_gr[0].zjhm"    auto-grow label="委托人证件号码" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input disabled :value="$store.getters['desensitize/isShowAll']?saveObj.yd_gr[0].lxdh:$desensitize.phone(saveObj.yd_gr[0].lxdh)"   auto-grow label="委托人电话号码"></bit-input>
+                                            <bit-input disabled v-model="saveObj.yd_gr[0].lxdh"   auto-grow label="委托人电话号码"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input disabled :value="$store.getters['desensitize/isShowAll']?saveObj.yd_gr[0].dz:$desensitize.lxdz(saveObj.yd_gr[0].dz)" required   :rules="formRules.NOEmpty" auto-grow label="委托人联系地址"></bit-input>
+                                            <bit-input disabled v-model="saveObj.yd_gr[0].dz" required   :rules="formRules.NOEmpty" auto-grow label="委托人联系地址"></bit-input>
                                         </v-col>
                                         
                                     </v-row>
@@ -66,19 +66,19 @@
                                 <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
                                     <v-row class="pa-0 ma-0"  >
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input :value="$store.getters['desensitize/isShowAll']?gr.grqch:$desensitize.name(gr.grqch)" disabled required :rules="formRules.NOEmpty"  auto-grow label="受托人姓名" ></bit-input>
+                                            <bit-input v-model="gr.grqch" disabled required :rules="formRules.NOEmpty"  auto-grow label="受托人姓名" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select   noDefault auto-grow required disabled  label="受托人证件种类"  v-model="gr.zjlb" :items="$selectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input :value="$store.getters['desensitize/isShowAll']?gr.zjhm:$desensitize.idCard(gr.zjhm)" required disabled :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="受托人证件号码" ></bit-input>
+                                            <bit-input v-model="gr.zjhm" required disabled :rules="(gr.zjlb=='居民身份证')?formRules.IDRules:formRules.NOEmpty"  auto-grow label="受托人证件号码" ></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input :value="$store.getters['desensitize/isShowAll']?gr.lxdh:$desensitize.phone(gr.lxdh)"  required disabled :rules="formRules.mobileRules" auto-grow label="受托人电话号码"></bit-input>
+                                            <bit-input v-model="gr.lxdh"  required disabled :rules="formRules.mobileRules" auto-grow label="受托人电话号码"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input :value="$store.getters['desensitize/isShowAll']?gr.dz:$desensitize.lxdz(gr.dz)"  required disabled :rules="formRules.NOEmpty" auto-grow label="受托人联系地址"></bit-input>
+                                            <bit-input v-model="gr.dz"  required disabled :rules="formRules.NOEmpty" auto-grow label="受托人联系地址"></bit-input>
                                         </v-col>
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <v-select

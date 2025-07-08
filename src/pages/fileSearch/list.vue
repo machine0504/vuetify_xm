@@ -122,10 +122,17 @@ export default {
           txrxh: this.grInfo.grxh,
           ywdyxh: this.ywdyxh
         }
-        this.$http.post("/wyd/getCdzmListByTxrxh", obj).then(async res => {
-          this.listData = res
-          await this.$loading.hide();
-        })
+        if(this.ywdyxh=='85002'){
+          this.$http.post("/wyd/getLhrcxListByTxrxh", obj).then(async res => {
+            this.listData = res
+            await this.$loading.hide();
+          })
+        }else{
+          this.$http.post("/wyd/getCdzmListByTxrxh", obj).then(async res => {
+            this.listData = res
+            await this.$loading.hide();
+          })
+        }
       }
     },
     goQuesDetail(item) {
