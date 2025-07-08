@@ -284,7 +284,7 @@ export default {
             this.listLoad = false;
           })
         }
-        await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+        await this.$http.post('/v2/business/bdc/house/list', { ...this.searchData, ywxh: this.ywxh, houseType: '存量房', ...this.pageData, ...{grxh:this.grInfo.grxh, dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
           this.listData = [...this.listData, ...res.filter(val => { val.uuid = this.$bit.uuid(); return val })];
           await this.$loading.hide();
           this.listLoad = false;
@@ -470,7 +470,7 @@ export default {
         } else {
           url = '/v2/business/bdc/house/list';
         }
-        await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh=='83210'? '15991':this.ywxh, houseType: '存量房', ...this.pageData, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc=='补证换证|收款|登记新建'? '存量房转移：网签资管备案|收款|登记新建':this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
+        await this.$http.post(url, { ...this.searchData, ywxh: this.ywxh=='83210'? '15991':this.ywxh, houseType: '存量房', ...this.pageData, ...{ grxh:this.grInfo.grxh,dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc=='补证换证|收款|登记新建'? '存量房转移：网签资管备案|收款|登记新建':this.ywdy.hddy.llywmc } }, { bitload: false }).then(async res => {
           try {
             this.listData = res.filter(val => { val.uuid = this.$bit.uuid(); return val });
           } catch (error) {
