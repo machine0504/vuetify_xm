@@ -4439,7 +4439,7 @@ const submitFn = async ( modulesData, ywxh, ywbh, hddy ) => {
 											   //宝鸡银行提交时 校验人脸识别是否做了
 												if(window.baseConfig.versionType.indexOf( '宝鸡' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) == -1){
 													let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
-													if(grInfo.dqdwlb.injyFaceListdexOf('银行')!=-1){
+													if(grInfo.dqdwlb.indexOf('银行')!=-1){
 														await (ywbh,modulesData)
 													}
 												}
