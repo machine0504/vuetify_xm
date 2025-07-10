@@ -136,6 +136,9 @@
             <v-col v-if="item.llywmc.indexOf('资金监管节点核定') != -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目监管账户余额" v-model="item.sumje" suffix="元" disabled></bit-input>
             </v-col>
+            <v-col v-if="item.llywmc.indexOf('经纪机构备案') != -1" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="经纪机构名称" v-model="item.jjjgmc" suffix="元" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">

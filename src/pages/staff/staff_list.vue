@@ -526,7 +526,7 @@ export default {
           await this.getListDataFn1(this.searchData);
         } else if (this.ywdy.hddy.llywmc.indexOf("存量房") != -1) {
           await this.getListDataCLFFn(this.searchData, true);
-        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||(ywxh&&ywxh=='92300')) {
+        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||(this.ywxh&&this.ywxh=='92300')) {
           await this.getListDataQFFn(this.searchData, true);
         } else if (this.ywdy.hddy.llywmc.indexOf("现房") != -1) {
           await this.getListDataXFFn(this.searchData, true);
