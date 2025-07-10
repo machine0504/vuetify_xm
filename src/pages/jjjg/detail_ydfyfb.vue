@@ -19,7 +19,6 @@
                     </v-tab>
                     <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
                         <div class="modules-content" style="margin-top: 20px;">
-                        
                             <v-card outlined>
                                 <v-card-text class="pa-2 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
@@ -53,7 +52,7 @@
                     <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
                         <span>权利人</span>
                     </v-tab>
-                    <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    <v-tab-item :eager='showTabItem'  value="tab_diyaren" key="tab_diyaren">
                     
                         <div class="modules-div">
                             <div>
@@ -110,7 +109,6 @@
                         <span>房地产经纪机构</span>
                     </v-tab>
                     <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
-                    
                         <div class="modules-div">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
@@ -132,8 +130,6 @@
                                 </div>
                             </div>
                         </div>
-
-                    
                     </v-tab-item>
                     
                     <v-tab href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
@@ -185,8 +181,6 @@
                             </div>
                         </div>
                         </v-form>
-
-                    
                     </v-tab-item>
 
                     
@@ -435,7 +429,6 @@ export default {
                                                 this.$bit.router.replace('/list_history');}}])
                                         }else{
                                             //这里添加业务序号
-                                            this.$loading.show()
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
                                                 this.$api.saveData(this.modulesData).then(res=>{
@@ -489,6 +482,7 @@ export default {
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
+                                            this.$loading.hide()
                                             this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                         })
                                     }else{
