@@ -81,19 +81,25 @@
                     </v-tab-item>
                     
                     <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
-                        <span>委托期限</span>
+                        <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
                     
                         <div class="modules-div">
                             <div>
-                                <div class="bit-title"><bit-title title="委托期限"></bit-title></div>
+                                <div class="bit-title"><bit-title title="委托内容"></bit-title></div>
                                 <v-form ref="submitform1" lazy-validation>
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required  :today="false" auto-grow date label="结束日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                                                    <bit-select label="保留自己出售及委托其他机构出售该房屋的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="委托内容" ></bit-input>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
                                 
@@ -272,6 +278,17 @@ export default {
             showSubmit:false,
             modulesData:{},
             isCreatePeople:false,
+
+            quanli:[
+                {
+                    dickey:'放弃',
+                    dicvalue:'放弃'
+                },
+                {
+                    dickey:'保留',
+                    dicvalue:'保留'
+                }
+            ]
         
         }
     },
