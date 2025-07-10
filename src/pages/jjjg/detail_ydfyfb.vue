@@ -169,7 +169,7 @@
                                                 <bit-select auto-grow :noDefault='true' required label="装修水平" v-model="h.zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow label="房源详情" ></bit-input>
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.fyfbfyxq" required auto-grow label="房源详情" ></bit-input>
                                             </v-col>
 
                                             
@@ -345,6 +345,10 @@ export default {
 
         //根据ywbh获取合同
 		async getHtFn(callback) {
+            if(this.modulesData.zjr.length<1){
+                callback()
+                return false
+            }
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
@@ -420,7 +424,9 @@ export default {
                                 fn: async () => {
                                     if(this.validateFn()){
                                         if(this.$bit.deviceType=='PC'){
-                                            this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                is.$api.saveData(this.modulesData)
+                                                this.$bit.router.replace('/list_history');}}])
                                         }else{
                                             //这里添加业务序号
                                             this.$loading.show()
@@ -503,8 +509,8 @@ export default {
                                 str: '同意',
                                 color: 'primary',
                                 fn: async () => {
-                                    if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
-                                        this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                    if(this.$bit.deviceType=='PC'){
+                                        this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     }
                                     else{
                                             await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
