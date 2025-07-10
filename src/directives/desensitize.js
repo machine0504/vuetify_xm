@@ -24,17 +24,19 @@ export default {
         // 切换按钮
         const toggleBtn = document.createElement('span');
         toggleBtn.className = 'desensitize-toggle';
-        toggleBtn.innerHTML = '◕_◕';
-        toggleBtn.style.cssText = `
-            cursor: pointer;
-            font-size: 16px;
-            user-select: none;
-            color: #666;
-            transition: all 0.3s;
-            line-height: 1;
-            padding: 2px;
-            flex-shrink: 0;
-        `;
+        if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
+            toggleBtn.innerHTML = '◕_◕';
+            toggleBtn.style.cssText = `
+                cursor: pointer;
+                font-size: 16px;
+                user-select: none;
+                color: #666;
+                transition: all 0.3s;
+                line-height: 1;
+                padding: 2px;
+                flex-shrink: 0;
+            `;
+        }
 
         // 状态管理
         const state = {
@@ -50,7 +52,7 @@ export default {
                     ? Vue.prototype.$desensitize[this.type](this.value)
                     : this.value;
                     
-                if (window.baseConfig?.versionType?.includes('铜陵')) {
+                if (window.baseConfig.versionType.indexOf('铜陵')!=-1) {
                     toggleBtn.innerHTML = this.isHidden ? '◕_◕' : '◡_◡';
                     toggleBtn.style.color = this.isHidden ? '#666' : '#67C23A';
                 }
@@ -64,7 +66,7 @@ export default {
         stateMap.set(container, state);
 
         // 事件处理（铜陵版本）
-        if (window.baseConfig?.versionType?.includes('铜陵')) {
+        if (window.baseConfig.versionType.indexOf('铜陵')!=-1) {
             toggleBtn.addEventListener('click', function(e) {
                 e.stopPropagation(); // 阻止事件冒泡
                 state.toggle();
