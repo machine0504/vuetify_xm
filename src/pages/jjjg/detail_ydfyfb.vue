@@ -58,6 +58,7 @@
                         <div class="modules-div">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <v-form ref="submitgr" lazy-validation>
                                 <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
                                     <v-card v-if="gr.qllb=='所有权'" outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
@@ -65,11 +66,15 @@
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="姓名" v-model="gr.grqch" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :noDefault='true' :disabled='!canEdit' v-model="gr.lxdh" required auto-grow label="联系电话" ></bit-input>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
                                 
                                     </v-card>
                                 </div>
+                                </v-form>
                             </div>
                         </div>
 
@@ -119,6 +124,7 @@
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号"  disabled></bit-input></v-col>
                                             </v-row>
                                         </v-card-text>
                                 
@@ -576,6 +582,10 @@ export default {
             }
             if(!this.$refs.submitform2.validate()){
                 this.tab = 'tab_fangwu'
+                form =  false
+            }
+            if(!this.$refs.submitgr.validate()){
+                this.tab = 'tab_diyaren'
                 form =  false
             }
             return form
