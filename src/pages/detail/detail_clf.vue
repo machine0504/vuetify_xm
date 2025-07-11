@@ -2093,7 +2093,7 @@ export default {
                             } catch (error) {
                               validateJe = true
                             }
-                            if(validateJe){
+                            if(validateJe&&this.versionType.indexOf('北海')>=0){
                               this.$message.error('请等待首付款足额到账!')
                               return false
                             } 
