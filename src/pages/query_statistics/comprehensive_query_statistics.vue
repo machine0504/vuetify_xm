@@ -1015,10 +1015,7 @@ export default {
         kfqy: this.searchInfo.developer,
         xmmc: this.searchInfo.projectName,
         lzh: this.searchInfo.building,
-        tempid: this.searchInfo.bblx,
-        selectedFields: this.selectedFields.join(','),
-        dateType: this.dateQueryType,
-        queryType: this.queryType
+        tempid: this.searchInfo.bblx 
       };
 	  // 综合查询特有的参数
 	  if (this.queryType === 'comprehensive') {
@@ -1026,6 +1023,9 @@ export default {
 	    exportParams.ywlx = this.searchInfo.businessType;
 		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
+		exportParams.selectedFields = this.selectedFields.join(',');
+		exportParams.dateType = this.dateQueryType;
+		exportParams.queryType = this.queryType;
 		
 		// 添加排序参数
 		if (this.sortRules.length > 0) {
@@ -1041,9 +1041,11 @@ export default {
 	      exportParams.bajssj = this.searchInfo.endDate;
 	    }
 	  }
+	  // 调用后端创建导出任务
+	  const endpoint = this.queryType === 'comprehensive' ? "/zhcxtj/zhcxtjExportAsync" : "/zhcxtj/xmcxtjExportAsync";
       
       // 调用后端创建导出任务
-	  this.$http.post("/zhcxtj/zhcxtjExportAsync", exportParams).then(async resp => {
+	  this.$http.post(endpoint, exportParams).then(async resp => {
 		  console.log("初始化导出流程返回数据", resp);
           this.exportTaskId = resp;
           this.exportStatus = '导出任务已创建，正在处理，请稍后...';
@@ -1064,37 +1066,8 @@ export default {
       }
     
       const exportParams = {
-        kfqy: this.searchInfo.developer,
-        xmmc: this.searchInfo.projectName,
-        lzh: this.searchInfo.building,
-        tempid: this.searchInfo.bblx,
-        selectedFields: this.selectedFields.join(','),
-        dateType: this.dateQueryType,
-        queryType: this.queryType,
         taskId: this.exportTaskId
       };
-	  // 综合查询特有的参数
-	  if (this.queryType === 'comprehensive') {
-	    exportParams.ywzt = this.searchInfo.businessStatus;
-	    exportParams.ywlx = this.searchInfo.businessType;
-		exportParams.hdfqqd = this.searchInfo.hdfqqd;
-	    exportParams.qxmc = this.searchInfo.qxmc;
-		
-		// 添加排序参数
-		if (this.sortRules.length > 0) {
-		  exportParams.sortRules = this.sortRulesJson;
-		}
-	    
-	    // 根据选择的日期类型设置参数
-	    if (this.dateQueryType === 'netSign') {
-	      exportParams.wqkssj = this.searchInfo.startDate;
-	      exportParams.wqjssj = this.searchInfo.endDate;
-	    } else {
-	      exportParams.bakssj = this.searchInfo.startDate;
-	      exportParams.bajssj = this.searchInfo.endDate;
-	    }
-	  }
-    
       this.exportPolling = setInterval(async () => {
         // 检查任务是否已完成/取消/无ID
         if (this.exportCompleted || !this.exportTaskId) {
