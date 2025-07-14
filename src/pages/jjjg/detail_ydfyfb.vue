@@ -347,13 +347,11 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = res
-                
                 if(this.grInfo.dqdwlb == '经纪企业'){
                     this.modulesData.zjr.forEach(item=>{
 
                     })
                 }
-                
 			})
 			if (callback) {
 				callback();
@@ -587,7 +585,7 @@ export default {
 
         validateFn(){
             let form  = true
-            if(!this.$refs.submitform1.validate()){
+            if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
                 this.tab = 'tab_qixian'
                 form =  false
             }
