@@ -99,6 +99,14 @@ export default {
                     {text:'提交',value:4},
                 ]
             }
+            if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+                this.itemList = [
+                    {text:'不动产申请',value:0},
+                    {text:'所有权人信息采集',value:1},
+                    {text:'居住权人信息采集',value:2},
+                    {text:'提交',value:3},
+                ]
+            }
             if(this.tlqzzt == '是'){
                 if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
                     if(this.ywxlxh&&this.ywxlxh=='92276'){
@@ -128,6 +136,15 @@ export default {
                         {text:'抵押人信息核验',value:3},
                         {text:'电子签署',value:4},
                         {text:'提交',value:5},
+                    ]
+                }
+                if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+                    this.itemList = [
+                        {text:'不动产申请',value:0},
+                        {text:'所有权人信息采集',value:1},
+                        {text:'居住权人信息采集',value:2},
+                        {text:'电子签署',value:3},
+                        {text:'提交',value:4},
                     ]
                 }
             }
