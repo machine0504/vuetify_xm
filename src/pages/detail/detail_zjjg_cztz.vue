@@ -1,7 +1,7 @@
 <template>
     <!-- 按业务进行 -->
     <div>
-        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')<0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')<0" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
+        <div v-if="!ifShow&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')<0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')<0" class="page-zjjg" :class="{'page-zjjg-two':(ywdy.hddy.hdwzh!='首活动')}" ref="pageZjjg" >
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -161,15 +161,19 @@
                 <v-tab href="#tab_fujian"  key="tab_fujian" title="附件">
                     <span>附件</span>
                 </v-tab>
-                <v-tab-item v-if="zjlbData.length>0"  value="tab_fujian" key="tab_fujian">
-                    <up-load  :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                    
+                    <div v-if="zjlbData.length>0"  >
+                        <!-- <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
+                        <up-load  :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdwzh == '首活动'" :zjlbData="zjlbData"></up-load>
+                    </div>
                 </v-tab-item>
 
            
             </v-tabs>
 
         </div>
-        <div v-if="!ifShow&&(ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0||ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0)"> 
+        <div v-if="!ifShow&&(ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0||ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0)"> 
             <v-tabs
                 v-model="tab"
                 class="bit-tabs"
@@ -204,7 +208,7 @@
                     
                 </v-tab-item>
                 <v-tab href="#tab_danwei"  key="tab_danwei" title="单位/个人">
-					<span v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0">信息</span>
+					<span v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">信息</span>
                     <span v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">冲正信息</span>
 				</v-tab>
                 <v-tab-item :eager='showTabItem' value="tab_danwei" key="tab_danwei">
@@ -218,16 +222,16 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="交易时间" v-model="data.jysj"></bit-input>
                                 </v-col>
-                                <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="待分账金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
                                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="待冲正金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
                             </v-row>
-                            <div class="modules-content"  v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0">
+                            <div class="modules-content"  v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">
                                 <div class="bit-title">
-                                    <bit-title :title="'录入信息'">
+                                    <bit-title :title="'录入调账信息'">
                                         <template slot="btn">
                                             <template >
                                                 <v-btn title="添加" v-if="ywdy.hddy.hdmc=='申请'" @click="addInfo" class="add-btn px-0 ml-3" depressed text color="primary"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
@@ -238,16 +242,16 @@
 								<v-card outlined>
 									<v-card-text class="pa-1 pb-3 pt-1">
 										<v-row class="pa-0 ma-0" v-for="(item,index) in data.tzxx" :key ="index+'tz'">
-                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow  label="项目名称" v-model="item.xmmc"></bit-input>
+                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input disabled auto-grow  label="项目名称" v-调账="item.xmmc"></bit-input>
                                             </v-col>
-                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow  label="楼栋号" v-model="item.lh"></bit-input>
                                             </v-col>
-                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow  label="单元号" v-model="item.dyh"></bit-input>
                                             </v-col>
-                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow  label="房号" v-model="item.fh"></bit-input>
                                             </v-col>
                                             <div v-if = "data.tzxx.length>1&&ywdy.hddy.hdmc=='申请'" class="tool-btn-div" >
@@ -279,9 +283,8 @@
                         <!-- <div style='padding-top:10px'><v-btn @click='fujianshowbox=true'>文件拖曳预览</v-btn></div> -->
                         <up-load  :ywbh="ywbh"  :uploadAble="ywdy.hddy.hdmc == '申请'" :zjlbData="zjlbData"></up-load>
                     </div>
-                    <div v-if="zjlbData.length>0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
-                        <no_ywbh_fileup :ywbh="ywbh" :uploadAble="ywdy.hddy.hdmc == '申请'" :uoloadList="zjlbData"></no_ywbh_fileup>
-                    </div>
+                    <no_ywbh_fileup v-if="zjlbData.length>0&&ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0" :ywbh="ywbh" :uploadAble="ywdy.hddy.hdmc == '申请'" :uoloadList="zjlbData"></no_ywbh_fileup>
+                  
                 </v-tab-item>
 
            
@@ -350,7 +353,7 @@ export default {
                     }
                     
                    
-                    if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0){
+                    if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
                         this.canEdit = true;
                     }
 
@@ -363,7 +366,7 @@ export default {
             })
         },
         getdata(callback){
-            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0){
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0){
                 //详情接口
                 if(callback){
                     this.$http.post('/spfzjjg/rebackBmkTzInfo',{ywbh:this.ywbh}).then(res=>{
@@ -429,7 +432,7 @@ export default {
             } catch (error) {
             }
           
-            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户')>=0&&this.ywdy.hddy.hdmc=='申请'){
+            if(this.ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0&&this.ywdy.hddy.hdmc=='申请'){
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
