@@ -498,12 +498,17 @@ export default {
 							console.log(111231323,indexModulesData)
 							await this.$bit.getLxxxFn(indexModulesData,this.ywdy.hddy).then(async (resModulesData) => {
 								indexModulesData = resModulesData;
+								console.log(741,this.$bit.isKFQYFn())
+								console.log(742,indexModulesData)
 								if(this.$bit.isKFQYFn()=='否'){
 									if(indexModulesData.hd.sfygdj=='否'&&indexModulesData.hd.sfjyba=='否'){
 										indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 										indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 									}else{
-										indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+										if(this.ywdy.hddy.sjywmc!='不动产注销预购商品房预告登记'){
+											indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
+											console.log(743,indexModulesData)
+										}
 									}
 								}else if(this.$bit.isKFQYFn()=='是'){
 									indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'yd');

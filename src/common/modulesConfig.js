@@ -987,6 +987,33 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "81055",
+		"llywmc": "国有建设用地使用权首次登记",
+		"sjywmc": "国有建设用地使用权首次登记",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "92300",
 		"llywmc": "不动产注销预购商品房预告登记",
 		"sjywmc": "不动产注销预购商品房预告登记",

@@ -313,8 +313,13 @@
             </template>
             <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
               <v-btn v-if="
-                  ywdy.hddy.sjywmc == '期房预抵押注销'||ywxh=='81055' " 
+                  ywdy.hddy.sjywmc == '期房预抵押注销'" 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
+                  申请
+                <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
+              </v-btn>
+              <v-btn v-if="ywxh=='81055'" 
+                  class="ml-1 l0" color="primary" @click="gytdsyqscdj">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
@@ -491,6 +496,8 @@ export default {
       expanded: [],
       //是否默认开启选择模式 不展示
       showSelectMs:true,
+      //国有土地出让特别处理
+      gytdcrData:null
     };
   },
   created() { 
@@ -1122,7 +1129,7 @@ export default {
               sortable: false,
               class: "bit-table-header",
               width: "30%",
-              value: "ZL",
+              value: "zl",
             },
             {
               text: "操作",
@@ -1326,14 +1333,17 @@ export default {
         })
       }else if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='81055'){
         //铜陵土地出让
-        await this.$api.getAdi('bdc-tdxx-get',{
-					pageSize:20,
-					pageNum:1,
+        await this.$http.post('/businesslpb/gytdsyqscdj',{
+          zl:'',
 					zddm:this.searchData.zddm,
 					grqch:this.searchData.grqch,
 					zjhm:this.searchData.zjhm
 				},{bitload:false}).then(async res=>{
-					this.listData = res.fwxx[0].KTT_ZDJBXX.filter(val=>{
+          console.log(8855,res,res.yd_f)
+          this.gytdcrData=res
+          let arr=[]
+          arr.push(res.yd_f)
+					this.listData = arr.filter(val=>{
 						val.uuid = this.$bit.uuid();
 						return val
 					});
@@ -1825,6 +1835,17 @@ export default {
     ydyzx(item){
       console.log('1111')
      this.createDYZXYWFn(item)
+    },
+    gytdsyqscdj(){
+      this.$bit.router.push(
+        "/applyzy_staff", {
+          ywxh: this.ywxh,
+          ...this.searchData,
+          houseArr: [this.gytdcrData],
+          ydgr_dz: this.ydgr_dz,
+        },
+          true
+      );
     },
     //申请业务
     async goApplyFn(item) {

@@ -563,7 +563,11 @@
 									})
 								});
 							} else {
-								await this.getHouseDetail();
+								if(this.ywxh=='81055'){
+									await this.gytdsyqscdj()
+								}else{
+									await this.getHouseDetail();
+								}
 							}
 						});
 					});
@@ -573,6 +577,80 @@
 						text: '知道了'
 					}]);
 				}
+			},
+			//铜陵-国有建设用地使用权首次登记
+			async gytdsyqscdj(){
+				for (var index = 0; index < this.paramData.houseArr.length; index++) {
+					console.log('111')
+					let val = this.paramData.houseArr[index];
+					console.log(this.paramData.houseArr)
+					let indexModulesData = await this.$bit.modulesDataFn(this.paramData.houseArr[index]);
+					indexModulesData.ywxh = this.ywxh;
+					if (this.$route.query.ywxlxh) {
+						indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
+						indexModulesData.hd.ywxlxhAbled = false;
+					} else {
+						indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+					}
+					indexModulesData.sfcjdyyw = val.sfcjdyyw;
+					//获取联系信息
+					await this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+						console.log(2222222)
+						indexModulesData = resModulesData;
+						//初始化快递信息
+						indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+						//获取房屋信息之后先保存一次,即先生成业务编号
+						console.log('初次保存的数据:', indexModulesData)
+						if (index == 0) {
+							this.modulesData = indexModulesData;
+						} else {
+							indexModulesData.glywbh = this.ywbh;
+						}
+						console.log('indexModulesData', indexModulesData)
+						await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(
+								async res1 => {
+								if (index == 0) {
+									this.ywbh = res1;
+									//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
+									this.$bit.session.setItem(`${this.paramId}`, JSON.stringify({
+										...this.paramData,
+										...{
+											ywbh: this.ywbh
+										}
+									}))
+								}
+								if (index == this.paramData.houseArr.length - 1) {
+									await this.getDetailDataFn(async () => {
+										await this.getRightHolderConfirmData(async () => {
+											//获取合同
+											await this.getHtFn(async () => {
+												await this.getZjlbFn(async () => {
+													//判断房屋是否存在
+													if (JSON.stringify(this.modulesData
+														.yd_f) == '{}' || !this.modulesData.yd_f
+														.zhlist || this.modulesData.yd_f.zhlist
+														.length == 0) {
+														await this.$loading.hide();
+														await this.$confirm('无房屋信息!', [{
+															text: '知道了',
+															onPress: () => {
+																this.$bit.router.back();
+															}
+														}]);
+														return false;
+													}
+													this.btnTypeFn();
+												});
+											});
+										})
+									});
+								}
+							})
+					});
+					}
+				// await this.$bit.saveFn(this.paramData.houseArr, this.ywdy.hddy, this.ywxh, this.ywbh).then(res=>{
+
+				// })
 			},
 			//根据ywxh获取ywdy
 			async getYwdyFn(callback) {
@@ -663,7 +741,7 @@
 						if(this.ywdy.hddy.llywmc == '存量房国有建设用地使用权及房屋所有权注销登记'){
 							url = '/businesslpb/getHouseDetail';
 						}
-					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywxh=='92300') {
+					} else if (this.ywdy.hddy.llywmc.indexOf('期房') != -1||this.ywxh=='92300'||this.ywxh=='81055') {
 						if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
 							url = '/zxyw/business/house/info';
 						} else if (val.ywxl && (val.ywxl.indexOf('已认购') != -1 || val.ywxl.indexOf('已网签') != -1 || val.ywxl.indexOf(
@@ -672,10 +750,14 @@
 						} else if (this.ywdy.hddy.llywmc.indexOf('更内容') != -1) {
 							url = '/businesswqba/getwqba';
 						} else {
-							if(this.versionType.indexOf('铜陵')!=-1&&this.ywxh&&this.ywxh=='15851'){
+							if(this.versionType.indexOf('铜陵')!=-1&&this.ywxh&&(this.ywxh=='15851')){
 								//铜陵期/现房预抵押
 								url = '/spqf/business/house/info';
-							}else{
+							}
+							else if(this.ywxh=='81055'){
+
+							}
+							else{
 								url = '/businesslpb/getHouseDetail';
 							}
 						}
