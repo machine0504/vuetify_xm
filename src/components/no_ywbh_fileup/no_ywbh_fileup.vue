@@ -21,7 +21,7 @@
                     .substring($bit.returnImgUrl(item1).length - 3) != 'dwg'  
                 " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100"  @click="priviewImg(item1)" />
                 <!-- <img v-else-if="$bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" src="../../assets/cad.png" width="100" height="100" class="content" /> -->
-                <v-img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
+                <v-img v-else src="../../assets/Pdf.png"  class="content" @click="seePDF(item1, item1.wjxh)" />
                 <v-img src="../../assets/delete.png" v-if="(uploadAble )" style="
                     cursor: pointer;
                     position: absolute;
