@@ -2,7 +2,7 @@
   <v-container>
     <v-form>
       <v-row align="center">
-        <v-col  v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
+        <v-col  v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xs="1" style="position: relative">
           <img v-if="
               $bit
                 .returnImgUrl(item1)
