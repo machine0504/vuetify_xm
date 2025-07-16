@@ -19,7 +19,6 @@
                     </v-tab>
                     <v-tab-item :eager='showTabItem' value="tab_yewu" key="tab_yewu">
                         <div class="modules-content" style="margin-top: 20px;">
-                        
                             <v-card outlined>
                                 <v-card-text class="pa-2 pb-3 pt-1">
                                     <v-row class="pa-0 ma-0">
@@ -53,11 +52,12 @@
                     <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
                         <span>权利人</span>
                     </v-tab>
-                    <v-tab-item  value="tab_diyaren" key="tab_diyaren">
+                    <v-tab-item :eager='showTabItem'  value="tab_diyaren" key="tab_diyaren">
                     
                         <div class="modules-div">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <v-form ref="submitgr" lazy-validation>
                                 <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
                                     <v-card v-if="gr.qllb=='所有权'" outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
@@ -65,11 +65,15 @@
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="姓名" v-model="gr.grqch" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :noDefault='true' :disabled='!canEdit' v-model="gr.lxdh" required auto-grow label="联系电话" ></bit-input>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
                                 
                                     </v-card>
                                 </div>
+                                </v-form>
                             </div>
                         </div>
 
@@ -77,19 +81,25 @@
                     </v-tab-item>
                     
                     <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
-                        <span>委托期限</span>
+                        <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
                     
                         <div class="modules-div">
                             <div>
-                                <div class="bit-title"><bit-title title="委托期限"></bit-title></div>
+                                <div class="bit-title"><bit-title title="委托内容"></bit-title></div>
                                 <v-form ref="submitform1" lazy-validation>
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required  :today="false" auto-grow date label="结束日期" :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                                                    <bit-select label="保留自己出售及委托其他机构出售该房屋的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="委托内容" ></bit-input>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
                                 
@@ -105,7 +115,6 @@
                         <span>房地产经纪机构</span>
                     </v-tab>
                     <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
-                    
                         <div class="modules-div">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
@@ -119,6 +128,7 @@
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号"  disabled></bit-input></v-col>
                                             </v-row>
                                         </v-card-text>
                                 
@@ -126,8 +136,6 @@
                                 </div>
                             </div>
                         </div>
-
-                    
                     </v-tab-item>
                     
                     <v-tab href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
@@ -169,7 +177,7 @@
                                                 <bit-select auto-grow :noDefault='true' required label="装修水平" v-model="h.zxsp" :disabled='!canEdit' :items="$selectList.zxqk" item-text="dickey" item-value="dicvalue"  :rules="formRules.NOEmpty"></bit-select>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input disabled auto-grow label="房源详情" ></bit-input>
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.fyfbfyxq" required auto-grow label="房源详情" ></bit-input>
                                             </v-col>
 
                                             
@@ -179,8 +187,6 @@
                             </div>
                         </div>
                         </v-form>
-
-                    
                     </v-tab-item>
 
                     
@@ -272,6 +278,17 @@ export default {
             showSubmit:false,
             modulesData:{},
             isCreatePeople:false,
+
+            quanli:[
+                {
+                    dickey:'放弃',
+                    dicvalue:'放弃'
+                },
+                {
+                    dickey:'保留',
+                    dicvalue:'保留'
+                }
+            ]
         
         }
     },
@@ -330,13 +347,11 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = res
-                
                 if(this.grInfo.dqdwlb == '经纪企业'){
                     this.modulesData.zjr.forEach(item=>{
 
                     })
                 }
-                
 			})
 			if (callback) {
 				callback();
@@ -345,6 +360,10 @@ export default {
 
         //根据ywbh获取合同
 		async getHtFn(callback) {
+            if(this.modulesData.zjr.length<1){
+                callback()
+                return false
+            }
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
@@ -420,10 +439,11 @@ export default {
                                 fn: async () => {
                                     if(this.validateFn()){
                                         if(this.$bit.deviceType=='PC'){
-                                            this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                is.$api.saveData(this.modulesData)
+                                                this.$bit.router.replace('/list_history');}}])
                                         }else{
                                             //这里添加业务序号
-                                            this.$loading.show()
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
                                                 this.$api.saveData(this.modulesData).then(res=>{
@@ -477,6 +497,7 @@ export default {
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
+                                            this.$loading.hide()
                                             this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                         })
                                     }else{
@@ -503,8 +524,8 @@ export default {
                                 str: '同意',
                                 color: 'primary',
                                 fn: async () => {
-                                    if(this.$bit.deviceType=='PC'&&this.versionType.indexOf('重庆')==-1&& this.versionType.indexOf('邢台')==-1){
-                                        this.$confirm('请使用手机扫码签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                    if(this.$bit.deviceType=='PC'){
+                                        this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     }
                                     else{
                                             await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
@@ -564,12 +585,16 @@ export default {
 
         validateFn(){
             let form  = true
-            if(!this.$refs.submitform1.validate()){
+            if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
                 this.tab = 'tab_qixian'
                 form =  false
             }
             if(!this.$refs.submitform2.validate()){
                 this.tab = 'tab_fangwu'
+                form =  false
+            }
+            if(!this.$refs.submitgr.validate()){
+                this.tab = 'tab_diyaren'
                 form =  false
             }
             return form

@@ -199,8 +199,7 @@
     <!-- 操作按钮放在右下角 -->
     <div class="action-buttons">
       <v-btn outlined @click="reset" class="mr-2">重置</v-btn>
-      <v-btn color="primary" @click="search" class="mr-2">查询</v-btn>
-      
+      <v-btn color="primary" @click="queryType === 'comprehensive' ? search() : searchxm()" class="mr-2">查询</v-btn>
     </div>
       </v-card-text>
     </v-card>
@@ -422,14 +421,15 @@
             <div class="table-container-wrapper">
               <div class="table-container">
                 <table class="custom-data-table">
-                  <thead>
+                   <thead>
                     <tr>
 					  <th>序号</th>
-                      <th v-for="header in visibleHeaders" :key="header.value">
-                        <div class="header-cell">
-						  {{ header.text }}
-						   <!-- 修改排序图标逻辑 -->
-							<span v-if="isSortableField(header.value)" 
+                      <!-- 动态表头 - 仅综合查询时显示 -->
+                      <template v-if="queryType === 'comprehensive'">
+                        <th v-for="header in visibleHeaders" :key="header.value">
+                          <div class="header-cell">
+						    {{ header.text }}
+						    <span v-if="isSortableField(header.value)" 
 								  class="sort-icon" 
 								  @click="toggleHeaderSort(header.value)">
 							  <v-icon small>
@@ -439,18 +439,36 @@
 								  'mdi-sort'
 								}}
 							  </v-icon>
-							</span>	
-						</div>
-                      </th>
+							</span>
+						  </div>
+                        </th>
+                      </template>
+                      
+                      <!-- 固定表头 - 仅项目查询时显示 -->
+                      <template v-else>
+                        <th v-for="header in projectHeaders" :key="header.value">
+                          {{ header.text }}
+                        </th>
+                      </template>
                     </tr>
                   </thead>
                   <tbody>
 					 <!-- 数据行 -->
                     <tr v-for="(item, index) in tableData" :key="index">
                       <td>{{ getRowNumber(index) }}</td>
-					  <td v-for="header in visibleHeaders" :key="header.value">
-                        {{ item[header.value] }}
-                      </td>
+					  <!-- 综合查询数据行 -->
+                      <template v-if="queryType === 'comprehensive'">
+                        <td v-for="header in visibleHeaders" :key="header.value">
+                          {{ item[header.value] }}
+                        </td>
+                      </template>
+                      
+                      <!-- 项目查询数据行 -->
+                      <template v-else>
+                        <td v-for="header in projectHeaders" :key="header.value">
+                          {{ item[header.value] }}
+                        </td>
+                      </template>
                     </tr>
                   </tbody>
                 </table>
@@ -617,6 +635,38 @@ export default {
       'signDate', 'recordDate', 'recordNo','hdfqqd',
       'totalUnits', 'totalAreaAmount'
     ];
+	
+	// 项目查询固定表头
+    const projectHeaders = [
+      { text: '区县名称', value: 'qxmc' },
+      { text: '区县行政区划编码', value: 'xzqhdm' },
+      { text: '项目名称', value: 'xmmc' },
+      { text: '开发企业名称', value: 'kfqymc' },
+      { text: '开发企业统一社会信用代码', value: 'kfqytyshxydm' },
+      { text: '联系人', value: 'lxr' },
+      { text: '联系电话', value: 'lxdh' },
+      { text: '预售许可证号', value: 'ysxkzh' },
+      { text: '发证时间(YYYYMMDD)', value: 'fzsj' },
+      { text: '楼幢序号', value: 'lzxh' },
+      { text: '楼幢号', value: 'lzh' },
+      { text: '套数', value: 'ts' },
+      { text: '面积', value: 'mj' },
+      { text: '住宅套数', value: 'zzts' },
+      { text: '住宅面积', value: 'zzmj' },
+      { text: '本幢批售套数', value: 'bzpsts' },
+      { text: '本幢批售面积（㎡）', value: 'bzpsmj' },
+      { text: '本幢住宅批售套数', value: 'bzzzpsts' },
+      { text: '本幢住宅批售面积（㎡）', value: 'bzzzpsmj' },
+      { text: '未售套数（所属开发企业）', value: 'wsts_sskfqy' },
+      { text: '未售面积（㎡）（所属开发企业）', value: 'wsmj_sskfqy' },
+      { text: '未售住宅套数（所属开发企业）', value: 'wszzts_sskfqy' },
+      { text: '未售住宅面积（㎡）（所属开发企业）', value: 'wszzmj_sskfqy' },
+      { text: '未售套数（剔除已限制房屋）', value: 'wsts_tcyxzfz' },
+      { text: '未售面积（㎡）（剔除已限制房屋）', value: 'wsmj_tcyxzfz' },
+      { text: '未售住宅套数（剔除已限制房屋）', value: 'wszzts_tcyxzfz' },
+      { text: '未售住宅面积（㎡）（剔除已限制房屋）', value: 'wszzmj_tcyxzfz' },
+	  { text: '是否期转现', value: 'sfqzx' }
+    ];
 
     return {
       queryType: 'comprehensive', // 'comprehensive'或'project'
@@ -653,6 +703,7 @@ export default {
     subjectInfoFields,
     businessInfoFields,
     summaryFields,
+	projectHeaders, // 项目查询固定表头
     
     // 表格相关数据
     tableData: [],
@@ -898,11 +949,56 @@ export default {
         this.tableLoading = false;
       }
     },
+	
+	async searchxm() {
+	  this.tableLoading = true;
+	  // 构建请求参数
+	  const params = {
+	    kfqy: this.searchInfo.developer,
+	    xmmc: this.searchInfo.projectName,
+	    lzh: this.searchInfo.building,
+	    tempid: this.searchInfo.bblx,
+	    currentPage: this.currentPage,
+	    itemsPerPage: this.itemsPerPage 
+	  };
+	   
+	  try {
+		this.$http.post("/zhcxtj/getXmcxtjData", params).then(resp => {
+			console.log("分页返回数据", resp);
+			this.tableData = resp.rows || [];
+			this.totalItems = resp.total || 0;
+			this.totalPages = Math.ceil(this.totalItems / this.itemsPerPage);
+			// 关键日志：检查总条数和总页数计算
+			console.log('后端返回总条数:', this.totalItems);
+			console.log('每页显示条数:', this.itemsPerPage);
+			console.log('计算得到总页数:', this.totalPages);
+			this.totalPages = Math.max(1, this.totalPages);
+		})
+
+		this.fileInfo= {};
+		// 滚动到结果区域
+	    this.$nextTick(() => {
+	      const resultsSection = document.querySelector('.results-section');
+	      if (resultsSection) {
+	        resultsSection.scrollIntoView({ behavior: 'smooth' });
+	      }
+	    });
+	  } catch (error) {
+	    console.error('项目查询失败:', error);
+	    this.$message.error('项目查询失败，请重试');
+	  } finally {
+	    this.tableLoading = false;
+	  }
+	},
     
     // 处理分页变化
     handlePageChange(page) {
       this.currentPage = page;
-      this.search();
+      if (this.queryType === 'comprehensive') {
+        this.search();
+      } else {
+        this.searchxm();
+      }
     },
     
     // 初始化导出流程
@@ -919,10 +1015,7 @@ export default {
         kfqy: this.searchInfo.developer,
         xmmc: this.searchInfo.projectName,
         lzh: this.searchInfo.building,
-        tempid: this.searchInfo.bblx,
-        selectedFields: this.selectedFields.join(','),
-        dateType: this.dateQueryType,
-        queryType: this.queryType
+        tempid: this.searchInfo.bblx 
       };
 	  // 综合查询特有的参数
 	  if (this.queryType === 'comprehensive') {
@@ -930,6 +1023,9 @@ export default {
 	    exportParams.ywlx = this.searchInfo.businessType;
 		exportParams.hdfqqd = this.searchInfo.hdfqqd;
 	    exportParams.qxmc = this.searchInfo.qxmc;
+		exportParams.selectedFields = this.selectedFields.join(',');
+		exportParams.dateType = this.dateQueryType;
+		exportParams.queryType = this.queryType;
 		
 		// 添加排序参数
 		if (this.sortRules.length > 0) {
@@ -945,9 +1041,11 @@ export default {
 	      exportParams.bajssj = this.searchInfo.endDate;
 	    }
 	  }
+	  // 调用后端创建导出任务
+	  const endpoint = this.queryType === 'comprehensive' ? "/zhcxtj/zhcxtjExportAsync" : "/zhcxtj/xmcxtjExportAsync";
       
       // 调用后端创建导出任务
-	  this.$http.post("/zhcxtj/zhcxtjExportAsync", exportParams).then(async resp => {
+	  this.$http.post(endpoint, exportParams).then(async resp => {
 		  console.log("初始化导出流程返回数据", resp);
           this.exportTaskId = resp;
           this.exportStatus = '导出任务已创建，正在处理，请稍后...';
@@ -968,37 +1066,8 @@ export default {
       }
     
       const exportParams = {
-        kfqy: this.searchInfo.developer,
-        xmmc: this.searchInfo.projectName,
-        lzh: this.searchInfo.building,
-        tempid: this.searchInfo.bblx,
-        selectedFields: this.selectedFields.join(','),
-        dateType: this.dateQueryType,
-        queryType: this.queryType,
         taskId: this.exportTaskId
       };
-	  // 综合查询特有的参数
-	  if (this.queryType === 'comprehensive') {
-	    exportParams.ywzt = this.searchInfo.businessStatus;
-	    exportParams.ywlx = this.searchInfo.businessType;
-		exportParams.hdfqqd = this.searchInfo.hdfqqd;
-	    exportParams.qxmc = this.searchInfo.qxmc;
-		
-		// 添加排序参数
-		if (this.sortRules.length > 0) {
-		  exportParams.sortRules = this.sortRulesJson;
-		}
-	    
-	    // 根据选择的日期类型设置参数
-	    if (this.dateQueryType === 'netSign') {
-	      exportParams.wqkssj = this.searchInfo.startDate;
-	      exportParams.wqjssj = this.searchInfo.endDate;
-	    } else {
-	      exportParams.bakssj = this.searchInfo.startDate;
-	      exportParams.bajssj = this.searchInfo.endDate;
-	    }
-	  }
-    
       this.exportPolling = setInterval(async () => {
         // 检查任务是否已完成/取消/无ID
         if (this.exportCompleted || !this.exportTaskId) {
@@ -1143,13 +1212,15 @@ export default {
 	  
 	  this.fileInfo = {};
       
-      // 展开所有字段分组
-      this.collapsed = {
-        object: false,
-        subject: false,
-        business: false,
-        summary: false
-      };
+      // 展开所有字段分组 - 仅综合查询需要
+      if (this.queryType === 'comprehensive') {
+        this.collapsed = {
+          object: false,
+          subject: false,
+          business: false,
+          summary: false
+        };
+      }
     },   
   }
 }

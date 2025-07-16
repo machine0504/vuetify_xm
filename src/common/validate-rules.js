@@ -387,14 +387,15 @@ export const aGEbn = ( a,n,aLabel ) => {
 export const zdxjJYbn = ( zj,dj,zdxj,mj) => {
 	return [
 		v => {
-			zj = zj?zj:0;
-			zdxj = zdxj?zdxj:0;
+			zj = zj?parseFloat(zj):0;
+			zdxj = zdxj?parseFloat(zdxj):0;
 			return v/mj>=zdxj||`合同单价应大于等于最低限价${zdxj}`
 		},
 		v => {
-			zj = zj?zj:0;
-			dj = dj?dj:0;
-			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
+			zj = zj?parseFloat(zj):0;
+			dj = dj?parseFloat(dj):0;
+			console.log('合同价格==================1',v/mj)
+			return v/mj <= dj||`合同单价应小于等于拟售单价${dj}`
 		},
 	]
 }
@@ -417,7 +418,8 @@ export const nsdjBHJYbn = ( zj,dj,mj) => {
 export const nsdjJYbn = ( zj,dj,mj) => {
 	return [
 		v => {
-			zj = zj?zj:0;
+			zj = zj?parseFloat(zj):0;
+			console.log('合同价格==================2',v/mj)
 			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
 		},
 		v => {
@@ -433,11 +435,15 @@ export const nsdjJYbn = ( zj,dj,mj) => {
 export const qtjgJYbn = ( zj,dj,mj) => {
 	return [
 		v => {
-			zj = zj?zj:0;
-			return v/mj<=dj||`合同单价应小于等于拟售单价${dj}`
+		  const toPreciseFloat = num => parseFloat(Number(num).toFixed(10));     
+		  const total = toPreciseFloat(v);
+		  const unitPrice = toPreciseFloat(total / mj);
+		  const refPrice = toPreciseFloat(dj);
+		  // 使用容差比较法处理浮点数误差
+		  const tolerance = 0.0001; // 允许的误差范围
+		  return unitPrice <= refPrice + tolerance || `合同单价应小于等于拟售单价${refPrice}`;
 		},
 	]
-	
 }
 
 //卖方欠款金额校验

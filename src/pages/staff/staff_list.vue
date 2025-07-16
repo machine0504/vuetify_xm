@@ -533,7 +533,7 @@ export default {
           await this.getListDataFn1(this.searchData);
         } else if (this.ywdy.hddy.llywmc.indexOf("存量房") != -1) {
           await this.getListDataCLFFn(this.searchData, true);
-        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||(ywxh&&ywxh=='92300')) {
+        } else if (this.ywdy.hddy.llywmc.indexOf("期房") != -1||(this.ywxh&&this.ywxh=='92300')) {
           await this.getListDataQFFn(this.searchData, true);
         } else if (this.ywdy.hddy.llywmc.indexOf("现房") != -1) {
           await this.getListDataXFFn(this.searchData, true);
@@ -1483,14 +1483,25 @@ export default {
         }
         )
         .then(async (res) => {
+          console.log(connect)
           if(this.ywdy.hddy.sjywmc.indexOf('现房限制')>=0){
-            this.listData = [
-              ...this.listData,
-              ...res.zh1.filter((val) => {
-                val.uuid = this.$bit.uuid();
-                return val;
-              }),
-            ];
+            if(connect == true){
+              this.listData = [
+                ...this.listData,
+                ...res.zh1.filter((val) => {
+                  val.uuid = this.$bit.uuid();
+                  return val;
+                }),
+              ];
+            }else{
+              this.listData = [
+                ...res.zh1.filter((val) => {
+                  val.uuid = this.$bit.uuid();
+                  return val;
+                }),
+              ];
+            }
+         
           }
           else if (connect == true) {
             this.listData = [
@@ -2269,13 +2280,13 @@ export default {
               this.pageData.currPageNo = 1;
               await this.getListDataQFFn({
                 xmmc: this.xmmc
-              });
+              },false);
             }else if(this.ywdy.hddy.sjywmc.indexOf("现房限制新建") != -1){
               this.xmmc = keyWord;
               this.pageData.currPageNo = 1;
               await this.getListDataXFFn({
                ...this.searchData
-              });
+              },false);
             } else {
               await this.$message.warning("未查询到数据,请更换关键词!");
             }
@@ -2306,9 +2317,9 @@ export default {
             0;
         console.log(tipDivHeight, searchDivHeight, selectDivHeight, btnHeight);
         this.$refs.resultRef.style.height = `calc(100% - ${
-          btnHeight + tipDivHeight + searchDivHeight + selectDivHeight + 12
+          btnHeight + tipDivHeight + searchDivHeight + selectDivHeight 
           }px)`;
-        this.resultRefH = this.$refs.resultRef.offsetHeight;
+        this.resultRefH = this.$refs.resultRef.offsetHeight - 100
       }, 0);
       this.$loading.hide();
     },

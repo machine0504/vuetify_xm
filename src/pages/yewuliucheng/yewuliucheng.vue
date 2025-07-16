@@ -136,6 +136,9 @@
             <v-col v-if="item.llywmc.indexOf('资金监管节点核定') != -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="项目监管账户余额" v-model="item.sumje" suffix="元" disabled></bit-input>
             </v-col>
+            <v-col v-if="item.llywmc.indexOf('经纪机构备案') != -1" cols="12" sm="12" md="6" lg="4">
+              <bit-input auto-grow label="经纪机构名称" v-model="item.dwqch" suffix="元" disabled></bit-input>
+            </v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
@@ -447,7 +450,7 @@ export default {
 
     titletext: '业务处理',
     listLoad: false,
-    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款'],
+    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建'],
 
     //特殊提交判断符
     showsubmitbox: false,

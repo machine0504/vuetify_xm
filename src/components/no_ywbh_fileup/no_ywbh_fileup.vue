@@ -7,9 +7,9 @@
     <v-container>
       <v-form>
         <v-row align="center">
-            <div v-for="(item1, index1) in up.uploadList" :key="index1">
-            <v-col v-if="!grxx||item1.czztdm == zjhm"   cols="4" lg="2" xl="1" style="position: relative">
-                <img v-if="
+            <template v-for="(item1, index1) in up.uploadList" >
+            <v-col v-if="!grxx||item1.czztdm == zjhm" :key="index1" class="333"  cols="4" lg="2" xl="1" style="position: relative">
+                <img v-if="false&&
                     $bit
                     .returnImgUrl(item1)
                     .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
@@ -42,7 +42,7 @@
                 </div>
               
             </v-col>
-          </div>
+          </template>
             <v-col cols="4" lg="2" xl="1" v-if="uploadAble ">
                 <div class="upload" @click="takePhoto(up)">
                     <img src="../../assets/add.png" alt />
