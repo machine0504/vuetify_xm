@@ -391,7 +391,10 @@ export default {
       tlqzzt:'否',
       showQzlj:false,
       qzxx:[],
-      sfdyr:''
+      sfdyr:'',
+
+      //北海买卖抵押业务 只需要一个买方同意即可
+      showDYsubmit:false,
     };
   },
   async activated() {
@@ -663,6 +666,10 @@ export default {
             if(item.sfdyr&&item.sfdyr == '是'){
               if(item.qlrsfty!='同意')
               this.sfdyr = '是'
+            }
+            //北海只要有一个抵押人同意了 就可以让银行进行提交
+            if(item.sfyd == '已登'){
+              this.showDYsubmit = true
             }
           })
           this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
@@ -2780,11 +2787,6 @@ export default {
         })
       }
 
-      
-
-
-
-
       //20221014 抵押直连
       //dyzlFlag 是否直连 0 1
       //dyzlAndDyqrQzwc 抵押权人是否签字完成 0 1
@@ -3165,7 +3167,43 @@ export default {
           })
         }
       }
-
+      //北海添加抵押业务提交按钮
+      if(this.grInfo.dwinfo.dwlb == '银行'&&this.versionType.indexOf('北海')>=0&&this.showDYsubmit == '是'&&this.ywdy.hddy.sjywmc=='存量房买卖抵(抵押)'){
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('保存')>=0
+          })
+          this.btnType.btns.push({
+            str: `提交管理部门审核`,
+            color: '#FF9652',
+            fn: async () => {
+              if (this.formValidateFn() && this.$bit.dataValidateFn(this.modulesData, this.ywdy.hddy)) {
+                if (this.$bit.deviceType == 'PC' ) {
+                  this.qianZiScan = true
+                  this.signType = 1
+                }
+                else {
+                  await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                    await this.$loading.show();
+                    //更新輸出
+                    await updateWdTb(this.ywbh);
+                    await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                      await this.$loading.hide();
+                      await this.$confirm('提交成功!', [{
+                        text: '知道了', onPress: async () => {
+                          await this.$bit.router.replace('/list_history');
+                        }
+                      }
+                      ]);
+                    })
+                  })
+                }
+              }
+            }
+          })
+        }
+        
+      }
       //北海添加银行同意按钮
       if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='存量房买卖抵(抵押)'){
         let shareConfig5 = {
@@ -3180,7 +3218,7 @@ export default {
           this.btnType.btns = this.btnType.btns.filter(item=>{
             return item.str.indexOf('保存')>=0
           })
-          
+  
           this.btnType.btns.push({
             str: `分享二维码给贷款银行`,
             color: '#FF9652',
@@ -3211,8 +3249,6 @@ export default {
          
          
         }
-        
-       
       }
      
       this.isLoad = false;
