@@ -394,7 +394,7 @@ export default {
       sfdyr:'',
 
       //北海买卖抵押业务 只需要一个买方同意即可
-      showDYsubmit:false,
+      showDYsubmit:'',
     };
   },
   async activated() {
@@ -669,7 +669,7 @@ export default {
             }
             //北海只要有一个抵押人同意了 就可以让银行进行提交
             if(item.sfyd == '已登'){
-              this.showDYsubmit = true
+              this.showDYsubmit = '是'
             }
           })
           this.confirmData = this.$bit.confirmDataFn(res, this.modulesData, this.ywdy.hddy);
