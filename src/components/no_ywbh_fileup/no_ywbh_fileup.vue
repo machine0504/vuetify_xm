@@ -9,7 +9,7 @@
         <v-row align="center">
             <template v-for="(item1, index1) in up.uploadList" >
             <v-col v-if="!grxx||item1.czztdm == zjhm" :key="index1" class="333"  cols="4" lg="2" xl="1" style="position: relative">
-                <img v-if="false&&
+                <img v-if="
                     $bit
                     .returnImgUrl(item1)
                     .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
