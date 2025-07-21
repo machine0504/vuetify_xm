@@ -19,16 +19,16 @@
             <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.sm=='打回，不予办理'">
               打回
             </v-btn>
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.zt == 0&&item.ywmcxh=='82004'">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.zt == 0&&(item.ywmcxh=='82004'||item.ywmcxh=='85004')">
               办理中...
             </v-btn>
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="isShow&&(item.zt == 1||item.sm=='打回，不予办理')">
               详情
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)" v-if="isShow&&item.zt == 0&&item.ywmcxh=='82002'&&item.sm!='打回，不予办理'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)" v-if="isShow&&item.zt == 0&&(item.ywmcxh=='82002'||item.ywmcxh=='85002')&&item.sm!='打回，不予办理'">
               修改
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="isShow&&item.ywmcxh=='82002'&&item.zt == 0&&item.sm!='打回，不予办理'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="isShow&&(item.ywmcxh=='82002'||item.ywmcxh=='85002')&&item.zt == 0&&item.sm!='打回，不予办理'">
               提交
             </v-btn>
             <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('资规') != -1&&item.zt == 0">
