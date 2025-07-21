@@ -1341,10 +1341,9 @@ export default {
 					zjhm:this.searchData.zjhm
 				},{bitload:false}).then(async res=>{
           this.jsscdj = res 
-          console.log(8855,res,res.yd_f)
           this.gytdcrData=res
           let arr=[]
-          arr.push(res.yd_f)
+          arr.push(res.jd_f)
 					this.listData = arr.filter(val=>{
 						val.uuid = this.$bit.uuid();
 						return val
@@ -1855,13 +1854,13 @@ export default {
       yzData.ywxh = this.ywxh;
       yzData.hd = {};
       yzData.hd.ywxlxh = 81050;
-      yzData.yd_f = this.jsscdj.yd_f
-      yzData.yd_gr = this.jsscdj.yd_gr
-      yzData.yd_gr.forEach(item=>{
+      yzData.jd_f = this.jsscdj.jd_f
+      yzData.jd_gr = this.jsscdj.jd_gr
+      yzData.jd_gr.forEach(item=>{
         item.grlb = '出让方'
         item.dwlb = this.grInfo.dwinfo.dwlb
       })
-      yzData.yd_ql = this.jsscdj.yd_ql
+      yzData.jd_ql = this.jsscdj.jd_ql
       this.$api.saveData(yzData).then(async (res) => {
           await this.$loading.hide();
           await this.$message.success("业务创建成功!");
