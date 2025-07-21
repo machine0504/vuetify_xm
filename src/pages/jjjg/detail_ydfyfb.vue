@@ -1,7 +1,6 @@
 <template>
     <div>
         <div class="page-zjjg" :class="{'page-zjjg-two':ywdy.hddy.hdwzh!='首活动'}" ref="pageZjjg" v-if="!ifShow">
-           
                 <v-tabs
                     v-model="tab"
                     class="bit-tabs"
@@ -477,7 +476,7 @@ export default {
                                 str: `保存`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    if(this.$refs.submitform.validate()){
+                                    if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{

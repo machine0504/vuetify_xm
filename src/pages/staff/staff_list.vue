@@ -497,7 +497,8 @@ export default {
       //是否默认开启选择模式 不展示
       showSelectMs:true,
       //国有土地出让特别处理
-      gytdcrData:null
+      gytdcrData:null,
+      jsscdj:null
     };
   },
   created() { 
@@ -1339,6 +1340,7 @@ export default {
 					grqch:this.searchData.grqch,
 					zjhm:this.searchData.zjhm
 				},{bitload:false}).then(async res=>{
+          this.jsscdj = res 
           console.log(8855,res,res.yd_f)
           this.gytdcrData=res
           let arr=[]
@@ -1848,15 +1850,26 @@ export default {
      this.createDYZXYWFn(item)
     },
     gytdsyqscdj(){
-      this.$bit.router.push(
-        "/applyzy_staff", {
-          ywxh: this.ywxh,
-          ...this.searchData,
-          houseArr: [this.gytdcrData],
-          ydgr_dz: this.ydgr_dz,
-        },
-          true
-      );
+       this.$loading.show();
+      let yzData = {};
+      yzData.ywxh = this.ywxh;
+      yzData.hd = {};
+      yzData.hd.ywxlxh = 81050;
+      yzData.yd_f = this.jsscdj.yd_f
+      yzData.yd_gr = this.jsscdj.yd_gr
+      yzData.yd_gr.forEach(item=>{
+        item.grlb = '出让方'
+        item.dwlb = this.grInfo.dwinfo.dwlb
+      })
+      yzData.yd_ql = this.jsscdj.yd_ql
+      this.$api.saveData(yzData).then(async (res) => {
+          await this.$loading.hide();
+          await this.$message.success("业务创建成功!");
+          await this.$bit.router.replace("/detail_staff", {
+            ywbh: res,
+            ywxh: this.ywxh,
+          });
+        });
     },
     //申请业务
     async goApplyFn(item) {
