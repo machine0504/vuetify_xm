@@ -5,8 +5,8 @@
                 <div class="r">
                     <bit-input class="search-input" placeholder="项目名称"  v-model='query.xmmc'   auto-grow  ></bit-input>
                     <bit-date class="search-input" label="到账时间" auto-grow v-model="query.jysj" :today="false"></bit-date>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
-                        <v-icon size="20" @click="searchFndata" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+                    <v-btn  @click="searchDataFn" class="mb-1 ml-2 mt-1" color="primary">
+                        <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
                 </div>    
