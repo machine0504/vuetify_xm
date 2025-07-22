@@ -3,8 +3,9 @@
         <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
-                    <bit-input  class="search-input"  auto-grow  ></bit-input>
-                    <v-btn class="mb-1 ml-2 mt-1" color="primary">
+                    <bit-input class="search-input" placeholder="项目名称"  v-model='query.xmmc'   auto-grow  ></bit-input>
+                    <bit-date class="search-input" label="到账时间" auto-grow v-model="query.jysj" :today="false"></bit-date>
+                    <v-btn  @click="searchDataFn" class="mb-1 ml-2 mt-1" color="primary">
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
@@ -136,6 +137,7 @@ import { formRules } from '@/common/validate-rules.js';
                 { text: '银行流水号', align: 'center', value: 'yhjylsh' },
                 { text: '交易时间', align: 'center', value: 'jysj' },
                 { text: '本次到账金额', align: 'center', value: 'bcdzje' },
+                { text: '项目名称', align: 'center', value: 'xmmc' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
             
@@ -155,6 +157,7 @@ import { formRules } from '@/common/validate-rules.js';
             zzlbinfo:[{text:'自有款',value:0},{text:'公积金',value:1},{text:'商业贷款',value:2}],
             zzlb:null,
             ywxh:'',
+            query:{}
             }
 		},
   
@@ -184,7 +187,7 @@ import { formRules } from '@/common/validate-rules.js';
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/spfzjjg/loadZzhBmkls',{}).then(res=>{
+                this.$http.post('/spfzjjg/loadZzhBmkls',{...this.query}).then(res=>{
                     this.listData =res
                     console.log(this.listData)
                    
