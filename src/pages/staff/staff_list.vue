@@ -427,7 +427,7 @@
       <v-dialog v-model="dwlistDialog" scrollable width="700px">
         <v-card>
           <v-card-title>
-            <span style="color: ; font-size: 16px">请选择身份</span>
+            <span style=" font-size: 16px">请选择身份</span>
             <v-spacer></v-spacer>
             <v-btn small depressed text color="error" @click="dwlistDialog = false"><span style="font-weight: 500; font-size: 20px; letter-spacing: 2px">关闭</span></v-btn>
           </v-card-title>
@@ -2031,11 +2031,32 @@ export default {
                   if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
                     indexModulesData.sfcjdyyw = "是";
                   }
+                  
                   //获取联系信息
                   await this.$bit
                     .getLxxxFn(indexModulesData, this.ywdy.hddy)
                     .then(async (resModulesData) => {
                       indexModulesData = resModulesData;
+                      if(this.ywdy.hddy.sjywmc == '存量房抵押注销'){
+                        let yd_ql_dyq = []
+                        let yd_ql_syq = []
+                        indexModulesData.yd_f.zhlist.forEach(zh=>{
+                          zh.hlist.forEach(h=>{
+                            indexModulesData.yd_ql.dyq.forEach(ql=>{
+                              let newql = JSON.parse(JSON.stringify(ql))
+                              newql.hdjdydm = h.hdjdydm
+                              yd_ql_dyq.push(newql)
+                            })
+                            indexModulesData.yd_ql.syq.forEach(ql=>{
+                              let newql = JSON.parse(JSON.stringify(ql))
+                              newql.hdjdydm = h.hdjdydm
+                              yd_ql_syq.push(newql)
+                            })
+                          })
+                        })
+                        indexModulesData.yd_ql.dyq = yd_ql_dyq
+                        indexModulesData.yd_ql.syq = yd_ql_syq
+                      }
                       //添加代理人……
                       //初始化快递信息
                       indexModulesData = this.$bit.initKDXXFn(indexModulesData);
