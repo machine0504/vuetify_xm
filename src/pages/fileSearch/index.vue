@@ -13,7 +13,7 @@
         <bit-input label="坐落" v-model="lihaiRen.zl" dense></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="不动产权利人" v-model="lihaiRen.bdcqlr" dense></bit-input>
+        <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense></bit-input>
       </v-col>
       <v-col cols="12">
         <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems" item-text="dickey" item-value="dicvalue" dense></bit-select>
@@ -317,6 +317,7 @@ export default {
         ywbh: this.ywbh
       }).then(async res => {
         if (res) {
+          if(this.ywdyxh=='85002'){
           console.log(res)
           this.classification = res.wtfl
           this.range = res.xzqhxh
@@ -327,8 +328,27 @@ export default {
           this.lxdh = this.gr.lxdh
           this.xh = res.xh
           this.jd = res.jd
-          this.content = res.wt
+          let obj=JSON.parse(res.wt)
+          this.content = obj.wt.cxmd
+          this.lihaiRen.zl=obj.wt.zl
+          this.lihaiRen.qlrmc=obj.wt.qlrmc
+          this.lihaiRen.zjlb=obj.wt.zjlb
+          this.lihaiRen.zjhm=obj.wt.zjhm
           this.$forceUpdate()
+          }else{
+            console.log(res)
+            this.classification = res.wtfl
+            this.range = res.xzqhxh
+            this.cqzh = res.cqzh
+            this.gr = res.txr
+            this.qlrmc = this.gr.grqch
+            this.zjhm = this.gr.zjhm
+            this.lxdh = this.gr.lxdh
+            this.xh = res.xh
+            this.jd = res.jd
+            this.content = res.wt
+            this.$forceUpdate()
+          }
         }
       })
     },

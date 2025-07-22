@@ -174,7 +174,7 @@ export default {
       this.imgUrl =
         window.baseConfig.baseUrl +
         `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(
-          this.olxdh
+          this.nlxdh
         )}&time=${Date.now()}`;
     },
     // 新增方法：处理验证码验证
@@ -201,7 +201,7 @@ export default {
       this.imgUrl =
         window.baseConfig.baseUrl +
         `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(
-          this.olxdh
+          this.nlxdh
         )}&time=${Date.now()}`;
     },
     // 新增方法：发送短信验证码（抽离原有逻辑）
@@ -212,7 +212,6 @@ export default {
           target: this.nlxdh, //用于接收短信的手机号码（需要绑定的手机号），
           token: localStorage["isToken"],
         }
-        if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
           encrypt.requestTime=Date.now()
           encrypt.imgCode=this.imgCode
           let jsData=JSON.stringify(encrypt)
@@ -227,11 +226,6 @@ export default {
               this.suffix=false
               this.dialogVisible=true
           });
-        }else{
-          this.$http.post('/v1/user/updatePhone/sendCode',encrypt).then((res) => {
-            this.uuid = res;
-          })
-        }
     },
     // 新增方法：启动倒计时
     startCountdown() {
