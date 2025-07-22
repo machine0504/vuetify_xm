@@ -113,7 +113,9 @@ export default {
       await this.$loading.show();
       let obj = {}
       if (this.grInfo.dqdwlb.indexOf('资规') != -1) {
-        this.$http.post("/wyd/getYjTjdCdzmList", {}).then(async res => {
+        this.$http.post("/wyd/getYjTjdCdzmList", {
+          ywdyxh:this.ywdyxh
+        }).then(async res => {
           this.listData = res
           await this.$loading.hide();
         })

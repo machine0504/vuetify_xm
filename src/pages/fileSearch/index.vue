@@ -13,7 +13,7 @@
         <bit-input label="坐落" v-model="lihaiRen.zl" dense></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense></bit-input>
+        <bit-input label="不动产权利人" v-model="lihaiRen.bdcqlr" dense></bit-input>
       </v-col>
       <v-col cols="12">
         <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems" item-text="dickey" item-value="dicvalue" dense></bit-select>
@@ -281,6 +281,7 @@ export default {
         return
       }
       if(this.ywdyxh=='85002'){
+        this.lihaiRen.cxmd=this.content
         await this.$http.post('/wyd/saveLhrcx', {
           "ywbh": this.ywbh,
           "txsj": this.currentDate,
@@ -288,7 +289,9 @@ export default {
           "cqzh": this.cqzh,
           "wtfl": this.classification,
           "xh": this.xh,
-          "wt": this.content,
+          "wt": {
+            wt:this.lihaiRen,
+          },
         }).then(async res => {
           this.$message.success(`保存成功`);
           this.back()
