@@ -2037,6 +2037,7 @@ export default {
                     .getLxxxFn(indexModulesData, this.ywdy.hddy)
                     .then(async (resModulesData) => {
                       indexModulesData = resModulesData;
+                      //抵押注销需要修改权利信息
                       if(this.ywdy.hddy.sjywmc == '存量房抵押注销'){
                         let yd_ql_dyq = []
                         let yd_ql_syq = []
@@ -2057,6 +2058,7 @@ export default {
                         indexModulesData.yd_ql.dyq = yd_ql_dyq
                         indexModulesData.yd_ql.syq = yd_ql_syq
                       }
+
                       //添加代理人……
                       //初始化快递信息
                       indexModulesData = this.$bit.initKDXXFn(indexModulesData);
