@@ -2018,6 +2018,12 @@ export default {
               await this.$http
                 .all(this.postArrFn(this.selected))
                 .then(async (res) => {
+                  let djywzmzshmobj = {}
+                  if(this.ywdy.hddy.sjywmc == '存量房抵押注销'){
+                    res.forEach(obj=>{
+                      djywzmzshmobj[obj.yd_f.zhlist[0].hlist[0].hdjdydm] = obj.yd_ql.syq[0].djywzmzshm
+                    })
+                  }
                   indexModulesData = await this.$bit.mergeModulesDataFn(res);
                   if (this.$route.query.ywxlxh) {
                     indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
@@ -2046,11 +2052,13 @@ export default {
                             indexModulesData.yd_ql.dyq.forEach(ql=>{
                               let newql = JSON.parse(JSON.stringify(ql))
                               newql.hdjdydm = h.hdjdydm
+                              newql.djywzmzshm = djywzmzshmobj[h.hdjdydm]
                               yd_ql_dyq.push(newql)
                             })
                             indexModulesData.yd_ql.syq.forEach(ql=>{
                               let newql = JSON.parse(JSON.stringify(ql))
                               newql.hdjdydm = h.hdjdydm
+                              newql.djywzmzshm = djywzmzshmobj[h.hdjdydm]
                               yd_ql_syq.push(newql)
                             })
                           })
@@ -2058,7 +2066,7 @@ export default {
                         indexModulesData.yd_ql.dyq = yd_ql_dyq
                         indexModulesData.yd_ql.syq = yd_ql_syq
                       }
-
+                    
                       //添加代理人……
                       //初始化快递信息
                       indexModulesData = this.$bit.initKDXXFn(indexModulesData);
@@ -3016,34 +3024,34 @@ export default {
     async zjgcdy() {
       this.$loading.show();
       let zhlist = this.dealSelectHFn();
+      let postArr = [];
       console.log(zhlist);
       if (zhlist.length < 1) {
         this.$loading.hide();
         this.$message.warning("请先选择不动产!");
         return false;
       }
-      let data = {
-        ywxh: this.ywxh,
-        ...zhlist[0].hlist[0],
-        ...{
-          dqdwlb: this.grInfo.dqdwlb,
-          llywmc: this.ywdy.hddy.llywmc,
-          sjywmc: this.ywdy.hddy.sjywmc,
-          ...this.searchData,
-        },
-        jzhwzht:2
-      };
-      this.$http
-        .post("/businesslpb/getHouseDetail", data, {
-          bitload: false
-        })
-        .then(async (res) => {
-          let indexModulesData = await this.$bit.modulesDataFn(res);
+      zhlist.forEach(zh=>{
+        postArr.push(this.$http.post('/businesslpb/getHouseDetail', { ywxh: this.ywxh,...zh.hlist[0],...{dqdwlb: this.grInfo.dqdwlb,llywmc: this.ywdy.hddy.llywmc,sjywmc: this.ywdy.hddy.sjywmc,...this.searchData,},jzhwzht:2,zhdjdydm:zh.zhdjdydm}, {bitload: false}));
+      })
+      this.$http.all(postArr).then(async (res) => {
+        let indexModulesData = {}
+        if(zhlist.length<2){
+          indexModulesData = await this.$bit.modulesDataFn(res[0]);
+        }else{
+          indexModulesData = await this.$bit.mergeModulesDataFn(res);
+        }
+           
           console.log(123545552,indexModulesData)
           indexModulesData.ywxh = this.ywxh;
-          indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
+          try {
+            indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?
             zhlist[0].hlist[0].ywxl :
             "";
+          } catch (error) {
+            
+          }
+      
           indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
           indexModulesData = this.$bit.addJDGRFn(
             indexModulesData,

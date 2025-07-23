@@ -5,7 +5,7 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '不动产在建工程抵押注销'||ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
       <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex" :ywxlxh="modulesData.hd.ywxlxh"></bitstepper>
     </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs page-bottom" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
@@ -856,6 +856,60 @@ export default {
                
                 if (this.formValidateFn()) {
                   if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                    await this.$loading.show();
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res=>{
+                      await this.$loading.hide();
+                      this.qianZiScan = true
+                      this.signType = 1
+                      this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                    })
+                  }else{
+                    await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                      await this.$loading.show();
+                      //更新輸出
+                      await updateWdTb(this.ywbh);
+                      await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                        await this.$loading.hide();
+                        await this.$confirm(`提交成功!`, [{
+                          text: '知道了', onPress: async () => {
+                            await this.$bit.router.replace('/list_history');
+                          }
+                        }])
+                      })
+                    })
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+      if (this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        this.btnType = {
+          tip: `请确认以上信息,如实无误!`,
+          btns: [
+            {
+              str: `保存`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  await this.$loading.show();
+                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                    await this.$loading.hide();
+                    await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                  }).catch(async err => {
+                    await this.$loading.hide();
+                    await this.$confirm('保存失败!', [{ text: '知道了' }])
+                  })
+                }
+              }
+            },
+            {
+              str: `提交管理部门审核`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  if (this.$bit.deviceType == 'PC' ) {
                     await this.$loading.show();
                     await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res=>{
                       await this.$loading.hide();
@@ -2977,10 +3031,10 @@ export default {
             }
           ]
       }
-      if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
+      if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 1
       }
-      if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
+      if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 2
       }
       if(this.confirmData.jd_qlrsfty == '同意'){
@@ -3008,6 +3062,7 @@ export default {
         }else{
           showSign = true
         }
+        
         if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
             this.btnType.btns =  this.btnType.btns.filter(item=>{
                 return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0

@@ -103,8 +103,7 @@ export default {
                 this.itemList = [
                     {text:'不动产申请',value:0},
                     {text:'所有权人信息采集',value:1},
-                    {text:'居住权人信息采集',value:2},
-                    {text:'提交',value:3},
+                    {text:'提交',value:2},
                 ]
             }
             if(this.tlqzzt == '是'){
@@ -142,9 +141,8 @@ export default {
                     this.itemList = [
                         {text:'不动产申请',value:0},
                         {text:'所有权人信息采集',value:1},
-                        {text:'居住权人信息采集',value:2},
-                        {text:'电子签署',value:3},
-                        {text:'提交',value:4},
+                        {text:'电子签署',value:2},
+                        {text:'提交',value:3},
                     ]
                 }
             }
