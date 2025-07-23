@@ -58,7 +58,7 @@
             <v-icon>mdi-cached</v-icon>
           </v-btn>
         </template>
-        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload&&versionType.indexOf('重庆') == -1">
+        <template v-if="$bit.deviceType == 'PC'&&uploadEdit&&refreshOrupload&&versionType.indexOf('重庆') == -1&&modulesData.ywxh!='85004'">
           <v-tooltip bottom>
             <template v-slot:activator="{ on, attrs }">
               <v-icon color="primary" @click="refresh" dark v-bind="attrs" v-on="on" style="position: fixed; top: 140px; right: 70px">
@@ -939,7 +939,6 @@ export default {
   },
   methods: {
     uploadVideo(item){
-     
       this.videoOptions.sources[0].src = item.videoUrl
       console.log( item.videoUrl)
       this.videoWjxh= item.userNumber
@@ -1251,8 +1250,10 @@ export default {
     },
     //手动刷新
     async refresh() {
+      console.log(9855,this.zjlistData)
       await this.$api.getZjList({ ywbh: this.ywbh }).then((res) => {
         this.zjlistData = res.total;
+        console.log(9866,this.zjlistData)
         this.$forceUpdate();
       });
     },
