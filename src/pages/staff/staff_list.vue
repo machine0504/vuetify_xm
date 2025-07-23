@@ -2018,6 +2018,12 @@ export default {
               await this.$http
                 .all(this.postArrFn(this.selected))
                 .then(async (res) => {
+                  let djywzmzshmobj = {}
+                  if(this.ywdy.hddy.sjywmc == '存量房抵押注销'){
+                    res.forEach(obj=>{
+                      djywzmzshmobj[obj.yd_f.zhlist[0].hlist[0].hdjdydm] = obj.yd_ql.syq[0].djywzmzshm
+                    })
+                  }
                   indexModulesData = await this.$bit.mergeModulesDataFn(res);
                   if (this.$route.query.ywxlxh) {
                     indexModulesData.hd.ywxlxh = this.$route.query.ywxlxh;
@@ -2046,11 +2052,13 @@ export default {
                             indexModulesData.yd_ql.dyq.forEach(ql=>{
                               let newql = JSON.parse(JSON.stringify(ql))
                               newql.hdjdydm = h.hdjdydm
+                              newql.djywzmzshm = djywzmzshmobj[h.hdjdydm]
                               yd_ql_dyq.push(newql)
                             })
                             indexModulesData.yd_ql.syq.forEach(ql=>{
                               let newql = JSON.parse(JSON.stringify(ql))
                               newql.hdjdydm = h.hdjdydm
+                              newql.djywzmzshm = djywzmzshmobj[h.hdjdydm]
                               yd_ql_syq.push(newql)
                             })
                           })
@@ -2058,7 +2066,7 @@ export default {
                         indexModulesData.yd_ql.dyq = yd_ql_dyq
                         indexModulesData.yd_ql.syq = yd_ql_syq
                       }
-
+                    
                       //添加代理人……
                       //初始化快递信息
                       indexModulesData = this.$bit.initKDXXFn(indexModulesData);
