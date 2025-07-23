@@ -317,7 +317,7 @@ export default {
         ywbh: this.ywbh
       }).then(async res => {
         if (res) {
-          if(this.ywdyxh=='85002'){
+          if(this.ywdyxh=='85002'||this.ywdyxh=='85004'){
           console.log(res)
           this.classification = res.wtfl
           this.range = res.xzqhxh
@@ -448,7 +448,7 @@ export default {
         xh: this.xh,
         jd: this.jd
       }).then(async res => {
-        this.$api.submitData({ hdxh: 82004, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+        this.$api.submitData({ hdxh: this.ywdyxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
           this.$message.success(`保存成功`);
           this.$loading.hide()
           this.back()
