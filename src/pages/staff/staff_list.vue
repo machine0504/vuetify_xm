@@ -3043,6 +3043,7 @@ export default {
         }
            
           console.log(123545552,indexModulesData)
+         
           indexModulesData.ywxh = this.ywxh;
           try {
             indexModulesData.businessinfo.wqxtywzt = zhlist[0].hlist[0].ywxl ?

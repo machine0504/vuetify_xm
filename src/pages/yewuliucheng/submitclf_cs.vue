@@ -5,8 +5,27 @@
             <v-card-text v-if='data&&data.zjjg&&data.zjjg.jdzhxx.yhzh&&data.zjjg.jdzhxx.yhzh' style='padding-top:20px'>
                 <v-form ref="submit_form" >
                     <bit-input auto-grow label="请输入意见内容" v-model="yjnr"></bit-input>
-                    <bit-input required auto-grow  label="出卖人银行账号"  v-model="data.zjjg.ydzhxx.yhzh" :rules="validateRules.NOEmpty"></bit-input>
-                    <bit-input required auto-grow  label="买受人银行账号"  v-model="data.zjjg.jdzhxx.yhzh" :rules="validateRules.NOEmpty"></bit-input>
+                    <bit-input required auto-grow  label="出卖人银行账号"  v-model="jgxx.clfzjjgYhkhYdYhkh" :rules="validateRules.NOEmpty"></bit-input>
+                    <div @click="showbankdialogFn('seller')">
+                        <bit-input
+                            auto-grow 
+                            readonly
+                            required
+                            label="出卖人开户银行"  
+                            v-model="jgxx.clfzjjgYhkhYdYhmc"
+                        ></bit-input>
+                    </div>
+                    <bit-input required auto-grow  label="买受人银行账号"  v-model="jgxx.clfzjjgYhkhJdYhkh" :rules="validateRules.NOEmpty"></bit-input>
+                    <div @click="showbankdialogFn('buy')">
+                        <bit-input
+                            auto-grow 
+                            readonly
+                            required
+                            label="买受人开户银行"  
+                            v-model="jgxx.clfzjjgYhkhJdYhmc"
+                        ></bit-input>
+                    </div>
+                  
                         <div class='info-file'>
                             <div class='img-show' v-for="(item,index) in imgSrcArrpay" :key="'img'+index">
                                 <img class='delete-img' src='../../assets/delete.png' @click='deleteImg($event,item)' />
@@ -48,11 +67,13 @@
 			</v-card-actions>
             </v-card>
         </v-dialog>
+        <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect> 
     </div>
 </template>
 
 <script>
 import preview from "@/components/preview/vue-photo-preview.js";
+import bankselect from '../cq_clf/components/bankselect.vue'
 import Vue from "vue";
 import "@/components/preview/skin.css";
 var options = {
@@ -62,7 +83,7 @@ Vue.use(preview, options);
 import validateRules from '@/common/validate-rules'
 
 export default {
-
+    components: {bankselect},
     props:{
         dialog:{
 			type:Boolean,
@@ -89,6 +110,19 @@ export default {
             if(this.showdio == true){
                  if(this.ywbh!=''){
                     this.data =  await this.$api.queryDetailData({ywbh:this.ywbh})
+
+                    this.jgxx.clfzjjgYhkhJdHm = this.data.hd.clfzjjgYhkhJdHm
+                    this.jgxx.clfzjjgYhkhJdLianHangHao = this.data.hd.clfzjjgYhkhJdLianHangHao
+                    this.jgxx.clfzjjgYhkhJdYhkh = this.data.hd.clfzjjgYhkhJdYhkh
+                    this.jgxx.clfzjjgYhkhJdYhmc = this.data.hd.clfzjjgYhkhJdYhmc
+                    this.jgxx.clfzjjgYhkhJdZjhm = this.data.hd.clfzjjgYhkhJdZjhm
+
+                    this.jgxx.clfzjjgYhkhYdHm = this.data.hd.clfzjjgYhkhYdHm
+                    this.jgxx.clfzjjgYhkhYdLianHangHao = this.data.hd.clfzjjgYhkhYdLianHangHao
+                    this.jgxx.clfzjjgYhkhYdYhkh = this.data.hd.clfzjjgYhkhYdYhkh
+                    this.jgxx.clfzjjgYhkhYdYhmc = this.data.hd.clfzjjgYhkhYdYhmc
+                    this.jgxx.clfzjjgYhkhYdZjhm = this.data.hd.clfzjjgYhkhYdZjhm
+
                     let imgobj =  await this.$api.getZjList({ ywbh: this.ywbh })
                     imgobj.total.forEach(item=>{
                         if(item.wjmc=='转入方银行卡'){
@@ -113,9 +147,9 @@ export default {
            
             yjnr:'',
          
-            xcqksm:"",
+         
             
-            dqgcxxjd:'',
+         
             
             validateRules: {
 				...validateRules
@@ -133,15 +167,40 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem("_userinfo")),
 
             ShowTiJiao:true,
-
-            htsxrq:null,
+      
             data:{},
+            jgxx:{},
+            showbankdialog:false,
+            buyOrSeller:'',
+            titleString:'',
 
         }
     },
     
     methods:{
-        
+        //接受开户银行的信息
+		khyhFn(obj){
+			console.log(this.buyOrSeller)
+			if(this.buyOrSeller=='buy'){
+                this.jgxx.clfzjjgYhkhJdYhmc = obj.yhmc
+				this.jgxx.clfzjjgYhkhJdLianHangHao = obj.lhh
+			}else if(this.buyOrSeller=='seller'){
+                this.jgxx.clfzjjgYhkhYdYhmc = obj.yhmc
+				this.jgxx.clfzjjgYhkhYdLianHangHao = obj.lhh
+			}
+		},
+        showbankdialogFn(string){
+			if(string=='buy'){
+                this.showbankdialog=true
+                this.buyOrSeller='buy'
+                this.titleString = '买受人'
+				
+			}else if(string=='seller'){
+                this.showbankdialog=true
+                this.buyOrSeller='seller'
+                this.titleString = '出卖人'
+			}
+		},
         compressImg(item, id) {
             if (item.zjlj && id == 0) {
                 let a = item.zjlj;
@@ -230,18 +289,17 @@ export default {
                 this.$message.error('请填写审核意见')
                 return false
             }
-            let data = {}
             this.$loading.show()
-            this.$api.saveData(this.data).then(async res => {
-                await this.$api.queryhtpage({ywbh:this.ywbh})
-                this.$loading.show()
-                this.$api.submitData({hdxh:18656,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
-                    this.$loading.hide()
-                    this.$message.success('审核成功')
-                    this.showdio = false
-                    this.$emit('newInfo')
-                })
+            await this.$http.post('/clfzjjg/updateYhkxx',{ywbh:this.ywbh,ywxx_hd:this.jgxx})
+            await this.$api.queryhtpage({ywbh:this.ywbh})
+            this.$loading.show()
+            this.$api.submitData({hdxh:18656,ywbh:this.ywbh,yijian:this.yjnr}).then(res=>{
+                this.$loading.hide()
+                this.$message.success('审核成功')
+                this.showdio = false
+                this.$emit('newInfo')
             })
+            
         },
         huitui(){
             if(this.yjnr!=''&&this.yjnr!=null){

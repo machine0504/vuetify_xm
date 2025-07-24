@@ -2150,8 +2150,8 @@ export default {
                       if (this.formValidateFn()) {
                             let validateJe = false
                             try {
-                              console.log(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye)
-                              if(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye){
+                              console.log(this.modulesData.yd_ql.syq[0].sfkje > this.modulesData.zjjg.zzhye)
+                              if(this.modulesData.yd_ql.syq[0].sfkje > this.modulesData.zjjg.zzhye){
                                 validateJe = true
                               }
                             } catch (error) {
