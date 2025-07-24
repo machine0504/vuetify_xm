@@ -21,6 +21,9 @@
           <v-list-item-content v-if="item.text === '退出登录'" @click="logout">
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
+          <v-list-item-content v-else-if="item.text === '账号注销'" @click="deregister">
+            <v-list-item-title v-text="item.text"></v-list-item-title>
+          </v-list-item-content>
           <v-list-item-content v-else>
             <v-list-item-title v-text="item.text"></v-list-item-title>
           </v-list-item-content>
@@ -134,10 +137,16 @@ export default {
           this.items.push({
             text: "全部预约", icon: "mdi-message-text", to: "/appointment",
           })
+          this.items.push(
+            { text: '账号注销', icon: 'mdi-handball', to: '' },
+          )
         } else {
           this.items.push({
             text: "我的预约", icon: "mdi-message-text", to: "/appointment",
           })
+          this.items.push(
+            { text: '账号注销', icon: 'mdi-handball', to: '' },
+          )
         }
       }
     }
@@ -201,6 +210,32 @@ export default {
           onPress: () => {
             //清除后台token
             this.$http.get('/sys/login/logout').then((res) => {
+              let deviceNo = localStorage.getItem('deviceNo')
+              let deviceType = localStorage.getItem('deviceType')
+              let dlzh = localStorage.getItem('dlzh')
+              this.$bit.storage.clear()
+              this.$bit.session.clear()
+              localStorage.setItem('dlzh', dlzh)
+              localStorage.setItem('deviceNo', deviceNo)
+              localStorage.setItem('deviceType', deviceType)
+              this.$router.push('/login')
+            })
+          },
+        }
+      ])
+    },
+    //账户注销
+    deregister() {
+      this.$confirm('确定要注销账号?', [
+        {
+          text: '取消',
+          onPress: () => { },
+        },
+        {
+          text: '确定',
+          onPress: () => {
+            //清除后台token
+            this.$http.get('/sys/login/deregister').then((res) => {
               let deviceNo = localStorage.getItem('deviceNo')
               let deviceType = localStorage.getItem('deviceType')
               let dlzh = localStorage.getItem('dlzh')
