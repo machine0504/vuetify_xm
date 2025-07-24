@@ -8,18 +8,18 @@
     </v-col>
     <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
     <p>查询目的</p>
-    <template v-if="versionType.indexOf('铜陵')!=-1&&ywdyxh=='85002'">
+    <template v-if="versionType.indexOf('铜陵')!=-1&&(ywdyxh=='85002'||ywdyxh=='85004')">
       <v-col cols="12">
-        <bit-input label="坐落" v-model="lihaiRen.zl" dense></bit-input>
+        <bit-input label="坐落" v-model="lihaiRen.zl" dense :disabled="disabled1||disabled"></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense></bit-input>
+        <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense :disabled="disabled1||disabled"></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems" item-text="dickey" item-value="dicvalue" dense></bit-select>
+        <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems" item-text="dickey" item-value="dicvalue" dense :disabled="disabled1||disabled"></bit-select>
       </v-col>
       <v-col cols="12">
-        <bit-input label="证件号" v-model="lihaiRen.zjhm" dense></bit-input>
+        <bit-input label="证件号" v-model="lihaiRen.zjhm" dense :disabled="disabled1||disabled"></bit-input>
       </v-col>
       <v-col cols="12">
         <bit-input label="利害关系人" v-model="grInfo.grqch" dense disabled></bit-input>
@@ -465,7 +465,7 @@ export default {
         text: "确认",
         onPress: () => {
           this.$loading.show();
-          gobackApi({ hdxh: 82004, ywbh: this.ywbh, yijian: "打回，不予办理" }).then(res => {
+          gobackApi({ hdxh: this.ywdyxh, ywbh: this.ywbh, yijian: "打回，不予办理" }).then(res => {
             this.$http.post('/wyd/thbyjdCdzm', {
               xh: this.xh,
               sm: "打回，不予办理",
