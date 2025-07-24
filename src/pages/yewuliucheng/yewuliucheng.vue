@@ -1253,10 +1253,10 @@ export default {
         this.showsubmittk = true
         return false
       }
-      /* if (this.ywxh == '18656') {
+      if (this.ywxh == '18656'&& window.baseConfig.lb.indexOf('测试')>=0) {
         this.showsubmitbhzjjg = true
         return false
-      } */
+      } 
 
       if (this.ywxh == '15807'&&item.jzhwzhtt == '商品现房'&&this.versionType.indexOf('北海')>=0) {
         this.showsubmitxsxksp = true

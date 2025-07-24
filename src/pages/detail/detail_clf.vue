@@ -2150,8 +2150,8 @@ export default {
                       if (this.formValidateFn()) {
                             let validateJe = false
                             try {
-                              console.log(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye)
-                              if(this.modulesData.businessinfo.bhsfkje > this.modulesData.zjjg.zzhye){
+                              console.log(this.modulesData.yd_ql.syq[0].sfkje > this.modulesData.zjjg.zzhye)
+                              if(this.modulesData.yd_ql.syq[0].sfkje > this.modulesData.zjjg.zzhye){
                                 validateJe = true
                               }
                             } catch (error) {
@@ -2344,7 +2344,10 @@ export default {
                         if (this.formValidateFn()) {
                           await this.$loading.show();
                           await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
-                            await this.$loading.hide();
+                            if(this.versionType.indexOf('北海')>=0 && this.ywdy.hddy.sjywmc.indexOf("存量房买卖抵")!=-1){
+                            	await this.getHtFn();//预刷新合同
+                            }
+							await this.$loading.hide();
                             await this.$confirm('保存成功!', [{ text: '知道了' }]);
                           }).catch(async err => {
                             await this.$loading.hide();

@@ -334,7 +334,7 @@
               </v-col>
 
               <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房买卖') != -1||ywdy.hddy.sjywmc.indexOf('存量房转移') != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input    label="首付款金额" :disabled="!canEdit('bhsfkje')" required  v-model="data.businessinfo.bhsfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
+                <bit-input    label="首付款金额" :disabled="!canEdit('bhsfkje')" required  v-model="data.yd_ql.syq[0].sfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
