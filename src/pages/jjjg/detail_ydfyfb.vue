@@ -41,9 +41,21 @@
                                 <div class="bit-title">
                                     <bit-title title="房源核验二维码(微信)"></bit-title>
                                 </div>
-                                <div  id='qfcodeurl' class='id-box'>
-                                    <img v-if="versionType.indexOf('重庆')<0" :src='shareUrl'>
-                                </div>
+                                <canvas id="qrCanvas"></canvas>
+                                <img 
+                                    v-show="false"
+                                    ref="centerImg" 
+                                    style="display: none;" 
+                                    src="@/assets/codeZJ.jpg" 
+                                    alt="中间图片"
+                                > 
+                                <img 
+                                    v-show="false"
+                                    ref="grimg" 
+                                    style="display: none;" 
+                                    src="@/assets/codeGR.jpg" 
+                                    alt="中间图片"
+                                > 
                             </div>
                         </div>
                     </v-tab-item>
@@ -247,6 +259,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import btn from '@/components/modules/btn';
 import { formRules } from '@/common/validate-rules.js';
+import QRCode from 'qrcode';
 export default {
     components:{htcol,htwh,htyl,budongchan,upLoad,btn},
     name:'detail_ydfyfb',
@@ -551,35 +564,57 @@ export default {
                 if(that.modulesData.hd.hdwzh=='尾活动'&&that.modulesData.hd.zt==1&&that.ywdy.hddy.sjywmc.indexOf('注销')<0){
                     that.initerweima()
                 }
+           
               
             },50)
            
         },
+        async initerweima() {
+            let urltext = window.baseConfig.baseUrl
+            let url = urltext.split('/ii-ui')[0] 
+            let wxtext = ''
+			wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+            // 1. 获取 Canvas 元素和 Logo 图片
+            const canvas = document.getElementById('qrCanvas');
+            let logoImg = this.$refs.grimg;
+            if(this.modulesData.zjr&&this.modulesData.zjr.length&&this.modulesData.zjr.length>0){
+                logoImg = this.$refs.centerImg;
+            }
 
-        //生成二维码的方法
-		initerweima(){
-                let urltext = window.baseConfig.baseUrl
-            	let url = urltext.split('/ii-ui')[0] 
-				if(window.baseConfig.versionType.indexOf('重庆')>=0||window.baseConfig.versionType.indexOf('北海')>=0){
-                    let wxtext = ''
-					wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
-                    new QRCode( document.getElementById('qfcodeurl'), {
-                        text: wxtext,
-                        width: 200,
-                        height: 200,
-                        colorDark: "#333333", //二维码颜色
-                        colorLight: "#ffffff", //二维码背景色
-                        correctLevel: QRCode.CorrectLevel.L, //容错率，L/M/H
-                    });
-				}else {
-                    let wxtext = ''
-                    wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
-					wxtext =  'bitscan/queryCqHouse?ywbh=' +  this.ywbh
-                    let codeUrl = encodeURIComponent(wxtext);
-			        this.shareUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${codeUrl}`;
-				}
-				
-		},
+            // 2. 等待 Logo 图片加载完成
+            await new Promise((resolve) => {
+                if (logoImg.complete) {
+                resolve();
+                } else {
+                logoImg.onload = resolve;  // 图片加载完成后执行
+                }
+            });
+
+            // 3. 生成基础二维码（绘制到 Canvas）
+            const qrSize = 200;  // 二维码尺寸（宽高）
+            await QRCode.toCanvas(
+                canvas,
+                wxtext,  // 二维码内容（链接/文本）
+                {
+                width: qrSize,  // 二维码宽度
+                margin: 1,      // 二维码边距（可选）
+                color: {
+                    dark: '#333333',  // 二维码深色块颜色
+                    light: '#ffffff'  // 二维码浅色块颜色（背景）
+                }
+                }
+            );
+
+            // 4. 将 Logo 图片融入二维码中心（Canvas 绘制）
+            const ctx = canvas.getContext('2d');
+            const logoSize = qrSize * 0.2;  // Logo 尺寸（建议为二维码的 1/5 ~ 1/4，避免影响识别）
+            const x = (qrSize - logoSize) / 2;  // Logo 水平居中位置
+            const y = (qrSize - logoSize) / 2;  // Logo 垂直居中位置
+
+            // 绘制 Logo 到二维码中心（直接融入 Canvas）
+            ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+            },
+       
         
 
         validateFn(){
@@ -602,6 +637,8 @@ export default {
     }
 }
 </script>
+
+
 
 <style lang="scss" scoped>
 
