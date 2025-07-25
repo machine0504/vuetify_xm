@@ -219,6 +219,13 @@
               let file = Array.from(Array.from(e.target.files))
               file.forEach((v) => {
                   let type = v.type.split('/')[1]
+                  console.log(type)
+                  if(file.type=='application/vnd.ms-excel'){
+                    fileType='xls'
+                  }
+                  if(file.type=='application/vnd.ms-excel'){
+                      fileType='xls'
+                  }
                   if (
                     type == 'png' ||
                     type == 'jpg' ||
@@ -226,6 +233,8 @@
                     type == 'gif' ||
                     type == 'bmp' ||
                     type == 'pdf' ||
+                    type == 'xls' ||
+                    type == 'vnd.openxmlformats-officedocument.spreadsheetml.sheet' ||
                     v.name.indexOf('dwg')!=-1
                   ) {
                   if (v.size > 1024 * 1024 * 80) {

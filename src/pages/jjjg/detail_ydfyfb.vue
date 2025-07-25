@@ -61,13 +61,13 @@
                     </v-tab-item>
 
                     <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
-                        <span>权利人</span>
+                        <span>委托方</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_diyaren" key="tab_diyaren">
                     
                         <div class="modules-div">
                             <div>
-                                <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <div class="bit-title"><bit-title title="委托方信息"></bit-title></div>
                                 <v-form ref="submitgr" lazy-validation>
                                 <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
                                     <v-card v-if="gr.qllb=='所有权'" outlined>
@@ -109,7 +109,7 @@
                                                     <bit-select label="保留自己出售及委托其他机构出售该房屋的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
                                                 </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="委托内容" ></bit-input>
+                                                    <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="其他委托内容" ></bit-input>
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
