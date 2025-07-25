@@ -137,18 +137,17 @@ export default {
           this.items.push({
             text: "全部预约", icon: "mdi-message-text", to: "/appointment",
           })
-          this.items.push(
-            { text: '账号注销', icon: 'mdi-handball', to: '' },
-          )
         } else {
           this.items.push({
             text: "我的预约", icon: "mdi-message-text", to: "/appointment",
           })
-          this.items.push(
-            { text: '账号注销', icon: 'mdi-handball', to: '' },
-          )
         }
       }
+    }
+    if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+         this.items.push(
+            { text: '账号注销', icon: 'mdi-handball', to: '' },
+        )
     }
     //重庆移除返回首页按钮
     if (this.versionType.indexOf('连云港') == -1) {
