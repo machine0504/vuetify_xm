@@ -84,6 +84,7 @@ import { formRules } from '@/common/validate-rules.js';
 
 		},
         async mounted(){
+            console.log('111')
             this.$refs.resultRef.style.height = `calc(100% - ${60}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
             this.ywbh = this.$route.query.ywbh;
