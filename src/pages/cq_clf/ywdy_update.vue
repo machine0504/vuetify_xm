@@ -118,7 +118,7 @@ export default {
         async uploadNew(){
             if(this.fileBI==null||this.fileBI==undefined){this.$message.error("请先选择业务定义数据"); return false}
             if(this.fileBI==''){this.$message.error("请等待后台解析资料完毕"); return false}
-            await this.$http.post('/ywdy/createYwdy',{ywbh:this.ywbh,ywxh:this.fileBI})
+            await this.$http.post('/ywdy/createYwdy',{ywbh:this.ywbh,wjxh:this.fileBI})
             this.$router.push({path:'/detail_update_ywdy',query:{ywbh :this.ywbh,ywxh:this.ywxh}})
                
         },

@@ -56,10 +56,10 @@ import { formRules } from '@/common/validate-rules.js';
 	        resultRefH:0,
 			headers:[
               
-                { text: '一级业务类别前缀', align: 'center', value: 'fwzl' },
-                { text: '一级业务类别后缀 ', align: 'center', value: 'xnzzh' },
-                { text: '二级业务类别名称', align: 'center', value: 'ywbh' },
-                { text: '业务定义', align: 'center', value: 'btns' }
+                { text: '一级业务类别', align: 'center', value: 'yjywlb' },
+                { text: '二级业务类别 ', align: 'center', value: 'ejywlb' },
+                { text: '业务名称', align: 'center', value: 'ywmc' },
+                { text: '业务定义', align: 'center', value: 'ywdy' }
             ],
             
         
