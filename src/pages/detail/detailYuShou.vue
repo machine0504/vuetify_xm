@@ -1651,7 +1651,7 @@ export default {
     },
     async jgbawhChangeFn(e, index, param) {
       console.log("价格备案选择变化参数", index)
-      if (param == null || param == "") {
+      if (param == null || param == "" || param == "无") {
         this.zhlist[index].sfsxjgba = '否';
       } else {
         this.zhlist[index].sfsxjgba = '是';
