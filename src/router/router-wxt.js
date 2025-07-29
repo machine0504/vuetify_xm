@@ -289,6 +289,27 @@ export default [
 			auth: true
 		}
 	},{
+		path: '/ywdy_list',
+		name: 'ywdy_list',
+		component: () => import('@/pages/cq_clf/ywdy_list.vue'),
+		meta: {
+			auth: true
+		}
+	},{
+		path: '/ywdy_update',
+		name: 'ywdy_update',
+		component: () => import('@/pages/cq_clf/ywdy_update.vue'),
+		meta: {
+			auth: true
+		}
+	},{
+		path: '/detail_update_ywdy',
+		name: 'detail_update_ywdy',
+		component: () => import('@/pages/cq_clf/detail_update_ywdy.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/detail_jjjgwt',
 		name: 'detail_jjjgwt',
 		component: () => import('@/pages/jjjg/detail_jjjgwt.vue'),
