@@ -125,6 +125,22 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         );
                                     })
                                 }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc.indexOf('居住权登记')!=-1){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'jzqdj'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc.indexOf('不动产注销预购商品房预告登记')!=-1){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'zxspf'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
                                 else{
                                     Vue.prototype.$bit.router.push(
                                         m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
@@ -635,7 +651,11 @@ function customMenuAddGroup(menu){
         hdzsmc:'经公证继承转移登记',
         sjywmc:'经公证继承转移登记',
         fn:()=>{
-            Vue.prototype.$bit.router.push('/list_clf?ywxh=15991&ywxlxh=92276')
+            Vue.prototype.$DialogTitle({path:'list',name:'jgzzydj'}).then(res=>{
+                Vue.prototype.$bit.router.push(
+                    '/list_clf?ywxh=15991&ywxlxh=92276',true
+                );
+            })
         },
         hdtb:'通用.png',
         xtmc:'一体化',

@@ -663,7 +663,8 @@ export default {
           this.confirmDataResItems = res.items;
 
           res.items.forEach(item=>{
-            if(item.sfdyr&&item.sfdyr == '是'){
+            //北海租赁备案业务出现分享二维码给贷款银行-这里解决此问题
+            if(item.sfdyr&&item.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='房屋租赁备案'){
               if(item.qlrsfty!='同意')
               this.sfdyr = '是'
             }
