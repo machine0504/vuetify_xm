@@ -262,6 +262,9 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                           <bit-date :disabled="!canEdit()" required auto-grow date label="居住权终止时间" v-model="data.yd_ql.yyq[0].qljsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
                         </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input :disabled="!canEdit()" required uppercase auto-grow label="居住权使用费" v-model="data.yd_ql.yyq[0].cjjg" suffix="元/月" :rules="formRules.moneyRules"></bit-input>
+                        </v-col>
                     </template>
                       <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -295,7 +298,7 @@
                 <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" required :rules="formRules.NOEmpty" v-model="sfqzqzvalue" :noDefault='true' :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('济源')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" v-model="sfqzqzvalue"  :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" required v-model="sfqzqzvalue" :rules="formRules.NOEmpty"  :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
               </v-col>
               <v-col v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案注销'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled="!zxyyCanEdit()" required auto-grow :label="versionType.indexOf('北海')>=0?'限制注销原因/说明':'限制原因'" v-model="data.jd_ql.xzq[0].sm" :rules="formRules.NOEmpty"></bit-input>

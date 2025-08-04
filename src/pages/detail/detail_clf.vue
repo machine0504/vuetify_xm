@@ -1347,7 +1347,7 @@ export default {
           }
           else if (this.confirmData.isFQR == '是') {
             //判决
-            if (this.modulesData.hd.ywxlxh == '17819' || this.modulesData.hd.ywxlxh == '18283' || this.modulesData.hd.ywxlxh == '18200') {
+            if (this.modulesData.hd.ywxlxh == '17819' || this.modulesData.hd.ywxlxh == '18283' || this.modulesData.hd.ywxlxh == '18200'||this.modulesData.hd.ywxlxh == '92276') {
               if (isCA) {
                 //目前串案 就只有买卖抵 买方分享二维码给银行
                 console.log('3-111')
@@ -2610,7 +2610,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人3`,
+                        str: `分享二维码给共有人`,
                         color: '#FF9652',
                         fn: async () => {
                           this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_yyq`, false);
@@ -2640,7 +2640,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人4`,
+                        str: `分享二维码给共有人`,
                         color: '#FF9652',
                         fn: async () => {
                           if (this.formValidateFn()) {

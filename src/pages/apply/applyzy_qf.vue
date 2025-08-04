@@ -742,7 +742,7 @@ export default {
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			
-			// 商品期房
+			// 商品期房 
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
@@ -873,6 +873,18 @@ export default {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
+													str: `分享二维码给${this.configName.jdStr}`,
+													color: '#FF9652',
+													fn: async () => {
+														this.$loading.show()
+														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
+															this.$loading.hide()
+                                                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														})
+														
+													}
+												},
+												{
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
@@ -892,6 +904,18 @@ export default {
 												this.btnType = {
 													tip: `请确认以上信息,如实无误!`,
 													btns:[
+												{
+													str: `分享二维码给${this.configName.jdStr}`,
+													color: '#FF9652',
+													fn: async () => {
+														this.$loading.show()
+														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
+															this.$loading.hide()
+                                                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+														})
+														
+													}
+												},
 														{
 															str: `提交管理部门审核`,
 															color: '#FF9652',
