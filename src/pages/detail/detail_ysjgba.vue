@@ -38,7 +38,7 @@
                   ></bit-input>
                 </v-col>
 				
-				<v-col v-if="isBeiHai"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+				<v-col v-if="isBeiHai && !isHepu"  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 				  <bit-select required :rules="formRules.NOEmpty" :disabled="ywdy.hddy.hdwzh != '首活动'" 
 				   label="业务细类名称" v-model="saveInfo.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh">
 				  </bit-select>
