@@ -789,10 +789,22 @@ export default {
       } else if (this.data.hd.wqzt == '已备案' || this.data.hd.wqzt == '已网签' || (this.ywdy.hddy.llywmc.indexOf('期房') != -1 && this.ywdy.hddy.sjywmc.indexOf('注销') != -1)) {
         return [];
       } else {
-		  if (dw == '元') {
-			return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
-		  } else if (dw == '万元') {
-			return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.15, '成交价格')];
+		  if(this.versionType.indexOf('邢台') != -1){
+			  if(this.data.yd_ql.syq[0].fkfs&&this.data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1){
+				  if (dw == '元') {
+				  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
+				  } else if (dw == '万元') {
+				  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.15, '成交价格')];
+				  } 
+			  }else{
+				 return [...this.formRules.moneyRules]; 
+			  }
+		  }else{
+			 if (dw == '元') {
+			 		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
+			 } else if (dw == '万元') {
+			 		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.15, '成交价格')];
+			 } 
 		  }
       }
     },
