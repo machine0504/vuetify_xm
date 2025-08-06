@@ -5,6 +5,9 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
+		<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记')" class='steper'>
+			<bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="1"></bitstepper>
+		</div>
 		<v-tabs
 			ref="bitTabs"
 			v-model="tab"
@@ -254,13 +257,14 @@ import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import upLoad from '@/components/uploads/zjdata';
 import ems from '@/components/modules/ems2.vue';
+import bitstepper from '@/components/stepper/bitstepper';
 import scan from '@/components/modules/scan.vue';
 
 import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 import notice from '@/components/notice/notice.vue';
 export default {
 	inject: ['refreshCurrentPageFn','hiddenLoadFn'],
-	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan },
+	components: { hd2,jdGr2,jdQl2,jdF2,ydF2,ydGr2,ydQl2,btn,htcol,htwh,htyl,upLoad,ems,scan ,bitstepper},
 	data() {
 		return {
 			tabTimer:null,
@@ -290,12 +294,15 @@ export default {
 			qianZiScan:false,
 			grType:null,
 			signType:null,
-
+			tlqzzt:'否',
 			isXingTai: window.baseConfig.versionType.indexOf('邢台') != -1,
 		};
 	},
 	async activated() {
 		let grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
+		if(this.versionType.indexOf('铜陵')>=0){
+			this.$eventBus.$on("dzqzqz", this.changeDzqz)
+		}
 		this.grInfo = grInfo;
 		this.qianZiScan=false
 		this.paramId = this.$route.query.paramId;
@@ -442,6 +449,19 @@ export default {
 					]);
 				}
 			});
+		},
+		//电子签章状态
+		changeDzqz(e){
+			console.log(88988,e)
+			if(e == '是'||e == '远程签名'){
+				console.log(55855)
+				this.tlqzzt = '是'
+				this.btnTypeFn();
+			}
+			if(e == '否'){
+				this.tlqzzt = '否'
+				this.btnTypeFn();
+			}
 		},
 		//获取房屋信息
 		async getHouseDetail() {
@@ -2031,7 +2051,7 @@ export default {
 				}
 			}
 			
-			
+
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

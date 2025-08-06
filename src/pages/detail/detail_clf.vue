@@ -5,7 +5,7 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '不动产在建工程抵押注销'||ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更')" class='steper'>
+    <div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '不动产在建工程抵押注销'||ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '居住权登记')" class='steper'>
       <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex" :ywxlxh="modulesData.hd.ywxlxh"></bitstepper>
     </div>
     <v-tabs ref="bitTabs" v-model="tab" class="bit-tabs page-bottom" dark center-active :centered="false" :grow="false" :prev-icon="undefined" :next-icon="undefined" v-if="!qianZiScan">
@@ -3121,7 +3121,61 @@ export default {
             }
           ]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
-         
+         if(this.modulesData.hd.ywxlxh == '92276'){
+          this.btnType.btns = [
+            {
+              str: `分享二维码给${this.configName.jdStr}`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  this.saveHtcol();//保存合同字段
+                  //pc下签字
+                  if (this.$bit.deviceType == 'PC' && this.versionType.indexOf('重庆') == -1 && this.versionType.indexOf('邢台') == -1) {
+                    await this.$loading.show();
+                    await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                      await this.$loading.hide();
+                      this.qianZiScan = true
+                      this.signType = 0
+                      this.grType = { sfyd: '将登', qllb: '所有权', grlb: '受让方' }
+                    })
+                  } else {
+                    await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                      await this.$loading.show();
+                      await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                        await this.$bit.ywConfirm(this.ywbh, { sfyd: '将登', qllb: '所有权', grlb: '受让方' }).then(async res4 => {
+                          await this.$loading.hide();
+                          this.$bit.shareCodeFn(shareConfig2, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                        })
+                      })
+                    })
+                  }
+                }
+              }
+            },
+            {
+              str: `电子签名(章)`,
+              color: '#FF9652',
+              fn: async () => {
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                this.$loading.show()
+                let qianziobj = await this.$http.post('/adiAllPost/dsj-dzyq-scqzwj',{ywbh:this.ywbh,signusertype:1})
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/tlbcdzqzflowid',{ywbh:this.ywbh,flowId:qianziobj.flowId})
+                this.$loading.show()
+                await this.$http.post('/jgdzqz/saveGrKey',{ywbh:this.$route.query.ywbh})
+                this.$loading.show()
+                await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
+                this.$confirm(`请注意查收E签宝的手机短信，通过短信链接完成电子签署!`, [{
+                  text: '知道了', onPress: async () => {
+                    this.init()
+                  }
+                }])
+
+              }
+            }
+          ]
+         }else{
           this.btnType.btns = [
             {
               str: `电子签名(章)`,
@@ -3146,6 +3200,7 @@ export default {
               }
             }
           ]
+         }
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
@@ -3197,6 +3252,7 @@ export default {
           ]
         }
       }
+
       if(this.ywdy.hddy.sjywmc=='存量房抵押变更'&&this.confirmData.jd_qlrsfty == '同意'){
         this.stepperIndex = 3
       }

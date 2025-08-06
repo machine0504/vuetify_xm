@@ -1195,7 +1195,7 @@ export default {
                   fn: async () => {
                     //判断有误合同、询问笔录信息等 没有则不提示
                     if (this.htwh.length > 0 || this.htyl.length > 0) {
-                      await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
+                      await this.$confirm(`${(this.ywdy.hddy.sjywmc.indexOf('房屋租赁备案') != -1||this.ywdy.hddy.sjywmc.indexOf('居住权登记') != -1)?'合同信息是否已经准确无误?':'合同、询问笔录信息是否已经准确无误?'}`, [
                         {
                           text: '否'
                         },
@@ -1344,7 +1344,7 @@ export default {
                   fn: async () => {
                     //判断有误合同、询问笔录信息等 没有则不提示
                     if (this.htwh.length > 0 || this.htyl.length > 0) {
-                      await this.$confirm('合同、询问笔录信息是否已经准确无误?', [
+                      await this.$confirm(`${(this.ywdy.hddy.sjywmc.indexOf('房屋租赁备案') != -1||this.ywdy.hddy.sjywmc.indexOf('居住权登记') != -1)?'合同信息是否已经准确无误?':'合同、询问笔录信息是否已经准确无误?'}`, [
                         {
                           text: '否'
                         },

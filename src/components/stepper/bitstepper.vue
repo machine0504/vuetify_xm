@@ -70,7 +70,7 @@ export default {
     methods:{
         init(){
             
-            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
                 if(this.ywxlxh&&this.ywxlxh=='92276'){
                     this.itemList = [
                         {text:'不动产申请',value:0},
@@ -102,12 +102,12 @@ export default {
             if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
                 this.itemList = [
                     {text:'不动产申请',value:0},
-                    {text:'所有权人信息采集',value:1},
+                    {text:'买方信息采集',value:1},
                     {text:'提交',value:2},
                 ]
             }
             if(this.tlqzzt == '是'){
-                if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+                if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
                     if(this.ywxlxh&&this.ywxlxh=='92276'){
                         this.itemList = [
                             {text:'不动产申请',value:0},
@@ -140,7 +140,7 @@ export default {
                 if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
                     this.itemList = [
                         {text:'不动产申请',value:0},
-                        {text:'所有权人信息采集',value:1},
+                        {text:'买方信息采集',value:1},
                         {text:'电子签署',value:2},
                         {text:'提交',value:3},
                     ]

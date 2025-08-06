@@ -692,6 +692,27 @@ export default {
     this.dyqrOptsFn();
     this.yyqrOptsFn();
     this.xzqrOptsFn();
+    if (this.ywdy.hddy.hdczqllb == '用益权') {
+        this.data.jd_ql.yyq.forEach(val => {
+          val.cjjg = this.data.yd_ql.yyq[0].cjjg;
+        })
+        this.yyqrOptsFn();
+        this.data.jd_ql.yyq.forEach(ql => {
+          let yx = false;
+          this.data.jd_gr.forEach(gr => {
+            if (gr.qllb == '用益权' && gr.grlb == '承租方' && gr.zjhm == ql.zjhm) {
+              yx = true;
+            }
+          });
+          if (!yx) {
+            ql.sfyx = '0';
+            if (this.data.jd_ql.yyq.length == 1) {
+              this.addQlFn()
+            }
+            this.data.jd_ql.yyq.splice(this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_ql.yyq.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+          }
+        });
+      }
   },
   methods: {
     reset() {
