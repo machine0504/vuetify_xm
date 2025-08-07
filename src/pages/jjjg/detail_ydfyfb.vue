@@ -46,14 +46,14 @@
                                     v-show="false"
                                     ref="centerImg" 
                                     style="display: none;" 
-                                    src="@/assets/codeZJ.jpg" 
+                                    src="@/assets/codeZJ.png" 
                                     alt="中间图片"
                                 > 
                                 <img 
                                     v-show="false"
                                     ref="grimg" 
                                     style="display: none;" 
-                                    src="@/assets/codeGR.jpg" 
+                                    src="@/assets/codeGR.png" 
                                     alt="中间图片"
                                 > 
                             </div>
@@ -246,7 +246,7 @@
                 </v-tabs>
          
         </div>
-         <btn ref="btn" :btnType="btnType"></btn>
+         <btn ref="btn" v-if="!ifShow&&ywdy.hddy.hdwzh =='首活动'" :btnType="btnType"></btn>
     </div>
 </template>
 
@@ -421,7 +421,6 @@ export default {
                 this.btnType = {
                    backFn:'否',
                 }
-                return false
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
                 if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){

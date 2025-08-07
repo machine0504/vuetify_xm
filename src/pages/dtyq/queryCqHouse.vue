@@ -1,40 +1,34 @@
 <template>
   <div class='content-box'>
   <v-container>
-    <v-card class="wrap" v-if="!show">
+    <v-card style="padding-bottom: 10px;" class="wrap" v-if="!show">
       <div class="card-div">
         <img src="../../assets/bdcselect.png" alt="" height="100" width="100" />
       </div>
       <div class="card-span">
-        <span style="display: block; font-size: 18px; font-weight: 500"
+        <span v-if="versionType.indexOf('重庆')>=0" style="display: block; font-size: 18px; font-weight: 500"
           >该信息在重庆不动产登记库中真实存在</span
+        >
+        <span v-if="versionType.indexOf('北海')>=0" style="display: block; font-size: 18px; font-weight: 500"
+          >该信息在北海数据库中真实存在</span
         >
         <span style="display: block; font-size: 14px; color: #d9d9d9"
           ></span
         >
       </div>
-      <div class="card-cont">
+      <div class="card-cont" >
         <div style="title">
-          <span
-            style="
-              color: #5fc5d5;
-              display: block;
-              height: 40px;
-              line-height: 40px;
-              margin-left: 2.5%;
-            "
-            >{{ qzh }}</span
-          >
+          <span style="color:#5fc5d5;display: block;height: 40px;line-height: 40px;margin-left:2.5%;">{{ qzh }}</span>
         </div>
         <table class="table" cellspacing="0" cellpadding="0">
-          <tr>
+          <tr v-if="versionType.indexOf('北海')<0">
             <td class="zd">房源核验码</td>
             <td class="val">{{ showObj.code&&showObj.code!=''?showObj.code:'/'}}</td>
           </tr>
-          <tr>
+          <!-- <tr>
             <td class="zd">权证编号</td>
             <td class="val">{{ showObj.bdcqzh&&showObj.bdcqzh!=''?showObj.bdcqzh:'/'  }}</td>
-          </tr>
+          </tr> -->
           <tr>
             <td class="zd">抵押情况</td>
             <td class="val">{{ showObj.sfdy&&showObj.sfdy!=''?showObj.sfdy:'/'   }}</td>
@@ -43,13 +37,18 @@
             <td class="zd">限制情况</td>
             <td class="val">{{ showObj.sfcf&&showObj.sfcf!=''?showObj.sfcf:'/'   }}</td>
           </tr>
-          <tr>
+          <tr v-if="versionType.indexOf('北海')<0">
             <td class="zd">租赁情况</td>
             <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfzl:'/'   }}</td>
           </tr>
-          <tr>
+          
+          <tr v-if="versionType.indexOf('北海')<0">
             <td class="zd">居住权</td>
             <td class="val">/</td>
+          </tr>
+          <tr v-if="versionType.indexOf('北海')>=0">
+            <td class="zd">是否居住</td>
+            <td class="val">{{ showObj.sfjz&&showObj.sfjz!=''?showObj.sfjz:'/'   }}</td>
           </tr>
           <tr>
             <td class="zd">建筑面积</td>
@@ -67,7 +66,7 @@
             <td class="zd">挂牌机构</td>
             <td class="val">{{ showObj.jjjg&&showObj.jjjg!=''?showObj.jjjg:'/'  }}</td>
           </tr>
-          <tr>
+          <tr v-if="versionType.indexOf('北海')<0">
             <td class="zd">发布平台/网站</td>
             <td class="val">渝快住</td>
           </tr>
@@ -100,11 +99,16 @@ export default {
       show: true,
 
       showObj:{},
+      versionType: window.baseConfig.versionType,
     };
   },
   mounted(){
       this.$loading.show()
       try{
+        if(this.versionType.indexOf('北海')>=0){
+          this.queryDetail()
+          return false
+        }
          this.selectCont()
       }catch(e){
           this.$loading.hide()
@@ -141,6 +145,28 @@ export default {
             ]);
           });
       
+    },
+    queryDetail(){
+      this.$api.queryDetailData({ ywbh: this.$route.query.ywbh}).then(res=>{
+        this.showObj.jzmj = res.yd_f.zhlist[0].hlist[0].jzmj
+        this.showObj.ghyt = res.yd_f.zhlist[0].hlist[0].ghyt
+        this.showObj.code = this.$route.query.ywbh
+        this.showObj.gpcyry =  res.zjr[0].grqch
+        this.showObj.jjjg =  res.zjr[0].dwqch
+   
+        this.$http.post('/v2/business/bdc/house/list',{currPageNo: 1,dqdwlb: "有房家庭",grxh: res.yd_gr[0].grxh,houseType: "存量房",pageSize: 19,pageTotal: 0,total: 0,ywxh: "15991",zjhm:  res.yd_gr[0].zjhm,grqch:  res.yd_gr[0].grqch}).then(rest=>{
+          rest.forEach(e => {
+            if(e.hdjdydm ==  res.yd_f.zhlist[0].hlist[0].hdjdydm){
+              this.showObj.sfcf = e.sfcf
+              this.showObj.sfdy  = e.sfdy 
+              this.showObj.sfjz = e.sfjz
+            }
+          });
+          this.show = false;
+        })
+      
+        
+      })
     },
   },
 };
