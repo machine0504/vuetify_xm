@@ -5,7 +5,7 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-		<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记')" class='steper'>
+		<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '预购商品房预告登记注销')" class='steper'>
 			<bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="1"></bitstepper>
 		</div>
 		<v-tabs
@@ -525,7 +525,7 @@ export default {
 										indexModulesData = this.$bit.addJDGRFn(indexModulesData,this.ywdy.hddy);
 										indexModulesData = this.$bit.addJDQLFn(indexModulesData,this.ywdy.hddy,this.grInfo);
 									}else{
-										if(this.ywdy.hddy.sjywmc!='不动产注销预购商品房预告登记'){
+										if(this.ywdy.hddy.sjywmc!='预购商品房预告登记注销'){
 											indexModulesData = this.$bit.addDLRFn(indexModulesData,this.ywdy.hddy,'jd');
 											console.log(743,indexModulesData)
 										}

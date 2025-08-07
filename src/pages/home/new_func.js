@@ -133,7 +133,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         );
                                     })
                                 }
-                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc.indexOf('不动产注销预购商品房预告登记')!=-1){
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc.indexOf('预购商品房预告登记注销')!=-1){
                                     Vue.prototype.$DialogTitle({path:'list',name:'zxspf'}).then(res=>{
                                         Vue.prototype.$bit.router.push(
                                             m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
@@ -177,7 +177,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
                                     }else if(m.sjywmc.indexOf('企业信用')>=0){
                                         m.hddyymxh = m.hddyymxh.replace('list', 'noticeList_manage');
-                                    }else if(m.sjywmc.indexOf('不动产注销预购商品房预告登记')>=0){
+                                    }else if(m.sjywmc.indexOf('预购商品房预告登记注销')>=0){
                                          m.hddyymxh = m.hddyymxh.replace('list_qf', 'list_staff');
                                     }
                                     else if (m.xtmc == '一体化') {

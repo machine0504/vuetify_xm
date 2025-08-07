@@ -1015,8 +1015,8 @@ const modulesConfig = [
 	},
 	{
 		"ywxh": "92300",
-		"llywmc": "不动产注销预购商品房预告登记",
-		"sjywmc": "不动产注销预购商品房预告登记",
+		"llywmc": "预购商品房预告登记注销",
+		"sjywmc": "预购商品房预告登记注销",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",

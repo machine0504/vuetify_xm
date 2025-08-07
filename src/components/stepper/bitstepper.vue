@@ -99,7 +99,7 @@ export default {
                     {text:'提交',value:4},
                 ]
             }
-            if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+            if(this.ywdy.hddy.sjywmc == '预购商品房预告登记注销'){
                 this.itemList = [
                     {text:'不动产申请',value:0},
                     {text:'买方信息采集',value:1},
@@ -137,7 +137,7 @@ export default {
                         {text:'提交',value:5},
                     ]
                 }
-                if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+                if(this.ywdy.hddy.sjywmc == '预购商品房预告登记注销'){
                     this.itemList = [
                         {text:'不动产申请',value:0},
                         {text:'买方信息采集',value:1},

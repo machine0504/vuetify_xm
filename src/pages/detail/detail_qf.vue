@@ -5,7 +5,7 @@
 			<notice ref="notice" text="温馨提示：提交管理部门受理后，请购房人再交款。"></notice>
 			<div style="width:0;height: 21px;"></div>
 		</template> -->
-	<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '不动产在建工程抵押注销'||ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记')" class='steper'>
+	<div  ref="steper"  v-if="versionType.indexOf('铜陵')>=0&&(ywdy.hddy.sjywmc == '不动产在建工程抵押注销'||ywdy.hddy.sjywmc == '存量房转移（买卖）'||ywdy.hddy.sjywmc == '存量房抵押'||ywdy.hddy.sjywmc == '存量房最高额抵押'||ywdy.hddy.sjywmc == '存量房抵押变更'||ywdy.hddy.sjywmc == '预购商品房预告登记注销')" class='steper'>
       <bitstepper :ywdy="ywdy" :tlqzzt='tlqzzt' :stepperIndex="stepperIndex"></bitstepper>
     </div>
 		<v-tabs
@@ -2767,7 +2767,7 @@ export default {
 
 			//铜陵添加电子签章按钮
 			//铜陵电子签名签章流程
-			if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'&&this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+			if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'&&this.ywdy.hddy.sjywmc == '预购商品房预告登记注销'){
 				let showSign = false
 				if(this.btnType&&this.btnType.btns){
 				this.btnType.btns.forEach(item=>{
@@ -2801,12 +2801,12 @@ export default {
 					}
 					)
 					this.stepperIndex = 3
-					if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+					if(this.ywdy.hddy.sjywmc == '预购商品房预告登记注销'){
 						this.stepperIndex = 2
 					}
 				}else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
 				this.stepperIndex = 3
-				if(this.ywdy.hddy.sjywmc == '不动产注销预购商品房预告登记'){
+				if(this.ywdy.hddy.sjywmc == '预购商品房预告登记注销'){
 					this.stepperIndex = 2
 				}
 				this.btnType.btns = [

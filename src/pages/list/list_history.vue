@@ -529,7 +529,7 @@ export default {
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      }else if(item.llywmc.indexOf('不动产注销预购商品房预告登记') != -1&&this.$bit.isStaffFn(item, item) !== '是'){
+      }else if(item.llywmc.indexOf('预购商品房预告登记注销') != -1&&this.$bit.isStaffFn(item, item) !== '是'){
         this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
