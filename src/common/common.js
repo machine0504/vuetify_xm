@@ -1468,6 +1468,15 @@ const isYDFn = ( modulesData, hddy ) => {
 				}
 			}
 		} )
+		if(hddy.sjywmc == '期房买卖抵(抵押)'){
+			modulesData.zjr.forEach(item=>{
+				if(item.zjrlb == '已登代理人'){
+					if ( grInfo.grqch == item.grqch && grInfo.zjhm == item.zjhm ) {
+						isYDStr = '是'
+					}
+				}
+			})
+		}
 	} else {
 		isYDStr = '否'
 	}
