@@ -1021,6 +1021,7 @@ const returnCanSelectFn = (h,hddy)=>{
 
 //7 大块
 const modulesDataFn = async ( data, hddy ) => {
+	console.log(88888,data)
 	let returnModulesData = Object.assign( {}, data );
 	if ( hddy == void 0 ) {
 		hddy = {}

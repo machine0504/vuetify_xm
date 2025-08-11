@@ -205,58 +205,87 @@
 				<v-tab-item value="tab_xm_1" key="tab_xm_1">
 					<div class="modules-div">
 						<v-form ref="form_xm_1" lazy-validation>
-							<!-- 项目数据 -->
-							<div class="modules-content">
-								<div class="bit-title"><bit-title title="基本信息"></bit-title></div>
-								<v-card outlined>
-									<v-card-text class="pa-1 pb-3 pt-1">
-										<add-ress default :edit="canEditFn()" :area="{ sheng: ywData.jd_f.sheng, shi: ywData.jd_f.shi, qx: ywData.jd_f.qx }" @areaChange="areaChangeFn"></add-ress>
-										<v-row class="pa-0 ma-0">
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目名称" v-model="ywData.jd_f.xmmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-											</v-col>
-											<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-												<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目坐落" v-model="ywData.jd_f.xmzl" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
-											</v-col>
-										</v-row>
-									</v-card-text>
-								</v-card>
-							</div>
-							<!-- 幢数据 -->
-							<div class="bit-title"><bit-title title="楼盘信息"></bit-title></div>
-							<template v-for="(zh, index) in ywData.jd_f.zhlist">
-								<div class="modules-content mt-2" :key="index">
+							<template v-if="this.ywdy.hddy.sjywmc=='国有建设用地使用权首次登记'">
+								<!-- 项目数据 -->
+								<div class="modules-content">
+									<div class="bit-title"><bit-title title="基本信息"></bit-title></div>
 									<v-card outlined>
 										<v-card-text class="pa-1 pb-3 pt-1">
 											<v-row class="pa-0 ma-0">
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
-												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
-												<!-- 户数据 楼盘表 -->
-												<template>
-													<div class="modules-content ma-1">
-														<div class="bit-title">
-															<bit-title title="楼盘表:">
-																<template slot="btn">
-																	<span v-if="!zh.lpbShow" class="lpb-show-span" title="点击展开" @click="zh.lpbShow = true">点击展开<v-icon color="#f0ad4e">mdi-chevron-down</v-icon></span>
-																	<span v-else  class="lpb-show-span" title="点击收起" @click="zh.lpbShow = false">点击收起<v-icon color="#f0ad4e">mdi-chevron-up</v-icon></span>
-																</template>
-															</bit-title>
-														</div>
-														<div :style="{height:zh.lpbShow?'':'0 !important',overflow:zh.lpbShow?'':'hidden',opacity:zh.lpbShow?'1':'0'}">
-															<v-card v-if="zh.lpbShow" outlined>
-																<v-card-text class="pa-1 pb-3 pt-1">
-																	<v-row class="pa-0 ma-0">
-																		<lpb :multipleChoice="false" :zl="zh.zl" :jgfs="ywData.hd.jgfs" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
-																	</v-row>
-																</v-card-text>
-															</v-card>
-														</div>
-													</div>
-												</template>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="坐落" v-model="ywData.jd_f.zl" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="宗地代码" v-model="ywData.jd_f.zddm" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="幢登记单元代码" v-model="ywData.jd_f.zddjdydm" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="土地用途" v-model="ywData.jd_f.tdyt" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="权力类型" v-model="ywData.jd_f.qllx" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
 								</div>
+							</template>
+							<template v-else>
+								<!-- 项目数据 -->
+								<div class="modules-content">
+									<div class="bit-title"><bit-title title="基本信息"></bit-title></div>
+									<v-card outlined>
+										<v-card-text class="pa-1 pb-3 pt-1">
+											<add-ress default :edit="canEditFn()" :area="{ sheng: ywData.jd_f.sheng, shi: ywData.jd_f.shi, qx: ywData.jd_f.qx }" @areaChange="areaChangeFn"></add-ress>
+											<v-row class="pa-0 ma-0">
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目名称" v-model="ywData.jd_f.xmmc" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="项目坐落" v-model="ywData.jd_f.xmzl" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
+												</v-col>
+											</v-row>
+										</v-card-text>
+									</v-card>
+								</div>
+								<!-- 幢数据 -->
+								<div class="bit-title"><bit-title title="楼盘信息"></bit-title></div>
+								<template v-for="(zh, index) in ywData.jd_f.zhlist">
+									<div class="modules-content mt-2" :key="index">
+										<v-card outlined>
+											<v-card-text class="pa-1 pb-3 pt-1">
+												<v-row class="pa-0 ma-0">
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢号" v-model="zh.lh"></bit-input></v-col>
+													<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input disabled auto-grow label="幢坐落" v-model="zh.zl"></bit-input></v-col>
+													<!-- 户数据 楼盘表 -->
+													<template>
+														<div class="modules-content ma-1">
+															<div class="bit-title">
+																<bit-title title="楼盘表:">
+																	<template slot="btn">
+																		<span v-if="!zh.lpbShow" class="lpb-show-span" title="点击展开" @click="zh.lpbShow = true">点击展开<v-icon color="#f0ad4e">mdi-chevron-down</v-icon></span>
+																		<span v-else  class="lpb-show-span" title="点击收起" @click="zh.lpbShow = false">点击收起<v-icon color="#f0ad4e">mdi-chevron-up</v-icon></span>
+																	</template>
+																</bit-title>
+															</div>
+															<div :style="{height:zh.lpbShow?'':'0 !important',overflow:zh.lpbShow?'':'hidden',opacity:zh.lpbShow?'1':'0'}">
+																<v-card v-if="zh.lpbShow" outlined>
+																	<v-card-text class="pa-1 pb-3 pt-1">
+																		<v-row class="pa-0 ma-0">
+																			<lpb :multipleChoice="false" :zl="zh.zl" :jgfs="ywData.hd.jgfs" :data="$bit.housesGroupFn(zh.hlist)" :hddy="ywdy.hddy" ref="lpb"></lpb>
+																		</v-row>
+																	</v-card-text>
+																</v-card>
+															</div>
+														</div>
+													</template>
+												</v-row>
+											</v-card-text>
+										</v-card>
+									</div>
+								</template>
 							</template>
 						</v-form>
 					</div>
@@ -437,6 +466,20 @@ export default {
 			await this.getYwdyFn(async () => {
 				await this.getDwInfo(async () => {
 					await this.getDetailDataFn(async () => {
+						if(this.ywdy.hddy.sjywmc=='国有建设用地使用权首次登记'){
+						// await this.xzqhByBdcdyh(async () => {
+							await this.getPageConfigFn(async () => {
+								await this.getHtFn(async ()=>{
+									await this.getZjlbFn(async () => {
+										this.getRightHolderConfirmData(()=>{
+											this.btnTypeFn();
+										})
+											
+									});
+								});
+							});
+							// });
+						}else{
 						await this.xzqhByBdcdyh(async () => {
 							await this.getPageConfigFn(async () => {
 								await this.getHtFn(async ()=>{
@@ -449,6 +492,7 @@ export default {
 								});
 							});
 							});
+						}
 						});
 						
 				    });

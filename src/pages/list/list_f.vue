@@ -98,7 +98,8 @@
 						</v-btn>
 					</template>
 					<template v-if="ywxh=='81055'">
-						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFn1(item)">
+
+						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="gytdsyqscdj">
 							申请
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -361,7 +362,7 @@ export default {
 		headersFn(){
 			if(this.ywxh=='81055'){
 				this.headers = [
-					{ text: '坐落', align: 'center', value: 'ZL' },
+					{ text: '坐落', align: 'center', value: 'zl' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
 				];
 			}else{
@@ -444,6 +445,28 @@ export default {
 				}
 			});
 		}, 
+		gytdsyqscdj(){
+			this.$loading.show();
+			let yzData = {};
+			yzData.ywxh = this.ywxh;
+			yzData.hd = {};
+			yzData.hd.ywxlxh = 81050;
+			yzData.jd_f = this.jsscdj.jd_f
+			yzData.jd_gr = this.jsscdj.jd_gr
+			yzData.jd_gr.forEach(item=>{
+				item.grlb = '出让方'
+				item.dwlb = this.grInfo.dwinfo.dwlb
+			})
+			yzData.jd_ql = this.jsscdj.jd_ql
+			this.$api.saveData(yzData).then(async (res) => {
+				await this.$loading.hide();
+				await this.$message.success("业务创建成功!");
+				await this.$bit.router.replace("/detail_scdj", {
+					ywbh: res,
+					ywxh: this.ywxh,
+				});
+				});
+		},
 		//获取列表数据
 		async getListDataFn(btnFn){
 			let url = '';
@@ -456,22 +479,25 @@ export default {
 				url = '/v2/business/bdc/house/list';
 			}
 			if(this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1&&this.versionType.indexOf('铜陵')>=0){
-				await this.$api.getAdi('bdc-tdxx-get',{
-					pageSize:20,
-					pageNum:1,
-					zddm:this.searchData.zddm,
-					grqch:this.searchData.grqch,
-					zjhm:this.searchData.zjhm
-				},{bitload:false}).then(async res=>{
-					this.listData = res.fwxx[0].KTT_ZDJBXX.filter(val=>{
-						val.uuid = this.$bit.uuid();
-						return val
-					});
-					console.log(res)
-					this.listLoad = false;
-					this.isLoad = false;
-					await this.$loading.hide();
-				})
+				//铜陵土地出让
+				await this.$http.post('/businesslpb/gytdsyqscdj',{
+				zl:'',
+				zddm:this.searchData.zddm,
+				grqch:this.searchData.grqch,
+				zjhm:this.searchData.zjhm
+			},{bitload:false}).then(async res=>{
+				this.jsscdj = res 
+				this.gytdcrData=res
+				let arr=[]
+				arr.push(res.jd_f)
+							this.listData = arr.filter(val=>{
+								val.uuid = this.$bit.uuid();
+								return val
+							});
+							this.listLoad = false;
+							this.isLoad = false;
+							await this.$loading.hide();
+						})
 			}else{
 				await this.$http.post(url, getListData,{bitload:false}).then(async res=>{
 					if(this.tablePageData.currPageNo==1){

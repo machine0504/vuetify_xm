@@ -899,6 +899,7 @@ export default {
     async getDetailDataFn(callback) {
       await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res => {
         this.modulesData = await this.$bit.modulesDataFn(res);
+        console.log(899788,this.modulesData)
         
         
         if (this.grInfo.dwinfo.dwlb == '银行' && this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.llywmc.indexOf('注销') == -1) {

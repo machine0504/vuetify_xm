@@ -319,6 +319,7 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn v-if="ywxh=='81055'" 
+              
                   class="ml-1 l0" color="primary" @click="gytdsyqscdj">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
@@ -1864,7 +1865,7 @@ export default {
       this.$api.saveData(yzData).then(async (res) => {
           await this.$loading.hide();
           await this.$message.success("业务创建成功!");
-          await this.$bit.router.replace("/detail_staff", {
+          await this.$bit.router.replace("/detail_scdj", {
             ywbh: res,
             ywxh: this.ywxh,
           });

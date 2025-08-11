@@ -996,17 +996,17 @@ const modulesConfig = [
 			"qllb": "所有权"
 		},
 		{
-			"module": "yd_gr",
-			"showName": "开发企业",
-			"qllb": "所有权"
-		},
-		{
-			"module": "yd_f",
+			"module": "jd_f",
 			"showName": "不动产",
 			"qllb": "所有权"
 		},
 		{
-			"module": "yd_ql",
+			"module": "jd_gr",
+			"showName": "开发企业",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_ql",
 			"showName": "物权",
 			"qllb": "所有权"
 		}
