@@ -227,6 +227,15 @@
 												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="权力类型" v-model="ywData.jd_f.qllx" :rules="canEditFn()?formRules.NOEmpty:[]"></bit-input>
 												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-input :disabled="!canEditFn()" :required="canEditFn()" auto-grow label="土地面积" v-model="ywData.jd_f.zdmj" :rules="canEditFn()?formRules.NOEmpty:[]" suffix="㎡"></bit-input>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-date :disabled="!canEditFn()" :required="canEditFn()" auto-grow date label="土地使用权利起始时间" v-model="ywData.jd_f.qsrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+												</v-col>
+												<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+													<bit-date :disabled="!canEditFn()" :required="canEditFn()" auto-grow date label="土地使用权利结束时间" v-model="ywData.jd_f.zzrq" :today="false" :rules="formRules.NOEmpty"></bit-date>
+												</v-col>
 											</v-row>
 										</v-card-text>
 									</v-card>
@@ -291,7 +300,20 @@
 					</div>
 				</v-tab-item>
 			</template>
-
+			<!-- 土地出让金 -->
+			<template v-if="pageConfig && pageConfig.sort.length > 0">
+				<template v-if="ywdy.hddy.sjywmc.indexOf('国有建设用地使用权首次登记') != -1&&versionType.indexOf('铜陵')!=-1">
+					<template>
+						<v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
+							<span>土地出让金</span>
+							<span class="bit-hidden">{{ initTabFn(`tab_crj_0`) }}</span>
+						</v-tab>
+						<v-tab-item :value="`tab_crj_0`" :key="'tab_crj_0'">
+						<crj notitle :ref="`tab_crj_0`" title="土地出让金" :data="ywData" :ywdy="ywdy" :ywbh="ywbh" :confirm="confirmData"></crj>
+						</v-tab-item>
+					</template>
+				</template>
+			</template>
 			<!-- 合同维护 -->
 			<template v-if="pageConfig && pageConfig.sort.length > 0">
 			  <template>
@@ -368,10 +390,11 @@ import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
 import scan from '@/components/modules/scan.vue';
+import crj from '@/components/modules/crj.vue';
 import FamilyMembersStaff from '@/components/modules/familyMembersStaff.vue';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
-	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl,scan},
+	components: { btn, lpb, addRess,upLoad ,hd2, htcol, htwh, htyl,scan,crj},
 	data() {
 		return {
 			nameExit,

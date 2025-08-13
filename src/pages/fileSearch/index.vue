@@ -22,13 +22,13 @@
         <bit-input label="证件号" v-model="lihaiRen.zjhm" dense :disabled="disabled1||disabled"></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="利害关系人" v-model="grInfo.grqch" dense disabled></bit-input>
+        <bit-input label="利害关系人" :value="txr.grqch?txr.grqch:grInfo.grqch" dense disabled></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="证件类型" v-model="grInfo.zjlb" dense disabled></bit-input>
+        <bit-input label="证件类型" :value="txr.zjlb?txr.zjlb:grInfo.zjlb" dense disabled></bit-input>
       </v-col>
       <v-col cols="12">
-        <bit-input label="证件号" v-model="grInfo.zjhm" dense disabled></bit-input>
+        <bit-input label="证件号" :value="txr.zjhm?txr.zjhm:grInfo.zjhm" dense disabled></bit-input>
       </v-col>
     </template>
     <v-textarea solo label="请填写查询目的" v-model="content" rows="10" auto-grow :disabled="disabled1||disabled"></v-textarea>
@@ -124,6 +124,11 @@ export default {
       sczlData: [],
       jd: '',
       ywdyxh:'',
+      txr:{
+        grqch:'',
+        zjlb:'',
+        zjhm:''
+      },
       lihaiRen:{
         zl:'',
         qlrmc:'',
@@ -317,6 +322,11 @@ export default {
         ywbh: this.ywbh
       }).then(async res => {
         if (res) {
+          if(res.txr){
+            this.txr.grqch=res.txr.grqch
+            this.txr.zjlb=res.txr.zjlb
+            this.txr.zjhm=res.txr.zjhm
+          }
           if(this.ywdyxh=='85002'||this.ywdyxh=='85004'){
           console.log(res)
           this.classification = res.wtfl
