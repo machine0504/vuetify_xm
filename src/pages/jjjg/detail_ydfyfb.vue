@@ -67,7 +67,7 @@
                     
                         <div class="modules-div">
                             <div>
-                                <div class="bit-title"><bit-title title="委托方信息"></bit-title></div>
+                                <div class="bit-title"><bit-title title="产权人信息"></bit-title></div>
                                 <v-form ref="submitgr" lazy-validation>
                                 <div  v-for="(gr, index) in modulesData.yd_gr"  :key="'index1_'+index" class="modules-content">
                                     <v-card v-if="gr.qllb=='所有权'" outlined>
@@ -161,7 +161,7 @@
                                     <v-card-text v-for="zh in modulesData.yd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
                                         <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0" style="margin-top:30px"  >
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="委托售价"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
+                                                <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="拟售价格"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
