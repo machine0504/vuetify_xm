@@ -182,7 +182,7 @@
               <template v-if="versionType.indexOf('延安') != -1 && (grInfo.dwinfo.dwlb.indexOf('公积金中心') >= 0 || grInfo.dwinfo.dwlb == '银行')">
                 <bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
               </template>
-              <template v-if="versionType.indexOf('宝鸡') != -1 && grInfo.dwinfo.dwlb == '银行'">
+              <template v-if="versionType.indexOf('宝鸡') != -1 && (grInfo.dwinfo.dwlb.indexOf('法院') >= 0 || grInfo.dwinfo.dwlb == '银行')">
                 <bit-select class="search-input" v-model="searchData.xzqhdm" required auto-grow label="区划" :items="xzqhdmArr" itemValue="dicvalue" itemText="dickey"></bit-select>
               </template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
@@ -562,7 +562,7 @@ export default {
           ) {
             if (this.versionType.indexOf("延安") != -1 && (this.grInfo.dwinfo.dwlb == "银行" || this.grInfo.dwinfo.dwlb == "公积金中心")) {
               this.xzqhdmArr = this.$bit.returnQXArrFn("610600");
-            } else if (this.versionType.indexOf("宝鸡") != -1 && this.grInfo.dwinfo.dwlb == "银行") {
+            } else if (this.versionType.indexOf("宝鸡") != -1 && (this.grInfo.dwinfo.dwlb.indexOf('法院') >= 0 ||this.grInfo.dwinfo.dwlb == "银行")) {
               this.xzqhdmArr = this.$bit.returnQXArrFn("610300");
             } else if (
               this.grInfo.dwinfo.dwlb.indexOf("资规") != -1 ||
