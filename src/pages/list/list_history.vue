@@ -178,7 +178,7 @@
           </template>
           <!-- 坐落 -->
           <template v-slot:item.zl="{ item }">
-            <template v-if="item.sjywmc == '预售方案'||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1">
+            <template v-if="item.sjywmc == '预售方案'||item.sjywmc.indexOf('项目管理')!=-1||item.sjywmc.indexOf('价格会商')!=-1||item.sjywmc.indexOf('价格再会商')!=-1||item.sjywmc.indexOf('进度勘察')!=-1||item.sjywmc.indexOf('国有建设用地使用权首次登记')!=-1||item.sjywmc.indexOf('出让国有建设用地使用权首次登记')!=-1">
               <span style="margin-right:5px">{{item.zdzl}}</span>
               <span v-if='item.ldhTmp&&item.ldhTmp.length&&item.ldhTmp.length>0' style="margin-right:5px">{{item.ldhTmp.toString()}}</span>
             </template>

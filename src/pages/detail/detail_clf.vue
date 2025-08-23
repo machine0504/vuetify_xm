@@ -1503,7 +1503,7 @@ export default {
                   //目前串案 就只有买卖抵 买方分享二维码给银行
                   console.log('3')
                   this.btnType = {
-                    tip: `请确认以上信息,如实无误2!`,
+                    tip: `请确认以上信息,如实无误!`,
                     btns: [
                       {
                         str: `分享二维码给${this.configName.jdStr}`,
@@ -3058,7 +3058,9 @@ export default {
       if(this.versionType.indexOf('铜陵')>=0&&this.tlqzzt == '是'){
         let showSign = false
         if(this.btnType&&this.btnType.btns){
+          console.log(753)
           this.btnType.btns.forEach(item=>{
+            console.log(752,item)
             if(item.str == '下一步'||item.str.indexOf('提交管理部门')>=0 ){
               showSign = true
             }
@@ -3066,8 +3068,9 @@ export default {
         }else{
           showSign = true
         }
-        
+        console.log(this.QianZiZhuangTai,this.qianZhangObj,999)
         if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
+          alert(1)
             this.btnType.btns =  this.btnType.btns.filter(item=>{
                 return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
               })
@@ -3093,6 +3096,7 @@ export default {
               this.stepperIndex = 3
             }
         }else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
+          alert(2)
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
@@ -3121,6 +3125,7 @@ export default {
             }
           ]
         }else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
+          alert(3)
          if(this.modulesData.hd.ywxlxh == '92276'){
           this.btnType.btns = [
             {
@@ -3206,6 +3211,7 @@ export default {
             this.stepperIndex = 3
           }
         }else if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
+          alert(4)
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
