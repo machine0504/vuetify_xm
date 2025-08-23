@@ -69,13 +69,11 @@ export default {
   
     methods:{
         init(){
-            
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
                 if(this.ywxlxh&&this.ywxlxh=='92276'){
                     this.itemList = [
                         {text:'不动产申请',value:0},
                         {text:'转入方信息采集',value:1},
-                        {text:'电子签署',value:2},
                         {text:'提交',value:3},
                         {text:'收到短信缴纳税费',value:4},
                     ]

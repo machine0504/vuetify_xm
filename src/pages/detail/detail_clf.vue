@@ -766,10 +766,15 @@ export default {
     },
     changeDzqz(e){
       if(e == '是'||e == '远程签名'){
-        this.tlqzzt = '是'
-        this.btnTypeFn();
+        this.$loading.show()
+        this.newQianZiZhang(()=>{
+          this.tlqzzt = '是'
+          this.btnTypeFn();
+        })
+        
       }
       if(e == '否'){
+       
         this.tlqzzt = '否'
         this.btnTypeFn();
       }
@@ -3092,15 +3097,17 @@ export default {
               }
             )
             this.stepperIndex = 4
-            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+            if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
               this.stepperIndex = 3
             }
+         
         }else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
           alert(2)
           this.stepperIndex = 4
-          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
             this.stepperIndex = 3
           }
+         
           this.btnType.btns = [
             {
               str: `刷新`,
@@ -3213,7 +3220,7 @@ export default {
         }else if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
           alert(4)
           this.stepperIndex = 4
-          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+          if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
             this.stepperIndex = 3
           }
           this.btnType.btns = [
@@ -3264,7 +3271,7 @@ export default {
       }
       if(this.confirmData.yd_qlrsfty == '同意'&&this.confirmData.jd_qlrsfty == '同意'){
         this.stepperIndex = 4
-        if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
+        if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
           this.stepperIndex = 3
         }
       }
