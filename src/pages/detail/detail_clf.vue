@@ -3042,6 +3042,9 @@ export default {
       }
       if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 1
+        if(this.modulesData.hd.ywxlxh == '92276'){
+          this.stepperIndex =2
+        }
       }
       if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 2
