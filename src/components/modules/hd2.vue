@@ -752,8 +752,12 @@ export default {
             return false;
           }
         } else {
-          console.log(zd)
-          return this.$bit.canEditFn(this.data, this.confirm, this.ywdy);
+          if(this.versionType.indexOf('铜陵') >= 0 && this.$route.query.ywxh=='81055'){
+            return true
+          }else{
+            console.log(5852,zd)
+            return this.$bit.canEditFn(this.data, this.confirm, this.ywdy);
+          }
         }
       }
     },
