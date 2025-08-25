@@ -82,6 +82,7 @@ Vue.prototype.$bit = Bit;
 //http请求挂载
 import http from './common/http'
 Vue.prototype.$http = http
+console.log(http)
 
 Vue.config.productionTip = false
 

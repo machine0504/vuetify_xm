@@ -3045,16 +3045,23 @@ export default {
       }
       if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 2
+       
       }
       if(this.confirmData.jd_qlrsfty == '同意'){
         if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
           this.stepperIndex =3
+        }
+        if(this.modulesData.hd.ywxlxh == '92276'){
+          this.stepperIndex =2
         }
       }
       if(this.btnType&&this.btnType.btns){
         this.btnType.btns.forEach(item=>{
           if(item.str=='提交管理部门'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
             this.stepperIndex = 3
+            if(this.modulesData.hd.ywxlxh == '92276'){
+              this.stepperIndex =2
+            }
           }
         })
       }
@@ -3073,7 +3080,7 @@ export default {
         }else{
           showSign = true
         }
-        console.log(this.QianZiZhuangTai,this.qianZhangObj,999)
+       
         if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
             this.btnType.btns =  this.btnType.btns.filter(item=>{
                 return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
@@ -3099,11 +3106,16 @@ export default {
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
               this.stepperIndex = 3
             }
-         
+            if(this.modulesData.hd.ywxlxh == '92276'){
+              this.stepperIndex =2
+            }
         }else if(this.qianZhangObj&&this.qianZhangObj.status == 1&&showSign){
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
             this.stepperIndex = 3
+          }
+          if(this.modulesData.hd.ywxlxh == '92276'){
+            this.stepperIndex =2
           }
          
           this.btnType.btns = [
@@ -3214,10 +3226,16 @@ export default {
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'){
             this.stepperIndex = 3
           }
+          if(this.modulesData.hd.ywxlxh == '92276'){
+            this.stepperIndex =2
+          }
         }else if(this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==1&&showSign){
           this.stepperIndex = 4
           if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
             this.stepperIndex = 3
+          }
+          if(this.modulesData.hd.ywxlxh == '92276'){
+            this.stepperIndex =2
           }
           this.btnType.btns = [
             {
@@ -3261,11 +3279,11 @@ export default {
           ]
         }
       }
-
+     
       if(this.ywdy.hddy.sjywmc=='存量房抵押变更'&&this.confirmData.jd_qlrsfty == '同意'){
         this.stepperIndex = 3
       }
-      if(this.confirmData.yd_qlrsfty == '同意'&&this.confirmData.jd_qlrsfty == '同意'){
+      if(this.confirmData.yd_qlrsfty == '同意'&&this.confirmData.jd_qlrsfty == '同意'&&this.modulesData.hd.ywxlxh != '92276'){
         this.stepperIndex = 4
         if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
           this.stepperIndex = 3

@@ -2,6 +2,7 @@
 import axios from 'axios';
 import Vue from 'vue';
 import Router from '@/router/router.js';
+import { v4 as uuidv4 } from 'uuid';
 const sessionVar = window.sessionStorage || sessionStorage;
 const storageVar = window.localStorage || localStorage;
 
