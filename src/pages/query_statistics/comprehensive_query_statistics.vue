@@ -50,14 +50,22 @@
               outlined
             ></v-text-field>
           </v-col>
-          <v-col cols="12" sm="6" md="4">
+          <v-col v-if="queryType === 'comprehensive'" cols="12" sm="6" md="4">
             <v-text-field 
-              v-model="searchInfo.building" 
+              v-model="searchInfo.fwzl" 
               dense 
-              label="楼幢" 
+              label="坐落" 
               outlined
             ></v-text-field>
           </v-col>
+		  <v-col v-else cols="12" sm="6" md="4">
+		    <v-text-field 
+		      v-model="searchInfo.building" 
+		      dense 
+		      label="楼幢" 
+		      outlined
+		    ></v-text-field>
+		  </v-col>
           
           <!-- 综合查询统计特有的条件 -->
           <template v-if="queryType === 'comprehensive'">
@@ -70,6 +78,7 @@
 					dense 
 					label="业务状态"
 					outlined
+					@change="ywztchange"
 				  ></v-select>
 				</v-col>
 			    <v-col cols="12" sm="6" md="4">
@@ -683,6 +692,7 @@ export default {
         developer: '',
         projectName: '',
         building: '',
+		fwzl:'',
         businessStatus: '',
         businessType: '所有',
 		hdfqqd: '所有',
@@ -768,6 +778,11 @@ export default {
   async created() {
     if(this.versionType.indexOf('北海') != -1){
       this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
+	  this.xzqhdmArr = this.xzqhdmArr
+	    .filter(item => item.dickey !== '合浦县')  // 移除合浦县
+	    .concat({ dickey: '所有' });  // 添加所有选
+	  // 如果需要将'所有'放在第一个位置
+	  this.xzqhdmArr.unshift({ dickey: '所有' });
     }else if(this.versionType.indexOf('邢台') != -1){
     this.xzqhdmArr = this.$bit.returnQXArrFn('130500');
     }
@@ -852,6 +867,16 @@ export default {
 	    },
 	/* 排序相关方法结束 */
 	
+	ywztchange(){
+		console.log('业务状态改变=========',this.searchInfo.businessStatus)
+		console.log('日期类型=========',this.dateQueryType)
+		if(this.searchInfo.businessStatus === '已网签'){
+			this.dateQueryType = 'netSign'
+		}else{
+			this.dateQueryType = 'record'
+		}
+	},
+	
     switchQueryType(type) {
 	  this.reset();//重置参数
       this.queryType = type;
@@ -885,6 +910,7 @@ export default {
         kfqy: this.searchInfo.developer,
         xmmc: this.searchInfo.projectName,
         lzh: this.searchInfo.building,
+		fwzl:this.searchInfo.fwzl,
         tempid: this.searchInfo.bblx,
         currentPage: this.currentPage,
         itemsPerPage: this.itemsPerPage,
@@ -957,6 +983,7 @@ export default {
 	    kfqy: this.searchInfo.developer,
 	    xmmc: this.searchInfo.projectName,
 	    lzh: this.searchInfo.building,
+		fwzl:this.searchInfo.fwzl,
 	    tempid: this.searchInfo.bblx,
 	    currentPage: this.currentPage,
 	    itemsPerPage: this.itemsPerPage 
@@ -1015,6 +1042,7 @@ export default {
         kfqy: this.searchInfo.developer,
         xmmc: this.searchInfo.projectName,
         lzh: this.searchInfo.building,
+		fwzl:this.searchInfo.fwzl,
         tempid: this.searchInfo.bblx 
       };
 	  // 综合查询特有的参数
@@ -1182,6 +1210,7 @@ export default {
         developer: '',
         projectName: '',
         building: '',
+		fwzl:'',
         businessStatus: '',
         businessType: '所有',
 		hdfqqd:'所有',
