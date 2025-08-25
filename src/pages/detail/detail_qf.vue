@@ -946,6 +946,26 @@ export default {
 										}
 									}else{
 										if(this.confirmData.jdQlrLen==1){
+											if(this.ywxh=='92300'){
+												this.btnType = {
+													tip: `请确认以上信息,如实无误!`,
+													btns:[
+														{
+															str: `提交管理部门审核`,
+															color: '#FF9652',
+															fn: async () => {
+																await this.$loading.show();
+																await this.$bit.submitFn(this.modulesData,this.ywxh,this.ywbh,this.ywdy.hddy).then(async res4=>{
+																	await this.$loading.hide();
+																	await this.$confirm(`提交成功!`,[{text:'知道了',onPress:async()=>{
+																		await this.$bit.router.replace('/list_history');
+																	}}])
+																})
+															}
+														}
+													]
+												}
+											}else{
 												this.btnType = {
 													tip: `请确认以上信息,如实无误!`,
 													btns:[
@@ -976,6 +996,7 @@ export default {
 														}
 													]
 												}
+											}
 											}else{
 											console.log('0-9')
 											this.btnType = {

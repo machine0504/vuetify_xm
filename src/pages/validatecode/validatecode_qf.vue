@@ -575,7 +575,7 @@ export default {
 			console.log('同意状态:',this.confirmData)
 			
 			// 商品期房
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
 				//判断当前业务是否可扫码
 				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
