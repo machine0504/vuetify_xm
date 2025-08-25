@@ -657,6 +657,7 @@ import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import lpb from '@/components/modules/lpb.vue';
 import upLoad from '@/components/uploads/zjdata';
+import { http_no_response } from '@/common/http'
 import { updateExportYb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
   inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
@@ -1033,6 +1034,7 @@ export default {
                   //保存
         await this.$loading.show();
         await this.saveFn(this.ywData, async res => {
+		  this.ywPdfPushTrigger();
           //提交流程
           await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
             await this.$loading.hide();
@@ -1061,6 +1063,13 @@ export default {
           await this.$loading.hide();
         });
     },
+	//根据ywbh获取输出信息
+	ywPdfPushTrigger() {
+		if(this.versionType.indexOf('邢台')!=-1){
+			let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=81&id=1604&ywbh=${this.ywbh}&mustupload=true`
+			http_no_response.post(pdfUrl)
+		}
+	},
     //是否可编辑
     canEditFn(zd) {
       if (this.ywdy.hddy.hdwzh == '首活动' && this.isFQR == '是') {
