@@ -972,18 +972,36 @@ export default {
 												}
 											}else{
 												console.log('0-9')
-												this.btnType = {
-												tip: `请确认以上信息,如实无误!`,
-												btns:[
-													{
-														str: `分享二维码给共有人`,
-														color: '#FF9652',
-														fn: async () => {
-															this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-														}
+													this.btnType = {
+														tip: `请确认以上信息,如实无误!`,
+														btns:[
+															{
+																str: `分享二维码给共有人`,
+																color: '#FF9652',
+																fn: async () => {
+																	if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																			await this.$loading.show();
+																			await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																				await this.$loading.hide();
+																				this.qianZiScan=true
+																				this.signType=0
+																				this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+																		})
+																	}else{
+																		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																			await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																				await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																					this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																				})
+																			})
+																		})
+																		
+																	}
+																}
+															}
+														]
 													}
-												]
-											}
+	
 										}
 									}	
 								}
@@ -1551,7 +1569,8 @@ export default {
 														}
 													]
 												}
-											}else{
+											}
+											else{
 												if(this.confirmData.jdQlrLen==1){
 													console.log('1-8-9')
 													this.btnType = {
@@ -2014,14 +2033,13 @@ export default {
 					}else{
 						showSign = true
 					}
-					console.log(89444444,this.btnType,this.qianZhangObj,this.qianZhangObj.status,showSign)
 					if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
 						this.btnType.btns =  this.btnType.btns.filter(item=>{
 							return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
 						})
 						this.btnType.btns.push(
 						{
-							str: `电子签名(章)`,
+							str: `电子签名(章)2`,
 							color: '#FF9652',
 							fn: async () => {
 							await this.$api.queryhtpage({ ywbh:this.ywbh})
@@ -2071,7 +2089,7 @@ export default {
 					}else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
 					this.btnType.btns = [
 						{
-						str: `电子签名(章)`,
+						str: `电子签名(章)1`,
 						color: '#FF9652',
 						fn: async () => {
 							this.$loading.show()

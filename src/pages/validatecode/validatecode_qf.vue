@@ -572,7 +572,7 @@ export default {
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
 			}
-			console.log('同意状态:',this.confirmData)
+			console.log('同意状态:',this.confirmData,this.modulesData)
 			
 			// 商品期房
 			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
