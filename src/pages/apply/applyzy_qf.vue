@@ -374,30 +374,30 @@ export default {
 						if(this.paramData.ywbh){
 							this.ywbh = this.paramData.ywbh;
 							await this.newQianZiZhang(async ()=>{
-							await this.getDetailDataFn(async () => {
-								await this.getRightHolderConfirmData(async ()=>{
-									//获取合同
-									await this.getHtFn(async () => {
-										await this.getZjlbFn(async () => {
-												//判断房屋是否存在
-												if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
-													await this.$loading.hide();
-													await this.$confirm('无房屋信息!', [
-														{
-															text: '知道了',
-															onPress: () => {
-																this.$bit.router.back();
+								await this.getDetailDataFn(async () => {
+									await this.getRightHolderConfirmData(async ()=>{
+										//获取合同
+										await this.getHtFn(async () => {
+											await this.getZjlbFn(async () => {
+													//判断房屋是否存在
+													if (JSON.stringify(this.modulesData.yd_f) == '{}' || !this.modulesData.yd_f.zhlist || this.modulesData.yd_f.zhlist.length == 0) {
+														await this.$loading.hide();
+														await this.$confirm('无房屋信息!', [
+															{
+																text: '知道了',
+																onPress: () => {
+																	this.$bit.router.back();
+																}
 															}
-														}
-													]);
-													return false;
-												}
-												this.btnTypeFn();
+														]);
+														return false;
+													}
+													this.btnTypeFn();
+											});
 										});
-									});
-								})
-							});
-						})
+									})
+								});
+							})
 						}else{
 							await this.getHouseDetail();
 						}	
@@ -430,8 +430,8 @@ export default {
 			let qianzhangdata = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
 			if(qianzhang.isExist&&qianzhangdata.type=='fail'){
 				if(qianzhang.signData.isFinish){ 
-				await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-				await this.$http.post('/jgdzqz/update/data',{ywbh:this.$route.query.ywbh})
+					await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+					await this.$http.post('/jgdzqz/update/data',{ywbh:this.ywbh})
 				}
 			}
 			this.qianZhangObj = await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh})
@@ -440,8 +440,8 @@ export default {
 				this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})])
 				if(resArr[0].isExist&&resArr[1].type=='fail'){
 					if(resArr[0].signData.isFinish){ 
-						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.$route.query.ywbh},{bitload:false})
-						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.$route.query.ywbh})
+						await this.$http.post('/jgdzqz/tldzqzxz',{ywbh:this.ywbh},{bitload:false})
+						await this.$http.post('/jgdzqz/update/updateGrKey',{ywbh:this.ywbh})
 					}
 				}
 				this.QianZiZhuangTai = await this.$http.post('/adiAllPost/dsj-dzyq-grSealkeyStatus',{ywbh:this.ywbh})
@@ -497,9 +497,11 @@ export default {
 		changeDzqz(e){
 			console.log(88988,e)
 			if(e == '是'||e == '远程签名'){
-				console.log(55855)
-				this.tlqzzt = '是'
-				this.btnTypeFn();
+				this.$loading.show()
+				this.newQianZiZhang(()=>{
+					this.tlqzzt = '是'
+					this.btnTypeFn();
+				})
 			}
 			if(e == '否'){
 				this.tlqzzt = '否'
@@ -587,7 +589,7 @@ export default {
 								}
 								await this.$bit.saveFn(indexModulesData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 									if (index == 0) {
-										this.ywbh = res1;
+										this.ywbh = res1;			
 										//将业务编号存到session 刷新的判断有业务编号说明已生成了业务不再生成
 										this.$bit.session.setItem(`${this.paramId}`,JSON.stringify({...this.paramData,...{ywbh:this.ywbh}}))
 									}
@@ -2033,13 +2035,14 @@ export default {
 					}else{
 						showSign = true
 					}
+					console.log(89545,this.qianZhangObj,showSign)
 					if(this.btnType&&this.btnType.btns&&this.qianZhangObj&&this.qianZhangObj.status == 0&&showSign){
 						this.btnType.btns =  this.btnType.btns.filter(item=>{
 							return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
 						})
 						this.btnType.btns.push(
 						{
-							str: `电子签名(章)2`,
+							str: `电子签名(章)`,
 							color: '#FF9652',
 							fn: async () => {
 							await this.$api.queryhtpage({ ywbh:this.ywbh})
