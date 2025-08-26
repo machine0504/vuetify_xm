@@ -777,55 +777,109 @@ export default {
 									}
 									
 								}else{
-									this.btnType = {
-										tip: '请确认以上信息,如实无误!',
-										btns: [
-											{
-												str: '不同意',
-												color: 'error',
-												fn: async () => {
-													await this.disagreeDialogShow('jd');
-												}
-											},
-											{
-												str: '同意',
-												color: 'primary',
-												fn: async () => {
-													await this.saveDataFn();
-													if(this.formValidateFn()){
-														this.kyFn(()=>{
-															this.popNoticeFn(async()=>{
-																//pc下签字
-																//20240924 zls让添加康养操作
-																if(this.$bit.deviceType=='PC'&&!this.isXingTai){
-																	await this.$loading.show();
-																	this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
-																		await this.$loading.hide();
-																		this.qianZiScan=true
-																		this.signType=0
-																		this.grType={sfyd,qllb,grlb}
-																	})
-																}else{
-																	await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-																		await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+									if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&this.ywxh=='92300'){
+										if(this.confirmData.isJD=='是'){
+											this.btnType = {
+												tip: '请确认以上信息,如实无误!',
+												btns: [
+																										{
+														str: '不同意',
+														color: 'error',
+														fn: async () => {
+															await this.disagreeDialogShow('jd');
+														}
+													},
+													{
+														str: '同意',
+														color: 'primary',
+														fn: async () => {
+															await this.saveDataFn();
+															if(this.formValidateFn()){
+																this.kyFn(()=>{
+																	this.popNoticeFn(async()=>{
+																		//pc下签字
+																		//20240924 zls让添加康养操作
+																		if(this.$bit.deviceType=='PC'&&!this.isXingTai){
 																			await this.$loading.show();
-																			await updateContractContentTb(this.ywbh);
-																			await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																			this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
 																				await this.$loading.hide();
-																				await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
-																					await this.$bit.router.replace('/list_history');
-																				}}])
+																				this.qianZiScan=true
+																				this.signType=0
+																				this.grType={sfyd,qllb,grlb}
+																			})
+																		}else{
+																			await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																				await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																					await this.$loading.show();
+																					await updateContractContentTb(this.ywbh);
+																					await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																						await this.$loading.hide();
+																						await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																							await this.$bit.router.replace('/list_history');
+																						}}])
+																					})
+																				})
+																			})
+																		}
+																	})
+																})
+															}		
+														}
+													}
+												]
+											}; 
+										}
+									}else{
+										this.btnType = {
+											tip: '请确认以上信息,如实无误!',
+											btns: [
+												{
+													str: '不同意',
+													color: 'error',
+													fn: async () => {
+														await this.disagreeDialogShow('jd');
+													}
+												},
+												{
+													str: '同意',
+													color: 'primary',
+													fn: async () => {
+														await this.saveDataFn();
+														if(this.formValidateFn()){
+															this.kyFn(()=>{
+																this.popNoticeFn(async()=>{
+																	//pc下签字
+																	//20240924 zls让添加康养操作
+																	if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																		await this.$loading.show();
+																		this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																			await this.$loading.hide();
+																			this.qianZiScan=true
+																			this.signType=0
+																			this.grType={sfyd,qllb,grlb}
+																		})
+																	}else{
+																		await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																			await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																				await this.$loading.show();
+																				await updateContractContentTb(this.ywbh);
+																				await this.$bit.ywConfirm(this.ywbh,{sfyd,qllb,grlb}).then(async res4=>{
+																					await this.$loading.hide();
+																					await this.$confirm('确认成功!',[{text:'知道了',onPress:async ()=>{
+																						await this.$bit.router.replace('/list_history');
+																					}}])
+																				})
 																			})
 																		})
-																	})
-																}
+																	}
+																})
 															})
-														})
-													}		
+														}		
+													}
 												}
-											}
-										]
-									}; 
+											]
+										}; 
+									}
 								}
 							}
 						}else{

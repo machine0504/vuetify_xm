@@ -918,18 +918,6 @@ export default {
 											tip: `请确认以上信息,如实无误!`,
 											btns:[
 												{
-													str: `分享二维码给${this.configName.jdStr}`,
-													color: '#FF9652',
-													fn: async () => {
-														this.$loading.show()
-														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
-															this.$loading.hide()
-                                                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-														})
-														
-													}
-												},
-												{
 													str: `提交管理部门审核`,
 													color: '#FF9652',
 													fn: async () => {
@@ -969,18 +957,18 @@ export default {
 												this.btnType = {
 													tip: `请确认以上信息,如实无误!`,
 													btns:[
-												{
-													str: `分享二维码给${this.configName.jdStr}`,
-													color: '#FF9652',
-													fn: async () => {
-														this.$loading.show()
-														this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
-															this.$loading.hide()
-                                                            this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
-														})
-														
-													}
-												},
+														{
+															str: `分享二维码给${this.configName.jdStr}`,
+															color: '#FF9652',
+															fn: async () => {
+																this.$loading.show()
+																this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(res=>{
+																	this.$loading.hide()
+																	this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+																})
+																
+															}
+														},
 														{
 															str: `提交管理部门审核`,
 															color: '#FF9652',
@@ -997,7 +985,7 @@ export default {
 													]
 												}
 											}
-											}else{
+										}else{
 											console.log('0-9')
 											this.btnType = {
 												tip: `请确认以上信息,如实无误!`,
@@ -1006,7 +994,22 @@ export default {
 														str: `分享二维码给共有人`,
 														color: '#FF9652',
 														fn: async () => {
-															this.$bit.shareCodeFn(shareConfig2, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`);
+															if(this.$bit.deviceType=='PC'&&!this.isXingTai){
+																	await this.$loading.show();
+																	await this.$bit.saveFn(this.modulesData,this.ywdy.hddy,this.ywxh,this.ywbh).then(async res3=>{
+																		await this.$loading.hide();
+																		this.qianZiScan=true
+																		this.signType=0
+																		this.grType={sfyd:'将登', qllb:'所有权', grlb:'受让方'}
+																})
+															}else{
+																await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+																	await this.$bit.ywConfirm(this.ywbh,{sfyd:'将登', qllb:'所有权', grlb:'受让方'}).then(async res4=>{
+																		this.$bit.shareCodeFn(shareConfig1, '/validatecode_qf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`);
+																	})
+																})
+																
+															}
 														}
 													}
 												]
