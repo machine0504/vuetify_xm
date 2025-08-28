@@ -3088,23 +3088,27 @@ export default {
             this.btnType.btns =  this.btnType.btns.filter(item=>{
                 return item.str!='下一步'&&item.str.indexOf('提交管理部门')<0
               })
-              this.btnType.btns.push(
-              {
-                str: `电子签名(章)`,
-                color: '#FF9652',
-                fn: async () => {
-                  await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
-                  await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
-                  await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
-                      this.$loading.show()
-                      if(res.type=='fail'){
-                          this.$loading.hide()
-                          this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                  this.btnType.btns.push(
+                  {
+                    str: `电子签名(章)`,
+                    color: '#FF9652',
+                    fn: async () => {
+                      if (this.formValidateFn()) {
+                        await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res3 => {
+                          await this.$api.queryhtpage({ ywbh:this.$route.query.ywbh})
+                          await this.$http.post('/jgdzqz/bcywsfxyqz',{ywbh:this.ywbh,ywsfxyqz:'是'})
+                          await this.$http.post('/adiAllPost/dsj-dzyq-allSealkeyStatus',{ywbh:this.ywbh}).then(res=>{
+                              this.$loading.show()
+                              if(res.type=='fail'){
+                                  this.$loading.hide()
+                                  this.$confirm(res.message, [{ text: '知道了' ,onPress:()=>{this.$router.replace('/index');}},]);
+                              }
+                          })
+                        })
                       }
-                  })
-                }
-              }
-            )
+                    }
+                  }
+                )
             this.stepperIndex = 4
             if(this.ywdy.hddy.sjywmc == '存量房转移（买卖）'||this.ywdy.hddy.sjywmc == '居住权登记'){
               this.stepperIndex = 3

@@ -118,6 +118,9 @@
             <template v-else-if="item.sjywmc.indexOf('资金监管协议备案')!=-1">
               <span>{{item.xmmc}}{{item.xmzl}}{{item.lh}}</span>
             </template>
+            <template v-else-if="item.sjywmc.indexOf('国有建设用地使用权首次登记')!=-1||item.sjywmc.indexOf('出让国有建设用地使用权首次登记')!=-1">
+              <span>{{item.zdzl}}</span>
+            </template>
             <template v-else-if="item.sjywmc.indexOf('资金监管')!=-1">
               <span v-if="item.sjywmc.indexOf('存量房')!=-1">{{item.zl}}</span>
               <span v-else>{{item.xmzl}}</span>

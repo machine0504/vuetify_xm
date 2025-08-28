@@ -90,6 +90,7 @@
             <template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" required auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
             </template>
             <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn6">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -1813,13 +1814,17 @@ export default {
     async searchFn6(){
       this.$setSearch("list_staff", this.searchData);
       if (!this.searchData.grqch || !this.searchData.zjhm) {
-        await this.$message.warning("请输入要查询的全称和证件号码!");
+        this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
-      if(!this.searchData.sjywmc){
-          this.searchData.sjywmc=this.ywdy.hddy.sjywmc
+      if(this.searchData.hdjdydm){
+        if(!this.searchData.sjywmc){
+            this.searchData.sjywmc=this.ywdy.hddy.sjywmc
+        }
+        await this.getDwListByZjhmFn(this.searchData);
+      }else{
+        this.$message.warning("请输入不动产单元号!");
       }
-      await this.getDwListByZjhmFn(this.searchData);
     },
     async searchFn_scdj(){
       this.$setSearch("list_staff", this.searchData);

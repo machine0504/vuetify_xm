@@ -86,7 +86,7 @@
 									</div>
 									<!-- 法定代表人 -->
 									<template v-for="(fd, index2) in gr.grxx">
-										<div class="modules-content mt-2" :key="index2 + '3'" v-if="fd.grlb === '法定代表人'">
+										<div class="modules-content mt-2" :key="index2 + '3'" v-if="fd.grlb === '法定代表人'&&$route.query.ywxh!='81055'">
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
 													<v-row class="pa-0 ma-0">
@@ -496,6 +496,7 @@ export default {
 									await this.getZjlbFn(async () => {
 										this.getRightHolderConfirmData(()=>{
 											this.btnTypeFn();
+											this.addGrFn()
 										})
 											
 									});
@@ -866,24 +867,43 @@ export default {
 			    });  
 		},
 		 //已登 只能添加代理人
-		 addGrFn(dlr) {
+		 addGrFn() {
 			//代理人要放到zjr分组
-			this.ywData.zjr.push({
-				dwlb: '',
-				dwqch: '',
-				dwxh: '',
-				grqch: '',
-				grxh: '',
-				zjhm: '',
-				zjlb: '居民身份证',
-				zjrlb: '将登代理人',
-				qllb: this.ywdy.hddy.hdczqllb,
-				grlb:'将登代理人',
-				js:'将登代理人',
-				lxdh: '',
-				wxno: '',
-				sfyx: '1'
-			})
+			if(this.ywdy.hddy.sjywmc=='国有建设用地使用权首次登记'){
+				this.ywData.zjr.push({
+					dwlb: '',
+					dwqch: '',
+					dwxh: '',
+					grqch: this.grInfo.grqch,
+					grxh: '',
+					zjhm: this.grInfo.zjhm,
+					zjlb: '居民身份证',
+					zjrlb: '将登代理人',
+					qllb: this.ywdy.hddy.hdczqllb,
+					grlb:'将登代理人',
+					js:'将登代理人',
+					lxdh: this.grInfo.lxdh,
+					wxno: '',
+					sfyx: '1'
+				})
+			}else{
+				this.ywData.zjr.push({
+					dwlb: '',
+					dwqch: '',
+					dwxh: '',
+					grqch: '',
+					grxh: '',
+					zjhm: '',
+					zjlb: '居民身份证',
+					zjrlb: '将登代理人',
+					qllb: this.ywdy.hddy.hdczqllb,
+					grlb:'将登代理人',
+					js:'将登代理人',
+					lxdh: '',
+					wxno: '',
+					sfyx: '1'
+				})
+			}
 		},
 		
 		delGrzjr(gr,index){

@@ -2092,7 +2092,7 @@ export default {
 					}else if(this.btnType&&this.btnType.btns&&this.QianZiZhuangTai.status&&this.QianZiZhuangTai.status==0&&showSign){
 					this.btnType.btns = [
 						{
-						str: `电子签名(章)1`,
+						str: `电子签名(章)`,
 						color: '#FF9652',
 						fn: async () => {
 							this.$loading.show()
