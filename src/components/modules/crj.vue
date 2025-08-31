@@ -220,7 +220,6 @@ export default {
         this.jfrOpts = this.data.jd_gr.filter(item => {
           if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
             item.grqch=item.dwqch
-            delete item.dwqch
             return item;
           }
         });

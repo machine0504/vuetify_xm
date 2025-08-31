@@ -496,7 +496,11 @@ export default {
 									await this.getZjlbFn(async () => {
 										this.getRightHolderConfirmData(()=>{
 											this.btnTypeFn();
-											this.addGrFn()
+											if(this.grInfo.dqwqlb.indexOf('资规')!=-1||this.grInfo.dqwqlb.indexOf('住建')!=-1){
+												return
+											}else{
+												this.addGrFn()
+											}
 										})
 											
 									});
@@ -873,7 +877,7 @@ export default {
 				//需要剔除重复数据
 				if(this.ywData.length>0){
 					let isaddPush=true
-					this.ywData.map(v=>{
+					this.ywData.zjr.map(v=>{
 						if(v.zjhm==this.grInfo.zjhm){
 							isaddPush=false
 							return
