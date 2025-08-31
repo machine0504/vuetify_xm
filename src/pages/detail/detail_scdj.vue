@@ -870,22 +870,51 @@ export default {
 		 addGrFn() {
 			//代理人要放到zjr分组
 			if(this.ywdy.hddy.sjywmc=='国有建设用地使用权首次登记'){
-				this.ywData.zjr.push({
-					dwlb: '',
-					dwqch: '',
-					dwxh: '',
-					grqch: this.grInfo.grqch,
-					grxh: '',
-					zjhm: this.grInfo.zjhm,
-					zjlb: '居民身份证',
-					zjrlb: '将登代理人',
-					qllb: this.ywdy.hddy.hdczqllb,
-					grlb:'将登代理人',
-					js:'将登代理人',
-					lxdh: this.grInfo.lxdh,
-					wxno: '',
-					sfyx: '1'
-				})
+				//需要剔除重复数据
+				if(this.ywData.length>0){
+					let isaddPush=true
+					this.ywData.map(v=>{
+						if(v.zjhm==this.grInfo.zjhm){
+							isaddPush=false
+							return
+						}
+					})
+					if(isaddPush){
+						this.ywData.zjr.push({
+							dwlb: '',
+							dwqch: '',
+							dwxh: '',
+							grqch: this.grInfo.grqch,
+							grxh: '',
+							zjhm: this.grInfo.zjhm,
+							zjlb: '居民身份证',
+							zjrlb: '将登代理人',
+							qllb: this.ywdy.hddy.hdczqllb,
+							grlb:'将登代理人',
+							js:'将登代理人',
+							lxdh: this.grInfo.lxdh,
+							wxno: '',
+							sfyx: '1'
+						})
+					}
+				}else{
+					this.ywData.zjr.push({
+						dwlb: '',
+						dwqch: '',
+						dwxh: '',
+						grqch: this.grInfo.grqch,
+						grxh: '',
+						zjhm: this.grInfo.zjhm,
+						zjlb: '居民身份证',
+						zjrlb: '将登代理人',
+						qllb: this.ywdy.hddy.hdczqllb,
+						grlb:'将登代理人',
+						js:'将登代理人',
+						lxdh: this.grInfo.lxdh,
+						wxno: '',
+						sfyx: '1'
+					})
+				}
 			}else{
 				this.ywData.zjr.push({
 					dwlb: '',
