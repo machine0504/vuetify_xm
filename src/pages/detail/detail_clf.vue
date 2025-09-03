@@ -587,6 +587,9 @@ export default {
         if(qzqz&&(qzqz.ywsfxyqz=='是'||qzqz.ywsfxyqz=='远程签名')){
           this.tlqzzt = '是'
         }
+        if(qzqz.ywsfxyqz==undefined){
+          this.tlqzzt = '未开始'
+        }
       }
       if(this.versionType.indexOf('铜陵')<0||this.tlqzzt != '是'){
         if(callback){
@@ -3042,13 +3045,10 @@ export default {
       }
       if(this.confirmData.yd_qlrsfty != '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 1
-        if(this.modulesData.hd.ywxlxh == '92276'){
-          this.stepperIndex =2
-        }
+       
       }
       if(this.confirmData.yd_qlrsfty == '同意'&&(this.ywdy.hddy.sjywmc=='不动产在建工程抵押注销'||this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
         this.stepperIndex = 2
-       
       }
       if(this.confirmData.jd_qlrsfty == '同意'){
         if(this.ywdy.hddy.sjywmc == '存量房抵押'||this.ywdy.hddy.sjywmc == '存量房最高额抵押'||this.ywdy.hddy.sjywmc == '存量房抵押变更'){
@@ -3062,9 +3062,6 @@ export default {
         this.btnType.btns.forEach(item=>{
           if(item.str=='提交管理部门'&&(this.ywdy.hddy.sjywmc=='存量房转移（买卖）'||this.ywdy.hddy.sjywmc=='存量房抵押'||this.ywdy.hddy.sjywmc=='存量房最高额抵押')){
             this.stepperIndex = 3
-            if(this.modulesData.hd.ywxlxh == '92276'){
-              this.stepperIndex =2
-            }
           }
         })
       }
@@ -3400,6 +3397,19 @@ export default {
           })
          
          
+        }
+      }
+
+       if(this.modulesData.hd.ywxlxh == '92276'&&this.tlqzzt =='未开始'){
+        this.stepperIndex =1
+        if(this.btnType&&this.btnType.btns){
+          this.btnType.btns = this.btnType.btns.filter(item=>{
+            return item.str.indexOf('提交管理部门')<0
+          })
+          this.btnType.btns.push({
+            str: `请先选择是否电子签字`,
+            color: '#FF9652',
+          })
         }
       }
      
