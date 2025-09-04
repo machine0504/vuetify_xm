@@ -47,7 +47,7 @@
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
-						<div class="bit-title" v-if="isStaff">
+						<div class="bit-title" v-if="isStaff || ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'">
 							<bit-title title="添加代理人">
 								<template slot="btn">
 									<v-btn title="添加" class="add-btn px-0" depressed text color="primary"
@@ -177,7 +177,7 @@
 										<div class="modules-content mt-2">
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
-													<div class="bit-title" v-if="isStaff">
+													<div class="bit-title" v-if="isStaff || ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'">
 														<bit-title title="签名">
 															<template slot="btn">
 																<v-btn title="签名" class="tool-btn" depressed
@@ -556,10 +556,10 @@ export default {
 								await this.getHtFn(async () => {
 									await this.getZjlbFn(async () => {
 										this.getRightHolderConfirmData(() => {
-											this.btnTypeFn();
-											if (this.grInfo.dqwqlb.indexOf('资规') != -1 || this.grInfo.dqwqlb.indexOf('住建') != -1) {
-												return
+											if (this.grInfo.dqdwlb.indexOf('资规') != -1 || this.grInfo.dqdwlb.indexOf('住建') != -1) {
+												this.btnTypeFn();
 											} else {
+												this.btnTypeFn();
 												this.addGrFn()
 											}
 										})
