@@ -47,7 +47,7 @@
 				</v-tab>
 				<v-tab-item value="tab_gr_1" key="tab_gr_1">
 					<div class="modules-div">
-						<div class="bit-title" v-if="isStaff || ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'">
+						<div class="bit-title" v-if="isStaff">
 							<bit-title title="添加代理人">
 								<template slot="btn">
 									<v-btn title="添加" class="add-btn px-0" depressed text color="primary"
@@ -135,7 +135,7 @@
 								</div>
 								<!-- 个人 -->
 								<div v-else :key="index">
-									<div class="bit-title"><bit-title title="权利人"></bit-title></div>
+									<!-- <div class="bit-title"><bit-title title="权利人"></bit-title></div> -->
 									<div class="modules-content">
 										<!-- 个人 -->
 										<template v-for="(fd, index2) in gr.grxx">
@@ -177,7 +177,7 @@
 										<div class="modules-content mt-2">
 											<v-card outlined>
 												<v-card-text class="pa-1 pb-3 pt-1">
-													<div class="bit-title" v-if="isStaff || ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'">
+													<div class="bit-title" v-if="isStaff">
 														<bit-title title="签名">
 															<template slot="btn">
 																<v-btn title="签名" class="tool-btn" depressed
@@ -944,7 +944,7 @@ export default {
 			//代理人要放到zjr分组
 			if (this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记') {
 				//需要剔除重复数据
-				if (this.ywData.length > 0) {
+				if (this.ywData.zjr&&this.ywData.zjr.length > 0) {
 					let isaddPush = true
 					this.ywData.zjr.map(v => {
 						if (v.zjhm == this.grInfo.zjhm) {
