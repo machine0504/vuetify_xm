@@ -119,13 +119,14 @@ export default {
           });
           if (!yx) {
             crj.sfyx = '0';
-            if (this.ywdy.hddy.sjywmc != '国有建设用地使用权首次登记') {
-              //看求不懂这里写的啥意思 直接判断业务跳走
-              if (this.data.tdcrj.length == 1 && this.isStaff == '是') {
-                this.addCrjFn();
-              }
-              this.data.tdcrj.splice(this.data.tdcrj.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.tdcrj.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-            }
+            //暂时注释 土地出让金保存报错 注释以下代码 2025-09-09
+            // if (this.ywdy.hddy.sjywmc != '国有建设用地使用权首次登记') {
+            //   //看求不懂这里写的啥意思 直接判断业务跳走
+            //   if (this.data.tdcrj.length == 1 && this.isStaff == '是') {
+            //     this.addCrjFn();
+            //   }
+            //   this.data.tdcrj.splice(this.data.tdcrj.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.tdcrj.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+            // }
           }
         });
       }

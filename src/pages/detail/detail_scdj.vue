@@ -866,7 +866,7 @@ export default {
 				if (this.isStaff) {
 					return true
 				} else {
-					false
+					return false
 				}
 			}
 			if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
