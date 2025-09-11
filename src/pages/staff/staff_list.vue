@@ -90,7 +90,8 @@
             <template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" required auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input v-if="versionType.indexOf('铜陵')<0" class="search-input" v-model="searchData.hdjdydm" required auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
+              <bit-input v-else class="search-input" v-model="searchData.hdjdydm"  auto-grow label="不动产单元号" placeholder="请输入不动产单元号"></bit-input>
             </template>
             <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn6">
               <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
@@ -1817,7 +1818,7 @@ export default {
         this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
-      if(this.searchData.hdjdydm){
+      if(this.searchData.hdjdydm||this.versionType.indexOf('铜陵')>=0){
         if(!this.searchData.sjywmc){
             this.searchData.sjywmc=this.ywdy.hddy.sjywmc
         }
@@ -2096,6 +2097,7 @@ export default {
           await this.$message.warning(`请选择不动产!`);
         }
       } else {
+        console.log(this.selected);
         //判断：（选择长度大于1时）
         //1. 有且只有一个是住宅 其他的为车库或则车位
         //2.排序，将住宅放在第一个 以确保申请时，生成的业务编号第一个是住宅的，后续车库/车位的关联业务编号是住宅的，
