@@ -84,7 +84,7 @@
                             position:relative
                           "
                         >
-                          <v-img v-if="tlShowRag(item1)" @click="ragFlowFn($event,tlShowRag(item1))" width="24" height="24" src="../../assets/阅读.png" style="position:absolute;z-index:5;right:0;bottom:0"></v-img>
+                          <v-img v-if="tlShowRag(item1).show" @click="ragFlowFn($event,tlShowRag(item1))" width="24" height="24" src="../../assets/阅读.png" style="position:absolute;z-index:5;right:0;bottom:0"></v-img>
                           <div style="position:relative">
                             <div class='countbox' v-if="count[item1.ywdyxh]!=''&&count[item1.ywdyxh]!=undefined&&count[item1.ywdyxh]!=null">
                               {{count[item1.ywdyxh]}}
