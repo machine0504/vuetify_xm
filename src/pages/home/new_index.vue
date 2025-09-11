@@ -676,6 +676,7 @@ export default {
     //铜陵哪些业务需要展示rag
     tlShowRag(item){
       if(this.versionType.indexOf('铜陵') != -1){
+        return false
         let grInfo=JSON.parse(localStorage.getItem('_userinfo'))
         let ragObj={}
         // if(grInfo.dqdwlb.indexOf('有房家庭')!=-1){
