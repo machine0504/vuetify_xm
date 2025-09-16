@@ -289,6 +289,13 @@ export default [
 			auth: true
 		}
 	},{
+		path: '/detail_bl',
+		name: 'detail_bl',
+		component: () => import('@/pages/jjjg/detail_bl.vue'),
+		meta: {
+			auth: true
+		}
+	},{
 		path: '/ywdy_list',
 		name: 'ywdy_list',
 		component: () => import('@/pages/cq_clf/ywdy_list.vue'),

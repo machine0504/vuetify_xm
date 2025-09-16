@@ -841,6 +841,19 @@ export default {
           this.isFQR = '是';
         }
         if (this.ywData.zh.xzh) {
+          //兼容只有一个房子情况
+          if(this.ywData.zh.f&&this.ywData.zh.f.length&&this.ywData.zh.f.length<2){
+            if (!this.ywData.zh.f[0].f) {
+              this.ywData.zh.f[0].f = { ...this.ywData.zh.f[0].xf };
+            }
+            if (!this.ywData.zh.f[0].isMatched) {
+              if (this.ywData.zh.f[0].qf && this.ywData.zh.f[0].qf.length > 0) {
+                this.ywData.zh.f[0].isMatched = '是';
+              } else {
+                this.ywData.zh.f[0].isMatched = '否';
+              }
+            }
+          }
           this.ywData.zh.f.sort((a, b) => {
             if (!a.uuid) {
               a.uuid = this.$bit.uuid();
@@ -872,6 +885,7 @@ export default {
             let szB = +(b.xf.fh + '').replace(/[^0-9]/gi, '');
             return szA - szB;
           });
+          console.log( this.ywData.zh.f)
           this.ywData.zh.qf.sort((a, b) => {
             if (!a.uuid) {
               a.uuid = this.$bit.uuid();
