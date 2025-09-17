@@ -40,6 +40,7 @@
               dense 
               label="开发企业" 
               outlined
+			  clearable
             ></v-text-field>
           </v-col>
           <v-col cols="12" sm="6" md="4">
@@ -48,6 +49,7 @@
               dense 
               label="项目名称" 
               outlined
+			  clearable
             ></v-text-field>
           </v-col>
           <v-col v-if="queryType === 'comprehensive'" cols="12" sm="6" md="4">
@@ -56,6 +58,7 @@
               dense 
               label="坐落" 
               outlined
+			  clearable
             ></v-text-field>
           </v-col>
 		  <v-col v-else cols="12" sm="6" md="4">
@@ -64,6 +67,7 @@
 		      dense 
 		      label="楼幢" 
 		      outlined
+			  clearable
 		    ></v-text-field>
 		  </v-col>
           
@@ -150,6 +154,7 @@
                     readonly 
                     v-on="on" 
                     outlined
+					clearable
                   ></v-text-field>
                 </template>
                 <v-date-picker 
@@ -178,6 +183,7 @@
                     readonly 
                     v-on="on" 
                     outlined
+					clearable
                   ></v-text-field>
                 </template>
                 <v-date-picker 

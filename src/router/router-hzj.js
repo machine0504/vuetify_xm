@@ -299,6 +299,11 @@ export default [
 		component: ( ) => import( '@/pages/list/list_jdck.vue' ),
 	},
 	{
+		path: '/ywbl',
+		name: 'ywbl',
+		component: ( ) => import( '@/pages/list/ywbl.vue' ),
+	},
+	{
 		path: '/list_gengzheng',
 		name: 'list_gengzheng',
 		component: ( ) => import( '@/pages/list/list_gengzheng.vue' ),
