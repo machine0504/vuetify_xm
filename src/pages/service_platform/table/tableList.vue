@@ -25,9 +25,26 @@
       <div class="flex" v-if="total>0">
         <v-col cols="12" sm="12" md="8" lg="8" v-if="!isLoad">
           <v-data-table :headers="headers" :items="listData" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort class="elevation-1" no-data-text="暂无数据">
-            <template v-slot:item.sxrq="{ item }">
-              <v-icon @click="fileExport(item)" style="width: 10px; margin-top: 1.5px;margin-right:20px;">mdi-download</v-icon>
-              <span>{{item.sxrq}}</span>
+            <!-- 自定义行模板，支持桌面端和移动端 -->
+            <template v-slot:item="{ item }">
+              <tr v-if="$vuetify.breakpoint.mdAndUp">
+                <td>{{item.wjmc}}</td>
+                <td class="text-right">
+                  <v-icon @click="fileExport(item)" style="width: 10px; margin-top: 1.5px;margin-right:20px; cursor: pointer;">mdi-download</v-icon>
+                  <span>{{item.sxrq}}</span>
+                </td>
+              </tr>
+              <tr v-else>
+                <td colspan="2">
+                  <div class="mobile-item">
+                    <div class="mobile-title">
+                      <span>{{item.wjmc}}</span>
+                      <v-icon @click="fileExport(item)" color="primary" class="mobile-download-icon">mdi-download</v-icon>
+                    </div>
+                    <div class="mobile-date">{{item.sxrq}}</div>
+                  </div>
+                </td>
+              </tr>
             </template>
           </v-data-table>
           <div class="flex-r">
@@ -169,56 +186,152 @@ export default {
       })
     },
     async fileExport(item) {
-      let filetype = item.wjbm
-      let filename = item.wjmc
-      let data = await this.$http.get('/file/file/file/download/path?path=' + item.zjlj)
-      if (filetype == 'xls' || filetype == 'xlsx') {
-        let byteString = atob(data.data); //base64 解码
-        let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
-        let intArray = new Uint8Array(arrayBuffer); //创建视图
-        for (let i = 0; i < byteString.length; i++) {
-          intArray[i] = byteString.charCodeAt(i);
+      try {
+        this.$loading.show()
+        let filetype = item.wjbm
+        let filename = item.wjmc
+        let data = await this.$http.get('/file/file/file/download/path?path=' + item.zjlj)
+        
+        // 检测设备类型和浏览器
+        const userAgent = navigator.userAgent
+        const isIOS = /iPad|iPhone|iPod/.test(userAgent)
+        const isAndroid = /Android/.test(userAgent)
+        const isSafari = /Safari/.test(userAgent) && !/Chrome/.test(userAgent)
+        const isChrome = /Chrome/.test(userAgent)
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent)
+        const isTablet = /iPad|Android/i.test(userAgent) && window.innerWidth >= 768
+        
+        let mimeType = ''
+        let fileExtension = ''
+        
+        if (filetype == 'xls' || filetype == 'xlsx') {
+          mimeType = 'application/vnd.ms-excel'
+          fileExtension = '.' + filetype
+        } else if (filetype == 'pdf') {
+          mimeType = 'application/pdf'
+          fileExtension = '.pdf'
+        } else if (filetype == 'doc' || filetype == 'docx') {
+          mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+          fileExtension = '.' + filetype
+        } else {
+          mimeType = 'application/octet-stream'
+          fileExtension = '.' + filetype
         }
-        let blob = new Blob([intArray], { type: "application/vnd.ms-excel;charset=utf-8;" })
-        let objectUrl = URL.createObjectURL(blob);
-        let aLink = document.createElement('a');//新添加的  尝试
-        let evt = document.createEvent("HTMLEvents");
-        evt.initEvent("click", true, true);
-        aLink.download = filename + '.' + filetype;//新添加的  尝试
-        aLink.href = objectUrl;
-        aLink.click()
-        // document.body.removeChild(aLink)
-      } else if (filetype == 'pdf') {
-        let byteString = atob(data.data);
-        let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
-        let intArray = new Uint8Array(arrayBuffer); //创建视图
+        
+        let byteString = atob(data.data)
+        let arrayBuffer = new ArrayBuffer(byteString.length)
+        let intArray = new Uint8Array(arrayBuffer)
         for (let i = 0; i < byteString.length; i++) {
-          intArray[i] = byteString.charCodeAt(i);
+          intArray[i] = byteString.charCodeAt(i)
         }
-        let blob = new Blob([intArray], { type: 'application/pdf;charset=UTF-8' })
-        let objectUrl = URL.createObjectURL(blob);
-        let aLink = document.createElement('a');//新添加的  尝试
-        let evt = document.createEvent("HTMLEvents");
-        evt.initEvent("click", true, true);
-        aLink.download = filename;//新添加的  尝试
-        aLink.href = objectUrl;
-        aLink.click()
-
-      } else if (filetype == 'doc' || filetype == 'docx') {
-        let byteString = atob(data.data);
-        let arrayBuffer = new ArrayBuffer(byteString.length); //创建缓冲数组
-        let intArray = new Uint8Array(arrayBuffer); //创建视图
-        for (let i = 0; i < byteString.length; i++) {
-          intArray[i] = byteString.charCodeAt(i);
+        
+        let blob = new Blob([intArray], { type: mimeType })
+        let objectUrl = URL.createObjectURL(blob)
+        
+        // 针对不同设备和浏览器使用不同的下载策略
+        if (isIOS && isSafari) {
+          // iOS Safari 特殊处理
+          const reader = new FileReader()
+          reader.onload = function() {
+            const dataUrl = reader.result
+            const newWindow = window.open()
+            newWindow.document.write(`
+              <html>
+                <head><title>${filename + fileExtension}</title></head>
+                <body>
+                  <h3>请长按下方链接选择下载</h3>
+                  <a href="${dataUrl}" download="${filename + fileExtension}">${filename + fileExtension}</a>
+                </body>
+              </html>
+            `)
+          }
+          reader.readAsDataURL(blob)
+        } else if (isMobile || isTablet) {
+          // 移动设备和平板设备通用处理
+          let aLink = document.createElement('a')
+          aLink.style.display = 'none'
+          aLink.href = objectUrl
+          aLink.download = filename + fileExtension
+          aLink.target = '_blank'
+          aLink.rel = 'noopener noreferrer'
+          
+          // 添加到DOM中
+          document.body.appendChild(aLink)
+          
+          // 使用用户交互触发下载
+          const clickEvent = new MouseEvent('click', {
+            view: window,
+            bubbles: true,
+            cancelable: true
+          })
+          
+          setTimeout(() => {
+            aLink.dispatchEvent(clickEvent)
+            
+            // 如果直接下载失败，尝试其他方式
+            setTimeout(() => {
+              if (isAndroid) {
+                // Android设备尝试新窗口下载
+                const newWindow = window.open(objectUrl, '_blank')
+                if (!newWindow) {
+                  // 如果弹窗被阻止，提供手动下载提示
+                  this.$confirm('下载链接已准备就绪，请点击确定后手动下载', [{
+                    text: '确定',
+                    callback: () => {
+                      window.location.href = objectUrl
+                    }
+                  }])
+                }
+              } else {
+                // 其他移动设备提供手动下载选项
+                this.$confirm('如果文件没有自动下载，请点击确定手动下载', [{
+                  text: '确定',
+                  callback: () => {
+                    window.open(objectUrl, '_blank')
+                  }
+                }])
+              }
+            }, 1000)
+            
+            // 清理资源
+            setTimeout(() => {
+              try {
+                document.body.removeChild(aLink)
+                URL.revokeObjectURL(objectUrl)
+              } catch (e) {
+                console.log('清理资源时出错:', e)
+              }
+            }, 5000)
+          }, 100)
+        } else {
+          // 桌面设备标准处理
+          let aLink = document.createElement('a')
+          aLink.style.display = 'none'
+          aLink.href = objectUrl
+          aLink.download = filename + fileExtension
+          
+          document.body.appendChild(aLink)
+          aLink.click()
+          
+          setTimeout(() => {
+            document.body.removeChild(aLink)
+            URL.revokeObjectURL(objectUrl)
+          }, 1000)
         }
-        let blob = new Blob([intArray], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' })
-        let objectUrl = URL.createObjectURL(blob);
-        let aLink = document.createElement('a');//新添加的  尝试
-        let evt = document.createEvent("HTMLEvents");
-        evt.initEvent("click", true, true);
-        aLink.download = filename;//新添加的  尝试
-        aLink.href = objectUrl;
-        aLink.click()
+        
+        this.$loading.hide()
+        
+        // 成功提示
+        this.$confirm('文件下载已开始!', [{
+          text: '确定'
+        }])
+        
+      } catch (error) {
+        this.$loading.hide()
+        console.error('下载失败:', error)
+        this.$confirm('下载失败，请重试!', [{
+          text: '确定'
+        }])
       }
     },
     first() {
@@ -263,6 +376,58 @@ export default {
 }
 ::v-deep .v-data-table th {
   font-size: 18px !important;
+}
+
+/* 移动端样式 */
+.mobile-item {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.mobile-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mobile-download-icon {
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-download-icon:hover {
+  background-color: #e3f2fd;
+}
+
+.mobile-download-icon:active {
+  background-color: #bbdefb;
+}
+
+.mobile-date {
+  color: #666;
+  font-size: 14px;
+}
+
+/* 确保移动端表格行的点击区域 */
+@media screen and (max-width: 959px) {
+  ::v-deep .v-data-table tbody tr {
+    border-bottom: none !important;
+  }
+  
+  ::v-deep .v-data-table tbody td {
+    padding: 0 !important;
+    border-bottom: none !important;
+  }
 }
 @media screen and (min-width: 960px) {
   .head {
