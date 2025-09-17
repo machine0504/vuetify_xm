@@ -105,10 +105,10 @@ export default {
   mounted(){
       this.$loading.show()
       try{
-        if(this.versionType.indexOf('北海')>=0){
-          this.queryDetail()
-          return false
-        }
+        // if(this.versionType.indexOf('北海')>=0){
+        //   this.queryDetail()
+        //   return false
+        // }
          this.selectCont()
       }catch(e){
           this.$loading.hide()
