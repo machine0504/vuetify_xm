@@ -453,6 +453,7 @@ import htyl from '@/pages/pdfView/pdfView.vue';
 import scan from '@/components/modules/scan.vue';
 import crj from '@/components/modules/crj.vue';
 import FamilyMembersStaff from '@/components/modules/familyMembersStaff.vue';
+import { updateWdTb } from '@/pages/ctt/ht/edit-contract/update-contract-behind';
 export default {
 	inject: ['refreshCurrentPageFn', 'hiddenLoadFn'],
 	components: { btn, lpb, addRess, upLoad, hd2, htcol, htwh, htyl, scan, crj },
@@ -783,6 +784,8 @@ export default {
 									this.$loading.show();
 									if (this.isStaff) {
 										await this.$api.saveData(this.ywData).then(async res1 => {
+											//更新輸出
+											await updateWdTb(this.ywbh);
 											await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
 												await this.$loading.hide();
 												await this.$confirm('提交成功!', [
@@ -803,6 +806,8 @@ export default {
 										this.signType = 1
 									} else {
 										await this.$api.saveData(this.ywData)
+										//更新輸出
+										await updateWdTb(this.ywbh);
 										await this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
 											await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(async res => {
 												this.$loading.hide();
