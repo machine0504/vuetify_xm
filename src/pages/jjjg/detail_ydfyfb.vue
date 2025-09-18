@@ -105,15 +105,18 @@
                                             <v-row class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no  :today="false" auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
-                                                    <bit-select label="保留自己出售及委托其他机构出售该房屋的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
-                                                </v-col>
+                                           
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="其他委托内容" ></bit-input>
                                                 </v-col>
                                             </v-row>
+                                            <v-row class="pa-0 ma-0">
+                                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                                                    <bit-select label="保留或者放弃自己出售的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                </v-col>
+                                            </v-row>
                                         </v-card-text>
-                                
+
                                     </v-card>
                                 </v-form>
                             </div>
