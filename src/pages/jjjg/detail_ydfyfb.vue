@@ -112,7 +112,7 @@
                                             </v-row>
                                             <v-row class="pa-0 ma-0">
                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
-                                                    <bit-select label="保留或者放弃自己出售的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                    <bit-select label="放弃自己出售及其他机构出售的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
