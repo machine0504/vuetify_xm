@@ -140,6 +140,9 @@
                                 <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.fzjgxx&&saveObj.otherInfo.fzjgxx.sffzjg&&saveObj.otherInfo.fzjgxx.sffzjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.fzjgxx.zbjgzh'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="总部机构备案证书编号" ></bit-input>
                                 </v-col>
+                                <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.fzjgxx&&saveObj.otherInfo.fzjgxx.sffzjg&&saveObj.otherInfo.fzjgxx.sffzjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.otherInfo.fzjgxx.zbzjhm'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="总部统一社会信用代码" ></bit-input>
+                                </v-col>
                                
                             </v-row>
                         </v-card-text>

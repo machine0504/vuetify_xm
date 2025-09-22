@@ -133,6 +133,14 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         );
                                     })
                                 }
+                                else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&(m.sjywmc.indexOf('利害人关系查询')!=-1||m.sjywmc.indexOf('查档证明')!=-1)){
+                                    Vue.prototype.$DialogTitle({path:'list',name:'lhrcx'}).then(res=>{
+                                        Vue.prototype.$bit.router.push(
+                                            m.hddyymxh.indexOf('~') == -1 ? m.hddyymxh : m.hddyymxh.indexOf("@@@") == -1 ? m.hddyymxh.split("~")[0] + m.ywdyxh : m.hddyymxh.split("@@@")[0].split("~")[0] + m.ywdyxh,
+                                            true
+                                        );
+                                    })
+                                }
                                 else if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc.indexOf('预购商品房预告登记注销')!=-1){
                                     Vue.prototype.$DialogTitle({path:'list',name:'zxspf'}).then(res=>{
                                         Vue.prototype.$bit.router.push(
