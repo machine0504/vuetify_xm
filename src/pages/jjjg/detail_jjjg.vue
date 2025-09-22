@@ -244,10 +244,16 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select   noDefault auto-grow required  label="学历"  v-model="gr.xl" :items="xuele" itemValue="text" itemText="value" :rules="formRules.NOEmpty"></bit-select>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-col v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.cyrybh' required :rules="formRules.NOEmpty"  :disabled='!canEdit' auto-grow label="从业人员编号"></bit-input>
+                                </v-col>
+                                <v-col v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh == 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='gr.gzpbh' required :rules="formRules.NOEmpty"  :disabled='!canEdit' auto-grow label="工作牌编号"></bit-input>
+                                </v-col>
+                                <v-col v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh != 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='gr.cyrybh'  disabled auto-grow label="从业人员编号"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                <v-col v-if="saveObj.hd.ywxlxh&&saveObj.hd.ywxlxh != 820906" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='gr.gzpbh'  disabled auto-grow label="工作牌编号"></bit-input>
                                 </v-col>
                             </v-row>

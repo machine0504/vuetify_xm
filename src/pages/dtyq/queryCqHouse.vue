@@ -37,7 +37,7 @@
             <td class="zd">限制情况</td>
             <td class="val">{{ showObj.sfcf&&showObj.sfcf!=''?showObj.sfcf:'/'   }}</td>
           </tr>
-          <tr v-if="versionType.indexOf('北海')<0">
+          <tr >
             <td class="zd">租赁情况</td>
             <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfzl:'/'   }}</td>
           </tr>
@@ -105,10 +105,10 @@ export default {
   mounted(){
       this.$loading.show()
       try{
-        if(this.versionType.indexOf('北海')>=0){
-          this.queryDetail()
-          return false
-        }
+        // if(this.versionType.indexOf('北海')>=0){
+        //   this.queryDetail()
+        //   return false
+        // }
          this.selectCont()
       }catch(e){
           this.$loading.hide()
