@@ -155,7 +155,8 @@
 											@change="ydChange"
 										></bit-select>
 									</v-col>
-									<v-col v-if="versionType.indexOf('北海')<0&&versionType.indexOf('邢台')<0" class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
+									<!-- 邢台去除联行号选择 -->
+									<v-col v-if="versionType.indexOf('北海')<0" class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -191,7 +192,7 @@
 											:loading='!loading_seller'
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0||versionType.indexOf('邢台')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('seller')" cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:disabled="!canEdit()"
 											:required="required"
@@ -205,7 +206,7 @@
 											:hint="'此结算账户用于卖方在资金监管业务正常完结时收取监管资金'"
 										></bit-input>
 									</v-col>
-                                    <v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
+                                    <v-col class="pa-0 px-2" v-if="false&&versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 											:required="required"
 											auto-grow 
@@ -230,7 +231,7 @@
 											@change="jdChange"
 										></bit-select>
 									</v-col>
-									<v-col  v-if="versionType.indexOf('北海')<0&&versionType.indexOf('邢台')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<v-col  v-if="versionType.indexOf('北海')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
@@ -267,7 +268,7 @@
 											:loading='!loding_Buyers'
 										></bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0||versionType.indexOf('邢台')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="versionType.indexOf('北海')>=0" @click="showbankdialogFn('buy')" cols="12" sm="12" md="6" lg="4">
 										<bit-input 
 											:disabled="!(canEditJD()||canEdit())"
 											:required="required"
@@ -282,7 +283,7 @@
 										>
 										</bit-input>
 									</v-col>
-									<v-col class="pa-0 px-2" v-if="versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
+									<v-col class="pa-0 px-2" v-if="false&&versionType.indexOf('邢台')>=0"  cols="12" sm="12" md="6" lg="4">
 										<bit-input
 										    :disabled="!(canEditJD()||canEdit())"
 											:required="required"
