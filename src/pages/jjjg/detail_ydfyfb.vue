@@ -28,6 +28,9 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                         </v-col>
+                                        <v-col v-if="ywdy.hddy.sjywmc.indexOf('撤销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input v-model='saveObj.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
+                                        </v-col>
                                     </v-row>
                                 </v-card-text>
                             </v-card>
@@ -303,7 +306,10 @@ export default {
                     dickey:'保留',
                     dicvalue:'保留'
                 }
-            ]
+            ],
+
+            zxcanEdit:false,
+            canEdit:false,
         
         }
     },
@@ -343,6 +349,9 @@ export default {
                     if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 							this.showTabItem = true
+                            if(this.ywdy.hddy.sjywmc=='存量房房源发布撤销'){
+                                this.canEdit = false;
+                            }
 						}else{
 							this.canEdit = false;
 						}
@@ -426,7 +435,7 @@ export default {
                 }
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
-                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length>0){
+                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -550,6 +559,13 @@ export default {
                 }
             }
 
+            if(this.ywdy.hddy.sjywmc.indexOf('撤销')>=0){
+                this.canEdit = false
+                if(this.ywdy.hddy.hdwzh=='首活动'){
+                    this.zxcanEdit = true
+                }
+            }
+
             this.ifShow = false
             let that = this
             setTimeout(()=>{
@@ -618,7 +634,7 @@ export default {
             // 计算两个日期之间的毫秒差，并转换为天数
             const timeDiff = Math.abs(date1.getTime() - date2.getTime());
             const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-            console.log(dayDiff)
+       
             if(this.modulesData.businessinfo.fyfbqlnr == '放弃'&& dayDiff >= 92){
                 this.$message.error('委托时间期限需要在三个月以内!')
                 this.tab = 'tab_qixian'

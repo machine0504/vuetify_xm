@@ -97,6 +97,12 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
+					<template v-else-if="item.llywmc&&item.llywmc.indexOf('存量房房源发布')>=0 ">
+						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
+							注销
+							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+						</v-btn>
+					</template>
 					<template v-else-if="item.llywmc&&(item.llywmc.indexOf('测绘成果备案')!=-1 || item.llywmc.indexOf('资金名录关联')!=-1)">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="chcgzxFn(item)">
 							注销
@@ -493,7 +499,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('存量房房源发布撤销')!=-1 ||this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
@@ -784,13 +790,24 @@ export default {
 					ssywbh:item.ywbh,
 					glywbh:item.ywbh
 				}
+				if(this.ywdy.hddy.sjywmc == '存量房房源发布撤销'){
+					postData.businessinfo = {
+						fyfbwtnr:res.businessinfo.fyfbwtnr,
+						fyfbqlnr:res.businessinfo.fyfbqlnr,
+						fyfbfyxq:res.businessinfo.fyfbfyxq,
+
+					}
+			
+				}
+				this.$loading.show();
+				this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
+					await this.$loading.hide();
+					await this.$message.success('业务生成成功!');
+					await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
+				})
 			})
-			this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
-				await this.$loading.hide();
-				await this.$message.success('业务生成成功!');
-				await this.goDetailFn({...this.ywdy.hddy,...{ywbh:res1}})
-			})
-			this.$loading.hide();
+			
+			
 		},
 		//测绘成果备案注销 生成业务
 		async chcgzxFn(item){
@@ -812,6 +829,7 @@ export default {
 				}
 				//生成业务
 				console.log('申请数据：',postData)	
+				this.$loading.show();
 				await this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
 					await this.$loading.hide();
 					await this.$message.success('业务生成成功!');
@@ -833,6 +851,8 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: this.ywxh });
+				}else if (item.llywmc.indexOf('存量房房源发布撤销') != -1) {
+					this.$bit.router.push('/detail_ydfyfb', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('资金名录关联') != -1) {
 					this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('存量房资金监管') != -1) {

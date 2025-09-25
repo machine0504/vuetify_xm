@@ -59,10 +59,14 @@
             <td class="val">{{showObj.ghyt&&showObj.ghyt!=''?showObj.ghyt:'/'  }}</td>
           </tr>
           <tr>
+            <td class="zd">房屋坐落</td>
+            <td class="val">{{showObj.zl&&showObj.zl!=''?showObj.zl:'/'  }}</td>
+          </tr>
+          <tr v-if="showObj.gpcyry!=''">
             <td class="zd">挂牌从业人员</td>
             <td class="val">{{showObj.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
           </tr>
-          <tr>
+          <tr v-if="showObj.gpcyry!=''">
             <td class="zd">挂牌机构</td>
             <td class="val">{{ showObj.jjjg&&showObj.jjjg!=''?showObj.jjjg:'/'  }}</td>
           </tr>
