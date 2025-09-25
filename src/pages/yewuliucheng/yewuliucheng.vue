@@ -450,7 +450,7 @@ export default {
 
     titletext: '业务处理',
     listLoad: false,
-    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建'],
+    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建','经纪机构备案注销'],
 
     //特殊提交判断符
     showsubmitbox: false,
@@ -1332,7 +1332,7 @@ export default {
         this.$bit.router.push('/detail_grsqwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
       }else if (item.llywmc.indexOf('存量房经纪服务合同网签新建') != -1) {
         this.$bit.router.push('/detail_jjjgwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      }else if (item.llywmc.indexOf('经纪机构备案') != -1) {
+      }else if ((item.llywmc.indexOf('经纪机构备案') != -1||item.llywmc.indexOf('经纪机构备案注销') !=-1)) {
         this.$bit.router.push('/detail_jjjg', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });

@@ -103,8 +103,8 @@
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no  :today="false" auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required   auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no   auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
                                            
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="其他委托内容" ></bit-input>
@@ -426,7 +426,7 @@ export default {
                 }
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
-                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
+                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length>0){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -440,9 +440,6 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.$loading.hide()
                                         })
-                                    }else{
-                                        this.tab = 'tab_yewu'
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -471,9 +468,6 @@ export default {
                                            
                                         }
                                         
-                                    }else{
-                                        this.tab = 'tab_yewu'
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -497,8 +491,6 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.$loading.hide()
                                         })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -514,8 +506,6 @@ export default {
                                             this.$loading.hide()
                                             this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                         })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -621,17 +611,34 @@ export default {
 
         validateFn(){
             let form  = true
+            // 解析日期字符串为Date对象
+            const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+            const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
+            
+            // 计算两个日期之间的毫秒差，并转换为天数
+            const timeDiff = Math.abs(date1.getTime() - date2.getTime());
+            const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            console.log(dayDiff)
+            if(this.modulesData.businessinfo.fyfbqlnr == '放弃'&& dayDiff >= 92){
+                this.$message.error('委托时间期限需要在三个月以内!')
+                this.tab = 'tab_qixian'
+                form =  false
+            }
+           
             if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
                 this.tab = 'tab_qixian'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             if(!this.$refs.submitform2.validate()){
                 this.tab = 'tab_fangwu'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             if(!this.$refs.submitgr.validate()){
                 this.tab = 'tab_diyaren'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             return form
         },
