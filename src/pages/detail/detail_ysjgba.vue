@@ -191,8 +191,8 @@
 					</div>
 			  </div>
 		  </div>
-          <up-load :ywbh="ywbht" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动'"></up-load>
-      </div>
+          <up-load :ywbh="ywbht" :zjlbData="zjlbData" :uploadAble="ywdy.hddy.hdwzh == '首活动' || ywdy.hddy.hdmc == '受理（初审）'"></up-load>
+       </div>
     </div>
 	
 	<!-- 按钮 -->
@@ -377,7 +377,7 @@ export default {
     getfujian() {
       return new Promise((reslove, rej) => {
         this.$api
-          .getZjList({ ywbh: this.$route.query.ywbh })
+          .getZjList({ ywbh: this.ywbht })
           .then(async (res) => {
             this.zjlbData = res.total;
             reslove();
