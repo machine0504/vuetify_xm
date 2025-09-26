@@ -432,7 +432,7 @@ export default {
 					{ text: '操作人', align: 'center', value: 'cjrmc' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
 				];
-			}else if(this.ywxh == '820445'){
+			}else if(this.ywxh == '820445' || this.ywxh == '820485'){
 				this.headers = [
 					{ text: '序号', align: 'center nowrap', value: 'xh' },
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
