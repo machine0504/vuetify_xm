@@ -289,9 +289,9 @@ export default {
         }
 
       }
-      if(this.versionType.indexOf('盐城') != -1&&(this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
-        this.pageSetData.btnArea.show = false
-      }
+      // if(this.versionType.indexOf('盐城') != -1&&(this.ywdy.hddy.sjywmc == '现房买卖'||this.ywdy.hddy.sjywmc == '现房买卖抵')){
+      //   this.pageSetData.btnArea.show = false
+      // }
     },
     //页面区域高度设置
     pageSetAreaHeightFn() {
