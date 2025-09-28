@@ -169,6 +169,7 @@
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="拟售价格"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
                                             </v-col>
+                                            
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
                                             </v-col>
@@ -195,6 +196,12 @@
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.fyfbfyxq" required auto-grow label="房源详情" ></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.czbw"  auto-grow label="出租部位" ></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.czmj"  auto-grow label="出租面积" ></bit-input>
                                             </v-col>
 
                                             
