@@ -335,7 +335,7 @@ export default {
             return this.$refs.form_hd_1.validate() && this.$refs.form_xm_1.validate() && this.$refs.tab_gr_1.validate();
         },
         ywPdfPushTrigger() {
-            let pdfUrl = `${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=66&id=96&ywbh=${this.ywbh}&mustupload=true`
+            let pdfUrl = `/export/file/download?isup=1&wjxh=66&id=96&ywbh=${this.ywbh}&mustupload=true`
             this.htyl.push({ lj: pdfUrl })
             // const yedata = http_no_response.post(pdfUrl)
             // console.log(yedata)

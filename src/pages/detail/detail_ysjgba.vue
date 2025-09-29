@@ -297,7 +297,7 @@ export default {
 		      fileType='xlsx'
 		  }
 		  let mbid='1203'
-		  if((this.isHepu || this.isBeiHai) && window.baseConfig.lb.indexOf('测试')!=-1 && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
+		  if((this.isHepu || this.isBeiHai) && this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){//走变更导出模板
 		  		  mbid='1204';
 		  }
 	      let reader = new FileReader();
@@ -355,7 +355,7 @@ export default {
 	exportExcel(zxh) {
 	  console.log('zxh', zxh)
 	  let mbid='1203';
-	  if((this.isHepu || this.isBeiHai) && window.baseConfig.lb.indexOf('测试')!=-1){
+	  if(this.isHepu || this.isBeiHai){
 		  if(this.ywdy.hddy.llywmc.indexOf("价格备案变更") != -1){
 			 if(this.ywdy.hddy.hdwzh != '首活动' && this.grInfo.dwinfo && this.grInfo.dwinfo.dwlb == '住建/房管'){
 			 	mbid='1206';	  
