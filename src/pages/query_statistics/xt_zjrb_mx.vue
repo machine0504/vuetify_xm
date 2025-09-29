@@ -166,7 +166,11 @@
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);
 					}
-					let jssj =this.searchInfo.jssj.toString();
+					let jssj =this.searchInfo.jssj
+					if(this.searchInfo.jssj){
+						jssj =this.searchInfo.jssj.toString();
+					}
+					console.log('结束时间2',this.searchInfo.jssj)
 					http_no_response.post(url,{ dayDate: dayDate,dayEndDate: jssj,tempid:this.searchInfo.bblx,qxmc:this.searchInfo.qxmc,jd:this.searchInfo.jd }).then(res=>{
 						this.html = ''
 						this.showhtml = true

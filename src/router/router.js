@@ -343,7 +343,7 @@ router.beforeEach(async (to, from, next) => {
 		Vue.prototype.$message.error(quanxian.msg)
 	} else if (to.path.indexOf('/list_staff_f') != -1) {
 		next(to.fullPath.replace('list_staff_f', 'list_f'));
-	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && ((window.baseConfig.versionType.indexOf('盐城') != -1 &&window.baseConfig.lb.indexOf('测试')>=0)||window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
+	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && (window.baseConfig.versionType.indexOf('盐城') != -1 ||window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
 		next(to.fullPath.replace('list_qf', 'list_f'));
 	} else if (to.query.tlxx_previewImg) {
 		console.log('铜陵一体机查看合同,放行')

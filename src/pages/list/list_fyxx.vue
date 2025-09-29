@@ -281,25 +281,29 @@
             getDwListByESFn(callback) {
                 this.grqch = ''
                 this.xmmc = ''
-                this.$http.post("bms/search/queryDwListInEs", {dwqchXmmc: this.keyword,currPageNo: 1,pageSize: 10000,}).then( (response) => {
-                    this.xmmc = "";
-                    if (response && response.rows && response.rows.length > 0) {
-                        let res = [];
-                        response.rows.forEach((val) => {
-                            res.push({
-                                dwlb: val.dwlb,
-                                grqch: val.dwqch ? val.dwqch : val.grqch ? val.grqch : "",
-                                zjhm: val.dwzjhm ? val.dwzjhm : val.zjhm ? val.zjhm : "",
-                            });
-                        });
-                        //this.grqch =  res[0].grqch
-                    }else{
-                        this.xmmc = this.keyword
-                    } 
-                    if(callback){
-                        callback()
-                    }
-                });
+                // this.$http.post("bms/search/queryDwListInEs", {dwqchXmmc: this.keyword,currPageNo: 1,pageSize: 10000,}).then( (response) => {
+                //     this.xmmc = "";
+                //     if (response && response.rows && response.rows.length > 0) {
+                //         let res = [];
+                //         response.rows.forEach((val) => {
+                //             res.push({
+                //                 dwlb: val.dwlb,
+                //                 grqch: val.dwqch ? val.dwqch : val.grqch ? val.grqch : "",
+                //                 zjhm: val.dwzjhm ? val.dwzjhm : val.zjhm ? val.zjhm : "",
+                //             });
+                //         });
+                //         //this.grqch =  res[0].grqch
+                //     }else{
+                //         this.xmmc = this.keyword
+                //     } 
+                //     if(callback){
+                //         callback()
+                //     }
+                // });
+                this.xmmc = this.keyword
+                if(callback){
+                    callback()
+                }
             },
             switchExpandFn(item){
                 if(this.expanded.lenght>0&&item.uuid == this.expanded[0].uuid){

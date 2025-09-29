@@ -28,6 +28,9 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                         </v-col>
+                                        <v-col v-if="ywdy.hddy.sjywmc.indexOf('撤销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-input v-model='saveObj.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
+                                        </v-col>
                                     </v-row>
                                 </v-card-text>
                             </v-card>
@@ -103,8 +106,8 @@
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required  :today="false" auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no  :today="false" auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required   auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no   auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
                                            
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="其他委托内容" ></bit-input>
@@ -166,6 +169,7 @@
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="拟售价格"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
                                             </v-col>
+                                            
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
                                             </v-col>
@@ -192,6 +196,12 @@
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.fyfbfyxq" required auto-grow label="房源详情" ></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.czbw"  auto-grow label="出租部位" ></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.czmj"  auto-grow label="出租面积" ></bit-input>
                                             </v-col>
 
                                             
@@ -303,7 +313,10 @@ export default {
                     dickey:'保留',
                     dicvalue:'保留'
                 }
-            ]
+            ],
+
+            zxcanEdit:false,
+            canEdit:false,
         
         }
     },
@@ -343,6 +356,9 @@ export default {
                     if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 							this.showTabItem = true
+                            if(this.ywdy.hddy.sjywmc=='存量房房源发布撤销'){
+                                this.canEdit = false;
+                            }
 						}else{
 							this.canEdit = false;
 						}
@@ -440,9 +456,6 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.$loading.hide()
                                         })
-                                    }else{
-                                        this.tab = 'tab_yewu'
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -471,9 +484,6 @@ export default {
                                            
                                         }
                                         
-                                    }else{
-                                        this.tab = 'tab_yewu'
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -497,8 +507,6 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.$loading.hide()
                                         })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -514,8 +522,6 @@ export default {
                                             this.$loading.hide()
                                             this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                         })
-                                    }else{
-                                        this.$message.error('必填信息未填写完整，或格式错误')
                                     }
                                 
                                 }
@@ -557,6 +563,13 @@ export default {
 
                     }
                  
+                }
+            }
+
+            if(this.ywdy.hddy.sjywmc.indexOf('撤销')>=0){
+                this.canEdit = false
+                if(this.ywdy.hddy.hdwzh=='首活动'){
+                    this.zxcanEdit = true
                 }
             }
 
@@ -621,17 +634,34 @@ export default {
 
         validateFn(){
             let form  = true
+            // 解析日期字符串为Date对象
+            const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+            const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
+            
+            // 计算两个日期之间的毫秒差，并转换为天数
+            const timeDiff = Math.abs(date1.getTime() - date2.getTime());
+            const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+       
+            if(this.modulesData.businessinfo.fyfbqlnr == '放弃'&& dayDiff >= 92){
+                this.$message.error('委托时间期限需要在三个月以内!')
+                this.tab = 'tab_qixian'
+                form =  false
+            }
+           
             if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
                 this.tab = 'tab_qixian'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             if(!this.$refs.submitform2.validate()){
                 this.tab = 'tab_fangwu'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             if(!this.$refs.submitgr.validate()){
                 this.tab = 'tab_diyaren'
                 form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
             }
             return form
         },
