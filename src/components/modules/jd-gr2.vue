@@ -75,7 +75,7 @@
                           </v-col>
                         </template>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名4':'全称'" v-model="gr.grqch" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
                           <bit-input v-else disabled auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

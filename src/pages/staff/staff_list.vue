@@ -261,7 +261,7 @@
             </template>
             <div>
               <template>
-                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="$route.query.type!='lhr'">
                   <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
                   读卡
                 </v-btn>
@@ -1962,7 +1962,13 @@ export default {
         ])
       } else {
         console.log('1111')
-        //判断能否做业务
+        if(this.$route.query.type=='lhr'){
+          this.$bit.router.push(`/file_search_apply?ywdyxh=${this.$route.query.lhrxh}`,{
+            ...this.searchData,
+            houseArr: [item],
+          },true)
+        }else{
+                  //判断能否做业务
         if (item.infoComplete && item.infoComplete == true) {
           if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
             item.sfcjdyyw = "是";
@@ -1987,21 +1993,23 @@ export default {
                   true
                 );
               } else {
-                this.$bit.router.push(
-                  "/applyzy_staff", {
-                  ywxh: this.ywxh,
-                  ...this.searchData,
-                  houseArr: [item],
-                  ydgr_dz: this.ydgr_dz,
-                },
-                  true
-                );
+                  this.$bit.router.push(
+                    "/applyzy_staff", {
+                    ywxh: this.ywxh,
+                    ...this.searchData,
+                    houseArr: [item],
+                    ydgr_dz: this.ydgr_dz,
+                  },
+                    true
+                  );
+                
               }
             });
         } else {
           await this.$confirm(`${item.infoCompleteTips}`, [{
             text: "知道了"
           }]);
+        }
         }
       }
     },

@@ -141,7 +141,8 @@ export default {
       if (item) {
         this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=1&ywdyxh=${this.ywdyxh}`)
       } else {
-        this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
+        this.$router.push(`/list_staff?ywxh=15991&type=lhr&lhrxh=${this.ywdyxh}`)
+        // this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
       }
     },
     edit(item) {
@@ -151,6 +152,7 @@ export default {
       this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=3&ywdyxh=${this.ywdyxh}`)
     },
     tijiao(item) {
+      console.log(8888,item)
       this.$confirm("提交后不可修改，是否继续?", [{
         text: "取消",
         onPress: () => {
