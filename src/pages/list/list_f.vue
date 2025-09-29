@@ -221,6 +221,9 @@ export default {
 			let size = Math.ceil(window.innerHeight / 50) + 2;
 			console.log('pagesize', size);
 			this.tablePageData.pageSize = size > 5 ? size : 5;
+			if(this.versionType.indexOf('盐城')>=0){
+				this.tablePageData.pageSize = 30
+			}
 			await this.getYwdyFn(async ()=>{
 				await this.headersFn();
 				await this.pageSetAreaShowFn();
