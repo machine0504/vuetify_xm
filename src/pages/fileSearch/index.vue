@@ -66,7 +66,7 @@
                                                 </v-col>
                                             </template>
                                             <v-col lass="pa-0 px-2" cols="12">
-                                                <v-textarea solo label="请填写查询原因" v-model="cxyx" rows="5" auto-grow
+                                                <v-textarea solo label="请填写查询原因" v-model="cxyy" rows="5" auto-grow
                                                     :disabled="disabled1 || disabled"></v-textarea>
                                             </v-col>
                                             <v-col lass="pa-0 px-2" cols="12">
@@ -232,7 +232,7 @@ export default {
                 text: false
             },
             content: '',
-            cxyx: '',
+            cxyy: '',
             zjitems: JSON.parse(window.localStorage.getItem("tempSelectList")).zjzl_ty,
             range: '',
             // rangeArr: [],
@@ -283,9 +283,9 @@ export default {
         }
         let paramId = this.$route.query.paramId;
         let paramData = JSON.parse(this.$bit.session.getItem(`${paramId}`))
-        this.lihaiRen.qlrmc=paramData.grqch
-        this.lihaiRen.zjhm=paramData.zjhm
-        this.lihaiRen.zl=paramData.houseArr[0].zl
+        this.lihaiRen.qlrmc = paramData.grqch
+        this.lihaiRen.zjhm = paramData.zjhm
+        this.lihaiRen.zl = paramData.houseArr[0].zl
         console.log(3333, paramData)
     },
     async mounted() {
@@ -429,7 +429,11 @@ export default {
                 }
             }
             if (!this.content) {
-                this.$message.error("请填写查询目的!")
+                this.$message.error("请填写查询内容!")
+                return
+            }
+            if (!this.cxyy) {
+                this.$message.error("请填写查询原因!")
                 return
             }
             let isUploaded = true
@@ -446,6 +450,7 @@ export default {
             }
             if (this.ywdyxh == '85002') {
                 this.lihaiRen.cxmd = this.content
+                this.lihaiRen.cxyy = this.cxyy
                 await this.$http.post('/wyd/saveLhrcx', {
                     "ywbh": this.ywbh,
                     "txsj": this.currentDate,
@@ -458,7 +463,7 @@ export default {
                     },
                 }).then(async res => {
                     this.$message.success(`保存成功`);
-                    this.back()
+                    this.$router.push('/fileSearchList?ywxh=85002')
                 })
             } else {
                 await this.$http.post('/wyd/saveCdzm', {
@@ -499,6 +504,7 @@ export default {
                         this.jd = res.jd
                         let obj = JSON.parse(res.wt)
                         this.content = obj.wt.cxmd
+                        this.cxyy = obj.wt.cxyy
                         this.lihaiRen.zl = obj.wt.zl
                         this.lihaiRen.qlrmc = obj.wt.qlrmc
                         this.lihaiRen.zjlb = obj.wt.zjlb
@@ -668,10 +674,9 @@ export default {
 .page-zjjg {
     box-sizing: border-box;
     width: 100%;
-    position: fixed;
-    z-index: 4;
-    top: 60px;
-    left: 0;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    /* 为底部按钮留出空间 */
 }
 
 .modules-content {
@@ -723,5 +728,22 @@ export default {
 
 .autocomplete::v-deep .v-chip {
     background: none !important;
+}
+
+.page-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    padding: 16px;
+    z-index: 1000;
+}
+
+@media screen and (min-width: 1264px) {
+    .page-actions {
+        left: 256px;
+        /* 适配侧边栏 */
+    }
 }
 </style>
