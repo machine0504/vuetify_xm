@@ -54,12 +54,16 @@ export default {
       isShow: false,
       headers: [],
       listData: [],
-      ywdyxh:''
+      ywdyxh:'',
+      ywdy:''
     };
   },
   created(){
     if(this.$route.query.ywxh){
       this.ywdyxh=this.$route.query.ywxh
+      this.$http.get('/ywdy/getYwdy?ywmcxh=85002').then(res=>{
+        this.ywdy=res
+      })
     }
   },
   async mounted() {
@@ -141,8 +145,11 @@ export default {
       if (item) {
         this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=1&ywdyxh=${this.ywdyxh}`)
       } else {
-        this.$router.push(`/list_staff?ywxh=15991&type=lhr&lhrxh=${this.ywdyxh}`)
-        // this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
+        if(this.ywdyxh=='85002'){
+          this.$router.push(`/list_staff?ywxh=15991&type=lhr&lhrxh=${this.ywdyxh}`)
+        }else{
+          this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
+        }
       }
     },
     edit(item) {
@@ -162,10 +169,12 @@ export default {
         text: "确认",
         onPress: () => {
           this.$loading.show();
+          this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res1 => {
           this.$api.submitData({ hdxh: this.ywdyxh, ywbh: item.ywbh, yijian: "同意" }).then(res => {
-            this.$message.success('提交成功')
-            this.$loading.hide()
-            this.getList()
+              this.$message.success('提交成功')
+              this.$loading.hide()
+              this.getList()
+            })
           })
         }
       }

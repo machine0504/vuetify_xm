@@ -28,41 +28,44 @@
                                                     :disabled="disabled1 || disabled" :items="$CT.xzqhItem"
                                                     item-text="dickey" item-value="dicvalue"></bit-select>
                                             </v-col>
-                                            <template
-                                                v-if="versionType.indexOf('铜陵') != -1 && (ywdyxh == '85002' || ywdyxh == '85004')">
+                                            <template v-if="versionType.indexOf('铜陵') != -1">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input label="坐落" v-model="lihaiRen.zl" dense
                                                         :disabled="disabled1 || disabled"></bit-input>
                                                 </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense
-                                                        :disabled="disabled1 || disabled"></bit-input>
-                                                </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems"
-                                                        item-text="dickey" item-value="dicvalue" dense
-                                                        :disabled="disabled1 || disabled"></bit-select>
-                                                </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="证件号" v-model="lihaiRen.zjhm" dense
-                                                        :disabled="disabled1 || disabled"></bit-input>
-                                                </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="利害关系人"
-                                                        :value="txr.grqch ? txr.grqch : grInfo.grqch" dense
-                                                        disabled></bit-input>
-                                                </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="证件类型" :value="txr.zjlb ? txr.zjlb : grInfo.zjlb"
-                                                        dense disabled></bit-input>
-                                                </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="证件号" :value="txr.zjhm ? txr.zjhm : grInfo.zjhm"
-                                                        dense disabled></bit-input>
-                                                </v-col>
+                                                <template v-if="ywdyxh == '85002' || ywdyxh == '85004'">
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense
+                                                            :disabled="disabled1 || disabled"></bit-input>
+                                                    </v-col>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems"
+                                                            item-text="dickey" item-value="dicvalue" dense
+                                                            :disabled="disabled1 || disabled"></bit-select>
+                                                    </v-col>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="证件号" v-model="lihaiRen.zjhm" dense
+                                                            :disabled="disabled1 || disabled"></bit-input>
+                                                    </v-col>
+                                                </template>
+                                                <template>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input :label="(ywdyxh=='85002'||ywdyxh=='85004')?'利害关系人':'权利人名称'"
+                                                            :value="txr.grqch ? txr.grqch : grInfo.grqch" dense
+                                                            disabled></bit-input>
+                                                    </v-col>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="证件类型" :value="txr.zjlb ? txr.zjlb : grInfo.zjlb"
+                                                            dense disabled></bit-input>
+                                                    </v-col>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="证件号" :value="txr.zjhm ? txr.zjhm : grInfo.zjhm"
+                                                            dense disabled></bit-input>
+                                                    </v-col>
+                                                </template>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input label="联系电话" :value="txr.lxdh ? txr.lxdh : grInfo.lxdh"
-                                                        dense disabled></bit-input>
+                                                        dense></bit-input>
                                                 </v-col>
                                             </template>
                                             <v-col lass="pa-0 px-2" cols="12">
@@ -134,11 +137,11 @@
                         <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="sczlData" :ywxlxh="ywdyxh"
                             :uploadAble="!disabled"></up-load>
                     </template> -->
-                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <span>上传资料</span>
                         <span @click="xiazai1" v-if="grInfo.dwinfo.dwlb.indexOf('资规') != -1"
                             style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
-                    </v-col> -->
+                    </v-col>
                     <template v-if="zjlbData.length > 0">
                         <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="zjlbData" :ywxlxh="ywdyxh"
                             :uploadAble="!(disabled1 || disabled) && (grInfo.dwinfo.dwlb.indexOf('资规') == -1)"
@@ -170,14 +173,14 @@
         </v-tabs>
 
         <!-- 按钮和其他内容 -->
-        <div class="page-content" v-if="type == 1 || type == 3">
+        <!-- <div class="page-content" v-if="type == 1 || type == 3">
             <v-row class="pa-0 ma-0">
                 <v-col cols="12" sm="12" md="6" offset-md="3" lg="6" offset-lg="3">
                     <p>说明(选填)</p>
                     <v-textarea solo label="请填写文字说明" v-model="jd" rows="10" auto-grow :disabled="disabled"></v-textarea>
                 </v-col>
             </v-row>
-        </div>
+        </div> -->
 
         <div class="page-actions">
             <v-row class="pa-0 ma-0">
