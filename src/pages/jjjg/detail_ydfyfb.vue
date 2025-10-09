@@ -29,7 +29,7 @@
                                             <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                         </v-col>
                                         <v-col v-if="ywdy.hddy.sjywmc.indexOf('撤销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='saveObj.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
+                                            <bit-input v-model='modulesData.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                         </v-col>
                                     </v-row>
                                 </v-card-text>
@@ -46,14 +46,14 @@
                                 </div>
                                 <canvas id="qrCanvas"></canvas>
                                 <img 
-                                    v-show="modulesData.hd.ywxlxh == '80038'"
+                                    v-show="false"
                                     ref="centerImg" 
                                     style="display: none;" 
                                     src="@/assets/codeZJ.png" 
                                     alt="中间图片"
                                 > 
                                 <img 
-                                v-show="modulesData.hd.ywxlxh == '80037'"
+                                    v-show="false"
                                     ref="grimg" 
                                     style="display: none;" 
                                     src="@/assets/codeGR.png" 
@@ -593,7 +593,7 @@ export default {
                     this.zxcanEdit = true
                 }
             }
-
+         
             this.ifShow = false
             let that = this
             setTimeout(()=>{
@@ -613,7 +613,8 @@ export default {
             // 1. 获取 Canvas 元素和 Logo 图片
             const canvas = document.getElementById('qrCanvas');
             let logoImg = this.$refs.grimg;
-            if(this.modulesData.zjr&&this.modulesData.zjr.length&&this.modulesData.zjr.length>0){
+            
+            if(this.modulesData.hd.ywxlxh == '80038'){
                 logoImg = this.$refs.centerImg;
             }
 
