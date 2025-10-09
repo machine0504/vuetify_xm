@@ -46,14 +46,14 @@
                                 </div>
                                 <canvas id="qrCanvas"></canvas>
                                 <img 
-                                    v-show="false"
+                                    v-show="modulesData.hd.ywxlxh == '80038'"
                                     ref="centerImg" 
                                     style="display: none;" 
                                     src="@/assets/codeZJ.png" 
                                     alt="中间图片"
                                 > 
                                 <img 
-                                    v-show="false"
+                                v-show="modulesData.hd.ywxlxh == '80037'"
                                     ref="grimg" 
                                     style="display: none;" 
                                     src="@/assets/codeGR.png" 
@@ -548,6 +548,23 @@ export default {
                                         this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     }
                                     else{
+                                        this.$loading.show()
+                                        if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
+                                            this.$confirm('不同意确认成功!',[
+                                                {text:'取消',onPress: ()=>{
+                                                    this.$loading.hide()
+                                                }},
+                                                {text:'确定',onPress: ()=>{
+                                                    this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                        await this.$loading.show();
+                                                        await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
+                                                            await this.$loading.hide();
+                                                            this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                                        })
+                                                    })
+                                                }}
+                                            ])
+                                        }else{
                                             await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
                                                 await this.$loading.show();
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
@@ -555,6 +572,10 @@ export default {
                                                     this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                                 })
                                             })
+                                        }
+                                        
+                                      
+                                     
                                        
                                     }
                                 }

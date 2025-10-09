@@ -20,8 +20,8 @@
         <div style="title">
           <span style="color:#5fc5d5;display: block;height: 40px;line-height: 40px;margin-left:2.5%;">{{ qzh }}</span>
         </div>
-        <table class="table" cellspacing="0" cellpadding="0">
-          <tr v-if="versionType.indexOf('北海')<0">
+        <table v-if="versionType.indexOf('北海')<0" class="table" cellspacing="0" cellpadding="0">
+          <tr>
             <td class="zd">房源核验码</td>
             <td class="val">{{ showObj.code&&showObj.code!=''?showObj.code:'/'}}</td>
           </tr>
@@ -42,11 +42,8 @@
             <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfzl:'/'   }}</td>
           </tr>
           
-          <tr v-if="versionType.indexOf('北海')<0">
-            <td class="zd">居住权</td>
-            <td class="val">/</td>
-          </tr>
-          <tr v-if="versionType.indexOf('北海')>=0">
+  
+          <tr >
             <td class="zd">是否居住</td>
             <td class="val">{{ showObj.sfjz&&showObj.sfjz!=''?showObj.sfjz:'/'   }}</td>
           </tr>
@@ -63,17 +60,61 @@
             <td class="val">{{showObj.zl&&showObj.zl!=''?showObj.zl:'/'  }}</td>
           </tr>
           <tr v-if="showObj.gpcyry!=''">
-            <td class="zd">挂牌从业人员</td>
+            <td class="zd">核验主体</td>
             <td class="val">{{showObj.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
           </tr>
-          <tr v-if="showObj.gpcyry!=''">
+          <tr v-if="showObj.gpcyry!=''&& showObj.jjjg!=''">
             <td class="zd">挂牌机构</td>
             <td class="val">{{ showObj.jjjg&&showObj.jjjg!=''?showObj.jjjg:'/'  }}</td>
           </tr>
-          <tr v-if="versionType.indexOf('北海')<0">
+          <tr >
             <td class="zd">发布平台/网站</td>
             <td class="val">渝快住</td>
           </tr>
+        </table>
+        <table v-else class="table" cellspacing="0" cellpadding="0">
+          <!-- <tr>
+            <td class="zd">权证编号</td>
+            <td class="val">{{ showObj.bdcqzh&&showObj.bdcqzh!=''?showObj.bdcqzh:'/'  }}</td>
+          </tr> -->
+          <tr>
+            <td class="zd">坐落</td>
+            <td class="val">{{ showObj.zl&&showObj.zl!=''?showObj.zl:'/'   }}</td>
+          </tr>
+          <tr>
+            <td class="zd">建筑面积</td>
+            <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj+'㎡':'/'   }}</td>
+          </tr>
+          <tr>
+            <td class="zd">规划用途</td>
+            <td class="val">{{ showObj.ghyt&&showObj.ghyt!=''?showObj.ghyt:'/'   }}</td>
+          </tr>
+          <tr >
+            <td class="zd">租赁备案情况</td>
+            <td class="val">{{ showObj.sfzl&&showObj.sfzl!=''?showObj.sfzl:'/'   }}</td>
+          </tr>
+          <tr>
+            <td class="zd">抵押情况</td>
+            <td class="val">{{ showObj.sfdy&&showObj.sfdy!=''?showObj.sfdy:'/'   }}</td>
+          </tr>
+          <tr>
+            <td class="zd">建筑面积</td>
+            <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj:'/'  }}</td>
+          </tr>
+         
+          <tr v-if="showObj.gpcyry!=''&&showObj.jjjg==''">
+            <td class="zd">核验主体</td>
+            <td class="val">{{showObj.gpcyry&&showObj.gpcyry!=''?showObj.gpcyry:'/' }}</td>
+          </tr>
+          <tr v-if=" showObj.jjjg!=''">
+            <td class="zd">核验主体</td>
+            <td class="val">{{ showObj.jjjg&&showObj.jjjg!=''?showObj.jjjg:'/'  }}</td>
+          </tr>
+          <tr>
+            <td class="zd">查看时间</td>
+            <td class="val">{{  cksj }}</td>
+          </tr>
+         
         </table>
       </div>
     </v-card>
@@ -104,10 +145,29 @@ export default {
 
       showObj:{},
       versionType: window.baseConfig.versionType,
+      cksj:null,
+      format : 'yyyy-MM-dd HH:mm:ss'
     };
   },
   mounted(){
+    this.cksj = ''
       this.$loading.show()
+      const now = new Date();
+  
+      // 提取时间信息（月份+1，日期/时分秒补0）
+      const year = now.getFullYear(); // 年（4位，如 2024）
+      const month = String(now.getMonth() + 1).padStart(2, '0'); // 月（补0，如 09）
+      const day = String(now.getDate()).padStart(2, '0'); // 日（补0，如 05）
+      const hour = String(now.getHours()).padStart(2, '0'); // 时（24小时制，补0，如 08）
+      const minute = String(now.getMinutes()).padStart(2, '0'); // 分（补0，如 03）
+      const second = String(now.getSeconds()).padStart(2, '0'); // 秒（补0，如 09）
+       this.cksj = this.format
+    .replace('yyyy', year)
+    .replace('MM', month)
+    .replace('dd', day)
+    .replace('HH', hour)
+    .replace('mm', minute)
+    .replace('ss', second)
       try{
         // if(this.versionType.indexOf('北海')>=0){
         //   this.queryDetail()
