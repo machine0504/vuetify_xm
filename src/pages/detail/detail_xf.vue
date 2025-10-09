@@ -534,7 +534,8 @@ export default {
       //现房即使做过备案或预告 也是可以加人（将登）的
       //20210318 新改动 现房买卖+抵押，前提是做了期房买卖+抵押和首次登记，自动带出实测面积、实测坐落，自动带出现房买卖+抵押
       //谁发起 谁提交 不需要同意
-
+   
+      // this.confirmData.isYD = '是'
       this.btnType = {};
       let shareConfig1 = {
         config1: '坐落:',
@@ -559,7 +560,7 @@ export default {
       };
       let isCA = this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是' ? true : false;
       console.log('同意状态:', this.confirmData, isCA);
-
+ 
       // 商品现房
       if (this.ywdy.hddy.llywmc.indexOf('商品现房') != -1) {
         //20230628 邢台需求 交易备案
