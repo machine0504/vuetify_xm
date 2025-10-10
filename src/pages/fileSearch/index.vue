@@ -29,11 +29,11 @@
                                                     item-text="dickey" item-value="dicvalue"></bit-select>
                                             </v-col>
                                             <template v-if="versionType.indexOf('铜陵') != -1">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="坐落" v-model="lihaiRen.zl" dense
-                                                        :disabled="disabled1 || disabled"></bit-input>
-                                                </v-col>
                                                 <template v-if="ywdyxh == '85002' || ywdyxh == '85004'">
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="坐落" v-model="lihaiRen.zl" dense
+                                                            :disabled="disabled1 || disabled"></bit-input>
+                                                    </v-col>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                         <bit-input label="不动产权利人" v-model="lihaiRen.qlrmc" dense
                                                             :disabled="disabled1 || disabled"></bit-input>
@@ -68,13 +68,17 @@
                                                         dense></bit-input>
                                                 </v-col>
                                             </template>
-                                            <v-col lass="pa-0 px-2" cols="12">
+                                            <v-col lass="pa-0 px-2" cols="12" v-if="ywdyxh == '85002' || ywdyxh == '85004'">
                                                 <v-textarea solo label="请填写查询原因" v-model="cxyy" rows="5" auto-grow
                                                     :disabled="disabled1 || disabled"></v-textarea>
                                             </v-col>
                                             <v-col lass="pa-0 px-2" cols="12">
                                                 <v-textarea solo label="请填写查询内容" v-model="content" rows="5" auto-grow
                                                     :disabled="disabled1 || disabled"></v-textarea>
+                                            </v-col>
+                                            <v-col lass="pa-0 px-2" cols="12" v-if="type == 1 || type == 3">
+                                                <p>说明(选填)</p>
+                                                <v-textarea solo label="请填写文字说明" v-model="jd" rows="5" auto-grow :disabled="disabled"></v-textarea>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
                                                 v-if="versionType.indexOf('延安') != -1">
@@ -155,7 +159,7 @@
                 </v-tab-item>
             </template>
             <!-- 合同预览 -->
-            <template>
+            <template v-if="ywdyxh == '85002' || ywdyxh == '85004'">
                 <template>
                     <template v-for="(ht, index) in htyl">
                         <v-tab :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -435,7 +439,7 @@ export default {
                 this.$message.error("请填写查询内容!")
                 return
             }
-            if (!this.cxyy) {
+            if (!this.cxyy&&this.ywdyxh == '85002') {
                 this.$message.error("请填写查询原因!")
                 return
             }

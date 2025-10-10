@@ -1262,6 +1262,9 @@ export default {
       } else {
         url = "/v2/business/bdc/house/list";
       }
+      if(this.$route.query.type=='lhr'){
+        searchObj.ywxlxh=92276
+      }
       await this.$http
         .post(
           url, {
@@ -1723,12 +1726,12 @@ export default {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
       }
-      // if(this.$route.query.type=='lhr'){
-      //   if(!this.searchData.hdjdydm){
-      //     this.$message.warning("请输入不动产单元号!");
-      //     return false;
-      //   }
-      // }
+      if(this.$route.query.type=='lhr'){
+        if(!this.searchData.hdjdydm){
+          this.$message.warning("请输入不动产单元号!");
+          return false;
+        }
+      }
       if (
         this.versionType.indexOf("铜陵") != -1 &&
         this.grInfo.dwinfo.dwlb == "银行" &&
