@@ -2256,7 +2256,9 @@ const isFQRFn = ( modulesData, hddy ) => {
 			if ( modulesData.xgr.jd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.jd_xgr.dwqch == grInfo.dwinfo.dwqch && modulesData.xgr.jd_xgr.grqch == grInfo.grqch && modulesData.xgr.jd_xgr.zjhm == grInfo.zjhm ) {
 				isFQR = '是';
 			}
-		} else if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
+		}  else if (modulesData.xgr.jd_xgr.dwlb == '开发企业'&&hddy.sjywmc == '现房买卖抵(抵押)'){
+			isFQR = '是';
+		}else if ( modulesData.xgr && modulesData.xgr.yd_xgr ) {
 			if ( grInfo.dwinfo.dwlb.indexOf( '有房家庭' ) != -1 ) {
 				if ( modulesData.xgr.yd_xgr.dwlb == grInfo.dwinfo.dwlb && modulesData.xgr.yd_xgr.grqch == grInfo.grqch && modulesData.xgr.yd_xgr.zjhm == grInfo.zjhm ) {
 					isFQR = '是';

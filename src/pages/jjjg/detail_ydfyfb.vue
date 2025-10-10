@@ -29,7 +29,7 @@
                                             <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                         </v-col>
                                         <v-col v-if="ywdy.hddy.sjywmc.indexOf('撤销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                            <bit-input v-model='saveObj.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
+                                            <bit-input v-model='modulesData.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                         </v-col>
                                     </v-row>
                                 </v-card-text>
@@ -548,6 +548,23 @@ export default {
                                         this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     }
                                     else{
+                                        this.$loading.show()
+                                        if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
+                                            this.$confirm('不同意确认成功!',[
+                                                {text:'取消',onPress: ()=>{
+                                                    this.$loading.hide()
+                                                }},
+                                                {text:'确定',onPress: ()=>{
+                                                    this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                        await this.$loading.show();
+                                                        await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
+                                                            await this.$loading.hide();
+                                                            this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                                        })
+                                                    })
+                                                }}
+                                            ])
+                                        }else{
                                             await this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
                                                 await this.$loading.show();
                                                 await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
@@ -555,6 +572,10 @@ export default {
                                                     this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                                 })
                                             })
+                                        }
+                                        
+                                      
+                                     
                                        
                                     }
                                 }
@@ -572,7 +593,7 @@ export default {
                     this.zxcanEdit = true
                 }
             }
-
+         
             this.ifShow = false
             let that = this
             setTimeout(()=>{
@@ -592,7 +613,8 @@ export default {
             // 1. 获取 Canvas 元素和 Logo 图片
             const canvas = document.getElementById('qrCanvas');
             let logoImg = this.$refs.grimg;
-            if(this.modulesData.zjr&&this.modulesData.zjr.length&&this.modulesData.zjr.length>0){
+            
+            if(this.modulesData.hd.ywxlxh == '80038'){
                 logoImg = this.$refs.centerImg;
             }
 
