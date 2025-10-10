@@ -116,8 +116,8 @@
 					@click="showdialog=false">
 						取消
 					</v-btn>
-                    <v-btn  class='tijiaoanniu'  color="#f54743" rounded
-					@click="createbl">
+                    <v-btn    rounded
+					@click="createbl"  class='tijiaoanniu'>
 						确定
 					</v-btn>
 				</v-card-actions>
@@ -371,5 +371,17 @@ export default {
 }
 ::v-deep .v-data-table tbody tr.v-data-table__expanded__content{
     box-shadow:none;
+}
+.huituianniu{
+	background:#f54743 !important;
+	border-color: #f54743 !important;
+	color:#fff;
+	border-radius: 3px;
+}
+.tijiaoanniu{
+	background:#1d87d1 !important;
+	border-color: #1d87d1 !important;
+	color:#fff;
+	border-radius: 3px;
 }
 </style>
