@@ -39,9 +39,9 @@
                                                             :disabled="disabled1 || disabled"></bit-input>
                                                     </v-col>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                        <bit-select label="证件类别" v-model="lihaiRen.zjlb" :items="zjitems"
-                                                            item-text="dickey" item-value="dicvalue" dense
-                                                            :disabled="disabled1 || disabled"></bit-select>
+                                                        <bit-select label="证件类别" v-model="lihaiRen.zjlb"
+                                                            :items="zjitems" item-text="dickey" item-value="dicvalue"
+                                                            dense :disabled="disabled1 || disabled"></bit-select>
                                                     </v-col>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                         <bit-input label="证件号" v-model="lihaiRen.zjhm" dense
@@ -50,17 +50,20 @@
                                                 </template>
                                                 <template>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                        <bit-input :label="(ywdyxh=='85002'||ywdyxh=='85004')?'利害关系人':'权利人名称'"
+                                                        <bit-input
+                                                            :label="(ywdyxh == '85002' || ywdyxh == '85004') ? '利害关系人' : '权利人名称'"
                                                             :value="txr.grqch ? txr.grqch : grInfo.grqch" dense
                                                             disabled></bit-input>
                                                     </v-col>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                        <bit-input label="证件类型" :value="txr.zjlb ? txr.zjlb : grInfo.zjlb"
-                                                            dense disabled></bit-input>
+                                                        <bit-input label="证件类型"
+                                                            :value="txr.zjlb ? txr.zjlb : grInfo.zjlb" dense
+                                                            disabled></bit-input>
                                                     </v-col>
                                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                        <bit-input label="证件号" :value="txr.zjhm ? txr.zjhm : grInfo.zjhm"
-                                                            dense disabled></bit-input>
+                                                        <bit-input label="证件号"
+                                                            :value="txr.zjhm ? txr.zjhm : grInfo.zjhm" dense
+                                                            disabled></bit-input>
                                                     </v-col>
                                                 </template>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -68,7 +71,8 @@
                                                         dense></bit-input>
                                                 </v-col>
                                             </template>
-                                            <v-col lass="pa-0 px-2" cols="12" v-if="ywdyxh == '85002' || ywdyxh == '85004'">
+                                            <v-col lass="pa-0 px-2" cols="12"
+                                                v-if="ywdyxh == '85002' || ywdyxh == '85004'">
                                                 <v-textarea solo label="请填写查询原因" v-model="cxyy" rows="5" auto-grow
                                                     :disabled="disabled1 || disabled"></v-textarea>
                                             </v-col>
@@ -78,7 +82,8 @@
                                             </v-col>
                                             <v-col lass="pa-0 px-2" cols="12" v-if="type == 1 || type == 3">
                                                 <p>说明(选填)</p>
-                                                <v-textarea solo label="请填写文字说明" v-model="jd" rows="5" auto-grow :disabled="disabled"></v-textarea>
+                                                <v-textarea solo label="请填写文字说明" v-model="jd" rows="5" auto-grow
+                                                    :disabled="disabled"></v-textarea>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
                                                 v-if="versionType.indexOf('延安') != -1">
@@ -151,11 +156,16 @@
                             :uploadAble="!(disabled1 || disabled) && (grInfo.dwinfo.dwlb.indexOf('资规') == -1)"
                             :sfzupload="false"></up-load>
                     </template>
-                    <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="type == 1 || type == 3">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="type == 1 || type == 3">
                         <span>{{ versionType.indexOf('盐城') != -1 ? '查询结果' : '查档结果' }}</span>
                         <span @click="xiazai2" v-if="grInfo.dwinfo.dwlb.indexOf('资规') == -1"
                             style="color:#1976D2;font-size:12px;cursor:pointer;">下载</span>
-                    </v-col> -->
+                    </v-col>
+                    <template v-if="sczlData.length > 0 && (type == 1 || type == 3)">
+                        <up-load class="ml" notitle :ywbh="ywbh" :zjlbData="sczlData" :ywxlxh="ywdyxh"
+                            :uploadAble="!disabled"></up-load>
+                    </template>
+
                 </v-tab-item>
             </template>
             <!-- 合同预览 -->
@@ -302,7 +312,7 @@ export default {
             this.ywbh = this.$route.query.ywbh
             this.type = this.$route.query.type
             await this.ywPdfPushTrigger()
-			await this.$api.queryhtpage({ywbh:this.ywbh})
+            await this.$api.queryhtpage({ ywbh: this.ywbh })
             if (this.$route.query.type == 1) {
                 this.disabled = true
                 await this.getZjlbFn()
@@ -440,7 +450,7 @@ export default {
                 this.$message.error("请填写查询内容!")
                 return
             }
-            if (!this.cxyy&&this.ywdyxh == '85002') {
+            if (!this.cxyy && this.ywdyxh == '85002') {
                 this.$message.error("请填写查询原因!")
                 return
             }

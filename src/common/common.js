@@ -2506,11 +2506,12 @@ const bitKycFn = async ( hddy, grData, options ) => {
 }
 
 //签名确认
-const signature = async ( ywbh, grData ) => {
+const signature = async ( ywbh,hddy, grData ) => {
 	await document.activeElement.blur( );
 	return new Promise( ( resolve, reject ) => {
 		Vue.prototype.$signature( {
-			ywbh: ywbh
+			ywbh: ywbh,
+			hddy:hddy
 		} ).then( base64 => {
 			Vue.prototype.$loading.show( );
 			let grInfo;

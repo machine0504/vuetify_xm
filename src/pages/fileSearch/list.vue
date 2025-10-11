@@ -6,9 +6,10 @@
     <!-- 查询结果 -->
     <template>
       <div class="result-div mt-4 mt-md-8 mt-lg-10">
-        <v-data-table class="bit-table" :headers="headers" :items="listData" no-data-text="未查询到任何数据" :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
+        <v-data-table class="bit-table" :headers="headers" :items="listData" no-data-text="未查询到任何数据"
+          :mobile-breakpoint="959" hide-default-footer fixed-header disable-pagination disable-filtering disable-sort>
           <template v-slot:item.wt="{ item }">
-            <span>{{item.wt? item.wt.length>20? item.wt.slice(0,60)+'...':item.wt:''}}</span>
+            <span>{{ item.wt ? item.wt.length > 20 ? item.wt.slice(0, 60) + '...' : item.wt : '' }}</span>
           </template>
           <!-- 发起人列 -->
           <template v-slot:item.grqch="{ item }">
@@ -16,25 +17,31 @@
             <span v-else>{{ $desensitize.name(item.grqch) }}</span>
           </template>
           <template v-slot:item.btns="{ item }">
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.sm=='打回，不予办理'">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow && item.sm == '打回，不予办理'">
               打回
             </v-btn>
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" v-if="isShow&&item.zt == 0&&(item.ywmcxh=='82004'||item.ywmcxh=='85004')">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary"
+              v-if="isShow && item.zt == 0 && (item.ywmcxh == '82004' || item.ywmcxh == '85004')">
               办理中...
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)" v-if="isShow&&(item.zt == 1||item.sm=='打回，不予办理')">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="goQuesDetail(item)"
+              v-if="isShow && (item.zt == 1 || item.sm == '打回，不予办理')">
               详情
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)" v-if="isShow&&item.zt == 0&&(item.ywmcxh=='82002'||item.ywmcxh=='85002')&&item.sm!='打回，不予办理'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="edit(item)"
+              v-if="isShow && item.zt == 0 && (item.ywmcxh == '82002' || item.ywmcxh == '85002') && item.sm != '打回，不予办理'">
               修改
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)" v-if="isShow&&(item.ywmcxh=='82002'||item.ywmcxh=='85002')&&item.zt == 0&&item.sm!='打回，不予办理'">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="tijiao(item)"
+              v-if="isShow && (item.ywmcxh == '82002' || item.ywmcxh == '85002') && item.zt == 0 && item.sm != '打回，不予办理'">
               提交
             </v-btn>
-            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('资规') != -1&&item.zt == 0">
+            <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)"
+              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && item.zt == 0">
               详情
             </v-btn>
-            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)" v-if="grInfo.dqdwlb.indexOf('资规') != -1&&item.zt == 1">
+            <v-btn disabled class="mb-1 ml-2 mt-1" color="primary" @click="answer(item)"
+              v-if="grInfo.dqdwlb.indexOf('资规') != -1 && item.zt == 1">
               办结
             </v-btn>
           </template>
@@ -54,15 +61,15 @@ export default {
       isShow: false,
       headers: [],
       listData: [],
-      ywdyxh:'',
-      ywdy:''
+      ywdyxh: '',
+      ywdy: ''
     };
   },
-  created(){
-    if(this.$route.query.ywxh){
-      this.ywdyxh=this.$route.query.ywxh
-      this.$http.get('/ywdy/getYwdy?ywmcxh=85002').then(res=>{
-        this.ywdy=res
+  created() {
+    if (this.$route.query.ywxh) {
+      this.ywdyxh = this.$route.query.ywxh
+      this.$http.get('/ywdy/getYwdy?ywmcxh=85002').then(res => {
+        this.ywdy = res
       })
     }
   },
@@ -118,7 +125,7 @@ export default {
       let obj = {}
       if (this.grInfo.dqdwlb.indexOf('资规') != -1) {
         this.$http.post("/wyd/getYjTjdCdzmList", {
-          ywdyxh:this.ywdyxh
+          ywdyxh: this.ywdyxh
         }).then(async res => {
           this.listData = res
           await this.$loading.hide();
@@ -128,12 +135,12 @@ export default {
           txrxh: this.grInfo.grxh,
           ywdyxh: this.ywdyxh
         }
-        if(this.ywdyxh=='85002'){
+        if (this.ywdyxh == '85002') {
           this.$http.post("/wyd/getLhrcxListByTxrxh", obj).then(async res => {
             this.listData = res
             await this.$loading.hide();
           })
-        }else{
+        } else {
           this.$http.post("/wyd/getCdzmListByTxrxh", obj).then(async res => {
             this.listData = res
             await this.$loading.hide();
@@ -145,9 +152,9 @@ export default {
       if (item) {
         this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=1&ywdyxh=${this.ywdyxh}`)
       } else {
-        if(this.ywdyxh=='85002'){
+        if (this.ywdyxh == '85002') {
           this.$router.push(`/list_staff?ywxh=15991&type=lhr&lhrxh=${this.ywdyxh}`)
-        }else{
+        } else {
           this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
         }
       }
@@ -159,7 +166,7 @@ export default {
       this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=3&ywdyxh=${this.ywdyxh}`)
     },
     tijiao(item) {
-      console.log(8888,item)
+      console.log(8888, item)
       this.$confirm("提交后不可修改，是否继续?", [{
         text: "取消",
         onPress: () => {
@@ -169,13 +176,21 @@ export default {
         text: "确认",
         onPress: () => {
           this.$loading.show();
-          this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res1 => {
-          this.$api.submitData({ hdxh: this.ywdyxh, ywbh: item.ywbh, yijian: "同意" }).then(res => {
+          if (this.ywdyxh == '85002') {
+            this.$bit.bitFaceSignUpload(item.ywbh, this.ywdy.hddy).then(async res1 => {
+              this.$api.submitData({ hdxh: this.ywdyxh, ywbh: item.ywbh, yijian: "同意" }).then(res => {
+                this.$message.success('提交成功')
+                this.$loading.hide()
+                this.getList()
+              })
+            })
+          } else {
+            this.$api.submitData({ hdxh: this.ywdyxh, ywbh: item.ywbh, yijian: "同意" }).then(res => {
               this.$message.success('提交成功')
               this.$loading.hide()
               this.getList()
             })
-          })
+          }
         }
       }
       ]);
@@ -206,6 +221,7 @@ export default {
   justify-content: center;
   align-items: center;
 }
+
 .create-btn {
   display: flex;
   justify-content: center;
@@ -231,6 +247,7 @@ export default {
     align-items: center;
     flex-wrap: nowrap;
     flex-direction: column;
+
     .l {
       width: 100%;
       display: flex;
@@ -238,14 +255,17 @@ export default {
       align-items: center;
       flex-wrap: nowrap;
       padding: 0 8px;
+
       .search-input {
         flex: 2;
         margin-right: 10px;
+
         &.type {
           flex: 1;
         }
       }
     }
+
     .r {
       width: 100%;
       display: flex;
@@ -254,6 +274,7 @@ export default {
       flex-wrap: nowrap;
       padding: 0 8px;
       margin-bottom: 10px;
+
       .search-input {
         flex: 2;
         margin-right: 20px;
@@ -261,6 +282,7 @@ export default {
     }
   }
 }
+
 @media screen and (max-width: 959px) {
   .search-div {
     .r {
