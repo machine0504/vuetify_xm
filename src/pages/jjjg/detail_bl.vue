@@ -4,11 +4,11 @@
             <v-form ref="submitform" lazy-validation>
      
             <v-card outlined >
-                <bit-title :title="'录入卖方信息'">
+                <bit-title :title="'录入买方信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
-                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addydGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                         </template>
                     </template>
                 </bit-title>
@@ -17,7 +17,7 @@
                     <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
                         <div v-if="gr.qllb == '所有权'">
                             <div class="tool-btn-div" v-if=" saveObj.jd_gr.length>1">
-                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delydGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
@@ -34,19 +34,19 @@
                 </v-card-text>
             </v-card>
             <v-card outlined >
-                <bit-title :title="'录入买方信息'">
+                <bit-title :title="'录入卖方信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
-                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addydGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                         </template>
                     </template>
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <div  v-for='(gr,index) in saveObj.yd_gr' :key="index+'jiafang'">
                         <div  v-if="gr.qllb == '所有权'">
-                            <div class="tool-btn-div" v-if=" saveObj.yd_gr.length>1">
-                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                            <div class="tool-btn-div" v-if=" saveObj.yd_gr.length>1"> 
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delydGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
