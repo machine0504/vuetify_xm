@@ -91,6 +91,7 @@ export default {
         //获取ywdy
 		this.hxh = this.$route.query.hxh
 		this.ywxh = this.$route.query.ywxh
+        this.ywxl = this.$route.query.ywxl
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	  
@@ -117,7 +118,8 @@ export default {
             data:{},
 
         
-            qx:[]
+            qx:[],
+            ywxl:"",
         }
     },
     methods:{
@@ -128,7 +130,6 @@ export default {
 		},
       
         filechange(e){
-         
         },
      
 
@@ -145,7 +146,7 @@ export default {
                                   
                                     this.saveObj.hd = {}
                                     this.saveObj.ywxh = this.ywxh
-                                    this.saveObj.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh
+                                    this.saveObj.hd.ywxlxh =  this.ywxl
 
                                     let h_data =  await this.$http.post('/v2/business/queryBlywHouseInfo',{hxh:this.$route.query.hxh})
                                     this.saveObj.yd_f  = h_data.yd_f
@@ -263,10 +264,18 @@ export default {
                                         this.$loading.show()
                                         this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: "同意" }).then(res=>{
                                             this.$message.success('补录成功')
-                                            this.$bit.router.push("/detail_staff", {
-                                                ywbh: res,
-                                                ywxh: this.ywxh+1,
-                                            });
+                                            if(this.grInfo.dwlb.indexOf('住建')<0){
+                                                this.$bit.router.push("/detail_clf", {
+                                                    ywbh: res,
+                                                    ywxh: this.ywxh+1,
+                                                });
+                                            }else{
+                                                this.$bit.router.push("/detail_staff", {
+                                                    ywbh: res,
+                                                    ywxh: this.ywxh+1,
+                                                });
+                                            }
+                                            
                                         })
                                     })       
                                 }else{
