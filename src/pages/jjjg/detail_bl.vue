@@ -297,7 +297,7 @@ export default {
                 zjhm: '',
                 grlb:'受让方',
                 js:'受让方',
-                dwlb:'有房家庭',
+                dwlb:'有房单位',
                 qllb:'所有权'
 					
             })
@@ -312,7 +312,7 @@ export default {
                 zjhm: '',
                 grlb:'出让方',
                 js:'出让方',
-                dwlb:'有房家庭',
+                dwlb:'有房单位',
                 qllb:'所有权'
 					
             })
