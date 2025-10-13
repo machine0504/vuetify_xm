@@ -267,12 +267,12 @@ export default {
                                             if(this.grInfo.dqdwlb.indexOf('住建')<0){
                                                 this.$bit.router.push("/detail_clf", {
                                                     ywbh: res,
-                                                    ywxh: this.ywxh+1,
+                                                    ywxh: parseInt(this.ywxh)+1,
                                                 });
                                             }else{
                                                 this.$bit.router.push("/detail_staff", {
                                                     ywbh: res,
-                                                    ywxh: this.ywxh+1,
+                                                    ywxh: parseInt(this.ywxh)+1,
                                                 });
                                             }
                                             
