@@ -65,11 +65,10 @@
                                                             :value="txr.zjhm ? txr.zjhm : grInfo.zjhm" dense
                                                             disabled></bit-input>
                                                     </v-col>
+                                                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                        <bit-input label="联系电话" :value="txr.lxdh ? txr.lxdh : grInfo.lxdh"  dense></bit-input>
+                                                    </v-col>
                                                 </template>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input label="联系电话" :value="txr.lxdh ? txr.lxdh : grInfo.lxdh"
-                                                        dense></bit-input>
-                                                </v-col>
                                             </template>
                                             <v-col lass="pa-0 px-2" cols="12"
                                                 v-if="ywdyxh == '85002' || ywdyxh == '85004'">
@@ -269,7 +268,8 @@ export default {
             txr: {
                 grqch: '',
                 zjlb: '',
-                zjhm: ''
+                zjhm: '',
+                lxdh:''
             },
             lihaiRen: {
                 zl: '',
@@ -508,6 +508,7 @@ export default {
                         this.txr.grqch = res.txr.grqch
                         this.txr.zjlb = res.txr.zjlb
                         this.txr.zjhm = res.txr.zjhm
+                        this.txr.lxdh = res.txr.lxdh
                     }
                     if (this.ywdyxh == '85002' || this.ywdyxh == '85004') {
                         console.log(res)
