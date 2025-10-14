@@ -1,6 +1,6 @@
 <template>
-    <div class='page_list'>
-        <div class='flex-box'>
+    <div class='page_list' ref="resultRef">
+        <div class='flex-box' ref="searchRefH">
             <div class='top-box' v-if='!showtable'></div>
             <!-- 搜索区域 - 新增业务类型下拉框 -->
             <div class='search' v-if='!showtable' ref='search'>
@@ -27,7 +27,6 @@
                 </div>    
             </div>
             
-       
             
             <!-- 表格区域 -->
             <div class='table-box' >
@@ -37,6 +36,7 @@
 					:items="listData"
 					item-key="uuid"
 					:mobile-breakpoint="959"
+                    :height="tableheight-1"
 					hide-default-footer
 					fixed-header
 					disable-pagination
@@ -45,6 +45,7 @@
 					:expanded.sync="expanded"
 					:single-select="false"
 					v-model="selected"
+                    v-tablePullLoading:[listLoad]="pullLoadingFn"
 				>
                 <template v-slot:item.zddjdydm="{ item }">
                    <span>{{item.zddjdydm.substring(0,19)}}</span>
@@ -104,6 +105,20 @@
                                 itemText="sjywmc"
                                 itemValue="ywdyxh"
                                 class="business-select"
+                                @change="changeywdy"
+                            ></bit-select>
+                      
+                        </v-col> 
+                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select
+                                label="选择业务类型" 
+                                :noDefault='true'
+                                v-model="ywdyxl"
+                                :items="ywxlitem"
+                                itemText="hdmc"
+                                itemValue="ywdyxh"
+                                class="business-select"
+                               
                             ></bit-select>
                         </v-col>
                      
@@ -147,7 +162,7 @@ export default {
             grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
             tablePageData: {
 				pageNum: 1, //当前页
-				pageSize: 20, //每页显示多少
+				pageSize: 30, //每页显示多少
 				
 			},
             listData:[],
@@ -164,11 +179,17 @@ export default {
             selectedBusinessType:null, // 默认选中全部业务
             searchKeyword: '', // 搜索关键词
             showdialog:false,
-            selectItem:null
+            selectItem:null,
+            listLoad:false,
+            tableheight:0,
+            ywxlitem:[],
+            ywdyxl:null,
         }
     },
     async mounted(){
-     
+        let searchRefH = this.$refs.searchRef?this.$refs.searchRef.offsetHeight:0
+        let resultRefH = this.$refs.resultRef.offsetHeight;
+        this.tableheight = resultRefH - searchRefH -100
         this.getywdy()
     },
     methods:{
@@ -192,18 +213,37 @@ export default {
             this.selectItem = item
             this.showdialog = true
         },
+        async pullLoadingFn(){
+			if(!this.listLoad){
+				this.listLoad = true
+                this.tablePageData.pageNum = this.tablePageData.pageNum + 1
+                this.$http.post('/v2/business/queryBlywHouseList',{zl:this.searchKeyword,...this.tablePageData}).then(res=>{
+                    this.listLoad =  false
+                    this.listData = [...this.listData,...res]
+                })
+			}	
+		},
         createbl(){
             if(this.selectedBusinessType == null){
                 this.$message.error('请先选择补录业务类型!')
                 return false
             }
-            this.$bit.router.replace('/detail_bl',{hxh:this.selectItem.hxh,ywxh:this.selectedBusinessType})
+            if(this.ywdyxl == null){
+                this.$message.error('请先选择补录业务细类!')
+                return false
+            }
+            this.$bit.router.replace('/detail_bl',{hxh:this.selectItem.hxh,ywxh:this.selectedBusinessType,ywxl:this.ywdyxl})
         },
     
         // 获取列表数据 - 新增搜索参数
         getywdy(){
             this.$http.post('/adiAllPost/yth-blyw-ywlb',{ywdyxh:'83310'}).then(res=>{
                 this.businessTypes = res.list
+            })
+        },
+        changeywdy(){
+            this.$api.getYwdy({ ywmcxh:this.selectedBusinessType }).then(res=>{
+                this.ywxlitem = res.ywxl
             })
         },
     }

@@ -4,11 +4,11 @@
             <v-form ref="submitform" lazy-validation>
      
             <v-card outlined >
-                <bit-title :title="'录入卖方信息'">
+                <bit-title :title="'录入买方信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
-                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addydGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                         </template>
                     </template>
                 </bit-title>
@@ -17,7 +17,7 @@
                     <div  v-for='(gr,index) in saveObj.jd_gr' :key="index+'jiafang'">
                         <div v-if="gr.qllb == '所有权'">
                             <div class="tool-btn-div" v-if=" saveObj.jd_gr.length>1">
-                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delydGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
@@ -34,19 +34,19 @@
                 </v-card-text>
             </v-card>
             <v-card outlined >
-                <bit-title :title="'录入买方信息'">
+                <bit-title :title="'录入卖方信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
-                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
+                            <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addydGrFn"><v-icon size="36">mdi-plus-circle</v-icon></v-btn>
                         </template>
                     </template>
                 </bit-title>
                 <v-card-text class="pa-1 pb-3 pt-1"  >
                     <div  v-for='(gr,index) in saveObj.yd_gr' :key="index+'jiafang'">
                         <div  v-if="gr.qllb == '所有权'">
-                            <div class="tool-btn-div" v-if=" saveObj.yd_gr.length>1">
-                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
+                            <div class="tool-btn-div" v-if=" saveObj.yd_gr.length>1"> 
+                                <v-btn title="移除" class="del-btn" depressed text color="error" @click="delydGrFn(gr,index)"><v-icon size="36">mdi-minus-circle</v-icon></v-btn>
                             </div>
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input v-model='gr.grqch' required :rules="formRules.NOEmpty"  auto-grow label="姓名" ></bit-input></v-col>
@@ -88,9 +88,18 @@ export default {
         if( this.saveObj.yd_gr.length<1){
             this.addydGrFn()
         }
+        this.saveObj.yd_gr[0].zjlb = this.grInfo.dwinfo.zjlb
+       
+        this.saveObj.yd_gr[0].grqch = this.grInfo.dwinfo.dwqch
+        if(this.grInfo.dwinfo.zjlb == '居民身份证'){
+            this.saveObj.yd_gr[0].grqch = this.grInfo.grqch
+        }
+        this.saveObj.yd_gr[0].zjhm = this.grInfo.dwinfo.zjhm
+        this.saveObj.yd_gr[0].lxdh = this.grInfo.lxdh
         //获取ywdy
 		this.hxh = this.$route.query.hxh
 		this.ywxh = this.$route.query.ywxh
+        this.ywxl = this.$route.query.ywxl
 		this.ywdy = await this.getYwdy()
         //获取回显信息
 	  
@@ -117,7 +126,8 @@ export default {
             data:{},
 
         
-            qx:[]
+            qx:[],
+            ywxl:"",
         }
     },
     methods:{
@@ -128,7 +138,6 @@ export default {
 		},
       
         filechange(e){
-         
         },
      
 
@@ -145,7 +154,7 @@ export default {
                                   
                                     this.saveObj.hd = {}
                                     this.saveObj.ywxh = this.ywxh
-                                    this.saveObj.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh
+                                    this.saveObj.hd.ywxlxh =  this.ywxl
 
                                     let h_data =  await this.$http.post('/v2/business/queryBlywHouseInfo',{hxh:this.$route.query.hxh})
                                     this.saveObj.yd_f  = h_data.yd_f
@@ -261,12 +270,20 @@ export default {
                                    this.$loading.show()
                                     this.$api.saveData(this.saveObj).then(res=>{
                                         this.$loading.show()
-                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: "同意" }).then(res=>{
+                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: "同意" }).then(rest=>{
                                             this.$message.success('补录成功')
-                                            this.$bit.router.push("/detail_staff", {
-                                                ywbh: res,
-                                                ywxh: this.ywxh+1,
-                                            });
+                                            if(this.grInfo.dqdwlb.indexOf('住建')<0){
+                                                this.$bit.router.push("/detail_clf", {
+                                                    ywbh: res,
+                                                    ywxh: parseInt(this.ywxh)+1,
+                                                });
+                                            }else{
+                                                this.$bit.router.push("/detail_staff", {
+                                                    ywbh: res,
+                                                    ywxh: parseInt(this.ywxh)+1,
+                                                });
+                                            }
+                                            
                                         })
                                     })       
                                 }else{
@@ -288,7 +305,7 @@ export default {
                 zjhm: '',
                 grlb:'受让方',
                 js:'受让方',
-                dwlb:'有房家庭',
+                dwlb:'有房单位',
                 qllb:'所有权'
 					
             })
@@ -303,7 +320,7 @@ export default {
                 zjhm: '',
                 grlb:'出让方',
                 js:'出让方',
-                dwlb:'有房家庭',
+                dwlb:'有房单位',
                 qllb:'所有权'
 					
             })

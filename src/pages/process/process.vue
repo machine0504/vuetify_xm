@@ -298,7 +298,7 @@
                             <div class="sj">完成时间: {{ lc.wcsj }}</div>
                             <div class="sj" v-if="isTongLing&&(grInfo.dqdwlb.indexOf('资规') != -1 || grInfo.dqdwlb.indexOf('住建') != -1)">操作者：{{ lc.wcrmc }}</div>
                             <!-- 重庆要求不展示正向流程 马玉洁 -->
-                            <div class="sj" v-if="lc.yjnr&&lc.yjnr.length>0">
+                            <div class="sj" v-if="(!isBeihai||grInfo.dwinfo.dwqch=='北海市房地产交易中心')&&lc.yjnr&&lc.yjnr.length>0">
                               <span class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
@@ -415,7 +415,7 @@
                               </span>
                             </div> -->
                             <!-- 完成情况 -->
-                            <div class="sj" v-if="!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
+                            <div class="sj" v-if="(!isBeihai||grInfo.dwinfo.dwqch=='北海市房地产交易中心')&&!isChongQing&&lc.wcqk&&lc.wcqk.length>0">
                               <span class="yjnr-span">
                                 <span class="yjnr-span-l">完成情况: </span>
                                 <span class="yjnr-span-r">
@@ -521,7 +521,7 @@
                               <span v-if="rz.hdmc!='申请'">{{(rz.wcrmc? rz.wcrmc + '-':'') + (rz.wcrdwmc?rz.wcrdwmc:'')}}</span>
                             </div>
                             <div class="sj" v-if="!isBeihai">完成人：{{ rz.wcrmc }}</div>
-                            <div class="sj" v-if="rz.yjnr">
+                            <div class="sj" v-if="(!isBeihai||grInfo.dwinfo.dwqch=='北海市房地产交易中心')&&rz.yjnr">
                               <span v-if="rz.yjnr" class="yjnr-span">
                                 <span class="yjnr-span-l">意见内容: </span>
                                 <span class="yjnr-span-r">
