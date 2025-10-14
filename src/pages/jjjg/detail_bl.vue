@@ -88,6 +88,14 @@ export default {
         if( this.saveObj.yd_gr.length<1){
             this.addydGrFn()
         }
+        this.saveObj.yd_gr[0].zjlb = this.grInfo.dwinfo.zjlb
+       
+        this.saveObj.yd_gr[0].grqch = this.grInfo.dwinfo.dwqch
+        if(this.grInfo.dwinfo.zjlb == '居民身份证'){
+            this.saveObj.yd_gr[0].grqch = this.grInfo.grqch
+        }
+        this.saveObj.yd_gr[0].zjhm = this.grInfo.dwinfo.zjhm
+        this.saveObj.yd_gr[0].lxdh = this.grInfo.lxdh
         //获取ywdy
 		this.hxh = this.$route.query.hxh
 		this.ywxh = this.$route.query.ywxh
