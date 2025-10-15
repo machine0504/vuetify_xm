@@ -89,7 +89,6 @@ export default {
             this.addydGrFn()
         }
         this.saveObj.yd_gr[0].zjlb = this.grInfo.dwinfo.zjlb
-       
         this.saveObj.yd_gr[0].grqch = this.grInfo.dwinfo.dwqch
         if(this.grInfo.dwinfo.zjlb == '居民身份证'){
             this.saveObj.yd_gr[0].grqch = this.grInfo.grqch

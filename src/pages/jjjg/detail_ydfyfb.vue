@@ -550,7 +550,7 @@ export default {
                                     else{
                                         this.$loading.show()
                                         if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
-                                            this.$confirm('不同意确认成功!',[
+                                            this.$confirm('您已放弃自己出租及其他机构出租您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋租赁登记备案业务!',[
                                                 {text:'取消',onPress: ()=>{
                                                     this.$loading.hide()
                                                 }},
