@@ -1060,7 +1060,7 @@ export default {
 		//11.25增加资金监管协议预览
 		async printHt(){
 			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52120&ywbh=${this.data.zjjg.zjjgywbh}`;
-			if(window.baseConfig.versionType.indexOf('北海') !=-1){
+			if(window.baseConfig.versionType.indexOf('北海') !=-1 || window.baseConfig.versionType.indexOf('邢台') !=-1){
 				if(this.data.zjjg.zjjgywbh ==undefined || this.data.zjjg.zjjgywbh ==null || this.data.zjjg.zjjgywbh ==''){
 					pdfUrl = `/export/file/download?id=52120&ywbh=${this.ywbh}`
 				}else{
