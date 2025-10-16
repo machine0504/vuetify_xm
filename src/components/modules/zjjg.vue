@@ -9,7 +9,7 @@
 			<!-- <v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn> -->
-			<v-btn v-if="versionType.indexOf('北海')>=0 && zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0.2%;" @click="printJkgzd" fixed  bottom right dark  color="green">
+			<v-btn v-if="(versionType.indexOf('北海')>=0 || versionType.indexOf('邢台')>=0) && zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0.2%;" @click="printJkgzd" fixed  bottom right dark  color="green">
 				缴款告知单
 			</v-btn>
 			<v-btn v-if="zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
