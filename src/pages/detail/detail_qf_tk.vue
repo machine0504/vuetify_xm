@@ -75,7 +75,7 @@
                 </v-tab>
                 <v-tab-item :eager='showTabItem' value="tuikuan" key="tuikuan">
                     <div  class="modules-div"   >
-                        <v-card outlined v-if="grInfo.dwinfo.dwlb=='住建/房管'">
+                        <v-card outlined v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb&&grInfo.dwinfo.dwlb=='住建/房管'">
                             <v-card-text class="pa-1 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :noDefault='true' auto-grow label="退款方式" :items="tkfs"  item-text="text" item-value="text" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkfs' disabled></bit-select></v-col>
@@ -262,12 +262,23 @@ export default {
         await this.initYw()
         this.$loading.show()
         let zhuxiao = await this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh})
-        this.yd_gr = zhuxiao.yd_gr.filter(item=>{
-            return item.qllb =='所有权'
-        })
-        this.jd_gr = zhuxiao.jd_gr.filter(item=>{
-            return item.qllb =='所有权'
-        })
+        try {
+           
+            this.jd_gr = zhuxiao.jd_gr.filter(item=>{
+                return item.qllb =='所有权'
+            }) 
+        } catch (error) {
+            this.jd_gr = []
+        }
+        try {
+            this.yd_gr = zhuxiao.yd_gr.filter(item=>{
+                return item.qllb =='所有权'
+            })
+          
+        } catch (error) {
+            this.yd_gr = []
+        }
+       
         this.skfmc = [...this.jd_gr,...this.yd_gr]
         this.skfmc =  this.skfmc.filter(item=>{
             return item.js!='出让方受托代理'
