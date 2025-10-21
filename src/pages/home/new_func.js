@@ -254,7 +254,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     }
                                 }else if(m.llywmc.indexOf('房源发布')!=-1){
                                     if(window.baseConfig.versionType.indexOf('北海') != -1){
-                                        let shareConfig = {config3: `请分享二维码给卖方授权`}
+                                        let shareConfig = {config3: `请分享二维码给权利人授权`}
                                         Vue.prototype.$bit.shareCodeFn(shareConfig, '/list_clf', `tokenInfo=${Vue.prototype.$bit.storage.getItem('isToken')}&ywxh=${m.ywdyxh}&type=middleman`);
                                     }else{
                                         Vue.prototype.$bit.router.push('/list_clf_zjfb',{ywxh:80033})

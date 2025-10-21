@@ -332,7 +332,7 @@
 			},
 
 			//提交
-			tijiao(item) {
+			async tijiao(item) {
 				console.log('提交信息',item);
 				this.$refs.form.validate();
 				if (this.valid) {
@@ -341,6 +341,7 @@
 						sendData.ywxh = this.ywxh;
 						sendData.ywbh = item.ywbh;
 						sendData.fwxx = [];
+						await this.$http.post('/v2/business/validate/validateCheckFwDyzt',{isSubmit:true,ywbh:item.ywbh})
 						this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
 							if(res && res.indexOf('请确认是否继续提交业务') != -1){
 								  this.$confirm(res, [
