@@ -351,13 +351,19 @@ export default {
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
-			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
-				ydjd += '已登';
-			}
-			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
-				ydjd += '将登';
-			}
-			let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+            try {
+                if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+                    ydjd += '已登';
+                }
+                if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
+                    ydjd += '将登';
+                }
+                let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+            } catch (error) {
+                ydjd = '已登';
+                sfkbj = 0
+            }
+			
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
                 if (res.htwh) {
                     this.htwh = res.htwh ? res.htwh : [];
