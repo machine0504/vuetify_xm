@@ -450,6 +450,13 @@ export default [
 		meta: {
 			auth: true
 		}
+	},{
+		path: '/list_zgdata',
+		name: 'list_zgdata',
+		component: () => import('@/pages/list/list_zgdata'),
+		meta: {
+			auth: true
+		}
 	}, {
 		path: '/list_ysxk',
 		name: 'list_ysxk',
