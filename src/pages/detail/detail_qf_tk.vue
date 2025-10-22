@@ -293,10 +293,42 @@ export default {
        //根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
+                console.log('22')
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
-						this.confirmDataResItems = res.items;
+                    try {
+                        this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+                    } catch (error) {
+                        if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+                            this.confirmData ={
+                                jd_qlrsfty: '否',
+                                yd_qlrsfty: '否',
+                                jd_brsfty: '否',
+                                yd_brsfty: '否',
+                                jd_xgrsfty: '否',
+                                yd_xgrsfty: '否',
+                                isJD: '否',
+                                isYD: '否',
+                                isJDXgr: '否',
+                                isYDXgr: '否',
+                                jd_hasty: '否',
+                                yd_hasty: '否',
+                                jjr: '否',
+                                dlr: '否',
+                                jddlr: '否',
+                                yddlr: '否',
+                                isStaff: '是',
+                                isJJr:'否',
+                                isFQR:'否',
+                                jdQlrLen:1,
+                                ydQlrLen:1
+
+                            }
+                        }
+                    }
+						
 						if(callback){
+                            console.log('33')
 							callback();
 						}
 					}).catch(async err => {
