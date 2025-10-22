@@ -251,6 +251,7 @@ export default {
         }
     },
     async mounted(){
+        console.log('1')
         this.$loading.show()
         if(this.versionType.indexOf('北海')>=0){
             this.tkfs = [{text:'指定账户'}]
@@ -282,6 +283,7 @@ export default {
         this.skfmc =  this.skfmc.filter(item=>{
             return item.js!='出让方受托代理'
         })
+        console.log('2')
         this.getRightHolderConfirmData(()=>{
             this.btnTypeFn()
         })
@@ -368,6 +370,7 @@ export default {
 		},
 
         btnTypeFn(){
+            console.log('3')
             this.canEditInfo = false
             if(this.isFQR&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 this.canEditInfo = true
@@ -412,6 +415,7 @@ export default {
             
 
             this.isLoad = false
+            console.log('4')
             this.$loading.hide()
             return false
         },
