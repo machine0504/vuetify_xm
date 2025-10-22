@@ -263,7 +263,6 @@ export default {
         this.$loading.show()
         let zhuxiao = await this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh})
         try {
-           
             this.jd_gr = zhuxiao.jd_gr.filter(item=>{
                 return item.qllb =='所有权'
             }) 
@@ -331,7 +330,12 @@ export default {
                             this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
                         }
                     }
-                    this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+                    try {
+                        this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+                    } catch (error) {
+                        this.isFQR = false
+                    }
+                    
                     reslove()
                 })
             })
