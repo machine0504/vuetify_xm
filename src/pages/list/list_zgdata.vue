@@ -1,6 +1,6 @@
 <template>
 	<div class='yewu-box'>
-        <div v-show="false" class="search-area" ref="searchRef">
+        <div class="search-area" ref="searchRef">
              <div class='search'  ref='search'>
                 <div class="r">
                     <bit-input  class="search-input"  auto-grow  ></bit-input>
@@ -8,6 +8,10 @@
                         <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
                         搜索
                     </v-btn>
+                    <v-btn @click="add(item)"    class="ml-1 l0" color="primary" >
+					    新增
+					    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+					</v-btn>
                 </div>    
             </div>
         </div>
@@ -29,13 +33,10 @@
                     <v-btn @click="deletefile(item)"    class="ml-1 l0" color="error" >
 					    删除
 					</v-btn>
-                    <v-btn @click="deletefile(item)"     class="ml-1 l0" color="error" >
+                    <v-btn @click="change(item)"     class="ml-1 l0" color="primary"  >
 					    修改
 					</v-btn>
-					<v-btn @click="add(item)"    class="ml-1 l0" color="primary" >
-					    新增
-					    <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
-					</v-btn>
+				
                 <!-- 按业务发起调账 -->
              
             </template>
@@ -47,7 +48,37 @@
                 <bit-empty tip=""></bit-empty>
             </template>
         </v-data-table>
-     
+        <v-dialog v-model="addshowdio" max-width="500">
+            <v-card>
+            <v-card-text style='padding-top:20px'>
+                <v-form ref="submit_form" >
+                    <bit-input
+                            auto-grow
+                            label="请输入单位名称"
+                            v-model="zgobj.zgmc"
+                        ></bit-input>
+                        <bit-input
+                            auto-grow
+                            label="请输入证件号码"
+                            v-model="zgobj.zgbm"
+                        ></bit-input>
+                </v-form>
+            </v-card-text>
+            <v-card-actions>
+					<v-spacer></v-spacer>
+					<v-btn   class='huituianniu' rounded
+					 @click='showdio=false'>
+						取消
+					</v-btn>
+					<v-btn v-if="isAddOrChange == 'add'" style='margin-left:30px' @click ='addzg'     class='tijiaoanniu' rounded >
+						确定
+					</v-btn>
+                    <v-btn v-if="isAddOrChange == 'change'" style='margin-left:30px' @click ='changezg'     class='tijiaoanniu' rounded >
+						修改
+					</v-btn>
+			</v-card-actions>
+            </v-card>
+        </v-dialog>
        
         </div>
 	
@@ -72,8 +103,8 @@ import { formRules } from '@/common/validate-rules.js';
 	        resultRefH:0,
 			headers:[
               
-                { text: '单位名称', align: 'center', value: 'cjsj' },
-                { text: '证件号码 ', align: 'center', value: 'cjrmc' },
+                { text: '单位名称', align: 'center', value: 'zgmc' },
+                { text: '证件号码 ', align: 'center', value: 'zgbm' },
                 { text: '操作', align: 'center nowrap', value: 'btns',width:'255px' }
             ],
             
@@ -84,8 +115,10 @@ import { formRules } from '@/common/validate-rules.js';
 				pageSize : 20,
             },
             listLoad:false,
-         
-       
+            
+            addshowdio:false,
+            zgobj:{zgmc:'',zgbm:''},
+            isAddOrChange:'add'
    
             }
 		},
@@ -111,16 +144,71 @@ import { formRules } from '@/common/validate-rules.js';
             //初始化
 			async searchFn(){
                 this.listData = []
-                this.$http.post('/zg/updateZg').then(res=>{
-                    this.listData =res.rows
+                this.$http.post('/zg/getZgList',{}).then(res=>{
+                    this.listData =res
                 })
 			},
             apply(item){
                 this.$router.push({path:'/detail_update_ywdy',query:{ywbh :item.dh}})
                 
             },
-            deletefile(){},
-            add(){},
+            deletefile(item){
+                this.$confirm('是否删除该单位记录!',[
+                    {text:'取消',onPress: ()=>{
+                        this.$loading.hide()
+                    }},
+                    {text:'确定',onPress: ()=>{
+                        this.$http.post('/zg/deleteZgById',{zgxh:item.zgxh}).then(res=>{
+                            this.$message.success('新增成功')
+                            this.searchFn()
+                        })
+                    }}
+                ])
+            },
+            add(){
+                this.isAddOrChange = 'add'
+                this.addshowdio = true
+                this.zgobj = {zgmc:'',zgbm:''}
+            },
+
+            addzg(){
+                this.$loading.show()
+                
+                if(this.zgobj.zgmc == ''||this.zgobj.zgmc == null||this.zgobj.zgmc == undefined){
+                    this.$message.error('请先填写单位名称')
+                    return false
+                }
+                if(this.zgobj.zgbm == ''||this.zgobj.zgbm == null||this.zgobj.zgbm == undefined){
+                    this.$message.error('请先填写证件号码')
+                    return false
+                }
+                this.$http.post('/zg/saveZg',{...this.zgobj}).then(res=>{
+                    this.addshowdio = false
+                    this.$message.success('新增成功')
+                    this.searchFn()
+                })
+            },
+            changezg(){
+                if(this.zgobj.zgmc == ''||this.zgobj.zgmc == null||this.zgobj.zgmc == undefined){
+                    this.$message.error('请先填写单位名称')
+                    return false
+                }
+                if(this.zgobj.zgbm == ''||this.zgobj.zgbm == null||this.zgobj.zgbm == undefined){
+                    this.$message.error('请先填写证件号码')
+                    return false
+                }
+                this.$http.post('/zg/updateZg',{...this.zgobj}).then(res=>{
+                    this.addshowdio = false
+                    this.$message.success('修改成功')
+                    this.searchFn()
+                })
+            },
+            change(item){
+                this.zgobj =  JSON.parse( JSON.stringify(item))
+                this.isAddOrChange = 'change'
+                this.addshowdio = true
+                
+            },
 
         
         

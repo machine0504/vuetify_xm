@@ -451,7 +451,7 @@ export default [
 			auth: true
 		}
 	},{
-		path: '/list_zgdata',
+		path: '/change_zgdata',
 		name: 'list_zgdata',
 		component: () => import('@/pages/list/list_zgdata'),
 		meta: {
