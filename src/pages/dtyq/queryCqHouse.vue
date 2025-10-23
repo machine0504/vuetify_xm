@@ -86,6 +86,10 @@
             <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj+'㎡':'/'   }}</td>
           </tr>
           <tr>
+            <td class="zd">套内建筑面积</td>
+            <td class="val">{{ showObj.tnjzmj&&showObj.tnjzmj!=''?showObj.tnjzmj:'/'  }}</td>
+          </tr>
+          <tr>
             <td class="zd">规划用途</td>
             <td class="val">{{ showObj.ghyt&&showObj.ghyt!=''?showObj.ghyt:'/'   }}</td>
           </tr>
@@ -97,10 +101,7 @@
             <td class="zd">抵押情况</td>
             <td class="val">{{ showObj.sfdy&&showObj.sfdy!=''?showObj.sfdy:'/'   }}</td>
           </tr>
-          <tr>
-            <td class="zd">套内建筑面积</td>
-            <td class="val">{{ showObj.tnjzmj&&showObj.tnjzmj!=''?showObj.tnjzmj:'/'  }}</td>
-          </tr>
+        
          
           <tr v-if="showObj.gpcyry!=''&&showObj.jjjg==''">
             <td class="zd">核验主体</td>
