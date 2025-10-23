@@ -114,9 +114,13 @@
                                                 </v-col>
                                             </v-row>
                                             <v-row class="pa-0 ma-0">
-                                               <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                                               <v-col v-if="modulesData.hd.ywxlxh == '80038'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                                                    <bit-select label="放弃自己出租及其他经纪机构出租的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                </v-col>
+                                                <v-col v-else class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
                                                     <bit-select label="放弃自己出售及其他机构出售的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
                                                 </v-col>
+                                                
                                             </v-row>
                                         </v-card-text>
 
@@ -166,7 +170,10 @@
                                 <v-card outlined >
                                     <v-card-text v-for="zh in modulesData.yd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
                                         <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0" style="margin-top:30px"  >
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <v-col  v-if="modulesData.hd.ywxlxh == '80038'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="月租价格"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
+                                            </v-col>
+                                            <v-col  v-else class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input required :rules="formRules.moneyRules" :disabled='!canEdit' auto-grow label="拟售价格"  suffix="元"  v-model='modulesData.yd_ql.syq[index].cjjg'></bit-input>
                                             </v-col>
                                             

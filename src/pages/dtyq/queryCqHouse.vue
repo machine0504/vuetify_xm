@@ -98,8 +98,8 @@
             <td class="val">{{ showObj.sfdy&&showObj.sfdy!=''?showObj.sfdy:'/'   }}</td>
           </tr>
           <tr>
-            <td class="zd">建筑面积</td>
-            <td class="val">{{ showObj.jzmj&&showObj.jzmj!=''?showObj.jzmj:'/'  }}</td>
+            <td class="zd">套内建筑面积</td>
+            <td class="val">{{ showObj.tnjzmj&&showObj.tnjzmj!=''?showObj.tnjzmj:'/'  }}</td>
           </tr>
          
           <tr v-if="showObj.gpcyry!=''&&showObj.jjjg==''">
