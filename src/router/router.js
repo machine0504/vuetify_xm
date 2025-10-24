@@ -57,9 +57,16 @@ router.beforeEach(async (to, from, next) => {
 	console.log(to)
 	document.title = setPageTitle()
 	//2022-8-18 延安单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-yanan-mobile
-	if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('/ii/?') != -1 && window.baseConfig.versionType.indexOf('延安') != -1) {
-		let code = window.location.href.split('code=')[1].split('&')[0];
-		window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code);
+	if (window.baseConfig.versionType.indexOf('延安') != -1) {
+		if (window.location.href.indexOf('client_id=0Y3IGGSKREHT2D') != -1 && window.location.href.indexOf('/ii/?') != -1) {
+			let code = window.location.href.split('code=')[1].split('&')[0];
+			window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code);
+		} else {
+			if (window.location.href.indexOf('code') != -1) {
+				let code = window.location.href.split('code=')[1].split('&')[0];
+				window.location.assign(window.location.href.split('/ii/')[0] + '/ii/#/third-login-yanan-mobile' + '?code=' + code);
+			}
+		}
 	}
 	//2022-11-09 宝鸡单点登录跳转页面错误的问题他们没法解决，判断地址栏是否有client_id，有就跳转到third-login-bj-pc
 	if (window.location.href.indexOf('client_id=UA1LWC5LUDNPEV') != -1 && window.location.href.indexOf('/ii/?') != -1 && window.baseConfig.versionType.indexOf('宝鸡') != -1) {
@@ -304,7 +311,7 @@ router.beforeEach(async (to, from, next) => {
 
 
 	//这些路由 不显示 appBar  其他显示
-	if (to.query.tlxx_previewImg ||  to.path.indexOf('/reportforms') != -1 || to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/ownershipSearchVerify' || to.path == '/ai_chat') {
+	if (to.query.tlxx_previewImg || to.path.indexOf('/reportforms') != -1 || to.path.indexOf('/paySuccess') != -1 || to.path.indexOf('/qianziiframe') != -1 || to.path.indexOf('/third-login') != -1 || to.path == '/login' || to.path == '/govlogintuser' || to.path.indexOf('/govlogintext') != -1 || to.path == '/govlogin' || to.path == '/register' || to.path == '/goPayOffline' || to.path == '/forgetPassworld' || to.path == '/user' || to.path == '/unitregister' || to.path == '/unitfr' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/ownershipSearchVerify' || to.path == '/ai_chat') {
 		await store.commit('barShow', false);
 
 	} else {
@@ -315,42 +322,42 @@ router.beforeEach(async (to, from, next) => {
 	try {
 		if (storage.getItem('_token') && storage.getItem('_token')) {
 			let path = ''
-			let ywxh=''
+			let ywxh = ''
 			if (to.path.substring(0, 1) == '/') {
 				path = to.path.substring(1, to.path.length)
 			} else {
 				path = to.path
 			}
-			if(to.query.ywxh){
-				ywxh=to.query.ywxh
-			//针对分享类页面
-			}else if(to.query.share){
-				let urlObj=decodeURIComponent(to.query.share)
-				let urlOb_q=urlObj.split('ywxh=')[1]
-				let urlObj_h=urlOb_q.split('&')[0]
-				ywxh=urlObj_h
+			if (to.query.ywxh) {
+				ywxh = to.query.ywxh
+				//针对分享类页面
+			} else if (to.query.share) {
+				let urlObj = decodeURIComponent(to.query.share)
+				let urlOb_q = urlObj.split('ywxh=')[1]
+				let urlObj_h = urlOb_q.split('&')[0]
+				ywxh = urlObj_h
 			}
-			quanxian = await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path,ywxh:ywxh }, { bitload: false });
+			quanxian = await http_noLoadingAndErrorMsg.post('/qx/canUsePage', { hddyymxh: path, ywxh: ywxh }, { bitload: false });
 		}
 	} catch (e) {
 		console.log(e)
 		quanxian = true
 	}
-	if(to.path.indexOf('/list_history') == -1){
+	if (to.path.indexOf('/list_history') == -1) {
 		Vue.prototype.$loading.hide();
 	}
 	if (quanxian && quanxian.data == false) {
 		Vue.prototype.$message.error(quanxian.msg)
 	} else if (to.path.indexOf('/list_staff_f') != -1) {
 		next(to.fullPath.replace('list_staff_f', 'list_f'));
-	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && (window.baseConfig.versionType.indexOf('盐城') != -1 ||window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
+	} else if (to.path.indexOf('/list_qf') != -1 && to.path.indexOf('/list_qfzjjg_tk') < 0 && (window.baseConfig.versionType.indexOf('盐城') != -1 || window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('北海') != -1)) {
 		next(to.fullPath.replace('list_qf', 'list_f'));
 	} else if (to.query.tlxx_previewImg) {
 		console.log('铜陵一体机查看合同,放行')
 		next();
 	} else if (to.path == '/ailogin') {
 		next();
-	}else if (to.path == '/dfqgovlogin') {
+	} else if (to.path == '/dfqgovlogin') {
 		next();
 	} else if (to.path == '/govlogin' || to.path == '/queryCqHouse' || to.path == '/third_login_cq_pc') {
 		next();
@@ -369,7 +376,7 @@ router.beforeEach(async (to, from, next) => {
 			next();
 		} else {
 			await store.commit('barShow', false);
-			if (to.path.indexOf('/third-login') != -1 || to.path == '/tl_yzm_login' || to.path == '/tl_login' || to.path == '/aitt_login' || to.path == '/ad_login' || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/websocket/pdfview' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face' || to.path == '/wx/result' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb'  || to.path == '/ownershipSearchVerify') {
+			if (to.path.indexOf('/third-login') != -1 || to.path == '/tl_yzm_login' || to.path == '/tl_login' || to.path == '/aitt_login' || to.path == '/ad_login' || to.path == '/login' || to.path == '/register' || to.path == '/forgetPassworld' || to.path == '/agreement' || to.path == '/checking' || to.path == '/facelogin' || to.path == '/goPayOffline' || to.path == '/goThreePage' || to.path == '/scanAdvance' || to.path == '/ctt/ht/prehtview' || to.path == '/bjsInite' || to.path == '/bjsLogin' || to.path == '/xxuploads' || to.path == '/websocket' || to.path == '/cardOCR' || to.path == '/websocket/pdfview' || to.path == '/pdf-view' || to.path == '/tlys' || to.path == '/service_platform' || to.path == '/notice' || to.path == '/noticeList' || to.path == '/tableList' || to.path == '/qc_face' || to.path == '/wx/result' || to.path == '/apitest' || to.path == '/view_xm' || to.path == '/view_lpb' || to.path == '/ownershipSearchVerify') {
 				next();
 			} else {
 				if (storage.getItem('_fromLogin')) {

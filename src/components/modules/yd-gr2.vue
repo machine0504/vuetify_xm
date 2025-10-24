@@ -3,9 +3,9 @@
     <!-- 已登人 -->
     <div class="modules-div" v-show="!scanShow">
       <v-form ref="form_yd_gr2" lazy-validation>
-        <div class="bit-title" v-if="!notitle">
+        <div class="bit-title">
           <bit-title :title="title">
-            <template slot="btn" v-if="canEdit({},'dlr') && isStaff == '是'">
+            <template slot="btn" >
               <v-btn title="添加" class="add-btn px-0" depressed text color="primary" @click="addGrFn">
                 <v-icon size="36">mdi-plus-circle</v-icon>
               </v-btn>
@@ -42,7 +42,7 @@
             <template v-else>
               <div class="modules-content" v-if="(ywdy.hddy.sjywmc=='存量房抵押'&&gr.qllb=='所有权')||(ywdy.hddy.sjywmc!='存量房抵押'&&gr.qllb == ywdy.hddy.hdczqllb&&gr.grlb.indexOf('债务人')==-1)||gr.grlb.indexOf('代理')>=0" :key="'index_yd_gr' + index">
                 <v-card outlined>
-                  <div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
+                  <div class="tool-btn-div">
                     <template v-if="gr.grlb.indexOf('代理') != -1&&externalDevices">
                       <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
                     </template>

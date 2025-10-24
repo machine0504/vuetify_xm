@@ -18,46 +18,60 @@
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='changeInfo'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+                    <v-btn @click='exportExcel' style="margin-left:5px"  color="primary">导出Excel</v-btn>
                 </v-col>
             </v-row>
         </div>
         <div class='table-div'  ref='resultRef'>
+            <div class="table-title">商品房预售资金监管自动对账结果</div>
             <el-table
                 :data="listData"
-                style="width: 100%">
-                <el-table-column prop="jyfqsj" align='center' label="对账时间" ></el-table-column>
-                <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
-                <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
-                <el-table-column align='center' label="入金合计(收款+利息)" >
-                    <el-table-column prop="xzhbqfs" align='center' label="收款" ></el-table-column>
-                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column  align='center' label="出金合计（出款+退款+利息）" >
-                    <el-table-column prop="lzhbqfs" align='center' label="出款" ></el-table-column>
-                    <el-table-column prop="jmje" align='center' label="退款" ></el-table-column>
-                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column prop="lzhye" align='center' label="银行余额" ></el-table-column>
-                <el-table-column  align='center' label="系统余额" >
-                    <el-table-column prop="xzhye" align='center' label="本金" ></el-table-column>
-                    <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
-                    <el-table-column  align='center' label="合计" >
+                border
+                :header-cell-style="{background:'#f5f7fa', color:'#606266', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5'}"
+                :cell-style="{textAlign: 'center', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5'}"
+                style="width: 100%; min-width: 1200px;">
+                <el-table-column type="index" align='center' label="序号" width="60" :index="indexMethod"></el-table-column> 
+                <el-table-column prop="jyfqsj" align='center' label="对账时间" width="120"></el-table-column>
+                <el-table-column prop="kfqymc" align='center' label="开发企业名称" width="150"></el-table-column>
+                <el-table-column prop="jgyh" align='center' label="监管银行" width="120"></el-table-column>
+                <el-table-column prop="yhzh" align='center' label="监管账号" width="150"></el-table-column>
+                <el-table-column align='center' label="系统进账合计" >
+                    <el-table-column prop="zzhrz" align='center' label="子账户入账" width="100"></el-table-column>
+                    <el-table-column prop="bmkrz" align='center' label="不明入账" width="100"></el-table-column>
+                    <el-table-column prop="jzhj" align='center' label="合计" width="100">
                         <template slot-scope="scope">
-                          <span  v-if="scope.row.xzhye==null||scope.row.jsje==null"></span>
-                          <span  v-else>{{scope.row.xzhye+scope.row.jsje}}</span>
+                          <span  v-if="scope.row.zfdrk==null||scope.row.brjl==null"></span>
+                          <span  v-else>{{scope.row.zfdrk+scope.row.brjl}}</span>
                         </template>
                     </el-table-column>
                 </el-table-column>
-                <el-table-column prop="ywbh" align='center' label="核对结果" >
+                <el-table-column  align='center' label="系统支付合计" >
+                    <el-table-column prop="yk" align='center' label="用款" width="80"></el-table-column>
+                    <el-table-column prop="tk" align='center' label="退款" width="80"></el-table-column>
+                    <el-table-column prop="cz" align='center' label="冲正" width="80"></el-table-column>
+                    <el-table-column prop="cjhj"  align='center' label="合计" width="80">
+                        <template slot-scope="scope">
+                          <span  v-if="scope.row.yfzf==null||scope.row.tyzf==null||scope.row.tzlx==null"></span>
+                          <span  v-else>{{scope.row.yfzf+scope.row.tyzf+scope.row.tzlx}}</span>
+                        </template>
+                    </el-table-column>
+                </el-table-column>
+                <el-table-column  align='center' label="银行出入账信息" >
+                    <el-table-column prop="yhrzje" align='center' label="入账金额" width="100"></el-table-column>
+                    <el-table-column prop="yhzfje" align='center' label="支付金额" width="100"></el-table-column>
+                </el-table-column>
+                <el-table-column prop="sm" align='center' label="对账结果" width="120">
                     <template slot-scope="scope">
-                        <span  v-if='scope.row.sfzzt==1' @click='showDio(scope.row)' color="primary" >核对一致</span>
-                        <v-btn v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
-                        <v-btn style="margin-top: 5px;" v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='validate(scope.row)' color="primary" >再次核对</v-btn>
-                        <span  v-if="scope.row.sfzzt!=1&&(scope.row.mx==''||scope.row.mx==null)" @click='showDio(scope.row)' color="primary" >{{scope.row.sm}}</span>
+                        <span class="result-text" v-if='scope.row.sfzzt==1' @click='showDio(scope.row)'>核对一致</span>
+                        <v-btn small v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="error" >不一致</v-btn>
+                        <v-btn small style="margin-top: 5px;" v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='validate(scope.row)' color="primary" >再次核对</v-btn>
+                        <span class="result-text" v-if="scope.row.sfzzt!=1&&(scope.row.mx==''||scope.row.mx==null)" @click='showDio(scope.row)'>{{scope.row.sm}}</span>
                     </template>
                 </el-table-column>
             </el-table>
         </div>
+        
+        <ProgressBar v-if="progressBarVisible" />
         <div  class="text-center pt-2" >
             <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
@@ -100,10 +114,13 @@
 </template>
 
 <script>
+    import ProgressBar from '@/components/ExportProgress/ExportProgress.vue';
+    import {http_no_response} from '@/common/http';
+    
 	export default {
         name:'clf_dz',
 		components: {
-		    
+		    ProgressBar
 		},
 		data(){
             return {
@@ -127,6 +144,8 @@
             dates:[],
             jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
+            progressBarVisible: false,
+            fileInfo: {},
             }
 		},
 		async created() {
@@ -148,6 +167,12 @@
        
 		
 		methods: {
+            indexMethod(index){
+                // 当前页面每行序号：从 1 开始
+                // 如果需要跨页连续序号，使用页码偏移量
+                const pageSize = 10;
+                return (this.pageInfo.currPageNo - 1) * pageSize + index + 1
+            },
             searchFndata(){
                 let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
                 jyfqsj = jyfqsj+'-01'
@@ -214,7 +239,45 @@
                   this.searchFn()
                 })
             },
-
+            
+            exportExcel() {
+                if(!this.searchInfo.kssj || !this.searchInfo.jssj) {
+                    this.$message.error('请先选择开始时间和结束时间');
+                    return;
+                }
+                
+                if(this.searchInfo.kssj > this.searchInfo.jssj) {
+                    this.$message.error('开始时间不能大于结束时间');
+                    return;
+                }
+                
+                this.progressBarVisible = true;
+                
+                // 构建导出URL
+                let exportUrl = '';
+                if(window.location.href.indexOf('localhost') > -1) {
+                    exportUrl = window.baseConfig.baseUrl + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                } else {
+                    exportUrl = window.location.href.split('#')[0] + '/li/ui' + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                }
+                
+                // 使用http_no_response获取Excel文件
+                http_no_response.get(exportUrl, {responseType: 'arraybuffer'}).then(res => {
+                    let blob = new Blob([res.data], {type: 'application/vnd.ms-excel;charset=utf-8;'});
+                    let objectUrl = URL.createObjectURL(blob);
+                    let aLink = document.createElement('a');
+                    aLink.download = '商品房预售资金监管自动对账结果.xlsx';
+                    aLink.href = objectUrl;
+                    document.body.appendChild(aLink);
+                    aLink.click();
+                    document.body.removeChild(aLink);
+                    this.progressBarVisible = false;
+                }).catch(error => {
+                    console.error('导出失败:', error);
+                    this.$message.error('导出失败，请重试');
+                    this.progressBarVisible = false;
+                });
+            },
         }
 }
 </script>
@@ -222,7 +285,6 @@
 <style lang="scss" scoped>
 .yewu-box{
     display: flex;
-   
     flex-direction:column;
     height: 100%;
     box-sizing: border-box;
@@ -244,12 +306,29 @@
 }
 .table-div{
     width: 100%;
-	overflow: hidden;
-	overflow-y: auto;
-    padding-bottom:10px ;
+    border: 1px solid #EBEEF5;
+    overflow-x: auto;
+    overflow-y: auto;
+    padding-bottom: 10px;
     height: calc(100% - 60px);
     padding-left: 10px;
     padding-right: 10px;
+}
+.table-title {
+    text-align: center;
+    width: calc(100% + 108px);
+    font-size: 18px;
+    font-weight: bold;
+    padding: 15px 0;
+    background-color: #f5f7fa;
+    border-bottom: 1px solid #EBEEF5;
+}
+.result-text {
+    color: #606266;
+    cursor: pointer;
+}
+.result-text:hover {
+    color: #409EFF;
 }
 .table-div2{
     width: 100%;
@@ -259,7 +338,16 @@
 
 }
 .table-div::-webkit-scrollbar {
-  display: none;
+  display: block;
+  height: 8px;
+  width: 8px;
+}
+.table-div::-webkit-scrollbar-thumb {
+  background-color: #c0c4cc;
+  border-radius: 4px;
+}
+.table-div::-webkit-scrollbar-track {
+  background-color: #f5f7fa;
 }
 
 
