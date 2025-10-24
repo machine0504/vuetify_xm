@@ -147,7 +147,7 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="冲正金额" suffix="元" v-model="zjjgdata.czje"></bit-input>
                                 </v-col>
-                           
+                         
                             </v-row>
                         </v-card-text>
                     </v-card>
@@ -229,6 +229,20 @@
                                     <bit-input disabled auto-grow  label="待冲正金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
                             </v-row>
+                            <!-- <v-row v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-select :noDefault='true' auto-grow label="退款方式" :items="tkfs"  item-text="text" item-value="text" v-model='zjjgdata.tkfs' :disabled="!canEdit"></bit-select>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
+                                        <bit-input auto-grow label="收款方名称" v-model='zjjgdata.a'  :disabled="!canEdit"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
+                                    <bit-input auto-grow label="收款方开户行" v-model='zjjgdata.b'  :disabled="!canEdit"></bit-input>
+                                </v-col>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
+                                    <bit-input auto-grow label="收款方银行账号" v-model='zjjgdata.c'  :disabled="!canEdit"></bit-input>
+                                </v-col>
+                            </v-row> -->
                             <div class="modules-content"  v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">
                                 <div class="bit-title">
                                     <bit-title :title="'录入调账信息'">
@@ -331,7 +345,8 @@ export default {
             zjlbData:[],
             nameExit,
             formRules,
-            zjjgdata:{}
+            zjjgdata:{},
+            tkfs:[{text:'原路返回'},{text:'指定账户'}],
         }
     },
     methods:{

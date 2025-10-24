@@ -75,7 +75,7 @@
                 </v-tab>
                 <v-tab-item :eager='showTabItem' value="tuikuan" key="tuikuan">
                     <div  class="modules-div"   >
-                        <v-card outlined v-if="grInfo.dwinfo.dwlb=='住建/房管'">
+                        <v-card outlined v-if="grInfo.dwinfo&&grInfo.dwinfo.dwlb&&grInfo.dwinfo.dwlb=='住建/房管'">
                             <v-card-text class="pa-1 pb-3 pt-1">
                                 <v-row class="pa-0 ma-0">
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-select :noDefault='true' auto-grow label="退款方式" :items="tkfs"  item-text="text" item-value="text" v-model='modulesData.hd.cancelTheContract.spfzjjgtktkfs' disabled></bit-select></v-col>
@@ -251,6 +251,7 @@ export default {
         }
     },
     async mounted(){
+        console.log('1')
         this.$loading.show()
         if(this.versionType.indexOf('北海')>=0){
             this.tkfs = [{text:'指定账户'}]
@@ -262,16 +263,27 @@ export default {
         await this.initYw()
         this.$loading.show()
         let zhuxiao = await this.$api.queryDetailData({ ywbh: this.modulesData.ssywbh})
-        this.yd_gr = zhuxiao.yd_gr.filter(item=>{
-            return item.qllb =='所有权'
-        })
-        this.jd_gr = zhuxiao.jd_gr.filter(item=>{
-            return item.qllb =='所有权'
-        })
+        try {
+            this.jd_gr = zhuxiao.jd_gr.filter(item=>{
+                return item.qllb =='所有权'
+            }) 
+        } catch (error) {
+            this.jd_gr = []
+        }
+        try {
+            this.yd_gr = zhuxiao.yd_gr.filter(item=>{
+                return item.qllb =='所有权'
+            })
+          
+        } catch (error) {
+            this.yd_gr = []
+        }
+       
         this.skfmc = [...this.jd_gr,...this.yd_gr]
         this.skfmc =  this.skfmc.filter(item=>{
             return item.js!='出让方受托代理'
         })
+        console.log('2')
         this.getRightHolderConfirmData(()=>{
             this.btnTypeFn()
         })
@@ -281,10 +293,42 @@ export default {
        //根据业务编号获取是否同意
 		async getRightHolderConfirmData(callback) {
 			if (this.ywbh) {
+                console.log('22')
 				await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` }).then(res => {
-						this.confirmDataResItems = res.items;
+                    try {
+                        this.confirmDataResItems = res.items;
 						this.confirmData = this.$bit.confirmDataFn(res,this.modulesData,this.ywdy.hddy);
+                    } catch (error) {
+                        if(this.grInfo.dwinfo.dwlb=='住建/房管'){
+                            this.confirmData ={
+                                jd_qlrsfty: '否',
+                                yd_qlrsfty: '否',
+                                jd_brsfty: '否',
+                                yd_brsfty: '否',
+                                jd_xgrsfty: '否',
+                                yd_xgrsfty: '否',
+                                isJD: '否',
+                                isYD: '否',
+                                isJDXgr: '否',
+                                isYDXgr: '否',
+                                jd_hasty: '否',
+                                yd_hasty: '否',
+                                jjr: '否',
+                                dlr: '否',
+                                jddlr: '否',
+                                yddlr: '否',
+                                isStaff: '是',
+                                isJJr:'否',
+                                isFQR:'否',
+                                jdQlrLen:1,
+                                ydQlrLen:1
+
+                            }
+                        }
+                    }
+						
 						if(callback){
+                            console.log('33')
 							callback();
 						}
 					}).catch(async err => {
@@ -310,17 +354,26 @@ export default {
 		initYw(){
 			return new Promise((reslove,reject)=>{
                 this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
-                    this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
-                    this.modulesData = this.$bit.initKDXXFn(this.modulesData);
-                    // if(this.versionType.indexOf('北海')>=0){
-                    //     this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
-                    // }
-                    if(this.modulesData.hd.cancelTheContract.spfzjjgtktkfs == '原路返回'){
-                        if(this.modulesData.hd.hdmc!='申请'){
-                            this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                    try {
+                        this.modulesData = await this.$bit.modulesDataFn(res,this.ywdy.hddy);
+                        this.modulesData = this.$bit.initKDXXFn(this.modulesData);
+                        // if(this.versionType.indexOf('北海')>=0){
+                        //     this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                        // }
+                        if(this.modulesData.hd.cancelTheContract.spfzjjgtktkfs == '原路返回'){
+                            if(this.modulesData.hd.hdmc!='申请'){
+                                this.modulesData.hd.cancelTheContract.jgzhtkje = this.modulesData.hd.cancelTheContract.zzhye
+                            }
                         }
+                    } catch (error) {
+                        this.modulesData = res
                     }
-                    this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+                    try {
+                        this.isFQR = this.$bit.isFQRFn(res,this.ywdy.hddy);
+                    } catch (error) {
+                        this.isFQR = false
+                    }
+                    
                     reslove()
                 })
             })
@@ -330,13 +383,19 @@ export default {
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
 			let ydjd = '';
-			if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
-				ydjd += '已登';
-			}
-			if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
-				ydjd += '将登';
-			}
-			let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+            try {
+                if(this.$bit.isYDFn(this.modulesData,this.ywdy.hddy)=='是'){
+                    ydjd += '已登';
+                }
+                if(this.$bit.isJDFn(this.modulesData,this.ywdy.hddy)=='是'){
+                    ydjd += '将登';
+                }
+                let sfkbj = this.$bit.canEditYDFn(this.modulesData,this.confirmData)?1:0;
+            } catch (error) {
+                ydjd = '已登';
+                sfkbj = 0
+            }
+			
 			await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
                 if (res.htwh) {
                     this.htwh = res.htwh ? res.htwh : [];
@@ -353,6 +412,7 @@ export default {
 		},
 
         btnTypeFn(){
+            console.log('3')
             this.canEditInfo = false
             if(this.isFQR&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
                 this.canEditInfo = true
@@ -397,6 +457,7 @@ export default {
             
 
             this.isLoad = false
+            console.log('4')
             this.$loading.hide()
             return false
         },

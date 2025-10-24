@@ -341,6 +341,7 @@
 						sendData.ywxh = this.ywxh;
 						sendData.ywbh = item.ywbh;
 						sendData.fwxx = [];
+						
 						this.$http.post("/v2/business/validate/checkFwlzzt", sendData).then(res => {//校验房屋状态
 							if(res && res.indexOf('请确认是否继续提交业务') != -1){
 								  this.$confirm(res, [

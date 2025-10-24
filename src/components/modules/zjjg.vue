@@ -9,7 +9,7 @@
 			<!-- <v-btn v-if="zjjgxz && (data.zjjg && data.zjjg.zjjgywbh) &&versionType.indexOf('重庆')<0" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
 				监管协议预览
 			</v-btn> -->
-			<v-btn v-if="versionType.indexOf('北海')>=0 && zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0.2%;" @click="printJkgzd" fixed  bottom right dark  color="green">
+			<v-btn v-if="(versionType.indexOf('北海')>=0 || versionType.indexOf('邢台')>=0) && zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0.2%;" @click="printJkgzd" fixed  bottom right dark  color="green">
 				缴款告知单
 			</v-btn>
 			<v-btn v-if="zjjgxz && sfAppearZjjgxy" style="margin-top: 4%;float: right;position: relative;left: 0%;" @click="printHt" fixed  bottom right dark  color="green">
@@ -1060,7 +1060,7 @@ export default {
 		//11.25增加资金监管协议预览
 		async printHt(){
 			let pdfUrl=`${window.baseConfig.baseUrl}/export/file/download?isup=1&wjxh=5721&id=52120&ywbh=${this.data.zjjg.zjjgywbh}`;
-			if(window.baseConfig.versionType.indexOf('北海') !=-1){
+			if(window.baseConfig.versionType.indexOf('北海') !=-1 || window.baseConfig.versionType.indexOf('邢台') !=-1){
 				if(this.data.zjjg.zjjgywbh ==undefined || this.data.zjjg.zjjgywbh ==null || this.data.zjjg.zjjgywbh ==''){
 					pdfUrl = `/export/file/download?id=52120&ywbh=${this.ywbh}`
 				}else{

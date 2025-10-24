@@ -145,6 +145,7 @@ let ydwItems = [
     {name: '单元', id: 'ydw#dy'},
     {name: '室号', id: 'ydw#fh'},
     {name: '小区院号', id: 'jdw#xqyh'},
+	{name: '交付时间', id: 'ydw#jfsj'},
     {name: '楼号', id: 'ydw#lh'},
     {name: '测绘机构', id: 'ydw#chdwmc'},
 	{name: '房屋序号', id: 'ydw#fwdm'},

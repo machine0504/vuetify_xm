@@ -112,6 +112,7 @@
             },
             //滚动时列表查询
             pullLoadingFn(){
+                return false
 				if(this.showLIstMore){
                     this.$message.error('已无更多数据')
 					return false
