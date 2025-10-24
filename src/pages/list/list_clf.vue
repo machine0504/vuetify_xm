@@ -42,6 +42,14 @@
             搜索
           </v-btn>
         </div>
+        <!-- <div class="r" v-if="(grInfo.dqdwlb.indexOf('开发企业')!=-1)&&ywxh&&ywxh=='16071'">
+          <bit-input class="search-input" v-model="searchData.zl" auto-grow label="坐落" placeholder="请输入不动产权证号"></bit-input>
+          <bit-input class="search-input" v-model="searchData.bdcqzh" auto-grow label="不动产权证号" placeholder="请输入不动产权证号"></bit-input>
+          <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+            <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+            搜索
+          </v-btn>
+        </div> -->
         <div class="r" v-if="ywdy.hddy.llywmc!='存量房国有建设用地使用权及房屋所有权注销登记'&&versionType.indexOf('重庆')<0&&this.ywdy.hddy.llywmc.indexOf('注销')>=0">
           <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
           <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
