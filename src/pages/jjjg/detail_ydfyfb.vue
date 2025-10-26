@@ -461,6 +461,7 @@ export default {
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
+											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
                                         })
                                     }
@@ -512,6 +513,7 @@ export default {
                                         //这里添加业务序号
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
+											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
                                         })
                                     }
