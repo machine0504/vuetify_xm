@@ -482,8 +482,9 @@ export default {
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
                                                 this.$api.saveData(this.modulesData).then(res=>{
+													this.getHtFn();//预刷新合同
                                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
-                                                        this.$loading.show()
+														this.$loading.show()
                                                         this.$message.success('提交业务成功')
                                                         this.$router.push({path:"/index"})
                                                     })
