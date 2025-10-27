@@ -39,10 +39,10 @@
                     <el-table-column prop="zzhrz" align='center' label="子账户入账" width="100"></el-table-column>
                     <el-table-column prop="bmkrz" align='center' label="不明入账" width="100"></el-table-column>
                     <el-table-column prop="jzhj" align='center' label="合计" width="100">
-                        <template slot-scope="scope">
+                        <!-- <template slot-scope="scope">
                           <span  v-if="scope.row.zfdrk==null||scope.row.brjl==null"></span>
                           <span  v-else>{{scope.row.zfdrk+scope.row.brjl}}</span>
-                        </template>
+                        </template> -->
                     </el-table-column>
                 </el-table-column>
                 <el-table-column  align='center' label="系统支付合计" >
@@ -50,10 +50,10 @@
                     <el-table-column prop="tk" align='center' label="退款" width="80"></el-table-column>
                     <el-table-column prop="cz" align='center' label="冲正" width="80"></el-table-column>
                     <el-table-column prop="cjhj"  align='center' label="合计" width="80">
-                        <template slot-scope="scope">
+                        <!-- <template slot-scope="scope">
                           <span  v-if="scope.row.yfzf==null||scope.row.tyzf==null||scope.row.tzlx==null"></span>
                           <span  v-else>{{scope.row.yfzf+scope.row.tyzf+scope.row.tzlx}}</span>
-                        </template>
+                        </template> -->
                     </el-table-column>
                 </el-table-column>
                 <el-table-column  align='center' label="银行出入账信息" >
@@ -61,6 +61,7 @@
                     <el-table-column prop="yhzfje" align='center' label="支付金额" width="100"></el-table-column>
                 </el-table-column>
                 <el-table-column prop="sm" align='center' label="对账结果" width="120">
+ 
                     <template slot-scope="scope">
                         <span class="result-text" v-if='scope.row.sfzzt==1' @click='showDio(scope.row)'>核对一致</span>
                         <v-btn small v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="error" >不一致</v-btn>
@@ -256,9 +257,9 @@
                 // 构建导出URL
                 let exportUrl = '';
                 if(window.location.href.indexOf('localhost') > -1) {
-                    exportUrl = window.baseConfig.baseUrl + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
                 } else {
-                    exportUrl = window.location.href.split('#')[0] + '/li/ui' + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
                 }
                 
                 // 使用http_no_response获取Excel文件
