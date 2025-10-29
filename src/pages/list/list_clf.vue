@@ -703,7 +703,7 @@ export default {
             await this.createPJYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
-          } else if(this.ywdy.hddy.sjywmc == "存量房房源发布"){
+          } else if(this.ywdy.hddy.sjywmc == "存量房房源核验"){
             this.createGRMM(item)
           }else if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
             await this.createDYZXYWFn(item)
@@ -1224,7 +1224,7 @@ export default {
             indexModulesData.zjr.push(zjrObj);
           }
           let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
-          if(this.ywdy.hddy.sjywmc == '存量房房源发布'){
+          if(this.ywdy.hddy.sjywmc == '存量房房源核验'){
             this.$router.replace(`detail_ydfyfb?ywbh=${ywbh}&ywxh=${this.ywxh}`)
             return false
           }

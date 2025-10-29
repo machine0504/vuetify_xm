@@ -97,7 +97,7 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
-					<template v-else-if="item.llywmc&&item.llywmc.indexOf('存量房房源发布')>=0 ">
+					<template v-else-if="item.llywmc&&item.llywmc.indexOf('存量房房源核验')>=0 ">
 						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -508,7 +508,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('存量房房源发布撤销')!=-1 ||this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('存量房房源核验撤销')!=-1 ||this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
@@ -799,7 +799,7 @@ export default {
 					ssywbh:item.ywbh,
 					glywbh:item.ywbh
 				}
-				if(this.ywdy.hddy.sjywmc == '存量房房源发布撤销'){
+				if(this.ywdy.hddy.sjywmc == '存量房房源核验撤销'){
 					postData.businessinfo = {
 						fyfbwtnr:res.businessinfo.fyfbwtnr,
 						fyfbqlnr:res.businessinfo.fyfbqlnr,
@@ -860,7 +860,7 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: this.ywxh });
-				}else if (item.llywmc.indexOf('存量房房源发布撤销') != -1) {
+				}else if (item.llywmc.indexOf('存量房房源核验撤销') != -1) {
 					this.$bit.router.push('/detail_ydfyfb', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('资金名录关联') != -1) {
 					this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: this.ywxh });
