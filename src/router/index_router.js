@@ -267,6 +267,6 @@ export default [{
         path:'/tlbdccx',
         name:'tlbdccx',
         component:()=>import('@/pages/bdcselect/tlbdccx')
-    }
+    },
 
 ]

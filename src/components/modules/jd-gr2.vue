@@ -7,10 +7,10 @@
           <bit-title :title="title">
             <template slot="btn">
               <!-- 代理人模式 所有权-->
-              <template v-if="isStaff!='是'&&(ywdy.hddy.hdczqllb==='所有权'||ywdy.hddy.hdczqllb==='用益权')&&canEdit()&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
+              <template v-if="isStaff!='是'&&(ywdy.hddy.hdczqllb==='所有权'||ywdy.hddy.hdczqllb==='用益权')&&(canEdit()||ywdy.hddy.sjywmc=='房屋租赁备案注销')&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
                 <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
               </template>
-              <template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)&&showadd">
+              <template >
                 <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
                   <v-icon size="36">mdi-plus-circle</v-icon>
                 </v-btn>
@@ -777,10 +777,12 @@ export default {
         //添加登录人为将登代理人 modulesData, hddy, type
         this.data.jd_gr = [];
         this.addGrFn({});
+        console.log(551145,this.data)
         this.data = this.$bit.addZJRFn(this.data, '将登代理人');
       } else {
         //添加登录人为将登modulesData, hddy, grData, data
         this.data.jd_gr = [];
+        console.log(551145,this.data)
         this.data = this.$bit.addJDGRFn(this.data, this.ywdy.hddy);
         this.data = this.$bit.delZJRFn(this.data, '将登代理人');
       }

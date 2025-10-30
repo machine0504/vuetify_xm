@@ -257,9 +257,9 @@
                 // 构建导出URL
                 let exportUrl = '';
                 if(window.location.href.indexOf('localhost') > -1) {
-                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52194_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
                 } else {
-                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=51490&_qssj=' + this.searchInfo.kssj + '&_zzsj=' + this.searchInfo.jssj;
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52194_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
                 }
                 
                 // 使用http_no_response获取Excel文件
