@@ -229,20 +229,20 @@
                                     <bit-input disabled auto-grow  label="待冲正金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
                             </v-row>
-                            <!-- <v-row v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
+                            <v-row v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-select :noDefault='true' auto-grow label="退款方式" :items="tkfs"  item-text="text" item-value="text" v-model='zjjgdata.tkfs' :disabled="!canEdit"></bit-select>
+                                    <bit-select :noDefault='true' auto-grow label="退款方式" required :rules="formRules.NOEmpty" :items="tkfs"  item-text="text" item-value="value" v-model='data.mode' :disabled="!canEdit"></bit-select>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
-                                        <bit-input auto-grow label="收款方名称" v-model='zjjgdata.a'  :disabled="!canEdit"></bit-input>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                        <bit-input auto-grow label="收款方名称" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhhm'  :disabled="!canEdit"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
-                                    <bit-input auto-grow label="收款方开户行" v-model='zjjgdata.b'  :disabled="!canEdit"></bit-input>
+                                <v-col class="pa-0 px-2"  @click="showbankdialogFn" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                    <bit-input auto-grow label="收款方开户行" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhmc'  :disabled="!canEdit"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="zjjgdata.tkfs&&zjjgdata.tkfs=='指定账户'">
-                                    <bit-input auto-grow label="收款方银行账号" v-model='zjjgdata.c'  :disabled="!canEdit"></bit-input>
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                    <bit-input auto-grow label="收款方银行账号" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhkh'  :disabled="!canEdit"></bit-input>
                                 </v-col>
-                            </v-row> -->
+                            </v-row>
                             <div class="modules-content"  v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户调账')>=0">
                                 <div class="bit-title">
                                     <bit-title :title="'录入调账信息'">
@@ -304,7 +304,7 @@
            
             </v-tabs>
         </div>
-        
+        <bankselect :title='titleString' :showbank='showbankdialog' @bankid='khyhFn' @cancel='showbankdialog=false'></bankselect>
         <btn ref="btn"  :btnType="btnType"></btn>
 
    
@@ -319,9 +319,10 @@ import { nameExit } from '@/pages/apply/name';
 import { formRules } from '@/common/validate-rules.js';
 import upLoad from '@/components/uploads/zjdata';
 import no_ywbh_fileup from '@/components/no_ywbh_fileup/no_ywbh_fileup';
+import bankselect from '@/pages/cq_clf/components/bankselect.vue'
 export default {
     name:'detail_zjjg_cztz',
-    components: { btn,upLoad,no_ywbh_fileup},
+    components: { btn,upLoad,no_ywbh_fileup,bankselect},
     async mounted(){
         this.ywbh = this.$route.query.ywbh
         this.ywxh = this.$route.query.ywxh
@@ -346,10 +347,20 @@ export default {
             nameExit,
             formRules,
             zjjgdata:{},
-            tkfs:[{text:'原路返回'},{text:'指定账户'}],
+            tkfs:[{text:'原路返回',value:0},{text:'指定账户',value:1}],
+            showbankdialog:false,
+            titleString:'收款企业',
         }
     },
     methods:{
+        showbankdialogFn(){
+			this.showbankdialog = true
+		},
+        khyhFn(obj){
+			this.data.zhxx.skfyhmc = obj.yhmc
+			this.data.zhxx.skfyhlhh = obj.lhh
+
+		},
         getYwdy() {
             return new Promise((resolve,reject)=>{
                 this.$api.getYwdy({ ywmcxh: this.$route.query.ywxh }).then(async (res) => {
@@ -401,6 +412,10 @@ export default {
                         this.data = res
                         if(this.data.tzxx&&this.data.tzxx.length<1){
                             this.addInfo()
+                        }
+                        if(this.data.zhxx==''||this.data.zhxx==undefined||this.data.zhxx==null){
+                            console.log('111')
+                            this.data.zhxx = {}
                         }
                         callback()
                     })
@@ -512,6 +527,10 @@ export default {
                             str: `提交`,
                             color: '#FF9652',
                             fn: async () => {
+                                if(!this.$refs.money.validate()){
+                                    this.$message.error('请先填写数据!')
+                                    return false
+                                }
                                 await this.fileCheck()
                                 this.$loading.show();
                                 await  this.$http.post('/spfzjjg/yszjjgBmkCzSq',{...this.data})
