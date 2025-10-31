@@ -10,7 +10,7 @@
               <template v-if="isStaff!='是'&&(ywdy.hddy.hdczqllb==='所有权'||ywdy.hddy.hdczqllb==='用益权')&&(canEdit()||ywdy.hddy.sjywmc=='房屋租赁备案注销')&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
                 <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
               </template>
-              <template >
+              <template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)&&showadd">
                 <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
                   <v-icon size="36">mdi-plus-circle</v-icon>
                 </v-btn>

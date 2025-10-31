@@ -76,11 +76,11 @@ export default [
 		component: () => import('@/pages/thirdLogin/third-login-yanan-mobile')
 	},
 	//陕西宝鸡单点登录
-	{
-		path: '/third-login-bj-pc',
-		name: 'third-login-bj-pc',
-		component: () => import('@/pages/thirdLogin/third-login-bj-pc')
-	},
+	// {
+	// 	path: '/third-login-bj-pc',
+	// 	name: 'third-login-bj-pc',
+	// 	component: () => import('@/pages/thirdLogin/third-login-bj-pc')
+	// },
 	//江苏政务APP-苏服办
 	{
 		path: '/third-login-jszw-mobile',

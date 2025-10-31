@@ -3,10 +3,10 @@
     <template v-if="Android">
       <div class="text">即将打开外部浏览器,跳转省政务平台,进行认证</div>
       <template v-if="lb.indexOf('测试')!=-1">
-        <a href="http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc">点击跳转</a>
+        <a href="http://61.185.238.218:8040/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=https://yth.bjsbdc.com.cn:30003/ii/#/third-login-bj-pc">点击跳转</a>
       </template>
       <template v-else>
-        <a href="http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=http://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc">点击跳转</a>
+        <a href="http://sfrz.shaanxi.gov.cn/sysauthserver/authorize?response_type=code&client_id=UA1LWC5LUDNPEV&redirect_uri=https://yth.bjsbdc.com.cn/ii/#/third-login-bj-pc">点击跳转</a>
       </template>
       <div @click="returnLogin" style="color:#4CAF50">返回首页</div>
       <div><span style="color:orange">温馨提示</span>:登录省政务平台,完成认证以后,请切换到宝鸡不动产APP登录!</div>
@@ -34,7 +34,7 @@ export default {
   async created() {
 		if (this.$route.query.code) {
 			this.code = this.$route.query.code;
-			await this.thirdLogin()
+			// await this.thirdLogin()
 		}else{
 			await this.getCode()
 		}
