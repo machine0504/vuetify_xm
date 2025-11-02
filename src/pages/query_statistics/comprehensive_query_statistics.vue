@@ -9,6 +9,12 @@
         <div class="title-text">查询统计</div>
       </div>
       <div class="query-type">
+		<div
+		  class="green-btn"
+		  @click="dataSysn()"
+		>
+		  数据同步
+		</div>
         <div 
           class="type-btn" 
           :class="{ active: queryType === 'comprehensive' }" 
@@ -837,6 +843,17 @@ export default {
 	  getSortFieldText(field) {
 	    const fieldObj = this.sortFieldOptions.find(f => f.value === field);
 	    return fieldObj ? fieldObj.text : field;
+	  },
+	  
+	  //TT数据同步接口调用
+	  async dataSysn(){
+		 await this.$http.post('/adiAllPost/datasyn-ttdescartes-sd',{ywbh:""}).then(resp => {
+			 if(resp==0){
+				this.$message.success('数据同步成功!'); 
+			 }else{
+				this.$message.error('数据同步失败，请重试！');
+			 }
+		 }) 
 	  },
 	  
 	  // 检查字段是否可排序
@@ -1824,6 +1841,20 @@ body {
 .sort-icon:hover {
   color: #2C60DB;
 }
+
+/* 数据同步按钮绿色样式 */
+.green-btn {
+	background-color: #4CAF50;
+  /* background-color: #2C60DB; */
+	color: white;
+	padding: 8px 10px;
+	margin-left: 12px;
+	cursor: pointer;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	transition: all 0.3s ease;
+}
+
 
 
 /* 移动端适配 */
