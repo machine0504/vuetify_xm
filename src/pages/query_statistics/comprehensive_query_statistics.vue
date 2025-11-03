@@ -851,9 +851,11 @@ export default {
 			 if(resp==0){
 				this.$message.success('数据同步成功!'); 
 			 }else{
-				this.$message.error('数据同步失败，请重试！');
+				this.$message.error('数据同步失败，请重试！'); 
 			 }
-		 }) 
+		 }).catch(async err => {
+			this.$message.error('数据同步失败，请重试！');
+         }); 
 	  },
 	  
 	  // 检查字段是否可排序
