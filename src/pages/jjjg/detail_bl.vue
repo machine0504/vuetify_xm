@@ -151,7 +151,9 @@ export default {
 							fn: async () => {
                                 if(this.$refs.submitform.validate()){
                                   
-                                    this.saveObj.hd = {}
+                                    this.saveObj.hd = {
+                                        xtywbl:'业务补录'
+                                    }
                                     this.saveObj.ywxh = this.ywxh
                                     this.saveObj.hd.ywxlxh =  this.ywxl
 
@@ -269,21 +271,20 @@ export default {
                                    this.$loading.show()
                                     this.$api.saveData(this.saveObj).then(res=>{
                                         this.$loading.show()
-                                        this.$api.submitData({ hdxh: this.ywxh, ywbh: res, yijian: "同意" }).then(rest=>{
-                                            this.$message.success('补录成功')
-                                            if(this.grInfo.dqdwlb.indexOf('住建')<0){
-                                                this.$bit.router.push("/detail_clf", {
-                                                    ywbh: res,
-                                                    ywxh: parseInt(this.ywxh)+1,
-                                                });
-                                            }else{
-                                                this.$bit.router.push("/detail_staff", {
-                                                    ywbh: res,
-                                                    ywxh: parseInt(this.ywxh)+1,
-                                                });
-                                            }
+                                        this.$message.success('补录成功')
+                                        if(this.grInfo.dqdwlb.indexOf('住建')<0){
+                                            this.$bit.router.push("/detail_clf", {
+                                                ywbh: res,
+                                                ywxh: parseInt(this.ywxh)+1,
+                                            });
+                                        }else{
+                                            this.$bit.router.push("/detail_staff", {
+                                                ywbh: res,
+                                                ywxh: parseInt(this.ywxh)+1,
+                                            });
+                                        }
                                             
-                                        })
+                                       
                                     })       
                                 }else{
                                     this.$message.error('必填信息未填写完整，或格式错误')

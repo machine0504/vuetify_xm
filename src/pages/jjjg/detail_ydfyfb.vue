@@ -184,7 +184,7 @@
                                                 <bit-input disabled auto-grow label="规划用途" v-model='h.ghyt'></bit-input>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input auto-grow :noDefault='true' required label="户型 " v-model="h.hxjg" :disabled='!canEdit'    :rules="formRules.NOEmpty"></bit-input>
+                                                <bit-select label="户型" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty"  v-model="h.hxjg"   :items="huxing" itemValue="dicvalue" itemText="dickey"></bit-select>
                                             </v-col>
                                             <v-col class="pa-0 px-2" @click='showHouse=true' cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow label="坐落" v-model='h.zl'></bit-input>
@@ -321,7 +321,30 @@ export default {
                     dicvalue:'保留'
                 }
             ],
-
+            huxing:[{
+                    dickey:'一室',
+                    dicvalue:'一室'
+                },
+                {
+                    dickey:'二室',
+                    dicvalue:'二室'
+                },
+                {
+                    dickey:'三室',
+                    dicvalue:'三室'
+                },
+                {
+                    dickey:'四室',
+                    dicvalue:'四室'
+                },
+                {
+                    dickey:'五室',
+                    dicvalue:'五室'
+                },
+                {
+                    dickey:'其他',
+                    dicvalue:'其他'
+                }],
             zxcanEdit:false,
             canEdit:false,
         
@@ -558,9 +581,12 @@ export default {
                                         this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     }
                                     else{
-                                      
+                                        let str = '您已放弃自己出售及其他机构出售您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋买卖备案业务!'
+                                        if(this.modulesData.hd.ywxlxh == '80038'){
+                                            str = '您已放弃自己出租及其他机构出租您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋租赁登记备案业务!'
+                                        }
                                         if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
-                                            this.$confirm('您已放弃自己出租及其他机构出租您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋租赁登记备案业务!',[
+                                            this.$confirm(str,[
                                                 {text:'取消',onPress: ()=>{
                                                     this.$loading.hide()
                                                 }},
