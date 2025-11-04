@@ -108,7 +108,7 @@
 				<!-- 楼盘表 -->
 				<template v-slot:expanded-item="{ headers,item }">
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
-						<lpb :jzhwzht="item.jzhwzht" :viewOnly="ywdy.hddy.llywmc.indexOf('期转现')!=-1?true:false" :hddy="ywdy.hddy" :showSelectMs="false" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
+						<lpb :jzhwzht="item.jzhwzht" :viewOnly="ywdy.hddy.llywmc.indexOf('期转现')!=-1?true:false" :hddy="ywdy.hddy" :showSelectMs="selectMs" :zl="item.zl" :data="item.lpb" :height="+resultRefH-150" :width="resultRefW-24" ref="lpb"></lpb>
 					</td>
 				</template>
 				<!-- 未获取到或匹配到数据 -->
@@ -177,6 +177,8 @@ export default {
 
 			autoXmList:[],
 			xmInfo:{},
+
+			selectMs:true,
 		};
 	},
 	async mounted() {
@@ -440,6 +442,10 @@ export default {
 		async getYwdyFn(callback) {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
+
+				if(this.versionType.indexOf('盐城')>=0&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0){
+					this.selectMs = false
+				}
 				if (this.ywdy.ywxl.length == 0) {
 					this.ywdy.ywxl.push(this.ywdy.hddy);
 				}
