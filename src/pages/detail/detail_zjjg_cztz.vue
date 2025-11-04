@@ -482,6 +482,7 @@ export default {
                                 this.$loading.show();
                                
                                 this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
+                                    this.getdata()
                                     this.$loading.hide();
                                     this.$message.success('保存成功!')
                                 })
@@ -522,7 +523,21 @@ export default {
                 this.btnType = {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
-                      
+                    {
+                            str: `保存`,
+                            color: '#FF9652',
+                            fn:  () => {
+                                if(!this.$refs.money.validate()){
+                                    this.$message.error('请先填写数据!')
+                                    return false
+                                }
+                                this.$http.post('/spfzjjg/yszjjgBmkCzSq',{...this.data}).then(res=>{
+                                    this.getdata()
+                                    this.$loading.hide();
+                                    this.$message.success('保存成功!')
+                                })
+                            }
+                        },
                         {
                             str: `提交`,
                             color: '#FF9652',

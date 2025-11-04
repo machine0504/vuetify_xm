@@ -558,6 +558,7 @@ export default {
                   
                 }
               })
+              // this.menusGroup = this.deleteMenu()
           })
           //跑马灯效果
           this.$nextTick(()=>{
@@ -582,6 +583,7 @@ export default {
             })
             this.$forceUpdate()
           })
+         
           this.menusNoGroup=menuAddToMore(objmenu.menusNoGroup)
           //添加住房建筑审核菜单 红点数字
           this.getInfoNum()
@@ -593,6 +595,22 @@ export default {
           // }
       })
       await this.getoffset()
+    },
+    //去除不需要的菜单
+    deleteMenu(){
+      let fil = 0 
+      let menu = JSON.parse(JSON.stringify(this.menusGroup))
+      menu.forEach((item,index)=>{
+        item.children.forEach(menua=>{
+          if(menua.hdzsmc == '商品房资金监管主账户退款'){
+            fil = index
+          }
+        })
+      })
+      menu[fil].children = menu[fil].children.filter(item=>{
+        return item.hdzsmc!='商品房资金监管主账户退款'
+      })
+      return menu
     },
     getoffset(){
       if(this.$refs.searchText.offsetHeight>this.$refs.searchWrap.offsetHeight-310){

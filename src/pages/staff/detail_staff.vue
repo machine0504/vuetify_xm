@@ -1565,6 +1565,29 @@ export default {
             }
           ]
       }
+
+      //邢台业务补录可以直接提交
+      if(this.versionType.indexOf('邢台')>=0&&this.modulesData.hd.xtywbl&&this.modulesData.hd.xtywbl == '业务补录'){
+          this.btnType.btns =[{
+            str: `提交管理部门审核`,
+            color: '#FF9652',
+            fn: async () => {
+              await this.$loading.show();
+              //更新輸出
+              await updateWdTb(this.ywbh);
+              await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                await this.$loading.hide();
+                await this.$confirm('提交成功!', [{
+                  text: '知道了', onPress: async () => {
+                    await this.$bit.router.replace('/list_history');
+                  }
+                }
+                ]);
+              })
+                 
+            }
+          }]
+      }
       this.isLoad = false;
       //动态设置高度
       let timer = setTimeout(() => {

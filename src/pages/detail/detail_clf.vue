@@ -196,7 +196,7 @@
         </template>
       </template>
       <!-- 资金监管 -->
-      <template v-if="pageConfig && pageConfig.sort.length > 0">
+      <template v-if="pageConfig && pageConfig.sort.length > 0&&!isywbl">
         <!-- 存量房抵押业务不展示资金托管页签 李祥 20211217 -->
         <template v-if="$bitconfig.showZJJG(ywdy.hddy,modulesData)">
           <template>
@@ -395,6 +395,7 @@ export default {
 
       //北海买卖抵押业务 只需要一个买方同意即可
       showDYsubmit:'',
+      isywbl:false,
     };
   },
   async activated() {
@@ -3352,6 +3353,59 @@ export default {
           })
         }
         
+      }
+      if(this.versionType.indexOf('邢台')>=0&&this.modulesData.hd.xtywbl&&this.modulesData.hd.xtywbl == '业务补录'){
+        this.confirmData.isFQR = '是'
+        this.confirmData.isYD = '是'
+        this.confirmData.isJD = '是'
+        this.isywbl = true
+          this.btnType.btns =[
+            {
+              str: `保存`,
+              color: '#FF9652',
+              fn: async () => {
+                if (this.formValidateFn()) {
+                  await this.$loading.show();
+                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                    await this.$loading.hide();
+                    await this.$confirm('保存成功!', [{ text: '知道了' }]);
+                  }).catch(async err => {
+                    await this.$loading.hide();
+                    await this.$confirm('保存失败!', [{ text: '知道了' }])
+                  })
+                }
+              }
+            },
+            {
+              str: `提交管理部门审核`,
+              color: '#FF9652',
+              fn: async () => {
+                await this.$loading.show();
+                //更新輸出
+                if (this.formValidateFn()) {
+                  await this.$loading.show();
+                  await this.$bit.saveFn(this.modulesData, this.ywdy.hddy, this.ywxh, this.ywbh).then(async res => {
+                    await this.$loading.show();
+                    await updateWdTb(this.ywbh);
+                    await this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                      await this.$loading.hide();
+                      await this.$confirm('提交成功!', [{
+                        text: '知道了', onPress: async () => {
+                          await this.$bit.router.replace('/list_history');
+                        }
+                      }
+                      ]);
+                    })
+                  }).catch(async err => {
+                    await this.$loading.hide();
+                    await this.$confirm('提交失败!', [{ text: '知道了' }])
+                  })
+                }
+            
+                  
+              }
+            }
+          ]
       }
       //北海添加银行同意按钮
       if(this.versionType.indexOf('北海')>=0&&this.sfdyr == '是'&&this.ywdy.hddy.sjywmc!='存量房买卖抵(抵押)'){

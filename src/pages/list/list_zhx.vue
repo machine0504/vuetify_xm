@@ -162,7 +162,7 @@
 					<td :colspan="headers.length" class="py-3 px-3 pt-2">
 						<template v-for="(zh,index) in item.lpbData">
 							<div  :key="'lpb_index_'+index">
-								<lpb :jzhwzht="item.jzhwzht" :showSelectMs="false" :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
+								<lpb :jzhwzht="item.jzhwzht" :showSelectMs="selectMs" :hddy="ywdy.hddy" :data="zh.lpb" :zl="zh.zl" :height="+resultRefH - 150" :width="resultRefW - 24" ref="lpb"></lpb>
 							</div>
 						</template>
 					</td>
@@ -231,7 +231,8 @@ export default {
 			dialogShow:false,
 			dialogData:{},
 			tipzd:[],
-			selectYWBH:''
+			selectYWBH:'',
+			selectMs:false,
 		};
 	},
 	async mounted() {
@@ -256,6 +257,9 @@ export default {
 		},
 		//初始化
 		async init(){
+			if(this.versionType.indexOf('盐城')>=0){
+				this.selectMs = false
+			}
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
