@@ -558,7 +558,7 @@ export default {
                   
                 }
               })
-              this.menusGroup = this.deleteMenu()
+              // this.menusGroup = this.deleteMenu()
           })
           //跑马灯效果
           this.$nextTick(()=>{
