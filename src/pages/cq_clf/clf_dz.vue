@@ -22,39 +22,61 @@
             </v-row>
         </div>
         <div class='table-div'  ref='resultRef'>
+            <div class="table-title">存量房资金监管自动对账表</div>
             <el-table
                 :data="listData"
-               
-                style="width: 100%">
-                <el-table-column prop="jyfqsj" align='center' label="对账时间" ></el-table-column>
-                <el-table-column prop="dwqc" align='center' label="监管银行" ></el-table-column>
-                <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
-                <el-table-column align='center' label="入金合计(收款+利息)" >
-                    <el-table-column prop="xzhbqfs" align='center' label="收款" ></el-table-column>
-                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column  align='center' label="出金合计（出款+退款+利息）" >
-                    <el-table-column prop="lzhbqfs" align='center' label="出款" ></el-table-column>
-                    <el-table-column prop="jmje" align='center' label="退款" ></el-table-column>
-                    <el-table-column prop="" align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column prop="lzhye" align='center' label="银行余额" ></el-table-column>
-                <el-table-column  align='center' label="系统余额" >
-                    <el-table-column prop="xzhye" align='center' label="本金" ></el-table-column>
-                    <el-table-column prop="jsje" align='center' label="利息" ></el-table-column>
-                    <el-table-column  align='center' label="合计" >
+                border
+                :header-cell-style="headerCellStyle"
+                :cell-style="cellStyle"
+                show-summary
+                :summary-method="getSummaries"
+                style="min-width: 1800px; width: 100%">
+                <el-table-column type="index" align="center" label="序号" width="70"></el-table-column>
+                <el-table-column prop="jyfqsj" align='center' label="对账时间" width="130"></el-table-column>
+                <el-table-column prop="dwqc" align='center' label="监管银行" width="160"></el-table-column>
+                <el-table-column prop="lzh" align='center' label="监管账号" width="200"></el-table-column>
+                <el-table-column prop="jgzjzje" align='center' label="监管金额" width="140"></el-table-column>
+
+                <el-table-column align='center' label="入账合计">
+                    <el-table-column align='center' label="入账金额和息" width="160">
                         <template slot-scope="scope">
-                          <span  v-if="scope.row.xzhye==null||scope.row.jsje==null"></span>
-                          <span  v-else>{{scope.row.xzhye+scope.row.jsje}}</span>
+                          <span v-if="!scope.row.xzhbqfs && !scope.row.rzlx">—</span>
+                          <span v-else>{{ (scope.row.xzhbqfs || 0) }} / {{ (scope.row.rzlx || 0) }}</span>
+                        </template>
+                    </el-table-column>
+                    <el-table-column prop="in_total" align='center' label="合计" width="140">
+                        <template slot-scope="scope">
+                          <span  v-if="scope.row.xzhbqfs==null && scope.row.rzlx==null">—</span>
+                          <span  v-else>{{ (Number(scope.row.xzhbqfs||0) + Number(scope.row.rzlx||0)).toFixed(2) }}</span>
                         </template>
                     </el-table-column>
                 </el-table-column>
-                <el-table-column prop="ywbh" align='center' label="核对结果" >
-                    <template slot-scope="scope">
-                        <span  v-if='scope.row.sfzzt==1' @click='showDio(scope.row)' color="primary" >核对一致</span>
-                        <v-btn v-if='scope.row.sfzzt!=1&&scope.row.mx&&scope.row.mx.length>0' @click='showDio(scope.row)' color="primary" >不一致</v-btn>
-                        <span  v-if="scope.row.sfzzt!=1&&(scope.row.mx==''||scope.row.mx==null)" @click='showDio(scope.row)' color="primary" >{{scope.row.sm}}</span>
-                    </template>
+
+                <el-table-column  align='center' label="转出合计">
+                    <el-table-column prop="lzhbqfs" align='center' label="划款金额" width="140"></el-table-column>
+                    <el-table-column prop="jmje" align='center' label="退款金额" width="140"></el-table-column>
+                    <el-table-column prop="czlx" align='center' label="利息" width="110"></el-table-column>
+                    <el-table-column prop="out_total" align='center' label="合计" width="140">
+                        <template slot-scope="scope">
+                          <span  v-if="scope.row.lzhbqfs==null && scope.row.jmje==null && scope.row.czlx==null">—</span>
+                          <span  v-else>{{ (Number(scope.row.lzhbqfs||0) + Number(scope.row.jmje||0) + Number(scope.row.czlx||0)).toFixed(2) }}</span>
+                        </template>
+                    </el-table-column>
+                </el-table-column>
+
+                <el-table-column align='center' label="银行出入账信息">
+                    <el-table-column prop="yhRzje" align='center' label="入账金额" width="140"></el-table-column>
+                    <el-table-column prop="yhCzje" align='center' label="转出金额" width="140"></el-table-column>
+                    <el-table-column prop="zhzhjx" align='center' label="主账户结息" width="140"></el-table-column>
+                </el-table-column>
+
+                <el-table-column align='center' label="账务核对结果">
+                    <el-table-column align='center' label="是否相符" width="120">
+                        <template slot-scope="scope">
+                          <span v-if='scope.row.sfzzt==1' class="result-text ok" @click='showDio(scope.row)'>是</span>
+                          <span v-else class="result-text bad" @click='showDio(scope.row)'>否</span>
+                        </template>
+                    </el-table-column>
                 </el-table-column>
             </el-table>
         </div>
@@ -128,6 +150,7 @@
             dates:[],
             jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
+            exportTime: ''
             }
 		},
 		async created() {
@@ -145,6 +168,7 @@
         mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${140}px)`
             this.resultRefH = this.$refs.resultRef.offsetHeight
+            this.exportTime = this.$bit.bitDateFormat()
         },
        
 		
@@ -209,6 +233,58 @@
                 this.lsShow =true
                 this.mxsz = row.mx
             },
+            headerCellStyle(){
+                return { background: '#fff', color: '#333', fontWeight: 600, borderBottom: '1px solid #dcdfe6', borderRight: '1px solid #dcdfe6' }
+            },
+            cellStyle(){
+                return { borderBottom: '1px solid #dcdfe6', borderRight: '1px solid #dcdfe6' }
+            },
+            getSummaries({ columns, data }) {
+              const sums = []
+              sums[0] = '合计'
+              const sumMap = {
+                xzhbqfs: 0,
+                rzlx: 0,
+                in_total: 0,
+                lzhbqfs: 0,
+                jmje: 0,
+                czlx: 0,
+                out_total: 0,
+                yhRzje: 0,
+                yhCzje: 0,
+                zhzhjx: 0
+              }
+              data.forEach(row => {
+                const xzhbqfs = Number(row.xzhbqfs || 0)
+                const rzlx = Number(row.rzlx || 0)
+                const lzhbqfs = Number(row.lzhbqfs || 0)
+                const jmje = Number(row.jmje || 0)
+                const czlx = Number(row.czlx || 0)
+                const yhRzje = Number(row.yhRzje || 0)
+                const yhCzje = Number(row.yhCzje || 0)
+                const zhzhjx = Number(row.zhzhjx || 0)
+
+                sumMap.xzhbqfs += xzhbqfs
+                sumMap.rzlx += rzlx
+                sumMap.in_total += xzhbqfs + rzlx
+                sumMap.lzhbqfs += lzhbqfs
+                sumMap.jmje += jmje
+                sumMap.czlx += czlx
+                sumMap.out_total += lzhbqfs + jmje + czlx
+                sumMap.yhRzje += yhRzje
+                sumMap.yhCzje += yhCzje
+                sumMap.zhzhjx += zhzhjx
+              })
+              columns.forEach((col, index) => {
+                const key = col.property
+                if (key && sumMap.hasOwnProperty(key)) {
+                  sums[index] = sumMap[key].toFixed(2)
+                } else if (!sums[index]) {
+                  sums[index] = ''
+                }
+              })
+              return sums
+            }
 
         }
 }
@@ -239,13 +315,27 @@
 }
 .table-div{
     width: 100%;
-	overflow: hidden;
+	overflow-x: auto;
 	overflow-y: auto;
     padding-bottom:10px ;
     height: calc(100% - 60px);
     padding-left: 10px;
     padding-right: 10px;
+    border: 1px solid #dcdfe6;
+    background: #fff;
 }
+.table-title{
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  padding: 8px 0;
+  border-bottom: 1px solid #dcdfe6;
+  background-color: #f5f7fa;
+  width: calc(100% + 638px);
+}
+.export-time{margin-top:8px;font-size:13px;color:#666;text-align:left;}
+.table-tips{margin-top:4px;font-size:12px;color:#666;text-align:left;}
 .table-div2{
     width: 100%;
     height:100% ;
@@ -254,10 +344,51 @@
 
 }
 .table-div::-webkit-scrollbar {
-  display: none;
+  height: 8px;
+  width: 8px;
+}
+.table-div::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+.table-div::-webkit-scrollbar-track {
+  background: #f0f0f0;
 }
 
+::v-deep .el-table th{
+  background: #fff;
+  color: #333;
+}
+::v-deep .el-table--border, ::v-deep .el-table td, ::v-deep .el-table th.is-leaf{
+  border-color: #dcdfe6;
+}
 
+.result-text{
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+.result-text.ok{
+  color: #2e7d32;
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+}
+.result-text.bad{
+  color: #c62828;
+  background: #ffebee;
+  border-color: #ef9a9a;
+}
+.result-text:hover{
+  text-decoration: underline;
+}
+.result-btn{
+  min-width: 64px;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+}
 .tijiaoanniu{
 	background:#1d87d1 !important;
 	border-color: #1d87d1 !important;

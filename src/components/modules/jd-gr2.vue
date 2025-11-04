@@ -539,6 +539,7 @@ export default {
         dz: '',
       },
       zjrModel: false,
+      jdGrSnapshot: null,
       //新增
       scanShow: false,
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo')),
@@ -593,6 +594,18 @@ export default {
   watch: {
     data: {
       handler() {
+        // 去重 jd_gr（按 qllb|grlb|zjlb|zjhm|fwdm）
+        if (this.data && Array.isArray(this.data.jd_gr) && this.data.jd_gr.length > 1) {
+          const toKey = v => `${v.qllb}|${v.grlb}|${v.zjlb}|${v.zjhm}|${v.fwdm || ''}`;
+          const map = new Map();
+          for (const v of this.data.jd_gr) {
+            map.set(toKey(v), v);
+          }
+          const unique = Array.from(map.values());
+          if (unique.length !== this.data.jd_gr.length) {
+            this.$set(this.data, 'jd_gr', unique);
+          }
+        }
         this.jd_length = 0
         this.data.jd_gr.forEach(item => {
           if (item.qllb == this.ywdy.hddy.hdczqllb) {
@@ -774,17 +787,44 @@ export default {
     zjrModelChangeFn(e) {
       this.data.hd.zjrModel = this.zjrModel;
       if (e) {
-        //添加登录人为将登代理人 modulesData, hddy, type
-        this.data.jd_gr = [];
-        this.addGrFn({});
-        console.log(551145,this.data)
-        this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+        // 房屋租赁备案注销：保存当前 jd_gr 快照，仅添加代理人，避免清空丢失承租方信息
+        if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+          this.jdGrSnapshot = JSON.parse(JSON.stringify(this.data.jd_gr));
+          this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+        } else {
+          // 其他业务：维持原行为
+          this.data.jd_gr = [];
+          this.addGrFn({});
+          this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+        }
       } else {
-        //添加登录人为将登modulesData, hddy, grData, data
-        this.data.jd_gr = [];
-        console.log(551145,this.data)
-        this.data = this.$bit.addJDGRFn(this.data, this.ywdy.hddy);
-        this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+        // 房屋租赁备案注销：仅删除代理人并恢复快照，保证承租方页签与数据保留
+        if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+          this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+          if (this.jdGrSnapshot && Array.isArray(this.jdGrSnapshot)) {
+            // 以快照为基，按唯一键合并现有人员；防重复且保留用户在代理人模式期间的修改
+            const toKey = v => `${v.qllb}|${v.grlb}|${v.zjlb}|${v.zjhm}`;
+            const map = new Map();
+            this.jdGrSnapshot.forEach(v => {
+              map.set(toKey(v), JSON.parse(JSON.stringify(v)));
+            });
+            this.data.jd_gr.forEach(v => {
+              const key = toKey(v);
+              // 如果存在，则用当前数据覆盖快照，保留最新编辑；不存在则追加
+              map.set(key, JSON.parse(JSON.stringify(v)));
+            });
+            // 写回去重后的数组
+            this.data.jd_gr = Array.from(map.values());
+            // 移除无效数据
+            this.data.jd_gr = this.data.jd_gr.filter(val => !(val.sfyx && val.sfyx === '0'));
+          }
+          this.jdGrSnapshot = null;
+        } else {
+          // 其他业务：维持原行为
+          this.data.jd_gr = [];
+          this.data = this.$bit.addJDGRFn(this.data, this.ywdy.hddy);
+          this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+        }
       }
     },
     //获取getGrlbDic
@@ -799,7 +839,7 @@ export default {
         this.grlbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') == -1 });
         console.log(551145,this.grlbOpts )
         this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
-        if (this.ywdy.hddy.llywmc.indexOf('注销') != -1) {
+        if (this.ywdy.hddy.llywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='房屋租赁备案注销') {
           this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
           //20240619
           this.allOpts=this.allOpts.concat(this.grlbOpts)
@@ -1266,7 +1306,7 @@ export default {
 
       if (this.data.hd.type == 'revoke') {
         return false;
-      } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
+      } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='房屋租赁备案注销') {
         if (zd && (zd == 'lxdh' || zd == 'wxno' || zd == 'dlr' || zd == 'button')) {
           if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
             return true;
