@@ -94,7 +94,7 @@
                     
                     </v-tab-item>
                     
-                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length<=0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
+                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
                         <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
