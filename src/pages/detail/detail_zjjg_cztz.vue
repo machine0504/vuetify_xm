@@ -414,7 +414,6 @@ export default {
                             this.addInfo()
                         }
                         if(this.data.zhxx==''||this.data.zhxx==undefined||this.data.zhxx==null){
-                            console.log('111')
                             this.data.zhxx = {}
                         }
                         callback()
@@ -482,7 +481,7 @@ export default {
                                 this.$loading.show();
                                
                                 this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
-                                    this.getdata()
+                                    this.getdata(()=>{console.log('111')})
                                     this.$loading.hide();
                                     this.$message.success('保存成功!')
                                 })
@@ -524,7 +523,7 @@ export default {
                     tip: `请确认以上信息,如实无误!`,
                     btns: [
                     {
-                            str: `保存`,
+                            str: `保存1`,
                             color: '#FF9652',
                             fn:  () => {
                                 if(!this.$refs.money.validate()){
@@ -532,7 +531,7 @@ export default {
                                     return false
                                 }
                                 this.$http.post('/spfzjjg/yszjjgBmkCzSq',{...this.data}).then(res=>{
-                                    this.getdata()
+                                    this.getdata(()=>{console.log('111')})
                                     this.$loading.hide();
                                     this.$message.success('保存成功!')
                                 })

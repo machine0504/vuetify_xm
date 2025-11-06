@@ -1426,4 +1426,14 @@ export default [
 		name: 'wxzj_s_f',
 		component: () => import('@/pages/wxzj/wxzj_s_f.vue')
 	},
+	{
+		path: '/create_dw',
+		name: 'create_dw',
+		component: () => import('@/pages/newdw/create_dw.vue')
+	},
+	{
+		path: '/delete_dw',
+		name: 'delete_dw',
+		component: () => import('@/pages/newdw/delete_dw.vue')
+	},
 ]
