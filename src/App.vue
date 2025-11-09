@@ -326,7 +326,7 @@
             </div>
             <div class='button-box-text'>查件</div>
            </div>
-           <div class="button-box-line"></div>
+           <!-- <div class="button-box-line"></div>
            <div class="button-box">
             <div class="button-box-icon" >
               <v-img
@@ -338,7 +338,7 @@
 							></v-img>
             </div>
             <div class='button-box-text'>消息</div>
-           </div>
+           </div> -->
            <div class="button-box-line"></div>
            <div class="button-box">
             <div class="button-box-icon" >
@@ -1789,7 +1789,7 @@ export default {
 	bottom: 120px;
   right: 5px;
 	z-index: 999;
-	height: 231px;
+	height: 171px;
   width: 40px;
   background-color: #1976d2;
   border-radius: 5px;
