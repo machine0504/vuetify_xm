@@ -114,13 +114,52 @@
                                                 </v-col>
                                             </v-row>
                                             <v-row class="pa-0 ma-0">
-                                               <v-col v-if="modulesData.hd.ywxlxh == '80038'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
-                                                    <bit-select label="放弃自己出租及其他经纪机构出租的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
-                                                </v-col>
-                                                <v-col v-else class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
-                                                    <bit-select label="放弃自己出售及其他机构出售的权利" required  :noDefault='true' :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"  :items="quanli" itemValue="dicvalue" itemText="dickey"></bit-select>
-                                                </v-col>
+                                            
                                                 
+                                                <v-col v-if="modulesData.hd.ywxlxh == '80038'" cols="12" md="6" lg="4">
+                                                    <v-row align="center" no-gutters class="w-100">
+                                                    <!-- 下拉框：固定宽度50px -->
+                                                    <v-col cols="auto" style="width: 100px;" class="pr-2">
+                                                        <v-select
+                                                        required
+                                                        :items="quanli"
+                                                        :noDefault='true'
+                                                        itemValue="dicvalue" itemText="dickey"
+                                                        :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"
+                                                        variant="outlined"
+                                                        
+                                                        hide-details  
+                                                        ></v-select>
+                                                    </v-col>
+
+                                                    <!-- 右侧label -->
+                                                    <v-col cols="auto" style="margin-top: 20px;"  class="text-body-2 text-secondary">
+                                                        自己出租及其他经纪机构出租的权利
+                                                    </v-col>
+                                                    </v-row>
+                                                </v-col>
+                                                <v-col v-else cols="12" md="6" lg="4">
+                                                    <v-row align="center" no-gutters class="w-100">
+                                                    <!-- 下拉框：固定宽度50px -->
+                                                    <v-col cols="auto" style="width: 100px;" class="pr-2">
+                                                        <v-select
+                                                        required
+                                                        :items="quanli"
+                                                        :noDefault='true'
+                                                        itemValue="dicvalue" itemText="dickey"
+                                                        :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"
+                                                        variant="outlined"
+                                                        
+                                                        hide-details  
+                                                        ></v-select>
+                                                    </v-col>
+
+                                                    <!-- 右侧label -->
+                                                    <v-col cols="auto" style="margin-top: 20px;color:#ff5252 ;"  class="text-body-2 text-secondary">
+                                                        自己出售及其他机构出售的权利
+                                                    </v-col>
+                                                    </v-row>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
 
@@ -824,5 +863,58 @@ export default {
 }
 .page-zjjg-two{
      height: calc(100% - 60px);
+}
+
+/* 外层v-col内部的容器，用flex实现排列 */
+.select-container {
+  display: flex;
+  flex-direction: row;  /* 水平排列 */
+  align-items: center;  /* 垂直居中 */
+  gap: 10px;  /* 选择器与label的间距 */
+  width: 100%;  /* 占满v-col宽度 */
+}
+
+/* 选择器占满容器主要空间 */
+.select-component {
+  flex: 1;  /* 自动填充剩余宽度 */
+}
+
+/* 后置label样式（匹配Vuetify设计风格） */
+.select-label {
+  font-size: 0.875rem;  /* 与Vuetify默认label字体大小一致 */
+  color: rgba(0, 0, 0, 0.6);  /* 半透黑色，符合Material Design规范 */
+  white-space: nowrap;  /* 防止label换行 */
+  padding-right: 4px;  /* 右侧微间距，优化视觉 */
+}
+
+.option-item, .v-select {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 14px; /* 界面常用舒适字号 */
+  line-height: 1.5; /* 优化行高，提升可读性 */
+}
+
+/* 选项标签样式 */
+.option-label {
+  color: #333333; /* 深灰主色，比纯黑更柔和 */
+  font-weight: 500; /* 轻微加粗，区分于选项文本 */
+  margin-right: 8px;
+}
+
+/* 强调文本（原红色部分） */
+.emphasis-text {
+  color: #dc3545; /* 规范强调色（替代刺眼的亮红） */
+  font-weight: 500;
+}
+
+/* 下拉选择器字体样式 */
+.option-select {
+  color: #495057; /* 选项文本用稍浅灰色，层级更清晰 */
+  font-weight: 400;
+}
+
+/* 下拉选项 hover 优化 */
+::v-deep .v-list-item-title {
+  font-family: inherit;
+  font-size: 14px;
 }
 </style>

@@ -1616,7 +1616,8 @@ export default {
         console.log(this.jdrDataz)
         for (let i = 0; s.grxx.length > i; i++) {
           if (s.grxx[i].grlb.indexOf('法定代表人') > -1) {
-            this.fr = s.grxx[i]
+			  console.log('法人一',s.grxx[i]);
+            this.fr = s.grxx[0]
           } else if (s.grxx[i].grlb.indexOf('项目负责人') > -1) {
             this.xmfzr = s.grxx[i]
           } else if (s.grxx[i].grlb.indexOf('法定代理人') > -1) {

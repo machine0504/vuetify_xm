@@ -233,13 +233,13 @@
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select :noDefault='true' auto-grow label="退款方式" required :rules="formRules.NOEmpty" :items="tkfs"  item-text="text" item-value="value" v-model='data.mode' :disabled="!canEdit"></bit-select>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode=='指定账户退款'">
                                         <bit-input auto-grow label="收款方名称" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhhm'  :disabled="!canEdit"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2"  @click="showbankdialogFn" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                <v-col class="pa-0 px-2"  @click="showbankdialogFn" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode=='指定账户退款'">
                                     <bit-input auto-grow label="收款方开户行" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhmc'  :disabled="!canEdit"></bit-input>
                                 </v-col>
-                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode+''=='1'">
+                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.mode&&data.mode=='指定账户退款'">
                                     <bit-input auto-grow label="收款方银行账号" required :rules="formRules.NOEmpty" v-model='data.zhxx.skfyhkh'  :disabled="!canEdit"></bit-input>
                                 </v-col>
                             </v-row>
@@ -347,7 +347,7 @@ export default {
             nameExit,
             formRules,
             zjjgdata:{},
-            tkfs:[{text:'原路返回',value:0},{text:'指定账户',value:1}],
+            tkfs:[{text:'原路返回',value:'原路返回'},{text:'指定账户',value:'指定账户退款'}],
             showbankdialog:false,
             titleString:'收款企业',
         }
@@ -414,7 +414,6 @@ export default {
                             this.addInfo()
                         }
                         if(this.data.zhxx==''||this.data.zhxx==undefined||this.data.zhxx==null){
-                            console.log('111')
                             this.data.zhxx = {}
                         }
                         callback()
@@ -482,7 +481,7 @@ export default {
                                 this.$loading.show();
                                
                                 this.$http.post('/spfzjjg/yszjjgBmkTzSq',{...this.data}).then(res=>{
-                                    this.getdata()
+                                    this.getdata(()=>{console.log('111')})
                                     this.$loading.hide();
                                     this.$message.success('保存成功!')
                                 })
@@ -532,7 +531,7 @@ export default {
                                     return false
                                 }
                                 this.$http.post('/spfzjjg/yszjjgBmkCzSq',{...this.data}).then(res=>{
-                                    this.getdata()
+                                    this.getdata(()=>{console.log('111')})
                                     this.$loading.hide();
                                     this.$message.success('保存成功!')
                                 })

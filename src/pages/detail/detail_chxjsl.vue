@@ -210,6 +210,7 @@
               <bit-input label="用地面积" v-model='finfo.ydmj' auto-grow disabled></bit-input>
             </v-col>
           </v-row>
+          <!-- 20251107 lz修改建筑面积 -->
           <div v-if="isBeiHai" class="bit-title">
             <bit-title title="建设工程规划许可证"></bit-title>
           </div>
@@ -218,7 +219,7 @@
               <bit-input label="证号" auto-grow disabled v-model='finfo.jsgcghxkzh'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-              <bit-input label="建筑面积" auto-grow disabled v-model='zh.jzmj'></bit-input>
+              <bit-input label="建筑面积" auto-grow disabled v-model='finfo.jzmj'></bit-input>
             </v-col>
             <v-col v-if="isBeiHai" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
               <bit-input label="规划编号" v-model='zh.lbm' auto-grow disabled></bit-input>
