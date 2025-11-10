@@ -836,10 +836,12 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(apitest)
                 }
                 //信息公示等添加
-                menu[i].children.push(xxgs)
-                menu[i].children.push(bszn)
-                menu[i].children.push(znkf)
-                menu[i].children.push(zlxz)
+                if(window.baseConfig.versionType.indexOf('铜陵')==-1){
+                    menu[i].children.push(xxgs)
+                    menu[i].children.push(bszn)
+                    menu[i].children.push(znkf)
+                    menu[i].children.push(zlxz)
+                }
                 // if(grInfo.dqdwlb != '有房家庭'){
                 //     menu[i].children.push(qyzz)
                 //     menu[i].children.push(qyxy)
