@@ -248,7 +248,7 @@ export default {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedList', },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList', },
           { text: '我的收藏', icon: 'mdi-android-messages', to: '/list_collect', },
         ]
       }
@@ -271,7 +271,7 @@ export default {
         this.items = [
           { text: '返回首页', icon: 'mdi-home', to: '/index' },
           { text: this.versionType.indexOf('重庆') != -1 ? '我的账号' : '我的单位', icon: 'mdi-account', to: '/user/myunit' },
-          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedList', },
+          { text: '意见反馈', icon: 'mdi-message-text', to: '/feedbackList', },
         ]
       }
       if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {

@@ -841,6 +841,8 @@ function customMenuAddGroup(menu){
                     menu[i].children.push(bszn)
                     menu[i].children.push(znkf)
                     menu[i].children.push(zlxz)
+                }else{
+                    menu[i].children.push(bszn)
                 }
                 // if(grInfo.dqdwlb != '有房家庭'){
                 //     menu[i].children.push(qyzz)

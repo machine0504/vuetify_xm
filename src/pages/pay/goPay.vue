@@ -270,6 +270,20 @@
         </v-card>
       </v-dialog>
     </template>
+    <!-- 云闪付二维码 -->
+    <template>
+      <v-dialog v-model="ysfCodeShow" persistent max-width="600px">
+        <v-card>
+          <v-card-title style="display: flex;justify-content: center;"><span class="text-h4">请使用云闪付扫描该二维码完成支付</span></v-card-title>
+          <v-card-text style="display: flex;justify-content: center;padding: 0;">
+            <v-img class="white--text align-end" :src="ysfCodeUrl" max-width="300" max-height="300"></v-img>
+          </v-card-text>
+          <v-card-actions style="display: flex;justify-content: center;">
+            <v-btn color="red darken-1" large dark @click="bjysfPay"> 关 闭 </v-btn>
+          </v-card-actions>
+        </v-card>
+      </v-dialog>
+    </template>
     <!-- 进出账流水 -->
     <template>
       <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
@@ -346,6 +360,9 @@ export default {
       posShow: false,
       zxzfShow: false,
       posCodeShow: false,
+      // 云闪付二维码弹窗控制与图片链接
+      ysfCodeShow: false,
+      ysfCodeUrl: '',
       zffs: '',
       jyzjls: [],
 			versionType:window.baseConfig.versionType,
@@ -556,6 +573,10 @@ export default {
     });
   },
   methods: {
+    bjysfPay(){
+      this.ysfCodeShow=false
+      this.getPayList();
+    },
     zjjcz(ls){
       this.$loading.show()
       this.$api.queryDetailData({ ywbh: this.ywbh }).then(res=>{
@@ -596,8 +617,13 @@ export default {
       this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz,deviceType:deviceType}).then(res=>{
         this.isShowOnce = true
         if(res.payUrl){
-          console.log(res.payUrl)
-          this.$bit.router.push('/goThreePage', { payUrl: res.payUrl })
+          if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
+            this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(res.payUrl)}`
+            this.ysfCodeShow = true
+          } else {
+            console.log(res.payUrl)
+            this.$bit.router.push('/goThreePage', { payUrl: res.payUrl })
+          }
         }else{
           thirdpay_widget.init({
             container : 'oncepay',
@@ -1018,24 +1044,26 @@ export default {
           // 必须要存进localstorage，否则会报错，显示不完全
           window.localStorage.removeItem('callbackHTML')
           window.localStorage.setItem('callbackHTML', res.payUrl)
-          //1.组装数据 使用iframe打开
+          // 解析返回的 HTML 表单串为 H5 链接
           var action = ''
           var param = ''
           var value = ''
-          action = window.localStorage.getItem('callbackHTML').split('action="')[1].split('"')[0]
-          param = window.localStorage.getItem('callbackHTML').split('name="')[1].split('"')[0]
-          value = window.localStorage.getItem('callbackHTML').split('value="')[1].split('"')[0]
-          console.log(action, param, value)
-          let payUrl = action + '?' + param + '=' + encodeURIComponent(value)
-          console.log(payUrl)
-          this.$bit.router.push('/goThreePage', { payUrl: payUrl })
-          //2.读取本地保存的html数据，使用新窗口打开
-          // var newWin = window.open('', '_blank')
-          // newWin.document.write(localStorage.getItem('callbackHTML'))
-          // // 关闭输出流
-          // newWin.document.close()
-          //3.使用当前页面打开
-          // this.$bit.router.push('/go_page_html')
+          try {
+            action = window.localStorage.getItem('callbackHTML').split('action="')[1].split('"')[0]
+            param = window.localStorage.getItem('callbackHTML').split('name="')[1].split('"')[0]
+            value = window.localStorage.getItem('callbackHTML').split('value="')[1].split('"')[0]
+          } catch(e) {
+            action = ''
+            param = ''
+            value = ''
+          }
+          let payUrl = res.payUrl
+          if (action && param && value) {
+            payUrl = action + '?' + param + '=' + encodeURIComponent(value)
+          }
+          // 生成云闪付二维码供扫码支付
+          this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(payUrl)}`
+          this.ysfCodeShow = true
         } else {
           this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
         }
@@ -1166,9 +1194,14 @@ export default {
                   window.webkit.messageHandlers.calliosnative.postMessage({ url: res.payurl });
                 }
               } else {
-                //其他平台 走H5支付
-                //this.$bit.router.push('/goThreePage', { payUrl: res.payurl });
-                window.location.href = res.payurl;
+                //其他平台 走H5支付；宝鸡环境改为生成云闪付二维码
+                if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+                  this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(res.payurl)}`
+                  this.ysfCodeShow = true
+                } else {
+                  //this.$bit.router.push('/goThreePage', { payUrl: res.payurl });
+                  window.location.href = res.payurl;
+                }
               }
             }
           })
