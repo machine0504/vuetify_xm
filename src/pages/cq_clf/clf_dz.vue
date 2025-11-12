@@ -18,6 +18,7 @@
                 <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                     <v-btn @click='changeInfo'  color="primary">搜索</v-btn>
                     <v-btn @click='searchFndata' style="margin-left:5px"  color="primary">重置</v-btn>
+                    <v-btn @click='exportExcel' style="margin-left:5px" color="primary">导出Excel</v-btn>
                 </v-col>
             </v-row>
         </div>
@@ -25,26 +26,25 @@
             <div class="table-title">存量房资金监管自动对账表</div>
             <el-table
                 :data="listData"
-                border
-                :header-cell-style="headerCellStyle"
-                :cell-style="cellStyle"
-                show-summary
-                :summary-method="getSummaries"
-                style="min-width: 1800px; width: 100%">
+                 border
+                :header-cell-style="{ background: '#f5f7fa', color: '#606266', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
+                :cell-style="{ textAlign: 'center', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
+                style="width: 100%; min-width: 1200px;">
                 <el-table-column type="index" align="center" label="序号" width="70"></el-table-column>
                 <el-table-column prop="jyfqsj" align='center' label="对账时间" width="130"></el-table-column>
                 <el-table-column prop="dwqc" align='center' label="监管银行" width="160"></el-table-column>
-                <el-table-column prop="lzh" align='center' label="监管账号" width="200"></el-table-column>
-                <el-table-column prop="jgzjzje" align='center' label="监管金额" width="140"></el-table-column>
+                <el-table-column prop="lzh" align='center' label="监管账号" width="210"></el-table-column>
+                <el-table-column prop="lzhye" align='center' label="监管金额" width="140"></el-table-column>
 
                 <el-table-column align='center' label="入账合计">
-                    <el-table-column align='center' label="入账金额和息" width="160">
+                    <el-table-column align='center' label="入账金额" width="160">
                         <template slot-scope="scope">
                           <span v-if="!scope.row.xzhbqfs && !scope.row.rzlx">—</span>
                           <span v-else>{{ (scope.row.xzhbqfs || 0) }} / {{ (scope.row.rzlx || 0) }}</span>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="in_total" align='center' label="合计" width="140">
+                    <el-table-column prop="jsje" align='center' label="利息" width="110"></el-table-column>
+                    <el-table-column  align='center' label="合计" width="140">
                         <template slot-scope="scope">
                           <span  v-if="scope.row.xzhbqfs==null && scope.row.rzlx==null">—</span>
                           <span  v-else>{{ (Number(scope.row.xzhbqfs||0) + Number(scope.row.rzlx||0)).toFixed(2) }}</span>
@@ -53,10 +53,10 @@
                 </el-table-column>
 
                 <el-table-column  align='center' label="转出合计">
-                    <el-table-column prop="lzhbqfs" align='center' label="划款金额" width="140"></el-table-column>
-                    <el-table-column prop="jmje" align='center' label="退款金额" width="140"></el-table-column>
-                    <el-table-column prop="czlx" align='center' label="利息" width="110"></el-table-column>
-                    <el-table-column prop="out_total" align='center' label="合计" width="140">
+                    <el-table-column prop="sl" align='center' label="划款金额" width="140"></el-table-column>
+                    <el-table-column prop="xzhye" align='center' label="退款金额" width="140"></el-table-column>
+                    <el-table-column prop="fkjdbl" align='center' label="利息" width="110"></el-table-column>
+                    <el-table-column  align='center' label="合计" width="140">
                         <template slot-scope="scope">
                           <span  v-if="scope.row.lzhbqfs==null && scope.row.jmje==null && scope.row.czlx==null">—</span>
                           <span  v-else>{{ (Number(scope.row.lzhbqfs||0) + Number(scope.row.jmje||0) + Number(scope.row.czlx||0)).toFixed(2) }}</span>
@@ -65,9 +65,9 @@
                 </el-table-column>
 
                 <el-table-column align='center' label="银行出入账信息">
-                    <el-table-column prop="yhRzje" align='center' label="入账金额" width="140"></el-table-column>
-                    <el-table-column prop="yhCzje" align='center' label="转出金额" width="140"></el-table-column>
-                    <el-table-column prop="zhzhjx" align='center' label="主账户结息" width="140"></el-table-column>
+                    <el-table-column prop="jmje" align='center' label="入账金额" width="140"></el-table-column>
+                    <el-table-column prop="lzhbqfs" align='center' label="转出金额" width="140"></el-table-column>
+                    <el-table-column prop="sfzjs" align='center' label="主账户结息" width="140"></el-table-column>
                 </el-table-column>
 
                 <el-table-column align='center' label="账务核对结果">
@@ -80,53 +80,58 @@
                 </el-table-column>
             </el-table>
         </div>
-        
+        <ProgressBar v-if="progressBarVisible" />
         <div  class="text-center pt-2" >
             <v-pagination  @input='paginationFn' v-model="pageInfo.currPageNo" :length="pageCount"></v-pagination>
         </div>
         <v-dialog v-model="lsShow" persistent max-width="800px" ref="lsDialog">
-            <v-card >
+            <v-card>
                 <v-card-title style='text-align:center' class="headline">
-					流水明细
-				</v-card-title>
-            <v-card-text  v-for='(mx,index) in mxsz' :key="index+'i'"  style="padding: 0 10px;">
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">银行名称</v-col>
-                    <v-col cols="7" class="text-right">{{mx.dwqc}}</v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">交易流水号 ：</v-col>
-                    <v-col cols="7" class="text-right">{{mx.jylsh}}</v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">银行账号：</v-col>
-                    <v-col cols="7" class="text-right">{{mx.lzh}}</v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">说明 ：</v-col>
-                    <v-col cols="7" class="text-right">{{mx.sm}}</v-col>
-                </v-row>
-                <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
-                    <v-col cols="5" class="text-left">入金合计:</v-col>
-                    <v-col cols="7" class="text-right">{{mx.xzhbqfs}}</v-col>
-                </v-row>
-               
-            </v-card-text>
-            <v-divider></v-divider>
-            <v-card-actions style="display: flex;justify-content: center;">
-                <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
-            </v-card-actions>
+                    流水明细
+                </v-card-title>
+                <v-card-text v-for='(mx, index) in mxsz' :key="index + 'i'" style="padding: 0 10px;">
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">银行名称</v-col>
+                        <v-col cols="7" class="text-right">{{ mx.dwqc }}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">交易流水号 ：</v-col>
+                        <v-col cols="7" class="text-right">{{ mx.jylsh }}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">银行账号：</v-col>
+                        <v-col cols="7" class="text-right">{{ mx.lzh }}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">说明 ：</v-col>
+                        <v-col cols="7" class="text-right">{{ mx.sm }}</v-col>
+                    </v-row>
+                    <v-row style="margin-bottom:10px;" cols="12" align="start" justify="end" no-gutters>
+                        <v-col cols="5" class="text-left">入金合计:</v-col>
+                        <v-col cols="7" class="text-right">{{ mx.xzhbqfs }}</v-col>
+                    </v-row>
+
+                </v-card-text>
+                <v-divider></v-divider>
+                <v-card-actions style="display: flex;justify-content: center;">
+                    <v-btn color="red darken-1" large dark @click="lsShow = false" style="min-width: 40%;"> 关 闭 </v-btn>
+                </v-card-actions>
+                <v-card-actions style="display: flex;justify-content: center;">
+                    <v-btn color="primary" large dark @click="exportExcel1" style="min-width: 40%;"> 导 出 流 水</v-btn>
+                </v-card-actions>
             </v-card>
-    </v-dialog>
+        </v-dialog>
        
 	</div>
 </template>
 
 <script>
+import ProgressBar from '@/components/ExportProgress/ExportProgress.vue';
+import { http_no_response } from '@/common/http';
 	export default {
         name:'clf_dz',
 		components: {
-		    
+		    ProgressBar
 		},
 		data(){
             return {
@@ -150,7 +155,8 @@
             dates:[],
             jglx:[{dickey:'全款',dicvalue:'全款'},{dickey:'首付款',dicvalue:'首付款'},{dickey:'首付款+按揭款',dicvalue:'首付款+按揭款'}],
             jgzt:[{dickey:'监管中',dicvalue:'监管中'},{dickey:'监管完成',dicvalue:'监管完成'},{dickey:'监管解除',dicvalue:'监管解除'}],
-            exportTime: ''
+            exportTime: '',
+            progressBarVisible: false,
             }
 		},
 		async created() {
@@ -173,6 +179,71 @@
        
 		
 		methods: {
+                    exportExcel1() {
+
+            this.progressBarVisible = true;
+
+            // 构建导出URL
+            let exportUrl = '';
+            if (window.location.href.indexOf('localhost') > -1) {
+                exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52195_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
+            } else {
+                exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52195_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
+            }
+
+            // 使用http_no_response获取Excel文件
+            http_no_response.get(exportUrl, { responseType: 'arraybuffer' }).then(res => {
+                let blob = new Blob([res.data], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+                let objectUrl = URL.createObjectURL(blob);
+                let aLink = document.createElement('a');
+                aLink.download = '导出流水明细.xlsx';
+                aLink.href = objectUrl;
+                document.body.appendChild(aLink);
+                aLink.click();
+                document.body.removeChild(aLink);
+                this.progressBarVisible = false;
+            }).catch(error => {
+                console.error('导出失败:', error);
+                this.$message.error('导出失败，请重试');
+                this.progressBarVisible = false;
+            });
+        },
+            exportExcel(){
+                if (!this.searchInfo.kssj || !this.searchInfo.jssj) {
+                    this.$message.error('请先选择开始时间和结束时间');
+                    return;
+                }
+
+                if (this.searchInfo.kssj > this.searchInfo.jssj) {
+                    this.$message.error('开始时间不能大于结束时间');
+                    return;
+                }
+
+                this.progressBarVisible = true;
+                // 构建导出URL
+                let exportUrl = '';
+                if (window.location.href.indexOf('localhost') > -1) {
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52199_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
+                } else {
+                    exportUrl = window.baseConfig.baseUrl.replace("ii/#", "ii-ui") + '/export/downloadTableFile?parameter=52199_kssj:' + this.searchInfo.kssj + '_jssj:' + this.searchInfo.jssj;
+                }
+                            // 使用http_no_response获取Excel文件
+            http_no_response.get(exportUrl, { responseType: 'arraybuffer' }).then(res => {
+                let blob = new Blob([res.data], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+                let objectUrl = URL.createObjectURL(blob);
+                let aLink = document.createElement('a');
+                aLink.download = '存量房资金监管自动对账结果.xlsx';
+                aLink.href = objectUrl;
+                document.body.appendChild(aLink);
+                aLink.click();
+                document.body.removeChild(aLink);
+                this.progressBarVisible = false;
+            }).catch(error => {
+                console.error('导出失败:', error);
+                this.$message.error('导出失败，请重试');
+                this.progressBarVisible = false;
+            });
+            },
             searchFndata(){
                 let jyfqsj = this.$bit.bitDateFormat().substring(0,7)
                 jyfqsj = jyfqsj+'-01'
@@ -332,7 +403,7 @@
   padding: 8px 0;
   border-bottom: 1px solid #dcdfe6;
   background-color: #f5f7fa;
-  width: calc(100% + 638px);
+  width: calc(100% + 766px);
 }
 .export-time{margin-top:8px;font-size:13px;color:#666;text-align:left;}
 .table-tips{margin-top:4px;font-size:12px;color:#666;text-align:left;}
