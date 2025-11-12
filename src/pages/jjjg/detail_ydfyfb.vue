@@ -460,10 +460,6 @@ export default {
 
         //根据ywbh获取合同
 		async getHtFn(callback) {
-            if(this.modulesData.zjr.length<1){
-                callback()
-                return false
-            }
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
