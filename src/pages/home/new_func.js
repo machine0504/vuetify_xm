@@ -168,6 +168,8 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                         }
                                     }else if(m.hdmc=='申请'&&window.baseConfig.versionType.indexOf('邢台')>=0&&m.sjywmc == '存量房抵押'){
                                         m.hddyymxh = m.hddyymxh.replace('list', 'list_drdfdy');
+                                    }else if(m.hdmc=='申请'&&m.sjywmc == '存量房房源核验'){
+                                        m.hddyymxh = m.hddyymxh.replace('list_clf_gr_fb', 'list_staff');
                                     }else if(m.hdmc=='申请'&&window.baseConfig.versionType.indexOf('重庆')>=0&&(m.sjywmc == '存量房买卖抵(买卖)'||m.sjywmc == '存量房转移（买卖）')){
                                         m.hddyymxh = m.hddyymxh.replace('list_fb', 'staff_clf');
                                     }else if(m.sjywmc.indexOf('交易数据日|月报表')>=0){
@@ -252,6 +254,9 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     if (grInfo.dwinfo.dwlb == '经纪企业'){
                                         Vue.prototype.$bit.router.push('/list_clf_zjjg')
                                     }
+                                }else if(m.hdmc=='申请'&&m.sjywmc == '存量房房源核验'){
+                                   
+                                    Vue.prototype.$bit.router.push('/list_clf?',{ywxh:m.ywdyxh})
                                 }else if(m.llywmc.indexOf('房源发布')!=-1){
                                     if(window.baseConfig.versionType.indexOf('北海') != -1){
                                         let shareConfig = {config3: `请分享二维码给权利人授权`}
