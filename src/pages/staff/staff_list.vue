@@ -1937,7 +1937,7 @@ export default {
                       await this.$loading.show();
                       this.selected = [item];
                       await this.jfjfzCreateYWBBHFn();
-                    } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
+                    }else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
                       await this.createDYZXYWFn(item);
                     } else if (this.$route.query.ywxlxh) {
                       this.$bit.router.push(
@@ -1977,7 +1977,7 @@ export default {
             houseArr: [item],
           },true)
         }else{
-                  //判断能否做业务
+            //判断能否做业务
         if (item.infoComplete && item.infoComplete == true) {
           if (this.ywdy.hddy.sjywmc.indexOf("抵(买卖)") != -1) {
             item.sfcjdyyw = "是";
@@ -1989,7 +1989,9 @@ export default {
                 await this.$loading.show();
                 this.selected = [item];
                 await this.jfjfzCreateYWBBHFn();
-              } else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
+              } else if (this.ywdy.hddy.sjywmc == "存量房房源核验"){
+                await this.createfyhy(item)
+              }  else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
                 await this.createDYZXYWFn(item);
               } else if (this.$route.query.ywxlxh) {
                 this.$bit.router.push(
@@ -2495,6 +2497,46 @@ export default {
             await this.$loading.hide();
           });
       }
+    },
+    //房源核验生成业务
+    async createfyhy(item){
+      let zjrObj = {
+          dwlb: this.grInfo.dwinfo.dwlb,
+          dwqch: this.grInfo.dwinfo.dwqch,
+          dwxh: this.grInfo.dwinfo.dwxh,
+          grqch: this.grInfo.grqch,
+          grxh: this.grInfo.grxh,
+          zjhm: this.grInfo.zjhm,
+          zjlb: this.grInfo.zjlb,
+          zjrlb: this.grInfo.dwlb
+        }
+      
+      await this.$loading.show()
+      let val = item
+      let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
+      await this.$http.post('/businesslpb/getHouseDetail', data, { bitload: false }).then(async res => {
+        let indexModulesData = await this.$bit.modulesDataFn(res)
+        indexModulesData.ywxh = this.ywxh;
+        if (this.sjly) {
+          indexModulesData.hd.sjly = this.sjly;
+        }
+       
+        indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
+        indexModulesData.sfcjdyyw = item.sfcjdyyw;
+        this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
+          indexModulesData = resModulesData;
+          indexModulesData = this.$bit.initKDXXFn(indexModulesData);
+          indexModulesData.zjr = []
+          indexModulesData.zjr.push(zjrObj);
+
+          let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
+          if(this.ywdy.hddy.sjywmc == '存量房房源核验'){
+            this.$router.replace(`detail_ydfyfb?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+            return false
+          }
+          this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+        })
+      })
     },
     async wqzhuxiao(item) {
       this.$loading.show();

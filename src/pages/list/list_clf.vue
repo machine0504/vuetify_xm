@@ -26,6 +26,16 @@
             搜索
           </v-btn>
         </div>
+        <div class="r" v-if="this.ywdy.hddy.sjywmc.indexOf('存量房房源核验')!=-1">
+          <bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="全称" placeholder="请输入全称"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+          <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+          <bit-input class="search-input" v-if="versionType.indexOf('铜陵')>=0&&this.ywdy.hddy.sjywmc == '存量房抵押注销'" required v-model="searchData.dyzmh" auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
+          <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+            <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+            搜索
+          </v-btn>
+        </div>
         <!-- 2022-3-16 存量房买卖合同注销时不显示筛选 -->
         <div class="r" v-if="versionType.indexOf('重庆')!=-1&&this.ywdy.hddy.llywmc.indexOf('注销')<0">
           <bit-input class="search-input" required v-model="searchData.djywzmzshm" auto-grow label="所有权证号" placeholder="所有权证号"></bit-input>
@@ -120,7 +130,7 @@
             <!-- 业务办理 房 -->
             <template>
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)" data-cy="apply_clf">
-                申请
+                申请1
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn class="ml-1 l0" color="primary" v-if="versionType.indexOf('连云港')!=-1 && (!item.hdjdydm || item.hdjdydm.length != 28)" @click="gozxppFn(item)">
@@ -604,7 +614,7 @@ export default {
           return false;
         }
       }
-      if(this.versionType.indexOf('北海') != -1){
+      if(this.versionType.indexOf('北海') != -1&&this.ywdy.hddy.sjywmc!='存量房房源核验'){
         if(!this.searchData.fwzl){
           await this.$message.warning('请输入坐落');
           return false;
@@ -1188,18 +1198,19 @@ export default {
     //个人发起直接生成业务
     async createGRMM(item) {
       let zjrObj = {}
-      if(this.zjrData.dwinfo){
+      if(this.grInfo.dwlb == '经纪企业'){
         zjrObj = {
-          dwlb: this.zjrData.dwinfo.dwlb,
-          dwqch: this.zjrData.dwinfo.dwqch,
-          dwxh: this.zjrData.dwinfo.dwxh,
-          grqch: this.zjrData.userinfo.grqch,
-          grxh: this.zjrData.userinfo.grxh,
-          zjhm: this.zjrData.userinfo.zjhm,
-          zjlb: this.zjrData.userinfo.zjlb,
+          dwlb: this.grInfo.dwinfo.dwlb,
+          dwqch: this.grInfo.dwinfo.dwqch,
+          dwxh: this.grInfo.dwinfo.dwxh,
+          grqch: this.grInfo.grqch,
+          grxh: this.grInfo.grxh,
+          zjhm: this.grInfo.zjhm,
+          zjlb: this.grInfo.zjlb,
           zjrlb: '经纪企业'
         }
       }
+    
       await this.$loading.show()
       let val = item
       let data = { ywxh: this.ywxh, houseArr: [item], ...val, ...{ dqdwlb: this.grInfo.dqdwlb, llywmc: this.ywdy.hddy.llywmc } }
