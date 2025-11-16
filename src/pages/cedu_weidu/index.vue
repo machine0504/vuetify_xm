@@ -236,12 +236,12 @@ export default {
     ];
 
     const measureOptions = [
+	  { key: 'JZMJ', label: '建筑面积' },
+	  { key: 'TNJZMJ', label: '套内建筑面积' },
+	  { key: 'FTJZMJ', label: '分摊建筑面积' },
       { key: 'ZDMJ', label: '宗地面积' },
       { key: 'DSJGZJ', label: '地上监管资金' },
       { key: 'DXJGZJ', label: '地下监管资金' },
-      { key: 'JZMJ', label: '建筑面积' },
-      { key: 'TNJZMJ', label: '套内建筑面积' },
-      { key: 'FTJZMJ', label: '分摊建筑面积' },
       { key: 'DXBFJZMJ', label: '地下部分建筑面积' },
       { key: 'QTJZMJ', label: '其它建筑面积' },
       { key: 'GYTDMJ', label: '共有土地面积' },
