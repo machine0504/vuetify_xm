@@ -268,5 +268,10 @@ export default [{
         name:'tlbdccx',
         component:()=>import('@/pages/bdcselect/tlbdccx')
     },
+    {
+        path:'/cedu_weidu',
+        name:'cedu_weidu',
+        component:()=>import('@/pages/cedu_weidu/index')
+    }
 
 ]
