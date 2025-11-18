@@ -386,6 +386,8 @@ export default {
                 }],
             zxcanEdit:false,
             canEdit:false,
+
+            state:0,
         
         }
     },
@@ -440,9 +442,6 @@ export default {
 				});
 		},
         
-
-     
-
         //获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
@@ -720,10 +719,8 @@ export default {
 
             // 绘制 Logo 到二维码中心（直接融入 Canvas）
             ctx.drawImage(logoImg, x, y, logoSize, logoSize);
-            },
+        },
        
-        
-
         validateFn(){
             let form  = true
             // 解析日期字符串为Date对象
