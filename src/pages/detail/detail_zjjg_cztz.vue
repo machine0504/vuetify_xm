@@ -347,7 +347,7 @@ export default {
             nameExit,
             formRules,
             zjjgdata:{},
-            tkfs:[{text:'原路返回',value:'原路返回'},{text:'指定账户',value:'指定账户退款'}],
+            tkfs:[{text:'原路退回',value:'原路退回'},{text:'指定账户',value:'指定账户退款'}],
             showbankdialog:false,
             titleString:'收款企业',
         }
