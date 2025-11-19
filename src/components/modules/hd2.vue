@@ -111,7 +111,7 @@
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-                  <template v-if="versionType.indexOf('北海')<0&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount<2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('北海')<0&&(data.hCount<2||versionType.indexOf('邢台')>=0)&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
@@ -589,7 +589,7 @@ export default {
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
     }
-    if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1){
+    if(this.versionType.indexOf('邢台')>=0){
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       this.fkfsData.push({ dickey: '按揭贷款' })
     }
