@@ -589,7 +589,7 @@ export default {
     } else {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
     }
-    if(this.versionType.indexOf('邢台')>=0){
+    if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.sjywmc.indexOf('抵(买卖)') != -1){
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       this.fkfsData.push({ dickey: '按揭贷款' })
     }
