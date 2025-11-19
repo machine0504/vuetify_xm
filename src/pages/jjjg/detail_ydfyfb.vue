@@ -94,7 +94,7 @@
                     
                     </v-tab-item>
                     
-                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1" href="#tab_qixian"  key="tab_qixian" title="委托期限">
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_qixian"  key="tab_qixian" title="委托期限">
                         <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
@@ -106,8 +106,8 @@
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit'  required   auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required no   auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
                                            
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input :noDefault='true' :disabled='!canEdit'  :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbwtnr" required auto-grow label="其他委托内容" ></bit-input>
@@ -171,11 +171,12 @@
                     
                     </v-tab-item>
 
-                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
                         <span>房地产经纪机构</span>
                     </v-tab>
-                    <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
-                        <div class="modules-div">
+                    <v-tab-item :eager='showTabItem' value="tab_jingjiren" key="tab_jingjiren">
+                        <v-form ref="submitform6" lazy-validation>
+                        <div class="modules-div" v-if="state!=3">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
                                 <div  v-for="(gr, index) in modulesData.zjr"  :key="'index1_'+index" class="modules-content">
@@ -195,10 +196,36 @@
                                     </v-card>
                                 </div>
                             </div>
+                            
                         </div>
+                        <div class="modules-div" v-if="state==3">
+                            <div>
+                                <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <div  v-for="(gr, index) in modulesData.zjr"  :key="'index1_'+index" class="modules-content">
+                                    <v-card v-if="gr.zjrlb=='经纪企业'" outlined>
+                                        <v-card-text class="pa-1 pb-3 pt-1">
+                                            <v-row class="pa-0 ma-0">
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="经纪机构名称" :disabled='!canEdit' :rules="formRules.NOEmpty" required  v-model="gr.dwqch" ></bit-input></v-col>
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" disabled></bit-input></v-col> -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员姓名" v-model="gr.grqch"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-select required label="证件类型" v-model="gr.zjlb" :items="$selectList.personzjlb" :disabled="!canEdit" item-text="dickey" item-value="dickey" :rules="formRules.NOEmpty" ></bit-select>
+                                            
+                                            </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号"  disabled></bit-input></v-col> -->
+                                            </v-row>
+                                        </v-card-text>
+                                
+                                    </v-card>
+                                </div>
+                            </div>
+                        </div>
+                        </v-form>
                     </v-tab-item>
                     
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==1" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==3" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
                         <span>房屋信息</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_fangwu" key="tab_fangwu">
@@ -444,16 +471,45 @@ export default {
         //获取业务详情
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
+              
 				this.modulesData = res
+
+                  //初始化一下权力起始日期
+                const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+                const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
+                // 计算两个日期之间的毫秒差，并转换为天数
+                const timeDiff = Math.abs(date1.getTime() - date2.getTime());
+                const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                if(dayDiff >= 3000){
+                    this.modulesData.yd_ql.syq[0].qlqsrq = null
+                     this.modulesData.yd_ql.syq[0].qljsrq = null
+                }
+
                 this.state = this.modulesData.hd.state
                 if(this.state == ''||this.state == undefined||this.state == null){
                     this.state = 0
                 }
-                if(this.grInfo.dqdwlb == '经纪企业'){
-                    this.modulesData.zjr.forEach(item=>{
-
-                    })
+                if(this.modulesData.xgr.jd_xgr&&this.modulesData.xgr.jd_xgr.dwlb&&this.modulesData.xgr.jd_xgr.dwlb=='住建/房管'){
+                    this.state = 3
                 }
+                if(this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb&&this.modulesData.xgr.yd_xgr.dwlb=='住建/房管'){
+                    this.state = 3
+                }
+               
+                if(this.state==3&&this.modulesData.zjr.length<1){
+                    let zjrObj = {
+                        dwlb:  '经纪企业',
+                        dwqch: '',
+                        grqch:'',
+                        zjhm: '',
+                        zjlb: '',
+                        zjrlb:  '经纪企业',
+                    
+                    }
+                    this.modulesData.zjr.push(zjrObj)
+                }
+             
+            
 			})
 			if (callback) {
 				callback();
@@ -522,7 +578,7 @@ export default {
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
                 //显示提交按钮
-                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
+                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0||this.state==3){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -806,6 +862,12 @@ export default {
             }
             if(!this.$refs.submitgr.validate()){
                 this.tab = 'tab_diyaren'
+                form =  false
+                this.$message.error('必填信息未填写完整，或格式错误')
+            }
+
+            if(!this.$refs.submitform6.validate()){
+                this.tab = 'tab_jingjiren'
                 form =  false
                 this.$message.error('必填信息未填写完整，或格式错误')
             }

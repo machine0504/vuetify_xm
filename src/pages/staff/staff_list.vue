@@ -2500,16 +2500,7 @@ export default {
     },
     //房源核验生成业务
     async createfyhy(item){
-      let zjrObj = {
-          dwlb: this.grInfo.dwinfo.dwlb,
-          dwqch: this.grInfo.dwinfo.dwqch,
-          dwxh: this.grInfo.dwinfo.dwxh,
-          grqch: this.grInfo.grqch,
-          grxh: this.grInfo.grxh,
-          zjhm: this.grInfo.zjhm,
-          zjlb: this.grInfo.zjlb,
-          zjrlb: this.grInfo.dwlb
-        }
+
       
       await this.$loading.show()
       let val = item
@@ -2527,7 +2518,7 @@ export default {
           indexModulesData = resModulesData;
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
           indexModulesData.zjr = []
-          indexModulesData.zjr.push(zjrObj);
+          // indexModulesData.zjr.push(zjrObj);
 
           let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
           if(this.ywdy.hddy.sjywmc == '存量房房源核验'){
