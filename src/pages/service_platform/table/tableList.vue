@@ -61,7 +61,7 @@
         </v-col>
       </div>
     </section>
-    <div class="side-box">
+    <div class="side-box" v-if="city.indexOf('铜陵') == -1">
       <div class="side-left">
         <img width="76" height="76" :src="selectType==1? data.codeApp:data.codeGzh" />
         <p>{{selectType==1?'扫码下载APP':'扫码关注公众号'}}</p>

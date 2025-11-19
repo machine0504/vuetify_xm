@@ -35,13 +35,48 @@
                     <v-select dense hide-details outlined :items="sjywmcOptions" v-model="dimensionValues.SJYWMC"
                         label="实际业务名称" clearable></v-select>
                 </v-col>
+                <!-- 建筑结构：下拉框 -->
+                <v-col v-if="selectedWd.includes('JZJG')" cols="12" sm="6" md="3">
+                    <v-select dense hide-details outlined :items="jzjgOptions" v-model="dimensionValues.JZJG"
+                        item-text="dickey"
+				        item-value="dicvalue"
+                        label="建筑结构" clearable></v-select>
+                </v-col>
+                <!-- 规划用途：下拉框 -->
+                <v-col v-if="selectedWd.includes('GHYT')" cols="12" sm="6" md="3">
+                    <v-select dense hide-details outlined :items="ghytOptions" v-model="dimensionValues.GHYT"
+                        item-text="dickey"
+				        item-value="dicvalue"
+                        label="规划用途" clearable></v-select>
+                </v-col>
+                <!-- 付款节点：下拉框 -->
+                <v-col v-if="selectedWd.includes('FKJD')" cols="12" sm="6" md="3">
+                    <v-select dense hide-details outlined :items="fkjdOptions" v-model="dimensionValues.FKJD"
+                        item-text="dickey"
+				        item-value="dicvalue"
+                        label="付款节点" clearable></v-select>
+                </v-col>
+                <!-- 付款用途：下拉框 -->
+                <v-col v-if="selectedWd.includes('FKYT')" cols="12" sm="6" md="3">
+                    <v-select dense hide-details outlined :items="fkytOptions" v-model="dimensionValues.FKYT"
+                        item-text="dickey"
+				        item-value="dicvalue"
+                        label="付款用途" clearable></v-select>
+                </v-col>
+                <!-- 交易者性质：下拉框 -->
+                <v-col v-if="selectedWd.includes('jyzxz')" cols="12" sm="6" md="3">
+                    <v-select dense hide-details outlined :items="grxzOptions" v-model="dimensionValues.jyzxz"
+                        item-text="dickey"
+				        item-value="dicvalue"
+                        label="交易者性质" clearable></v-select>
+                </v-col>
                 <!-- 时间类型维度：日期输入 -->
                 <v-col v-for="k in selectedWd.filter(isTimeKey)" :key="'inline-date-col-' + k" cols="12" sm="6" md="3">
                     <v-text-field dense hide-details outlined type="date" v-model="dimensionValues[k]"
                         :label="getLabel(k)" prepend-inner-icon="mdi-calendar"></v-text-field>
                 </v-col>
                 <!-- 非时间类型维度：文本输入 -->
-                <v-col v-for="k in selectedWd.filter(k => !isTimeKey(k) && k !== 'LLYWMC' && k !== 'SJYWMC')"
+                <v-col v-for="k in selectedWd.filter(k => !isTimeKey(k) && k !== 'LLYWMC' && k !== 'SJYWMC'&& k !== 'JZJG'&& k !== 'GHYT'&& k !== 'FKJD'&& k !== 'FKYT'&& k !== 'jyzxz')"
                     :key="'inline-text-col-' + k" cols="12" sm="6" md="3">
                     <v-text-field dense hide-details outlined v-model="dimensionValues[k]"
                         :label="getLabel(k)"></v-text-field>
@@ -218,6 +253,11 @@ export default {
             measureOptions,
             llywmcOptions: [],
             sjywmcOptions: [],
+            jzjgOptions:localStorage.getItem('tempSelectList')?JSON.parse(localStorage.getItem('tempSelectList')).jzjg:[],
+            ghytOptions:localStorage.getItem('tempSelectList')?JSON.parse(localStorage.getItem('tempSelectList')).ghyt:[],
+            fkjdOptions:localStorage.getItem('tempSelectList')?JSON.parse(localStorage.getItem('tempSelectList')).fkjd:[],
+            fkytOptions:localStorage.getItem('tempSelectList')?JSON.parse(localStorage.getItem('tempSelectList')).fkyt:[],
+            grxzOptions:localStorage.getItem('tempSelectList')?JSON.parse(localStorage.getItem('tempSelectList')).grxz:[],
             selectedWd: [dimensionOptions[0]?.key],
             selectedCe: [measureOptions[0]?.key],
             // 维度条件值（key->value）
