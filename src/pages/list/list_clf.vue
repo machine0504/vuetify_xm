@@ -130,7 +130,7 @@
             <!-- 业务办理 房 -->
             <template>
               <v-btn class="ml-1 l0" color="primary" @click="goApplyFn(item)" data-cy="apply_clf">
-                申请1
+                申请
                 <v-icon style="width: 10px;margin-top: 2px;">mdi-chevron-right</v-icon>
               </v-btn>
               <v-btn class="ml-1 l0" color="primary" v-if="versionType.indexOf('连云港')!=-1 && (!item.hdjdydm || item.hdjdydm.length != 28)" @click="gozxppFn(item)">
@@ -1198,7 +1198,7 @@ export default {
     //个人发起直接生成业务
     async createGRMM(item) {
       let zjrObj = {}
-      if(this.grInfo.dwlb == '经纪企业'){
+      if(this.grInfo.dqdwlb == '经纪企业'){
         zjrObj = {
           dwlb: this.grInfo.dwinfo.dwlb,
           dwqch: this.grInfo.dwinfo.dwqch,
@@ -1230,7 +1230,7 @@ export default {
           indexModulesData = resModulesData;
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
         
-          if(this.zjrData.dwinfo){
+          if(this.grInfo.dqdwlb == '经纪企业'){
             indexModulesData.zjr = []
             indexModulesData.zjr.push(zjrObj);
           }

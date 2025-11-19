@@ -94,7 +94,7 @@
                     
                     </v-tab-item>
                     
-                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_qixian"  key="tab_qixian" title="委托期限">
+                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1" href="#tab_qixian"  key="tab_qixian" title="委托期限">
                         <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
@@ -171,7 +171,7 @@
                     
                     </v-tab-item>
 
-                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
+                    <v-tab v-if="this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
                         <span>房地产经纪机构</span>
                     </v-tab>
                     <v-tab-item  value="tab_jingjiren" key="tab_jingjiren">
@@ -198,7 +198,7 @@
                         </div>
                     </v-tab-item>
                     
-                    <v-tab href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==1" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
                         <span>房屋信息</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_fangwu" key="tab_fangwu">
@@ -259,8 +259,6 @@
                         </v-form>
                     </v-tab-item>
 
-                    
-                    
                     <!-- 这里是合同维护页签 -->
                     <template v-for="(ht, index) in htwh">
                         <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -280,28 +278,29 @@
                     </template>
 
                     <!-- 这里是合同预览页签 -->
-                <template v-for="(ht, index) in htyl">
-                            <v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
-                                <span>{{ht.mc}}</span>
-                            </v-tab>
-                            <v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
-                                <template v-if="ht.lj.indexOf('editContractCol') != -1">
-                                    <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
-                                </template>
-                                <template v-else-if="ht.lj.indexOf('editContract') != -1">
-                                    <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
-                                </template>
-                                <template v-else>
-                                    <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
-                                </template>
-                            </v-tab-item>
-                        </template>
-                        <v-tab href="#tab_fujian"  key="tab_fujian" title="上传附件">
-                            <span>上传附件</span>
+                    <template v-for="(ht, index) in htyl">
+                        <v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                            <span>{{ht.mc}}</span>
                         </v-tab>
-                        <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
-                                <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
+                        <v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                            <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                                <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+                            </template>
+                            <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                                <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                            </template>
+                            <template v-else>
+                                <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                            </template>
                         </v-tab-item>
+                    </template>
+
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==1" href="#tab_fujian"  key="tab_fujian" title="上传附件">
+                        <span>上传附件</span>
+                    </v-tab>
+                    <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
+                            <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
+                    </v-tab-item>
                 </v-tabs>
          
         </div>
@@ -446,6 +445,10 @@ export default {
 		async getDetailDataFn(callback){
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
 				this.modulesData = res
+                this.state = this.modulesData.hd.state
+                if(this.state == ''||this.state == undefined||this.state == null){
+                    this.state = 0
+                }
                 if(this.grInfo.dqdwlb == '经纪企业'){
                     this.modulesData.zjr.forEach(item=>{
 
@@ -459,6 +462,18 @@ export default {
 
         //根据ywbh获取合同
 		async getHtFn(callback) {
+            if(this.modulesData.zjr&&this.modulesData.zjr.length>0&&this.state==0){
+                this.htwh = [];
+			    this.htyl = [];
+                callback();
+                return false
+            }
+            if(this.modulesData.zjr&&this.modulesData.zjr.length<1){
+                this.htwh = [];
+			    this.htyl = [];
+                callback();
+                return false
+            }
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
@@ -506,6 +521,7 @@ export default {
                 }
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
+                //显示提交按钮
                 if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
                     this.btnType = {
                         backFn:'否',
@@ -558,8 +574,49 @@ export default {
                     }
                 }
                 
+                if(this.state == 0&&this.grInfo.dqdwlb == '经纪企业'&&this.modulesData.zjr.length>0){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `分享二维码给委托人`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                                }
+                            }
+                        ]
+                    }
+                }
+                if(this.state == 0&&this.grInfo.dqdwlb == '有房家庭'&&this.modulesData.zjr.length>0){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: '不同意',
+                                color: 'primary',
+                                fn: async () => {
+                                    this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                }
+                            },
+                            {
+                                str: '同意',
+                                color: 'primary',
+                                fn: async () => {
+                                    this.$loading.show()
+                                    this.modulesData.hd.state = 1
+                                    this.$api.saveData(this.modulesData).then(res=>{
+                                        this.$loading.hide()
+                                        this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                    })
+                                }
+                            }
+                        ]
+
+                    }
+                }
                  //经纪机构发起且卖方未同意
-                if(!this.showSubmit&&this.grInfo.dqdwlb == '经纪企业'){
+                if(this.state==1&&!this.showSubmit&&this.grInfo.dqdwlb == '经纪企业'){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -596,7 +653,7 @@ export default {
                         ]
                     }
                 }
-                if(!this.showSubmit&&this.grInfo.dqdwlb == '有房家庭'&&this.modulesData.zjr.length>0){
+                if(this.state==1&&!this.showSubmit&&this.grInfo.dqdwlb == '有房家庭'&&this.modulesData.zjr.length>0){
                     this.btnType = {
                         backFn:'否',
                         btns:[
