@@ -538,12 +538,12 @@ export default {
     try {
       this.data.yd_gr.forEach(item=>{
         if(item.dwqch!=''&&item.dwqch!=undefined&&item.dwqch!=null){
-          if(item.dwqch.indexOf('盐城房投地产开发有限公司')>=0||item.dwqch.indexOf('盐城国辰置业有限公司')>=0){
+          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
             this.showHxg = true
           }
         }
         if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
-          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0){
+          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
             this.showHxg = true
           }
         }

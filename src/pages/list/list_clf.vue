@@ -615,8 +615,16 @@ export default {
         }
       }
       if(this.versionType.indexOf('北海') != -1&&this.ywdy.hddy.sjywmc!='存量房房源核验'){
+       
         if(!this.searchData.fwzl){
           await this.$message.warning('请输入坐落');
+          return false;
+        }
+        
+      }
+      if(this.ywdy.hddy.sjywmc=='存量房房源核验'){
+        if(!this.searchData.hdjdydm){
+          await this.$message.warning('不动产单元号');
           return false;
         }
       }

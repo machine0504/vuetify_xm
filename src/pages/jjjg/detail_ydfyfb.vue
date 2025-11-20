@@ -225,7 +225,7 @@
                         </v-form>
                     </v-tab-item>
                     
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==3" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
+                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
                         <span>房屋信息</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_fangwu" key="tab_fangwu">
@@ -578,7 +578,7 @@ export default {
             }
             if(this.ywdy.hddy.hdwzh=='首活动'){
                 //显示提交按钮
-                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0||this.state==3){
+                if(this.grInfo.dqdwlb == '经纪企业'||this.modulesData.zjr.length==0){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -765,6 +765,54 @@ export default {
                             }
                         ]
 
+                    }
+                }
+
+                if(this.state == 3){
+                    this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `保存`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.validateFn()){
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData(this.modulesData).then(res=>{
+											this.getHtFn();//预刷新合同
+                                            this.$loading.hide()
+                                        })
+                                    }
+                                
+                                }
+                            },
+                            {
+                                str: `提交`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.validateFn()){
+                                        if(this.$bit.deviceType=='PC'){
+                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                is.$api.saveData(this.modulesData)
+                                                this.$bit.router.replace('/list_history');}}])
+                                        }else{
+                                            //这里添加业务序号
+                                            this.$loading.show()
+                                            this.$api.saveData(this.modulesData).then(res=>{
+                                                this.getHtFn();//预刷新合同
+                                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                                    this.$loading.show()
+                                                    this.$message.success('提交业务成功')
+                                                    this.$router.push({path:"/index"})
+                                                })
+                                            })
+                                        }
+                                    }
+                                
+                                }
+                            }
+                        ]
                     }
                 }
             }
