@@ -39,19 +39,15 @@
         </div>
         
         <div class='scroll' v-if='showhtml' v-html='html'></div>
-		
-		<ProgressBar v-if="progressBarVisible" />
 	</div>
 </template>
 
 <script>
     import {http_no_response} from '@/common/http'
     import { formRules } from "@/common/validate-rules.js";
-	import ProgressBar from '@/components/ExportProgress/ExportProgress.vue';
 	
 	export default {
         name:'bh_sjtj',
-		components: { ProgressBar},
 		data(){
             return {
 			progressBarVisible: false,
@@ -108,7 +104,6 @@
 					this.$message.error('请先选择查询信息')
 				}else{
 					this.$loading.show();
-					this.progressBarVisible = true;
 					let url = '/sjtj/previewExcel'
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
@@ -119,7 +114,6 @@
 						this.html = res.data.htmlStr
 						this.fileInfo ={fileuuid:res.data.fileuuid} 
 						this.$loading.hide();
-						this.progressBarVisible = false;
 					})
 				}
             },
