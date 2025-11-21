@@ -115,7 +115,7 @@
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
-                    <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+                    <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1&&versionType.indexOf('邢台')>=0))">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <template v-if="isStaff==='是'&&$bitconfig.showWY()">
                           <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"></bit-input-2>
