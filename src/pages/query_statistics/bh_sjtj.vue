@@ -3,15 +3,25 @@
         <div class="search-area"  ref="searchRef">
             <v-form ref="form_dtyq" lazy-validation >
 				<div class="bit-title">
-				  <bit-title title="数据统计"></bit-title>
+				  <bit-title title="数据统计报表"></bit-title>
 				</div>
                 <v-row >
 					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 					    <bit-select :rules="formRules.NOEmpty" label="报表类型" :noDefault='true'  v-model="searchInfo.bblx" :items="mxlx" item-text="dickey" 
 						item-value="dicvalue" @change="bblxchange"></bit-select>
 					</v-col>
-					
 					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					  <bit-date :rules="formRules.NOEmpty" label="开始时间" auto-grow v-model="searchInfo.kssj" :today="false"></bit-date>
+					</v-col>
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					  <bit-date :rules="formRules.NOEmpty" label="结束时间" auto-grow v-model="searchInfo.jssj" :today="false"></bit-date>
+					</v-col>
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					</v-col>
+					<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+					</v-col>
+					
+					<!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 					    <v-menu
 					        ref="menu"
 					        v-model="menu2"
@@ -28,7 +38,7 @@
 					       
 					        </v-date-picker>
 					    </v-menu>
-					</v-col>
+					</v-col> -->
                     <v-col class="pa-0 px-2 search-btn" cols="12" sm="12" md="6" lg="4">
                         <v-btn @click='searchFn'  color="primary">查询</v-btn>
                         <v-btn @click='searchFndata'  style="margin-left:5px"  color="primary">重置</v-btn>
@@ -107,8 +117,9 @@
 					let url = '/sjtj/previewExcel'
 					this.showhtml = false
 					let kssj = this.searchInfo.kssj.toString();
+					let jssj = this.searchInfo.jssj.toString();
 					console.log('结束时间2',this.searchInfo.jssj)
-					http_no_response.post(url,{ dayDate: kssj,tempid:this.searchInfo.bblx }).then(res=>{
+					http_no_response.post(url,{ kssj: kssj,jssj: jssj,tempid:this.searchInfo.bblx }).then(res=>{
 						this.html = ''
 						this.showhtml = true
 						this.html = res.data.htmlStr

@@ -6,16 +6,16 @@
     <div class="progress-status" style="color: #888888;" v-if="progress < 50">
       <div class="scrolling-text">正在查询数据...</div>
     </div>
-    <div class="progress-status" style="color: #ffaa00;" v-else-if="progress < 80 && progress >= 50">
+    <div class="progress-status" style="color: #888888;" v-else-if="progress < 80 && progress >= 50">
       <div class="scrolling-text">正在解析数据...</div>
     </div>
-	<div class="progress-status" style="color: #79b500;" v-else-if="progress < 90 && progress >= 80">
+	<div class="progress-status" style="color: #888888;" v-else-if="progress < 90 && progress >= 80">
 	  <div class="scrolling-text">努力加载中...</div>
 	</div>
-    <div class="progress-status" style="color: #208b37;" v-else-if="progress < 98 && progress >= 90">
+    <div class="progress-status" style="color: #888888;" v-else-if="progress < 98 && progress >= 90">
       <div class="scrolling-text">即将完成，请稍候...</div>
     </div>
-	<div class="progress-status" style="color: #208b37;" v-else-if="progress == 98 ">
+	<div class="progress-status" style="color: #888888;" v-else-if="progress == 98 ">
 	  <div class="scrolling-text">数据处理中，即将显示...</div>
 	</div>
   </div>
