@@ -579,7 +579,7 @@
 					{ text: '序号', align: 'center', value: 'xh' },
 					{ text: '业务编号', align: 'center', value: 'ywbh' },
 					{ text: '业务名称', align: 'center', value: 'sjywmc' },
-					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
+					{ text: '网签合同号', align: 'center', value: 'htbh' },
 					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },

@@ -501,9 +501,9 @@ export default [
 	
 	},
 	{
-		path: '/bh_xmtj',
-		name: 'bh_xmtj',
-		component: ( ) => import( '@/pages/query_statistics/bh_xm_query_statistics.vue' ),
+		path: '/bh_sjtj',
+		name: 'bh_sjtj',
+		component: ( ) => import( '@/pages/query_statistics/bh_sjtj.vue' ),
 	
 	},
 	{

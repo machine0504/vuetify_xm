@@ -228,8 +228,12 @@
                                 <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input disabled auto-grow  label="待冲正金额" suffix="元" v-model="data.tzzje"></bit-input>
                                 </v-col>
+                                <v-col v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input disabled auto-grow  label="监管账号"  v-model="data.jgzzh"></bit-input>
+                                </v-col>
                             </v-row>
                             <v-row v-if="ywdy.hddy.sjywmc.indexOf('商品房资金监管主账户冲正')>=0">
+                                
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-select :noDefault='true' auto-grow label="退款方式" required :rules="formRules.NOEmpty" :items="tkfs"  item-text="text" item-value="value" v-model='data.mode' :disabled="!canEdit"></bit-select>
                                 </v-col>

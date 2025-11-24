@@ -3,7 +3,7 @@
         <div class="search-area"  ref="searchRef">
             <v-form ref="form_dtyq" lazy-validation >
 				<div class="bit-title">
-				  <bit-title title="日|月统计报表"></bit-title>
+				  <bit-title title="数据统计"></bit-title>
 				</div>
                 <v-row >
 					<v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -102,11 +102,10 @@
 					  {dickey:'住建厅商品房库存数据月报表',dicvalue:'147'}]
 			}else if(this.versionType.indexOf('北海') != -1){
 				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
-				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'111'},
-				      {dickey:'月末累计可售情况',dicvalue:'112'},
-				      {dickey:'新建商品房交易情况',dicvalue:'113'},
-				      {dickey:'二手房网签情况',dicvalue:'114'},
-				      {dickey:'商品房项目情况表',dicvalue:'115'}]
+				this.mxlx=[{dickey:'一、新增批准销售情况',dicvalue:'111'},
+				      {dickey:'二、月末累计可售情况',dicvalue:'112'},
+				      {dickey:'三、新建商品房交易情况',dicvalue:'113'},
+				      {dickey:'四、二手房网签情况',dicvalue:'114'}]
 			}else if(this.versionType.indexOf('济源') != -1){
 				this.mxlx=[{dickey:'存量房日报',dicvalue:'70'},
 				      {dickey:'新建商品房日报',dicvalue:'71'},
@@ -160,8 +159,8 @@
 					|| this.searchInfo.bblx=='134' || this.searchInfo.bblx=='135' || this.searchInfo.bblx=='136' || this.searchInfo.bblx=='137' 
 					|| this.searchInfo.bblx=='138' || this.searchInfo.bblx=='139' || this.searchInfo.bblx=='140' || this.searchInfo.bblx=='141' 
 					|| this.searchInfo.bblx=='142' || this.searchInfo.bblx=='143' || this.searchInfo.bblx=='144' || this.searchInfo.bblx=='111'
-					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147' || this.searchInfo.bblx=='73'
-					|| this.searchInfo.bblx=='74' || this.searchInfo.bblx=='75' || this.searchInfo.bblx=='76'){//月报
+					|| this.searchInfo.bblx=='146' || this.searchInfo.bblx=='147' || this.searchInfo.bblx=='73' || this.searchInfo.bblx=='112'
+					|| this.searchInfo.bblx=='74' || this.searchInfo.bblx=='75' || this.searchInfo.bblx=='76' || this.searchInfo.bblx=='113' || this.searchInfo.bblx=='114'){//月报
 						dayDate = kssj.substring(0,7);
 					}else if(this.searchInfo.bblx=='132' || this.searchInfo.bblx=='133'){//年报
 						dayDate = kssj.substring(0,4);

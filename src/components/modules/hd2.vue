@@ -111,11 +111,11 @@
                       <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
                     </template>
                   </v-col>
-                  <template v-if="versionType.indexOf('北海')<0&&ywdy.hddy.llywmc.indexOf('存量房')!=-1&&data.hCount<2&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
+                  <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('北海')<0&&(data.hCount<2||versionType.indexOf('邢台')>=0)&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-select :required="canEdit()" label="付款方式" :disabled="!canEdit()" v-model="data.yd_ql.syq[0].fkfs" :items="fkfsData" itemValue="dickey" itemText="dickey" :rules="canEdit()?formRules.NOEmpty:[]"></bit-select>
                     </v-col>
-                    <template v-if="data.yd_ql.syq[0].fkfs&&data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1">
+                    <template v-if="data.yd_ql.syq[0].fkfs&&(data.yd_ql.syq[0].fkfs.indexOf('分期付款')!=-1||(data.yd_ql.syq[0].fkfs.indexOf('按揭贷款')!=-1&&versionType.indexOf('邢台')>=0))">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <template v-if="isStaff==='是'&&$bitconfig.showWY()">
                           <bit-input-2 :disabled="!canEdit('sfkje')" :required="canEdit('sfkje')" uppercase auto-grow label="首付款" v-model="data.yd_ql.syq[0].sfkje" suffix="万元"></bit-input-2>
@@ -538,12 +538,12 @@ export default {
     try {
       this.data.yd_gr.forEach(item=>{
         if(item.dwqch!=''&&item.dwqch!=undefined&&item.dwqch!=null){
-          if(item.dwqch.indexOf('盐城房投地产开发有限公司')>=0||item.dwqch.indexOf('盐城国辰置业有限公司')>=0){
+          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
             this.showHxg = true
           }
         }
         if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
-          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0){
+          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
             this.showHxg = true
           }
         }
