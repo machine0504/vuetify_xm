@@ -46,7 +46,7 @@
                 </v-btn>
 
                 <v-btn v-if="versionType.indexOf('北海')>=0||versionType.indexOf('济源')>=0" @click='applybhcz(item)'  class="ml-1 l0"  color="primary" >
-                    发起冲正
+                    发起退款
                 </v-btn>
                 <!-- <v-btn v-if="ywxh==820767"   class="ml-1 l0"  color="primary" >
                     发起调账
