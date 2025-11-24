@@ -958,7 +958,7 @@
                 grqch: this.ywData.kfqy.dwqch,
                 zhdjdydm: this.ywData.zh.qzh.xqyh + this.ywData.zh.qzh.lh ,
                 zjhm:this.ywData.kfqy.zjhm,
-                jzhwzht:2,
+                jzhwzht: this.ywData.zh.qzh.jzhwzht,
                 llywmc:this.ywdy.hddy.llywmc
               }
               let queryLpb = await this.$http.post("/businesslpb/getlpb", { ...obh })
