@@ -5,6 +5,7 @@
 				<bit-title title="文档筛选"></bit-title>
 			</div>
 			<v-col cols="12" class="py-2">
+				<bit-input  label="业务编号" v-model="ywbh" placeholder="请输入业务编号" clearable></bit-input>
 				<bit-select :noDefault='true' label="文档类别" v-model="wdlb"  item-text="dickey" item-value="dickey"  :items="$selectList.wdlb" ></bit-select>
 				<bit-input  label="文档名称" v-model="wdmc" placeholder="支持模糊查询" clearable></bit-input>
 			</v-col>
@@ -60,6 +61,7 @@
 		data: () => ({
 			wdmc:null,
 			wdlb:null,
+			ywbh:null,
 			yewuItems: [],
 			ziyuanItems: [],
 			ywdl: null,
@@ -85,7 +87,8 @@
 						zt: 1,
 						ywxh: this.ywxh,
 						wdmc:this.wdmc,
-						wdlb:this.wdlb
+						wdlb:this.wdlb,
+						ywbh:this.ywbh 
 				};
 				this.$http.post('/wd/queryWdList',{"currPageNo": 1,"pageNo": 1, "pageSize": 20,query}).then(res=>{
 			        this.$loading.hide()
@@ -100,7 +103,8 @@
 						zt: 1,
 						ywxh: this.ywxh,
 						wdmc:this.wdmc,
-						wdlb:this.wdlb
+						wdlb:this.wdlb,
+						ywbh:this.ywbh 
 					}
 				};
 				this.p_loadMore(this, "ziyuanItems", "/wd/queryWdList", postData, ifRefresh, null)
