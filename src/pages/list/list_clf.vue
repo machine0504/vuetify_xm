@@ -722,7 +722,7 @@ export default {
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房房源核验"){
-            this.createGRMM(item)
+            this.createXw(item)
           }else if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
             await this.createDYZXYWFn(item)
           } else if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.hdczqllb == '抵押权') {
@@ -1201,6 +1201,14 @@ export default {
           .catch(async err => {
             await this.$loading.hide();
           });
+      }
+    },
+    createXw(item){
+      let obj = item
+      if(this.grInfo.dqdwlb == '有房家庭'){
+        this.$confirm('该业务完成后您的房源及联系电话等信息将同步在北海市房地产交易管理网对外发布!',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+      }else{
+        this.createGRMM(obj)
       }
     },
     //个人发起直接生成业务
