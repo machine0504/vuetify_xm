@@ -96,7 +96,7 @@
                           </div>
                           <v-row class="pa-0 ma-0">
                             <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" @click="openDialog()"> -->
-							<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
+							<v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12" >
                               <!-- <bit-select 
 								  label="收款企业全称" 
 								  :disabled="!(ywdy.hddy.hdwzh === '首活动' && ywData.hd.hdwzh === '首活动'&&ywdy.hddy.llywmc.indexOf('注销') == -1)" 
