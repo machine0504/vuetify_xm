@@ -1734,15 +1734,19 @@ export default {
 			    r++;
 			  }
 			}
+			console.log('项目代理人',this.dlr)
 			this.xmfzr.grxh = null;
 			this.xmfzr.dwxh = null;
 			this.xmfzr.grlb = '项目负责人'
+			this.dlr.grxh = null;
+			this.dlr.dwxh = null;
+			this.dlr.grlb = '法定代理人'
 			for (var o = 0; o < this.ywData.jd_gr.length; o++) {
-			  console.log(this.ywData.jd_gr[o])
 			  console.log(this.ywData.jd_gr[o])
 			  if (this.ywData.jd_gr[o].js && this.ywData.jd_gr[o].js == '出让方') {
 			    if (r == 0) {
 			      this.xmfzr.grqch ? this.ywData.jd_gr[o].grxx.push(this.xmfzr) : '';
+				  this.dlr.grqch ? this.ywData.jd_gr[o].grxx.push(this.dlr) : '';
 			      console.log("tianjia", this.ywData.jd_gr)
 			    } else {
 			      if (this.xmfzr.grqch == '') {
@@ -1753,6 +1757,14 @@ export default {
 			        this.ywData.jd_gr[o].grxx[2] = this.xmfzr
 			        console.log("youcuanzai shuax ", this.ywData.jd_gr)
 			      }
+				  if (this.dlr.grqch == '') {
+				    this.dlr = {}
+				    this.ywData.jd_gr[o].grxx.pop()
+				    console.log("pop", this.ywData.jd_gr)
+				  } else {
+				    this.ywData.jd_gr[o].grxx[3] = this.dlr
+				    console.log("youcuanzai shuax ", this.ywData.jd_gr)
+				  }
 			    }
 			  }
 			}
@@ -1862,12 +1874,15 @@ export default {
       this.xmfzr.grxh = null;
       this.xmfzr.dwxh = null;
       this.xmfzr.grlb = '项目负责人'
+      this.dlr.grxh = null;
+      this.dlr.dwxh = null;
+      this.dlr.grlb = '法定代理人'
       for (var o = 0; o < this.ywData.jd_gr.length; o++) {
-        console.log(this.ywData.jd_gr[o])
         console.log(this.ywData.jd_gr[o])
         if (this.ywData.jd_gr[o].js && this.ywData.jd_gr[o].js == '出让方') {
           if (r == 0) {
             this.xmfzr.grqch ? this.ywData.jd_gr[o].grxx.push(this.xmfzr) : '';
+      	  this.dlr.grqch ? this.ywData.jd_gr[o].grxx.push(this.dlr) : '';
             console.log("tianjia", this.ywData.jd_gr)
           } else {
             if (this.xmfzr.grqch == '') {
@@ -1878,6 +1893,14 @@ export default {
               this.ywData.jd_gr[o].grxx[2] = this.xmfzr
               console.log("youcuanzai shuax ", this.ywData.jd_gr)
             }
+      	  if (this.dlr.grqch == '') {
+      	    this.dlr = {}
+      	    this.ywData.jd_gr[o].grxx.pop()
+      	    console.log("pop", this.ywData.jd_gr)
+      	  } else {
+      	    this.ywData.jd_gr[o].grxx[3] = this.dlr
+      	    console.log("youcuanzai shuax ", this.ywData.jd_gr)
+      	  }
           }
         }
       }
