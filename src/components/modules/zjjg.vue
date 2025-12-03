@@ -1,6 +1,7 @@
 <template>
 	<!-- 资金监管 -->
 	<div class="modules-div" v-if="show">
+		
 		<v-form ref="form_zjjg" lazy-validation>
 			<div class="bit-title">
 				<bit-title v-if="!notitle" :title="title"></bit-title>
@@ -1031,7 +1032,20 @@ export default {
 					])
 				}
 			}else{
-				if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
+				if(this.data.yd_f.zhlist[0].hlist.length>0){
+					const total = this.sumSpecifiedKeyInObjects(this.data.yd_f.zhlist[0].hlist,'cjjg')
+					if(Number(this.data.zjjg.jgxx.cjjg)>total){
+						this.$confirm('监管金额不能大于成交价格!',[
+							{
+								text:'知道了',
+								onPress:()=>{
+									this.data.zjjg.jgxx.cjjg=''
+								}
+							}
+						])
+					}
+				}
+				else if(Number(this.data.zjjg.jgxx.cjjg)>Number(this.data.yd_ql.syq[0].cjjg)){
 					this.$confirm('监管金额不能大于成交价格!',[
 						{
 							text:'知道了',
@@ -1042,6 +1056,33 @@ export default {
 					])
 				}
 			}
+		},
+		//邢台的多套房校验
+		sumSpecifiedKeyInObjects(objArr, targetKey) {
+			// 边界1：传入的不是数组 → 返回0
+			if (!Array.isArray(objArr)) {
+				return 0;
+			}
+
+			// 初始化总和
+			let total = 0;
+
+			// 遍历每个对象
+			objArr.forEach((obj) => {
+				// 边界2：当前项不是有效对象（null/基本类型）→ 取0
+				if (typeof obj !== 'object' || obj === null) {
+				return;
+				}
+
+				// 获取当前对象的目标key值
+				const value = obj[targetKey];
+				// 转换为数字（Number规则：null→0，true→1，false→0，非数字字符串→NaN）
+				const numValue = Number(value);
+				// 转换失败（NaN）则取0，否则取转换后的值
+				total += isNaN(numValue) ? 0 : numValue;
+			});
+
+			return total;
 		},
 		//调用OCR-银行卡接口
 		async bankOcr(dataurl,type){
