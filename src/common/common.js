@@ -1428,6 +1428,7 @@ const isSCDYFn = ( modulesData ) => {
 
 //当前登录人是否将登
 const isJDFn = ( modulesData, hddy ) => {
+	
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isJDStr = '否';
 	if ( modulesData.jd_gr && modulesData.jd_gr.length > 0 ) {
@@ -1451,6 +1452,7 @@ const isJDFn = ( modulesData, hddy ) => {
 }
 
 //当前登录人是否已登
+//邢台要求 抵押之后还是能继续办抵押
 const isYDFn = ( modulesData, hddy ) => {
 	let grInfo = JSON.parse( storage.getItem( '_userinfo' ) );
 	let isYDStr = '';
