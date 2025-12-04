@@ -111,6 +111,19 @@
 					  </v-btn>
 					</div>
         </template>
+        <template v-if="ywxh=='92370'">
+          <div class="r" >
+							<bit-input class="search-input" required v-model="searchData.grqch" auto-grow label="姓名" placeholder="请输入全称"></bit-input>
+							<bit-input class="search-input" required v-model="searchData.zjhm" auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
+					</div>
+          <div class="r" >
+            <bit-input class="search-input" required v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
+					  <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn">
+					    <v-icon size="20" style="width: 10px;margin-top: 4px;margin-right: 6px;">mdi-magnify</v-icon>
+					    搜索
+					  </v-btn>
+					</div>
+        </template>
       </div>
     </template>
     <!-- 多选 -->
@@ -379,7 +392,7 @@ export default {
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
-                if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')) {
+                if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')||this.ywxh=='92370') {
                   this.listLoad = false;
                   this.btnTypeFn();
                 } else {
@@ -571,6 +584,21 @@ export default {
         }
         if (!this.searchData.zl) {
           await this.$message.warning('请输入坐落');
+          return false;
+        }
+        if (!this.searchData.hdjdydm) {
+          await this.$message.warning('不动产单元号');
+          return false;
+        }
+
+      }
+      if (this.ywxh === '92370'){
+        if (!this.searchData.grqch) {
+          await this.$message.warning('请输入姓名');
+          return false;
+        }
+        if (!this.searchData.zjhm) {
+          await this.$message.warning('请输入证件号码');
           return false;
         }
         if (!this.searchData.hdjdydm) {

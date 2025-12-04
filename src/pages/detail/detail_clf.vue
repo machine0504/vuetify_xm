@@ -102,7 +102,7 @@
       <!-- 将登人 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
-          <template v-if="(sort.module == 'jd_gr'&&(modulesData.jd_gr.length>0||ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1))">
+          <template v-if="(sort.module == 'jd_gr'&&(modulesData.jd_gr.length>0||ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1||ywdy.hddy.sjywmc.indexOf('存量房异议登记')!=-1))">
             <v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
               <span>{{configName.group_jd_gr_name}}</span>
               <span class="bit-hidden">{{initTabFn(`tab_jd_gr_${index}`)}}</span>
@@ -951,7 +951,7 @@ export default {
       // 存量房
       if (this.ywdy.hddy.llywmc.indexOf('存量房') != -1) {
         //所有权转移
-        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物') && this.ywdy.hddy.hdmc == '申请' &&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+        if (this.ywdy.hddy.hdczqllb == '所有权' && (this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1||this.ywdy.hddy.hdbgdnr == '交易登记-注销'||this.ywdy.hddy.hdbgdnr == '交易登记-更物'||this.ywdy.hddy.hdbgdnr == '所有权') && this.ywdy.hddy.hdmc == '申请' &&this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是' && this.confirmData.isStaff == '是') {
@@ -1297,7 +1297,7 @@ export default {
 
             }
           }
-          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1){
+          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房异议登记') != -1){
               this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns: [
@@ -1817,7 +1817,7 @@ export default {
                         }
                       },
                         {
-                          str: `分享二维码给共有人2`,
+                          str: `分享二维码给共有人`,
                           color: '#FF9652',
                           fn: async () => {
                             if (this.formValidateFn()) {

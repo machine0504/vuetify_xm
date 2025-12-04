@@ -7,10 +7,12 @@
           <bit-title :title="title">
             <template slot="btn">
               <!-- 代理人模式 所有权-->
-              <template v-if="isStaff!='是'&&(ywdy.hddy.hdczqllb==='所有权'||ywdy.hddy.hdczqllb==='用益权')&&(canEdit()||ywdy.hddy.sjywmc=='房屋租赁备案注销')&&data.hd.jfjfz!='是'&&ywdy.hddy.hdbgdnr.indexOf('更内容')==-1&&versionType.indexOf('重庆')<0">
-                <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
+              <template
+                v-if="isStaff != '是' && (ywdy.hddy.hdczqllb === '所有权' || ywdy.hddy.hdczqllb === '用益权') && (canEdit() || ywdy.hddy.sjywmc == '房屋租赁备案注销') && data.hd.jfjfz != '是' && ywdy.hddy.hdbgdnr.indexOf('更内容') == -1 && versionType.indexOf('重庆') < 0 && ywdy.hddy.sjywmc.indexOf('存量房异议登记') == -1">
+                <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式"
+                  @change="zjrModelChangeFn"></v-switch>
               </template>
-              <template v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)&&showadd">
+              <template v-if="canEdit({}, 'dlr') && (isStaff == '是' || isAgent == '是' || zjrModel) && showadd">
                 <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
                   <v-icon size="36">mdi-plus-circle</v-icon>
                 </v-btn>
@@ -18,12 +20,36 @@
             </template>
           </bit-title>
         </div>
-        <template v-if="data.jd_gr.length == 0">
-          <div class="modules-content"></div>
+        <template v-if="data.jd_gr.length == 0 || tlyydj">
+          <template v-if="ywdy.hddy.sjywmc === '存量房异议登记'">
+            <template v-for="(gr, index) in data.jd_gr">
+              <template>
+                <div class="modules-content" :key="'index_jd_gr' + index">
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="姓名" :rules="formRules.NOEmpty" required v-model="gr.grqch"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-select required auto-grow label="证件名称" :items="tempSelectList.zjzl_ty" itemValue="dickey"
+                      itemText="dicvalue" :rules="formRules.NOEmpty" v-model="gr.zjlb"></bit-select>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input auto-grow label="证件号码" required :rules="[...formRules.NOEmpty, ...formRules.IDRules]"
+                      v-model="gr.zjhm"></bit-input>
+                  </v-col>
+                  <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                    <bit-input required auto-grow label="电话号码" :rules=formRules.NOEmpty v-model="gr.lxdh"></bit-input>
+                  </v-col>
+                </div>
+              </template>
+            </template>
+          </template>
+
         </template>
-        <template v-if="data.jd_gr.length > 0">
+
+        <template v-if="data.jd_gr.length > 0 && !tlyydj">
           <!-- 抵押权 -->
-          <template v-if="gjjDwxx.grqch&&isStaff!='是'&&ywdy.hddy.hdczqllb==='抵押权'&&ywdy.hddy.sjywmc.indexOf('抵(抵押)')!=-1&&canEdit()">
+          <template
+            v-if="gjjDwxx.grqch && isStaff != '是' && ywdy.hddy.hdczqllb === '抵押权' && ywdy.hddy.sjywmc.indexOf('抵(抵押)') != -1 && canEdit()">
             <!-- 贷款方式 -->
             <div class="dkfs-div px-1 pt-3 pb-1" style="display: flex;justify-content: flex-end;align-items: center;">
               <span style="margin-right: 4px;">贷款方式:</span>
@@ -35,128 +61,204 @@
             </div>
           </template>
           <template v-for="(gr, index) in data.jd_gr">
-            <template v-if="gr.qllb == ywdy.hddy.hdczqllb&&(gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
+            <template
+              v-if="gr.qllb == ywdy.hddy.hdczqllb && (gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
               <div class="modules-content" :key="'index_jd_gr' + index">
                 <v-card outlined>
-                  <div class="tool-btn-div" v-if="(isStaff=='是'||isAgent=='是'||zjrModel)">
-                    <template v-if="canEdit()&&externalDevices&&isStaff=='是'">
+                  <div class="tool-btn-div" v-if="(isStaff == '是' || isAgent == '是' || zjrModel)">
+                    <template v-if="canEdit() && externalDevices && isStaff == '是'">
                       <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
                     </template>
-                    <template v-if="canEdit({},'dlr')&&isStaff=='是'">
+                    <template v-if="canEdit({}, 'dlr') && isStaff == '是'">
                       <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                     </template>
-                    <template v-if="canEdit()&&(!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1))">
+                    <template v-if="canEdit() && (!zjrModel || (zjrModel && gr.grlb.indexOf('代理') == -1))">
                       <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                         <v-icon size="36">mdi-minus-circle</v-icon>
                       </v-btn>
                     </template>
                   </div>
-                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更'&&grInfo.dqdwlb.indexOf('有房家庭')!=-1&&canEdit()" class="tool-btn-div">
-                      <template>
-                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
-                          <v-icon size="36">mdi-minus-circle</v-icon>
-                        </v-btn>
-                      </template>
-                    </div>
+                  <div v-if="ywdy.hddy.sjywmc == '存量房抵押变更' && grInfo.dqdwlb.indexOf('有房家庭') != -1 && canEdit()"
+                    class="tool-btn-div">
+                    <template>
+                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                        <v-icon size="36">mdi-minus-circle</v-icon>
+                      </v-btn>
+                    </template>
+                  </div>
                   <v-card-text class="pa-1 pb-3 pt-1">
-                    <span class="tip-span" v-if="gr.grlb == '受让方'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
+                    <span class="tip-span"
+                      v-if="gr.grlb == '受让方' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb)">根据税务部门要求,需如实填写家庭房屋套次信息,否则将承担相应法律责任。</span>
                     <v-row class="pa-0 ma-0">
                       <!-- 权利人 -->
-                      <template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方'|| gr.grlb == '限制方'">
-                        <template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || (gr.grlb == '承租方'&&versionType.indexOf('铜陵')<0)|| gr.grlb == '限制方'">
+                      <template v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方'">
+                        <template
+                          v-if="gr.grlb == '受让方' || gr.grlb == '抵押权人' || (gr.grlb == '承租方' && versionType.indexOf('铜陵') < 0) || gr.grlb == '限制方'">
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
-                            <bit-select v-else disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                            <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                              :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb"
+                              :items="zjrModel ? grlbOpts : allOpts" itemValue="dicKey" itemText="dicValue"
+                              @change="grlbChangeFn(gr)" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
+                            <bit-select v-else disabled auto-grow label="角色" v-model="gr.grlb" :items="grlbOpts"
+                              itemValue="dicKey" itemText="dicValue"></bit-select>
                           </v-col>
                         </template>
-                        <template v-if="gr.grlb == '承租方'&&versionType.indexOf('铜陵')!=-1&&isStaff=='是'">
-                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" >
-                            <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                        <template v-if="gr.grlb == '承租方' && versionType.indexOf('铜陵') != -1 && isStaff == '是'">
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                              :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb"
+                              :items="zjrModel ? grlbOpts : allOpts" itemValue="dicKey" itemText="dicValue"
+                              @change="grlbChangeFn(gr)" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                           </v-col>
                         </template>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
-                          <bit-input v-else disabled auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'"
+                            v-model="gr.grqch" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
+                          <bit-input v-else disabled auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'"
+                            v-model="gr.grqch"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                          <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb"
+                            :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                           <bit-input v-else disabled auto-grow label="证件名称" v-model="gr.zjlb"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm" :rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm"
+                            :rules="(gr.zjlb == '居民身份证' && canEdit(gr)) ? [...formRules.NOEmpty, ...formRules.IDRules] : (canEdit(gr) ? formRules.NOEmpty : [])"></bit-input>
                           <bit-input v-else disabled auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showHJ()">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="户籍" v-model="gr.hj" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="户籍" v-model="gr.hj"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                           <bit-input v-else :disabled="!canEdit(gr)" auto-grow label="户籍" v-model="gr.hj"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'lxdh')" :required="canEdit(gr,'lxdh')&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0)" auto-grow label="电话号码" v-model="gr.lxdh" :rules="(canEdit(gr,'lxdh')&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0))?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel"
+                            :disabled="!canEdit(gr, 'lxdh')"
+                            :required="canEdit(gr, 'lxdh') && (versionType.indexOf('北海') < 0 || ywdy.hddy.sjywmc.indexOf('限制') < 0)"
+                            auto-grow label="电话号码" v-model="gr.lxdh"
+                            :rules="(canEdit(gr, 'lxdh') && (versionType.indexOf('北海') < 0 || ywdy.hddy.sjywmc.indexOf('限制') < 0)) ? formRules.NOEmpty : []"></bit-input>
                           <bit-input v-else disabled auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showWX()">
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel"
+                            :disabled="!canEdit(gr, 'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                           <bit-input v-else disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'dz')" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr, 'dz')"
+                            auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                           <bit-input v-else disabled auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showJYZXZ()&&(versionType.indexOf('北海')<0||ywdy.hddy.sjywmc.indexOf('限制')<0)">
-                          <bit-select :disabled="!canEdit(gr)&&+gr.sfyx!=1" :required="canEdit(gr)" auto-grow label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey" itemText="dickey" noDefault :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showJYZXZ() && (versionType.indexOf('北海') < 0 || ywdy.hddy.sjywmc.indexOf('限制') < 0)">
+                          <bit-select :disabled="!canEdit(gr) && +gr.sfyx != 1" :required="canEdit(gr)" auto-grow
+                            label="交易者性质" v-model="gr.jyzxz" :items="tempSelectList.grxz" itemValue="dickey"
+                            itemText="dickey" noDefault :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                         </v-col>
                         <!-- 20221101 住建 审批局 非首活动隐藏是否持证  PS：应保持数据的一致性-->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.sjywmc!='商品房交易备案确认'">
-                          <template v-if="ywdy.hddy.hdwzh=='首活动'">
-                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.sjywmc != '商品房交易备案确认'">
+                          <template v-if="ywdy.hddy.hdwzh == '首活动'">
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
+                              <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!sfczCanEdit(gr))"
+                                :required="canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)" auto-grow label="是否持证"
+                                v-model="gr.sfcz"
+                                :items="[{ dicKey: '是', dicValue: '是' }, { dicKey: '否', dicValue: '否' }]"
+                                :rules="(canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)) ? formRules.NOEmpty : []"
+                                itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <template v-if="ywdy.hddy.ywdyxh!='92300'">
-                                <bit-select  :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" :hint="versionType.indexOf('铜陵')>=0?'共同持证只需一人选是,其他共有人选否;单独持证,需所有转入方选是,每增加一本证工本费10元':''" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                              <template v-if="ywdy.hddy.ywdyxh != '92300'">
+                                <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!sfczCanEdit(gr))"
+                                  :required="canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)" auto-grow label="是否持证"
+                                  :hint="versionType.indexOf('铜陵') >= 0 ? '共同持证只需一人选是,其他共有人选否;单独持证,需所有转入方选是,每增加一本证工本费10元' : ''"
+                                  noDefault v-model="gr.sfcz"
+                                  :items="[{ dicKey: '是', dicValue: '是' }, { dicKey: '否', dicValue: '否' }]"
+                                  :rules="(canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)) ? formRules.NOEmpty : []"
+                                  itemValue="dicKey" itemText="dicValue"></bit-select>
                               </template>
                             </template>
                           </template>
-                          <template v-if="ywdy.hddy.hdwzh!='首活动'&&(grInfo.dwinfo.dwlb.indexOf('住建')==-1&&grInfo.dwinfo.dwlb.indexOf('审批')==-1)">
-                            <template v-if="ywdy.hddy.llywmc.indexOf('期房')!=-1">
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                          <template
+                            v-if="ywdy.hddy.hdwzh != '首活动' && (grInfo.dwinfo.dwlb.indexOf('住建') == -1 && grInfo.dwinfo.dwlb.indexOf('审批') == -1)">
+                            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1">
+                              <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!sfczCanEdit(gr))"
+                                :required="canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)" auto-grow label="是否持证"
+                                v-model="gr.sfcz"
+                                :items="[{ dicKey: '是', dicValue: '是' }, { dicKey: '否', dicValue: '否' }]"
+                                :rules="(canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)) ? formRules.NOEmpty : []"
+                                itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!sfczCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr)" auto-grow label="是否持证" noDefault v-model="gr.sfcz" :items="[{dicKey:'是',dicValue:'是'},{dicKey:'否',dicValue:'否'}]" :rules="(canEdit(gr)||+gr.sfyx==1||sfczCanEdit(gr))?formRules.NOEmpty:[]" itemValue="dicKey" itemText="dicValue"></bit-select>
+                              <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!sfczCanEdit(gr))"
+                                :required="canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)" auto-grow label="是否持证"
+                                noDefault v-model="gr.sfcz"
+                                :items="[{ dicKey: '是', dicValue: '是' }, { dicKey: '否', dicValue: '否' }]"
+                                :rules="(canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)) ? formRules.NOEmpty : []"
+                                itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                           </template>
 
                         </v-col>
                         <!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.sjywmc!='商品房交易备案确认'&&$bitconfig.showZFTC(ywdy.hddy)&&$bit.isGRFn(gr.zjlb)&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1">
-													<template v-if="versionType.indexOf('铜陵')!=-1">
-                            <template v-if="ywdy.hddy.ywdyxh!='92300'">
-                              <bit-select :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套'},{dicKey:'3',dicValue:'三套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋（指办理了产权证的房屋）">
-														  </bit-select>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="ywdy.hddy.sjywmc != '商品房交易备案确认' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb) && ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+                          <template v-if="versionType.indexOf('铜陵') != -1">
+                            <template v-if="ywdy.hddy.ywdyxh != '92300'">
+                              <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!zftcCanEdit(gr))"
+                                :required="canEdit(gr) || +gr.sfyx == 1 || zftcCanEdit(gr)" auto-grow label="家庭住房套数"
+                                v-model="gr.jtzfts"
+                                :items="[{ dicKey: '0', dicValue: '零套' }, { dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套' }, { dicKey: '3', dicValue: '三套及以上' }]"
+                                itemValue="dicKey" itemText="dicValue"
+                                :rules="(canEdit(gr) || +gr.sfyx == 1 || zftcCanEdit(gr)) ? formRules.NOEmpty : []"
+                                hint="不含本次交易房屋（指办理了产权证的房屋）">
+                              </bit-select>
                             </template>
-													</template>
-													<template v-else>
-														<bit-radio :disabled="(!canEdit(gr)&&+gr.sfyx!=1)&&(!zftcCanEdit(gr))" :required="canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr)" auto-grow label="家庭住房套数" v-model="gr.jtzfts" :items="[{dicKey:'0',dicValue:'零套'},{dicKey:'1',dicValue:'一套'},{dicKey:'2',dicValue:'二套及以上'}]" itemValue="dicKey" itemText="dicValue" :rules="(canEdit(gr)||+gr.sfyx==1||zftcCanEdit(gr))?formRules.NOEmpty:[]" hint="不含本次交易房屋（指办理了产权证的房屋）"></bit-radio>
-													</template>
+                          </template>
+                          <template v-else>
+                            <bit-radio :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!zftcCanEdit(gr))"
+                              :required="canEdit(gr) || +gr.sfyx == 1 || zftcCanEdit(gr)" auto-grow label="家庭住房套数"
+                              v-model="gr.jtzfts"
+                              :items="[{ dicKey: '0', dicValue: '零套' }, { dicKey: '1', dicValue: '一套' }, { dicKey: '2', dicValue: '二套及以上' }]"
+                              itemValue="dicKey" itemText="dicValue"
+                              :rules="(canEdit(gr) || +gr.sfyx == 1 || zftcCanEdit(gr)) ? formRules.NOEmpty : []"
+                              hint="不含本次交易房屋（指办理了产权证的房屋）"></bit-radio>
+                          </template>
                         </v-col>
                         <v-col v-if='!showqlinfo' class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select :disabled="!canEdit(gr)" required auto-grow label="共有情况" v-model="gr.ql_gyqk" :items="gyqk" @input="changefe" itemValue="dicvalue" itemText="dickey" noDefault>
+                          <bit-select :disabled="!canEdit(gr)" required auto-grow label="共有情况" v-model="gr.ql_gyqk"
+                            :items="gyqk" @input="changefe" itemValue="dicvalue" itemText="dickey" noDefault>
                           </bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.ql_gyqk == '按份共有'">
-                          <bit-input :disabled="!canEdit(gr)" required auto-grow label="共有份额" v-model="gr.ql_gyfe" suffix="%" :rules="formRules.gyfeRules">
+                          <bit-input :disabled="!canEdit(gr)" required auto-grow label="共有份额" v-model="gr.ql_gyfe"
+                            suffix="%" :rules="formRules.gyfeRules">
                           </bit-input>
                         </v-col>
-                        <template v-if="ywdy.hddy.sjywmc=='存量房抵押'&&versionType.indexOf('延安')>=0&&isStaff=='是'">
+                        <template
+                          v-if="ywdy.hddy.sjywmc == '存量房抵押' && versionType.indexOf('延安') >= 0 && isStaff == '是'">
                           <dyqxx :ywdy="ywdy" :data='data' :qlarr='gr.dyxxsz'></dyqxx>
                         </template>
                         <!-- 家庭成员 -->
-                        <template v-if="ywdy.hddy.ywdyxh!='92300'">
-                          <template v-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isGRFn(gr.zjlb)&&(isMiddleman=='是'||isStaff=='是'||isAgent=='是'||zjrModel||confirm.jddlr=='是'||(confirm.haszjr=='是'&&$bit.isBRFn(gr)))">
-                            <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembersStaff>
+                        <template v-if="ywdy.hddy.ywdyxh != '92300'">
+                          <template
+                            v-if="ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && $bit.isGRFn(gr.zjlb) && (isMiddleman == '是' || isStaff == '是' || isAgent == '是' || zjrModel || confirm.jddlr == '是' || (confirm.haszjr == '是' && $bit.isBRFn(gr)))">
+                            <familyMembersStaff ref="form_family_members_staff" :data="gr" :ywdy="ywdy" :ywbh="ywbh"
+                              :canEdit="canEdit(gr) || jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"
+                              :isAgent="isAgent"></familyMembersStaff>
                           </template>
-                          <template v-else-if="ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&$bit.isBRFn(gr)&& $bit.isGRFn(gr.zjlb)">
-                            <familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh" :canEdit="canEdit(gr)||jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman" :isAgent="isAgent"></familyMembers>
+                          <template
+                            v-else-if="ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && $bit.isBRFn(gr) && $bit.isGRFn(gr.zjlb)">
+                            <familyMembers ref="form_family_members" :data="gr" :ywdy="ywdy" :ywbh="ywbh"
+                              :canEdit="canEdit(gr) || jtcyCanEdit()" :isStaff="isStaff" :isMiddleman="isMiddleman"
+                              :isAgent="isAgent"></familyMembers>
                           </template>
                         </template>
                       </template>
@@ -166,17 +268,17 @@
               </div>
             </template>
             <!-- 经办人 -->
-            <template v-if="gr.grlb.indexOf('代理')!=-1&&gr.grlb.indexOf('解除限制')==-1">
+            <template v-if="gr.grlb.indexOf('代理') != -1 && gr.grlb.indexOf('解除限制') == -1">
               <div class="modules-content" :key="'index_jd_gr1' + index">
                 <v-card outlined>
-                  <div class="tool-btn-div" v-if="canEdit({},'dlr')&&(isStaff=='是'||isAgent=='是'||zjrModel)">
-                    <template v-if="externalDevices&&isStaff=='是'">
+                  <div class="tool-btn-div" v-if="canEdit({}, 'dlr') && (isStaff == '是' || isAgent == '是' || zjrModel)">
+                    <template v-if="externalDevices && isStaff == '是'">
                       <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
                     </template>
-                    <template v-if="isStaff=='是'">
+                    <template v-if="isStaff == '是'">
                       <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                     </template>
-                    <template v-if="!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1)">
+                    <template v-if="!zjrModel || (zjrModel && gr.grlb.indexOf('代理') == -1)">
                       <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                         <v-icon size="36">mdi-minus-circle</v-icon>
                       </v-btn>
@@ -185,22 +287,31 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-select :disabled="!canEdit()&&+gr.sfyx!=1" required auto-grow label="角色" v-model="gr.grlb" :items="(isStaff=='是'||isAgent=='是')?allOpts:dllbOpts" itemValue="dicKey" itemText="dicValue" :rules="formRules.NOEmpty"></bit-select>
+                        <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色"
+                          v-model="gr.grlb" :items="(isStaff == '是' || isAgent == '是') ? allOpts : dllbOpts"
+                          itemValue="dicKey" itemText="dicValue" :rules="formRules.NOEmpty"></bit-select>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+                        <bit-input :disabled="(!canEdit() && +gr.sfyx != 1) || zjrModel" required auto-grow
+                          label="代理人全称" v-model="gr.grqch"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-select :disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" noDefault required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                        <bit-select :disabled="(!canEdit() && +gr.sfyx != 1) || zjrModel" noDefault required auto-grow
+                          label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey"
+                          itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="(!canEdit()&&+gr.sfyx!=1)||zjrModel" required auto-grow label="证件号码" v-model="gr.zjhm" :rules="(gr.zjlb=='居民身份证')?[...formRules.NOEmpty,...formRules.IDRules]:formRules.NOEmpty"></bit-input>
+                        <bit-input :disabled="(!canEdit() && +gr.sfyx != 1) || zjrModel" required auto-grow label="证件号码"
+                          v-model="gr.zjhm"
+                          :rules="(gr.zjlb == '居民身份证') ? [...formRules.NOEmpty, ...formRules.IDRules] : formRules.NOEmpty"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input :disabled="!canEdit(gr)&&+gr.sfyx!=1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                        <bit-input :disabled="!canEdit(gr) && +gr.sfyx != 1" required auto-grow label="电话号码"
+                          v-model="gr.lxdh" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                        <bit-input :disabled="!canEdit()&&+gr.sfyx!=1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                        <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号"
+                          v-model="gr.wxno"></bit-input>
                       </v-col>
                     </v-row>
                   </v-card-text>
@@ -208,17 +319,17 @@
               </div>
             </template>
             <!-- 申请执行人送达人员 -->
-            <template v-if="gr.grlb=='申请执行人'||gr.grlb=='送达人员'">
+            <template v-if="gr.grlb == '申请执行人' || gr.grlb == '送达人员'">
               <div class="modules-content" :key="'index_jd_gr1' + index">
                 <v-card outlined>
-                  <div class="tool-btn-div" v-if="canEdit()&&(isStaff=='是'||isAgent=='是'||zjrModel)">
-                    <template v-if="externalDevices&&isStaff=='是'">
+                  <div class="tool-btn-div" v-if="canEdit() && (isStaff == '是' || isAgent == '是' || zjrModel)">
+                    <template v-if="externalDevices && isStaff == '是'">
                       <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
                     </template>
-                    <template v-if="isStaff=='是'">
+                    <template v-if="isStaff == '是'">
                       <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                     </template>
-                    <template v-if="!zjrModel||(zjrModel&&gr.grlb.indexOf('代理')==-1)">
+                    <template v-if="!zjrModel || (zjrModel && gr.grlb.indexOf('代理') == -1)">
                       <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
                         <v-icon size="36">mdi-minus-circle</v-icon>
                       </v-btn>
@@ -227,53 +338,87 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <!-- 申请执行人 -->
-                      <template v-if="gr.grlb=='申请执行人'||gr.js=='申请执行人'">
+                      <template v-if="gr.grlb == '申请执行人' || gr.js == '申请执行人'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                          <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb"
+                            :items="zjrModel ? grlbOpts : allOpts" itemValue="dicKey" itemText="dicValue"
+                            @change="grlbChangeFn(gr)" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'"
+                            v-model="gr.grqch" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                          <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb"
+                            :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm" :rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm"
+                            :rules="(gr.zjlb == '居民身份证' && canEdit(gr)) ? [...formRules.NOEmpty, ...formRules.IDRules] : (canEdit(gr) ? formRules.NOEmpty : [])"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="(isStaff=='是'||isAgent=='是'||zjrModel)&&(versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建')" :disabled="!canEdit(gr)"  auto-grow label="电话号码" v-model="gr.lxdh" ></bit-input>
-                          <bit-input v-else-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input
+                            v-if="(isStaff == '是' || isAgent == '是' || zjrModel) && (versionType.indexOf('北海') >= 0 && ywdy.hddy.sjywmc == '期房限制备案新建')"
+                            :disabled="!canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+                          <bit-input v-else-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                         </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bit.isGRFn(gr.zjlb)&&$bitconfig.showWX()">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="$bit.isGRFn(gr.zjlb) && $bitconfig.showWX()">
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel"
+                            :disabled="!canEdit(gr, 'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'dz')" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr, 'dz')"
+                            auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
                       </template>
                       <!-- 送达人员 -->
-                      <template v-if="gr.grlb=='送达人员'||gr.js=='送达人员'">
+                      <template v-if="gr.grlb == '送达人员' || gr.js == '送达人员'">
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb" :items="zjrModel?grlbOpts:allOpts" itemValue="dicKey" itemText="dicValue" @change="grlbChangeFn(gr)" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                          <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="角色" v-model="gr.grlb"
+                            :items="zjrModel ? grlbOpts : allOpts" itemValue="dicKey" itemText="dicValue"
+                            @change="grlbChangeFn(gr)" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="姓名" v-model="gr.grqch" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="姓名" v-model="gr.grqch"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb" :items="[{dickey:'工作证',dicvalue:'工作证'},{dickey:'公务证',dicvalue:'公务证'}]" itemValue="dickey" itemText="dicvalue" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-select>
+                          <bit-select v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            noDefault :required="canEdit(gr)" auto-grow label="证件名称" v-model="gr.zjlb"
+                            :items="[{ dickey: '工作证', dicvalue: '工作证' }, { dickey: '公务证', dicvalue: '公务证' }]"
+                            itemValue="dickey" itemText="dicvalue"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm" :rules="(gr.zjlb=='居民身份证'&&canEdit(gr))?[...formRules.NOEmpty,...formRules.IDRules]:(canEdit(gr)?formRules.NOEmpty:[])"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="证件号码" v-model="gr.zjhm"
+                            :rules="(gr.zjlb == '居民身份证' && canEdit(gr)) ? [...formRules.NOEmpty, ...formRules.IDRules] : (canEdit(gr) ? formRules.NOEmpty : [])"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="(isStaff=='是'||isAgent=='是'||zjrModel)&&(versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建')"  :disabled="!canEdit(gr)"  auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
-                          <bit-input v-else-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr)" :required="canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                          <bit-input
+                            v-if="(isStaff == '是' || isAgent == '是' || zjrModel) && (versionType.indexOf('北海') >= 0 && ywdy.hddy.sjywmc == '期房限制备案新建')"
+                            :disabled="!canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh"></bit-input>
+                          <bit-input v-else-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr)"
+                            :required="canEdit(gr)" auto-grow label="电话号码" v-model="gr.lxdh"
+                            :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel"
+                            :disabled="!canEdit(gr, 'wxno')" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input v-if="isStaff=='是'||isAgent=='是'||zjrModel" :disabled="!canEdit(gr,'dz')" auto-grow label="联系地址" v-model="gr.dz"></bit-input>
+                          <bit-input v-if="isStaff == '是' || isAgent == '是' || zjrModel" :disabled="!canEdit(gr, 'dz')"
+                            auto-grow label="联系地址" v-model="gr.dz"></bit-input>
                         </v-col>
                       </template>
                     </v-row>
@@ -281,21 +426,22 @@
                 </v-card>
               </div>
             </template>
-            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&gr.qllb=='所有权'">
+            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1 && gr.qllb == '所有权'">
               <div class="modules-content" :key="'index_jd_gr' + index">
                 <v-card outlined>
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0">
                       <!-- 权利人 -->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input auto-grow :label="$bit.isGRFn(gr.zjlb)?'姓名':'全称'" v-model="gr.grqch"></bit-input>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select label="证件名称" v-model="gr.zjlb" item-text="dickey" item-value="dickey" :items="$selectList.zjzl_ty"></bit-select>
-                        </v-col>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
-                        </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input auto-grow :label="$bit.isGRFn(gr.zjlb) ? '姓名' : '全称'" v-model="gr.grqch"></bit-input>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-select label="证件名称" v-model="gr.zjlb" item-text="dickey" item-value="dickey"
+                          :items="$selectList.zjzl_ty"></bit-select>
+                      </v-col>
+                      <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-input auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                      </v-col>
                     </v-row>
                   </v-card-text>
                 </v-card>
@@ -303,11 +449,13 @@
             </template>
           </template>
           <!-- 代理人 -->
-          <template v-if="data.zjr.length>0&&!changedlr">
-            <template v-for="(gr,index) in data.zjr">
-              <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&(!gr.grlb||gr.grlb&&gr.grlb.indexOf('解除限制')==-1)" :key="'index_jd_dlr' + index">
+          <template v-if="data.zjr.length > 0 && !changedlr">
+            <template v-for="(gr, index) in data.zjr">
+              <div class="modules-content"
+                v-if="gr.zjrlb === '将登代理人' && (!gr.grlb || gr.grlb && gr.grlb.indexOf('解除限制') == -1)"
+                :key="'index_jd_dlr' + index">
                 <v-card outlined>
-                  <div class="tool-btn-div" v-if="canEdit({},'dlr') && isStaff == '是'">
+                  <div class="tool-btn-div" v-if="canEdit({}, 'dlr') && isStaff == '是'">
                     <template v-if="externalDevices">
                       <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
                     </template>
@@ -323,33 +471,45 @@
                   <v-card-text class="pa-1 pb-3 pt-1">
                     <v-row class="pa-0 ma-0" v-if="!changedlr">
                       <template>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
-                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色" v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="ywdy.hddy.hdczqllb != '抵押权' || versionType.indexOf('延安') != -1">
+                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色"
+                            v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="代理人全称"
+                            v-model="gr.grqch"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" noDefault required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" noDefault required auto-grow label="证件名称"
+                            v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                            :rules="formRules.NOEmpty"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="证件号码"
+                            v-model="gr.zjhm"></bit-input>
                         </v-col>
-                        <template v-if="isStaff=='是'">
+                        <template v-if="isStaff == '是'">
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input  v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'" :disabled="!canEdit() && +gr.sfyx != 1"  auto-grow label="电话号码" v-model="gr.lxdh" ></bit-input>
-                            <bit-input v-else :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                            <bit-input v-if="versionType.indexOf('北海') >= 0 && ywdy.hddy.sjywmc == '期房限制备案新建'"
+                              :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="电话号码"
+                              v-model="gr.lxdh"></bit-input>
+                            <bit-input v-else :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码"
+                              v-model="gr.lxdh" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号"
+                              v-model="gr.wxno"></bit-input>
                           </v-col>
                         </template>
                         <template v-else>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="电话号码"
+                              v-model="gr.lxdh" :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                            <bit-input :disabled="!canEdit() && +gr.sfyx != 1" auto-grow label="微信号"
+                              v-model="gr.wxno"></bit-input>
                           </v-col>
                         </template>
 
@@ -362,8 +522,10 @@
           </template>
 
           <template v-if="changedlr">
-            <template v-for="(gr,index) in data.zjr">
-              <div class="modules-content" v-if="gr.zjrlb==='将登代理人'&&(!gr.grlb||gr.grlb&&gr.grlb.indexOf('解除限制')==-1)" :key="'index_jd_dlr' + index">
+            <template v-for="(gr, index) in data.zjr">
+              <div class="modules-content"
+                v-if="gr.zjrlb === '将登代理人' && (!gr.grlb || gr.grlb && gr.grlb.indexOf('解除限制') == -1)"
+                :key="'index_jd_dlr' + index">
                 <v-card outlined>
                   <div class="tool-btn-div">
                     <template>
@@ -376,35 +538,42 @@
                     </template>
                   </div>
                   <v-card-text class="pa-1 pb-3 pt-1">
-                    <v-row class="pa-0 ma-0" >
+                    <v-row class="pa-0 ma-0">
                       <template>
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="ywdy.hddy.hdczqllb != '抵押权'||versionType.indexOf('延安')!=-1">
-                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色" v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="ywdy.hddy.hdczqllb != '抵押权' || versionType.indexOf('延安') != -1">
+                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色"
+                            v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input  required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+                          <bit-input required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-select  noDefault required auto-grow label="证件名称" v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue" :rules="formRules.NOEmpty"></bit-select>
+                          <bit-select noDefault required auto-grow label="证件名称" v-model="gr.zjlb"
+                            :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                            :rules="formRules.NOEmpty"></bit-select>
                         </v-col>
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                          <bit-input  required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                          <bit-input required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
                         </v-col>
-                        <template v-if="isStaff=='是'">
+                        <template v-if="isStaff == '是'">
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input  v-if="versionType.indexOf('北海')>=0&&ywdy.hddy.sjywmc=='期房限制备案新建'"  auto-grow label="电话号码" v-model="gr.lxdh" ></bit-input>
-                            <bit-input v-else  required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                            <bit-input v-if="versionType.indexOf('北海') >= 0 && ywdy.hddy.sjywmc == '期房限制备案新建'" auto-grow
+                              label="电话号码" v-model="gr.lxdh"></bit-input>
+                            <bit-input v-else required auto-grow label="电话号码" v-model="gr.lxdh"
+                              :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                            <bit-input  auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                            <bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                           </v-col>
                         </template>
                         <template v-else>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                            <bit-input  required auto-grow label="电话号码" v-model="gr.lxdh" :rules="canEdit(gr)?formRules.NOEmpty:[]"></bit-input>
+                            <bit-input required auto-grow label="电话号码" v-model="gr.lxdh"
+                              :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
                           </v-col>
                           <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
-                            <bit-input  auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                            <bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
                           </v-col>
                         </template>
 
@@ -522,7 +691,7 @@ export default {
       allOpts: [],
       grlbOpts: [],
       dllbOpts: [],
-      juzhuOpts:[
+      juzhuOpts: [
         { dicValue: "居住权人", dicKey: "居住权人" },
         { dicValue: "居住权代理人", dicKey: "居住权代理人" }
       ],
@@ -546,18 +715,20 @@ export default {
       externalDevices: null,
       jd_length: 0,
       showadd: true,
-      
+
       //北海提供一个能够添加和删除代理人的按钮
-      changedlr:false,
+      changedlr: false,
+      //铜陵异议登记
+      tlyydj: false
     };
   },
   async created() {
-    console.log(884554,this.data)
+    console.log(884554, this.data)
     //铜陵 期房业务 删除 买方那里删除资规局的数据 20240530
-    if(this.versionType.indexOf('铜陵')!=-1&&this.ywdy.hddy.sjywmc.indexOf('期房买卖')!=-1&&this.grInfo.dqdwlb.indexOf('资规')!=-1){
-      this.data.jd_gr=this.data.jd_gr.filter(item=>item.zjlb!=='统一社会信用代码')
-      console.log(7895555,this.data.jd_gr,this.grInfo.zjhm)
-      this.data.jd_gr=this.data.jd_gr.filter(item=>item.zjhm!==this.grInfo.zjhm)
+    if (this.versionType.indexOf('铜陵') != -1 && this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
+      this.data.jd_gr = this.data.jd_gr.filter(item => item.zjlb !== '统一社会信用代码')
+      console.log(7895555, this.data.jd_gr, this.grInfo.zjhm)
+      this.data.jd_gr = this.data.jd_gr.filter(item => item.zjhm !== this.grInfo.zjhm)
     }
     if (this.changeInfo) {
       this.isAgent = '是'
@@ -568,26 +739,26 @@ export default {
     await this.getGrlbDicFn(this.ywdy.hddy);
     await this.getZfgjjDwxx();
     await this.dkfsFn();
-    if(this.versionType.indexOf('北海')>=0&&(this.ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||this.ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)){
-      this.data.jd_gr.forEach(item=>{
-        if(item.zjhm == this.grInfo.zjhm){
+    if (this.versionType.indexOf('北海') >= 0 && (this.ywdy.hddy.sjywmc.indexOf('期房买卖') >= 0 || this.ywdy.hddy.sjywmc.indexOf('现房买卖') >= 0)) {
+      this.data.jd_gr.forEach(item => {
+        if (item.zjhm == this.grInfo.zjhm) {
           this.changedlr = true
         }
       })
-      this.data.zjr.forEach(zjr=>{
-        if(zjr.zjrlb == '将登代理人'&&zjr.zjhm == this.grInfo.zjhm){
+      this.data.zjr.forEach(zjr => {
+        if (zjr.zjrlb == '将登代理人' && zjr.zjhm == this.grInfo.zjhm) {
           this.changedlr = true
         }
       })
     }
-    if(this.ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1){
-      if(this.data.jd_gr&&this.data.jd_gr.length>0){
-        this.data.jd_ql=this.data.yd_ql
-        this.data.jd_f=this.data.yd_f
-      }else{
-        this.data.jd_gr=JSON.parse(JSON.stringify(this.data.yd_gr))
-        this.data.jd_ql=this.data.yd_ql
-        this.data.jd_f=this.data.yd_f
+    if (this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1) {
+      if (this.data.jd_gr && this.data.jd_gr.length > 0) {
+        this.data.jd_ql = this.data.yd_ql
+        this.data.jd_f = this.data.yd_f
+      } else {
+        this.data.jd_gr = JSON.parse(JSON.stringify(this.data.yd_gr))
+        this.data.jd_ql = this.data.yd_ql
+        this.data.jd_f = this.data.yd_f
       }
     }
   },
@@ -626,6 +797,28 @@ export default {
         this.jd_length = this.jd_length + 1
       }
     })
+    if (this.ywdy.hddy.sjywmc.indexOf('存量房异议登记') != -1) {
+      this.tlyydj = true
+      if (this.data.jd_gr.length == 0) {
+        this.data.jd_gr.unshift({
+          qllb: this.ywdy.hddy.hdczqllb,
+          grlb: '受让方',
+          grqch: this.grInfo.grqch,
+          zjlb: this.grInfo.zjlb,
+          zjhm: this.grInfo.zjhm,
+          lxdh: this.grInfo.lxdh,
+          hj: '',
+          wxno: '',
+          dz: '',
+          mz: '',
+          gj: '',
+          sshy: '',
+          fzjg: '',
+          sfyx: '1'
+        })
+        this.data.jd_ql = this.data.yd_ql
+      }
+    }
   },
   methods: {
     bindQRCode: function () {
@@ -837,12 +1030,12 @@ export default {
         this.allOpts.push({ dicValue: "申请执行人", dicKey: "申请执行人" });
         this.allOpts.push({ dicValue: "送达人员", dicKey: "送达人员" });
         this.grlbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') == -1 });
-        console.log(551145,this.grlbOpts )
+        console.log(551145, this.grlbOpts)
         this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
-        if (this.ywdy.hddy.llywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='房屋租赁备案注销') {
+        if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.sjywmc != '房屋租赁备案注销') {
           this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
           //20240619
-          this.allOpts=this.allOpts.concat(this.grlbOpts)
+          this.allOpts = this.allOpts.concat(this.grlbOpts)
         }
         await this.$loading.hide();
       });
@@ -899,7 +1092,7 @@ export default {
             })
           }
         } else {
-          if(this.ywdy.hddy.sjywmc == '期房限制备案新建'||this.ywdy.hddy.sjywmc == '现房限制新建'){
+          if (this.ywdy.hddy.sjywmc == '期房限制备案新建' || this.ywdy.hddy.sjywmc == '现房限制新建') {
             this.data.jd_gr.unshift({
               qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
               grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
@@ -917,7 +1110,7 @@ export default {
               sfyx: '1',
               ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
             })
-          }else{
+          } else {
             console.log('1111')
             this.data.jd_gr.push({
               qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
@@ -937,7 +1130,7 @@ export default {
               ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
             })
           }
-         
+
         }
 
       }
@@ -948,9 +1141,9 @@ export default {
     async delGrFn(gr) {
       this.changeDelete()
       await this.$loading.show();
-			console.log(this.data)
-			console.log(this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy))
-      if (gr.grlb == '申请执行人'||gr.js == '申请执行人') {
+      console.log(this.data)
+      console.log(this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy))
+      if (gr.grlb == '申请执行人' || gr.js == '申请执行人') {
         if (this.data.hd.ywxlxh == '18345') {
           if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdSqzxrLen > 1) {
             gr.sfyx = '0';
@@ -967,18 +1160,18 @@ export default {
           this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
           await this.$loading.hide();
         }
-      } else if (gr.grlb == '送达人员'||gr.js == '送达人员') {
+      } else if (gr.grlb == '送达人员' || gr.js == '送达人员') {
         gr.sfyx = '0';
         this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
         await this.$loading.hide();
       } else {
-        if(this.ywdy.hddy.sjywmc == '存量房抵押变更'&&this.grInfo.dqdwlb.indexOf('有房家庭')!=-1){
-            gr.sfyx = '0';
-            this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-            this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-            await this.$loading.hide();
-        }else{
+        if (this.ywdy.hddy.sjywmc == '存量房抵押变更' && this.grInfo.dqdwlb.indexOf('有房家庭') != -1) {
+          gr.sfyx = '0';
+          this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+          this.data.jd_gr.splice(this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.jd_gr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+          await this.$loading.hide();
+        } else {
           if (this.$bit.returnQLRLenFn(this.data, this.ywdy.hddy).jdLen > 1 || gr.grlb.indexOf('代理') != -1) {
             gr.sfyx = '0';
             this.data.zjr.splice(this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.data.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
@@ -994,22 +1187,22 @@ export default {
 
     },
     //添加代理人
-    addzjr(){
+    addzjr() {
       let zjrObj = {
         dwlb: this.grInfo.dwinfo.dwlb,
         dwqch: '',
         dwxh: '',
-        grqch:'',
+        grqch: '',
         grxh: '',
         zjhm: '',
-        zjlb:'',
+        zjlb: '',
         zjrlb: '将登代理人',
         grlb: '受让方受托代理',
         js: '',
         lxdh: '',
         wxno: ''
       }
-      this.data.zjr.push( zjrObj );
+      this.data.zjr.push(zjrObj);
       this.$forceUpdate()
     },
     //将登个人类别改变
@@ -1046,14 +1239,14 @@ export default {
       if (this.data.ywbh) {
         //北海 延安线下不进行身份证固化
         //20210616 张老师指示铜陵线下不进行人证固化
-        if (this.versionType.indexOf('北海') != -1||this.versionType.indexOf('济源') != -1) {
+        if (this.versionType.indexOf('北海') != -1 || this.versionType.indexOf('济源') != -1) {
           let params = {
             gr: {
               grqch: gr.grqch,
               zjhm: gr.zjhm,
               zjlb: gr.zjlb,
             },
-            hddy:this.ywdy.hddy,
+            hddy: this.ywdy.hddy,
             ywbh: this.data.ywbh,
             name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
             uuid: this.$bit.uuid(),
@@ -1093,7 +1286,7 @@ export default {
             console.log(err)
           });
         }
-        else if(this.versionType.indexOf('铜陵') != -1) {
+        else if (this.versionType.indexOf('铜陵') != -1) {
           let params = {
             gr: {
               grqch: gr.grqch,
@@ -1123,12 +1316,12 @@ export default {
             //   imgdata: res1.value.cameraImage,
             // });
             // this.$bit.autoUpLoadFn(arr, this.data.ywbh).then(async (res) => {
-              try {
-                this.$parent.$parent.$children[this.$parent.$parent.$children.length - 1].$children[0].refresh();
-                await this.$loading.hide();
-              } catch (e) {
-                await this.$loading.hide();
-              }
+            try {
+              this.$parent.$parent.$children[this.$parent.$parent.$children.length - 1].$children[0].refresh();
+              await this.$loading.hide();
+            } catch (e) {
+              await this.$loading.hide();
+            }
             // });
           }).catch(err => {
             console.log(err)
@@ -1169,7 +1362,7 @@ export default {
                       zjhm: gr.zjhm,
                       zjlb: gr.zjlb,
                     },
-                    hddy:this.ywdy.hddy,
+                    hddy: this.ywdy.hddy,
                     ywbh: this.data.ywbh,
                     name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                     uuid: this.$bit.uuid(),
@@ -1216,7 +1409,7 @@ export default {
                   zjlb: gr.zjlb,
                 },
                 ywbh: this.data.ywbh,
-                hddy:this.ywdy.hddy,
+                hddy: this.ywdy.hddy,
                 name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
                 uuid: this.$bit.uuid(),
               };
@@ -1287,18 +1480,18 @@ export default {
       if (this.versionType.indexOf('北海') >= 0 && this.data && this.data.zjjg && this.data.zjjg.jgzhmc && this.data.hd.sjywmc == '存量房转移（买卖）') {
         return false
       }
-     
+
       //期房买卖更人 可修改
       if (this.isGR) {
         return true;
       }
-      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true&&this.versionType.indexOf('盐城')<0) {
+      if (this.data.hd.cxjysfyba && this.data.hd.cxjysfyba === true && this.versionType.indexOf('盐城') < 0) {
         return false;
-      } 
-			//这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
-			if (this.forceNoChange) {
-				return false
-			}
+      }
+      //这里添加一个判断  如果传入了forceNoChange 为true 则不允许修改
+      if (this.forceNoChange) {
+        return false
+      }
       //重庆只要传入changeInfo 为true就能修改
       if (this.changeInfo) {
         return true
@@ -1306,7 +1499,7 @@ export default {
 
       if (this.data.hd.type == 'revoke') {
         return false;
-      } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='房屋租赁备案注销') {
+      } else if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1 && this.ywdy.hddy.sjywmc != '房屋租赁备案注销') {
         if (zd && (zd == 'lxdh' || zd == 'wxno' || zd == 'dlr' || zd == 'button')) {
           if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
             return true;
@@ -1330,7 +1523,7 @@ export default {
           return false;
         }
       } else if (this.ywdy.hddy.llywmc.indexOf('现房') != -1 && this.data.hd.jfjfz && this.data.hd.jfjfz == '是') {
-        if ((this.versionType.indexOf('宝鸡') != -1||this.versionType.indexOf('延安') != -1) && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        if ((this.versionType.indexOf('宝鸡') != -1 || this.versionType.indexOf('延安') != -1) && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else if (this.confirm.dlr == '是' && this.data.hd.hdwzh == '首活动' && this.ywdy.hddy.hdczqllb == '所有权') {
           if (this.grInfo.dwinfo.dwlb === '经纪企业') {
@@ -1345,11 +1538,11 @@ export default {
         if (this.isStaff == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
           return true;
         } else {
-          if(this.versionType.indexOf('府谷')>=0&&this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' ){
+          if (this.versionType.indexOf('府谷') >= 0 && this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动') {
             return true
           }
           return false;
-          
+
         }
       } else {
         if (this.isMiddleman == '是') {
@@ -1497,7 +1690,7 @@ export default {
       this.$forceUpdate();
     },
     gyqkfn() {
-      if (this.versionType.indexOf('延安') >= 0||this.versionType.indexOf('北海') >= 0) {
+      if (this.versionType.indexOf('延安') >= 0 || this.versionType.indexOf('北海') >= 0) {
         if (this.jd_length > 1) {
           this.gyqk = this.tempSelectList.gyqk.filter(item => {
             return item.dickey == '按份共有' || item.dickey == '共同共有'
@@ -1519,7 +1712,7 @@ export default {
     },
 
     changeDelete() {
-      if (this.versionType.indexOf('延安') >= 0||this.versionType.indexOf('北海') >= 0) {
+      if (this.versionType.indexOf('延安') >= 0 || this.versionType.indexOf('北海') >= 0) {
         let gr = this.data.jd_gr.filter(gr => {
           return gr.qllb == '所有权'
         })
@@ -1540,6 +1733,7 @@ export default {
   margin-bottom: 8px;
   position: relative;
 }
+
 .tip-span {
   padding: 0 8px;
   font-size: 16px;
@@ -1548,11 +1742,13 @@ export default {
   color: #f0ad4e;
   line-height: 20px;
 }
+
 .add-btn {
   min-width: initial !important;
   padding: 0 !important;
   margin-right: 4px;
 }
+
 .tool-btn-div {
   width: 100%;
   display: flex;
@@ -1561,12 +1757,14 @@ export default {
   margin-bottom: -4px;
   padding: 2px 9px 0;
 }
+
 .del-btn {
   position: relative;
   min-width: initial !important;
   padding: 0 !important;
   margin-left: 5px;
 }
+
 .tool-btn {
   min-width: 50px;
   height: 34px !important;

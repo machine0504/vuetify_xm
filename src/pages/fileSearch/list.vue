@@ -153,7 +153,7 @@ export default {
         this.$router.push(`/file_search_apply?ywbh=${item.ywbh}&type=1&ywdyxh=${this.ywdyxh}`)
       } else {
         if (this.ywdyxh == '85002') {
-          this.$router.push(`/list_staff?ywxh=15991&type=lhr&lhrxh=${this.ywdyxh}`)
+          this.$router.push(`/fileSearchSearch?lhrxh=${this.ywdyxh}`)
         } else {
           this.$router.push(`/file_search_apply?ywdyxh=${this.ywdyxh}`)
         }

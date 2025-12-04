@@ -102,13 +102,15 @@
               </template>
               <template v-else>
                 <!-- 所有权 -->
-                <template v-if="(ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1))||(versionType.indexOf('北海')!=-1&&ywdy.hddy.sjywmc=='期房买卖注销')">
+                <template v-if="(ywdy.hddy.hdczqllb.indexOf('所有权') != -1 && (ywdy.hddy.hdbgdnr.indexOf('转移') != -1||ywdy.hddy.hdbgdnr.indexOf('更内容') != -1||ywdy.hddy.sjywmc.indexOf('异议') != -1))||(versionType.indexOf('北海')!=-1&&ywdy.hddy.sjywmc=='期房买卖注销')">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="data.hCount<2&&ywdy.hddy.llywmc.indexOf('补证换证') == -1&&ywdy.hddy.sjywmc.indexOf('存量房主更名') == -1">
                     <template v-if="isStaff==='是'&&$bitconfig.showWY()&&versionType.indexOf('宝鸡')==-1">
                       <bit-input-2 :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="万元" :rules="canEdit()?nsdjRules():[]"></bit-input-2>
                     </template>
                     <template v-else>
-                      <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
+                      <template v-if="ywdy.hddy.sjywmc.indexOf('异议') == -1">
+                        <bit-input :disabled="!canEdit('cjjg')" :required="canEdit('cjjg')" uppercase auto-grow label="成交价格" v-model="data.yd_ql.syq[0].cjjg" suffix="元" :rules="canEdit()?nsdjRules():[]"></bit-input>
+                      </template>
                     </template>
                   </v-col>
                   <template v-if="ywdy.hddy.llywmc.indexOf('存量房')!=-1&&versionType.indexOf('北海')<0&&(data.hCount<2||versionType.indexOf('邢台')>=0)&&ywdy.hddy.sjywmc.indexOf('抵(买卖)')!=-1">
@@ -169,6 +171,11 @@
                   <template v-if="ywdy.hddy.sjywmc.indexOf('注销')!=-1">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="注销原因" v-model="data.yd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
+                    </v-col>
+                  </template>
+                  <template v-if="ywdy.hddy.sjywmc.indexOf('异议')!=-1">
+                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <bit-input :disabled="!zxyyCanEdit()" required auto-grow label="异议原因" v-model="data.yd_ql.syq[0].sm" :rules="formRules.NOEmpty"></bit-input>
                     </v-col>
                   </template>
                   <template v-if="ywdy.hddy.sjywmc.indexOf('补证换证')!=-1">

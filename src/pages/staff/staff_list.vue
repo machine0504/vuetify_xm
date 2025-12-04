@@ -189,7 +189,7 @@
               </template>
               <bit-input class="search-input" v-model="searchData.grqch" required auto-grow label="全称" placeholder="请输入全称"></bit-input>
               <bit-input class="search-input" v-model="searchData.zjhm" required auto-grow label="证件号码" placeholder="请输入证件号码"></bit-input>
-              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号" :required="$route.query.type=='lhr'"></bit-input>
+              <bit-input class="search-input" v-model="searchData.hdjdydm" auto-grow label="不动产单元号" placeholder="请输入28位不动产单元号"></bit-input>
               <bit-input class="search-input" v-if="versionType.indexOf('宝鸡')>=0&&(grInfo.dwinfo.dwlb.indexOf('资规')>=0||grInfo.dwinfo.dwlb.indexOf('银行')>=0) &&this.ywdy.hddy.sjywmc == '存量房抵押注销'" required v-model="searchData.dyzmh" auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
               <bit-input class="search-input" v-if="versionType.indexOf('铜陵')>=0&&grInfo.dwinfo.dwlb != '银行' &&this.ywdy.hddy.sjywmc == '存量房抵押注销'" required v-model="searchData.dyzmh" auto-grow label="抵押证明号" placeholder="请输入抵押证明号"></bit-input>
               <bit-input class="search-input" v-if="versionType.indexOf('宝鸡')>=0 &&this.ywdy.hddy.sjywmc == '存量房限制注销'" required v-model="searchData.jyywzmzshm" auto-grow label="查封来文字号" placeholder="请输入查封来文字号"></bit-input>
@@ -261,7 +261,7 @@
             </template>
             <div>
               <template>
-                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1" v-if="$route.query.type!='lhr'">
+                <v-btn class="search-btn mb-1 ml-2 mt-1" large color="primary" @click="searchFn1">
                   <v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-card-account-details-outline</v-icon>
                   读卡
                 </v-btn>
@@ -1262,9 +1262,6 @@ export default {
       } else {
         url = "/v2/business/bdc/house/list";
       }
-      if(this.$route.query.type=='lhr'){
-        searchObj.ywxlxh=92276
-      }
       await this.$http
         .post(
           url, {
@@ -1725,12 +1722,6 @@ export default {
       if (!this.searchData.grqch || !this.searchData.zjhm) {
         await this.$message.warning("请输入要查询的全称和证件号码!");
         return false;
-      }
-      if(this.$route.query.type=='lhr'){
-        if(!this.searchData.hdjdydm){
-          this.$message.warning("请输入不动产单元号!");
-          return false;
-        }
       }
       if (
         this.versionType.indexOf("铜陵") != -1 &&

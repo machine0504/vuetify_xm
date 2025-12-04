@@ -1833,6 +1833,38 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "92370",
+		"llywmc": "存量房异议登记",
+		"sjywmc": "存量房异议登记",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "所有权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "异议登记申请人",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_gr",
+			"showName": "权利人",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "所有权"
+		},
+		{
+			"module": "yd_ql",
+			"showName": "权利人物权",
+			"qllb": "所有权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "83210",
 		"llywmc": "补证换证|收款|登记新建",
 		"sjywmc": "补证换证",
@@ -1867,39 +1899,6 @@ const modulesConfig = [
 			"qllb": "所有权"
 		}
 		],
-		"ywxl_18208": {
-			"sort": [{
-				"module": "hd",
-				"showName": "业务",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_gr",
-				"showName": "买方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "jd_ql",
-				"showName": "买方物权",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_gr",
-				"showName": "卖方",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_f",
-				"showName": "不动产",
-				"qllb": "所有权"
-			},
-			{
-				"module": "yd_ql",
-				"showName": "卖方物权",
-				"qllb": "所有权"
-			}
-			]
-		},
 		"needShare": "是"
 	},
 	{

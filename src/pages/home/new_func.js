@@ -687,6 +687,18 @@ function customMenuAddGroup(menu){
         hdmc:'申请',
         ywdyxh:'tlqtdj'
     }
+    //铜陵查解封入口
+    let tlcjf={
+        hdzsmc:'查/解封',
+        sjywmc:'查/解封',
+        fn:()=>{
+            Vue.prototype.$bit.router.push('/third_page/scbg')
+        },
+        hdtb:'通用.png',
+        xtmc:'一体化',
+        hdmc:'申请',
+        ywdyxh:'tlcjf'
+    }
     //API测试
     let apitest={
         hdzsmc:'API测试',
@@ -863,6 +875,9 @@ function customMenuAddGroup(menu){
             else if(v.fzmc=='其他业务办理'){
                 if(window.baseConfig.versionType.indexOf('铜陵')!=-1){
                     menu[i].children.push(tlqtdj)
+                    if(grInfo.dqdwlb.indexOf('法院') !=-1){
+                        menu[i].children.push(tlcjf)
+                    }
                 }
             }
         })

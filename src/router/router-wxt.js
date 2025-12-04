@@ -1121,6 +1121,12 @@ export default [
 		name: 'fileSearchList',
 		component: () => import('@/pages/fileSearch/list')
 	},
+		//2022-5-11 查档证明列表页面
+	{
+		path: '/fileSearchSearch',
+		name: 'fileSearchSearch',
+		component: () => import('@/pages/fileSearch/search')
+	},
 	//2022-5-18 房屋上市检测与预警页面
 	{
 		path: '/business_statistics_ssjc',
