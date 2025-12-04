@@ -25,6 +25,7 @@
             <template v-for="(gr, index) in data.jd_gr">
               <template>
                 <div class="modules-content" :key="'index_jd_gr' + index">
+                  <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input auto-grow label="姓名" :rules="formRules.NOEmpty" required v-model="gr.grqch"></bit-input>
                   </v-col>
@@ -39,6 +40,7 @@
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                     <bit-input required auto-grow label="电话号码" :rules=formRules.NOEmpty v-model="gr.lxdh"></bit-input>
                   </v-col>
+                  </v-row>
                 </div>
               </template>
             </template>

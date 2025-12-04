@@ -17,7 +17,7 @@
         </template>
         <template v-if="data.yd_gr.length > 0">
           <template v-for="(gr, index) in data.yd_gr">
-            <template v-if="ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1&&(gr.qllb=='所有权')">
+            <template v-if="(ywdy.hddy.sjywmc.indexOf('存量房主更名')!=-1||ywdy.hddy.sjywmc.indexOf('存量房异议登记')!=-1)&&(gr.qllb=='所有权')">
               <div class="modules-content" :key="'index_yd_gr' + index">
               <v-card outlined>
                 <v-card-text class="pa-1 pb-3 pt-1">
