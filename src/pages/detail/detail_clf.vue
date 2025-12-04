@@ -853,6 +853,10 @@ export default {
           this.confirmData.yd_qlrsfty  = '同意'
         }
       }
+      if(this.versionType.indexOf('邢台') >= 0 &&this.ywdy.hddy.sjywmc == '存量房抵押'&&this.modulesData.jd_gr&&this.modulesData.jd_gr.length<1){
+         this.confirmData.isJD='是'
+      }
+  
       console.log('同意状态:', this.confirmData)
       //补证换证
       if (this.ywdy.hddy.sjywmc.indexOf('补证换证') != -1&& this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {

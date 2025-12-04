@@ -62,7 +62,6 @@
                             </div>
                         </div>
                     </v-tab-item>
-
                     <v-tab href="#tab_diyaren"  key="tab_diyaren" title="权利人">
                         <span>权利人</span>
                     </v-tab>
@@ -76,6 +75,9 @@
                                     <v-card v-if="gr.qllb=='所有权'" outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
+                                                <v-col v-if="grInfo.dwinfo.dwlb=='住建/房管'&&modulesData.hd.hdmc=='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                                </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="姓名" v-model="gr.grqch" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
@@ -90,11 +92,10 @@
                                 </v-form>
                             </div>
                         </div>
-
                     
                     </v-tab-item>
                     
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_qixian"  key="tab_qixian" title="委托期限">
+                    <v-tab v-if="state==1||state==3" href="#tab_qixian"  key="tab_qixian" title="委托期限">
                         <span>委托内容</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_qixian" key="tab_qixian">
@@ -124,14 +125,16 @@
                                                         required
                                                         :items="quanli"
                                                         :noDefault='true'
-                                                        itemValue="dicvalue" itemText="dickey"
-                                                        :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"
+                                                        itemValue="dicvalue"
+                                                        itemText="dickey"
+                                                        :disabled='!canEdit'
+                                                        :rules="formRules.NOEmpty" 
+                                                        v-model="modulesData.businessinfo.fyfbqlnr"
                                                         variant="outlined"
-                                                        
+                                                      
                                                         hide-details  
                                                         ></v-select>
                                                     </v-col>
-
                                                     <!-- 右侧label -->
                                                     <v-col cols="auto" style="margin-top: 20px;"  class="text-body-2 text-secondary">
                                                         自己出租及其他经纪机构出租的权利
@@ -153,7 +156,6 @@
                                                         hide-details  
                                                         ></v-select>
                                                     </v-col>
-
                                                     <!-- 右侧label -->
                                                     <v-col cols="auto" style="margin-top: 20px;color:#ff5252 ;"  class="text-body-2 text-secondary">
                                                         自己出售及其他机构出售的权利
@@ -162,16 +164,13 @@
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
-
                                     </v-card>
                                 </v-form>
                             </div>
                         </div>
-
                     
                     </v-tab-item>
-
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
+                    <v-tab v-if="state==1||state==3" href="#tab_jingjiren"  key="tab_jingjiren" title="房地产经纪机构">
                         <span>房地产经纪机构</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem' value="tab_jingjiren" key="tab_jingjiren">
@@ -198,35 +197,92 @@
                             </div>
                             
                         </div>
+                        <!-- state=3时：经纪机构模糊查询+经纪人下拉联动 -->
                         <div class="modules-div" v-if="state==3">
                             <div>
                                 <div class="bit-title"><bit-title title="受托方信息"></bit-title></div>
+                                <div style="font-weight: bold;margin-bottom: 10px;font-size: 20px;">⚠️ 申请业务无中介时无需填写下方信息!</div>
                                 <div  v-for="(gr, index) in modulesData.zjr"  :key="'index1_'+index" class="modules-content">
                                     <v-card v-if="gr.zjrlb=='经纪企业'" outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="经纪机构名称" :disabled='!canEdit' :rules="formRules.NOEmpty" required  v-model="gr.dwqch" ></bit-input></v-col>
-                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" disabled></bit-input></v-col> -->
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员姓名" v-model="gr.grqch"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-select required label="证件类型" v-model="gr.zjlb" :items="$selectList.personzjlb" :disabled="!canEdit" item-text="dickey" item-value="dickey" :rules="formRules.NOEmpty" ></bit-select>
-                                            
-                                            </v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh"  :disabled='!canEdit' :rules="formRules.NOEmpty" required></bit-input></v-col>
-                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号"  disabled></bit-input></v-col> -->
+                                                <v-col v-if="grInfo.dwinfo.dwlb=='住建/房管'&&modulesData.hd.hdmc=='申请'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                                </v-col>
+                                                <!-- 1. 经纪机构模糊查询（v-autocomplete实现） -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-autocomplete :value="selectedDw" required  label="经纪机构名称（模糊查询）" v-model="selectedDw" select :items="handleDwInput"  @change="handleDwSelect(gr, selectedDw)" item-text="dwqch" item-value="dwqch"  auto-grow></bit-autocomplete>
+                                                </v-col>
+
+                                                <!-- 2. 经纪人下拉列表（关联选中的经纪机构） -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <v-select
+                                                        v-model="gr.grqch"
+                                                        :items="grOptions"
+                                                        :loading="grLoading"
+                                                        :disabled="!canEdit || !selectedDwObj.dwqch"
+                                                        :rules="[formRules.NOEmpty, v => !!gr.grqch || '请选择从业人员']"
+                                                        required
+                                                        label="从业人员姓名"
+                                                        item-text="grqch"
+                                                        item-value="grqch"
+                                                        variant="outlined"
+                                                        hide-details
+                                                        @change="handleGrSelect(gr, $event)"
+                                                    >
+                                                        <template #loading>
+                                                            <v-progress-linear indeterminate height="2"></v-progress-linear>
+                                                        </template>
+                                                    </v-select>
+                                                </v-col>
+
+                                                <!-- 3. 证件类型（保留原有逻辑） -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-select 
+                                                        required 
+                                                        label="证件类型" 
+                                                        v-model="gr.zjlb" 
+                                                        :items="$selectList.personzjlb" 
+                                                        :disabled="!canEdit || !gr.grqch" 
+                                                        item-text="dickey" 
+                                                        item-value="dickey" 
+                                                        :rules="formRules.NOEmpty" 
+                                                    ></bit-select>
+                                                </v-col>
+
+                                                <!-- 4. 证件号码（选中经纪人后自动填充） -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input 
+                                                        auto-grow 
+                                                        label="证件号码" 
+                                                        v-model="gr.zjhm" 
+                                                        :disabled="!canEdit || !gr.grqch" 
+                                                        :rules="formRules.NOEmpty" 
+                                                        required
+                                                    ></bit-input>
+                                                </v-col>
+
+                                                <!-- 5. 联系方式（选中经纪人后自动填充） -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input 
+                                                        auto-grow 
+                                                        label="联系方式" 
+                                                        v-model="gr.lxdh" 
+                                                        :disabled="!canEdit || !gr.grqch" 
+                                                        :rules="formRules.NOEmpty" 
+                                                        required
+                                                    ></bit-input>
+                                                </v-col>
                                             </v-row>
                                         </v-card-text>
-                                
                                     </v-card>
                                 </div>
                             </div>
                         </div>
                         </v-form>
                     </v-tab-item>
-                    
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length>0&&state==1)||state==3" href="#tab_fangwu"  key="tab_fangwu" title="房屋信息">
-                        <span>房屋信息</span>
+                    <v-tab v-if="state==1||state==2||state==3||state==4" href="#tab_fangwu"  key="tab_fangwu" title="房屋发布信息">
+                        <span>房屋发布信息</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem'  value="tab_fangwu" key="tab_fangwu">
                         <v-form ref="submitform2" lazy-validation>
@@ -276,7 +332,6 @@
                                             <v-col v-if="modulesData.hd.ywxlxh == '80038'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input :noDefault='true' :disabled='!canEdit' v-model="modulesData.businessinfo.czmj"  auto-grow label="出租面积" ></bit-input>
                                             </v-col>
-
                                             
                                         </v-row>
                                     </v-card-text>
@@ -285,7 +340,6 @@
                         </div>
                         </v-form>
                     </v-tab-item>
-
                     <!-- 这里是合同维护页签 -->
                     <template v-for="(ht, index) in htwh">
                         <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
@@ -303,7 +357,6 @@
                                 </template>
                         </v-tab-item>
                     </template>
-
                     <!-- 这里是合同预览页签 -->
                     <template v-for="(ht, index) in htyl">
                         <v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
@@ -321,12 +374,11 @@
                             </template>
                         </v-tab-item>
                     </template>
-
-                    <v-tab v-if="(this.modulesData.zjr&&this.modulesData.zjr.length<1)||state==1" href="#tab_fujian"  key="tab_fujian" title="上传附件">
+                    <v-tab v-if="state==1||state==2||state==3||state==4" href="#tab_fujian"  key="tab_fujian" title="上传附件">
                         <span>上传附件</span>
                     </v-tab>
                     <v-tab-item :eager='showTabItem' value="tab_fujian" key="tab_fujian">
-                            <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
+                        <up-load v-if='zjlbData.length>0' :ywbh="ywbh" :uploadAble="ywdy.hddy.hdwzh == '首活动'"  :zjlbData="zjlbData"></up-load>
                     </v-tab-item>
                 </v-tabs>
          
@@ -334,7 +386,6 @@
          <btn ref="btn" v-if="!ifShow&&ywdy.hddy.hdwzh =='首活动'" :btnType="btnType"></btn>
     </div>
 </template>
-
 <script>
 import { nameExit } from '@/pages/apply/name';
 import budongchan from '@/components/diyayewu/budongchan.vue';
@@ -362,20 +413,15 @@ export default {
             ywxh:"",
             pageConfig:null,
             configName:null,
-
             htwh:[],
             htyl:[],
-
             confirmDataResItems:[],
             confirmData:null,
-
             zjlbData:[],
-
             btnType:{},
             showSubmit:false,
             modulesData:{},
             isCreatePeople:false,
-
             quanli:[
                 {
                     dickey:'放弃',
@@ -412,24 +458,37 @@ export default {
                 }],
             zxcanEdit:false,
             canEdit:false,
-
             state:0,
-        
+            isGrOrZJ:'zj',
+
+            // ========== 新增：经纪机构/经纪人查询相关变量 ==========
+            dwqchInput: '', // 经纪机构名称输入值（模糊查询用）
+            dwOptions: [], // 经纪机构下拉选项（接口返回）
+            dwLoading: false, // 经纪机构查询loading
+            selectedDw: '', // 选中的经纪机构名称
+            selectedDwObj: {}, // 选中的经纪机构完整信息（含zjhm、dwxh）
+            grOptions: [], // 经纪人下拉选项（接口返回）
+            grLoading: false, // 经纪人查询loading
+            // =====================================================
+
+            externalDevices:null,
         }
     },
-
     async mounted(){
         this.ywxh = this.$route.query.ywxh
         this.ywbh = this.$route.query.ywbh
+        if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
         this.getRight()
         this.getYwdyFn(async ()=>{
             this.getDetailDataFn(()=>{
                 this.getHtFn(()=>{
                     this.getfujian()
                     this.btnTypeFn()
-                   
+                
+                    
                 })
-               
             })
         })
     },
@@ -473,7 +532,6 @@ export default {
 			await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async res=>{
               
 				this.modulesData = res
-
                   //初始化一下权力起始日期
                 const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
                 const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
@@ -484,7 +542,6 @@ export default {
                     this.modulesData.yd_ql.syq[0].qlqsrq = null
                      this.modulesData.yd_ql.syq[0].qljsrq = null
                 }
-
                 this.state = this.modulesData.hd.state
                 if(this.state == ''||this.state == undefined||this.state == null){
                     this.state = 0
@@ -495,7 +552,13 @@ export default {
                 if(this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb&&this.modulesData.xgr.yd_xgr.dwlb=='住建/房管'){
                     this.state = 3
                 }
-               
+                if(this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
+                    this.state = 2
+                }
+                 //住建不等于申请的时候 需要判断页面是为个人发起还是中介发起
+                if(this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb&&this.modulesData.xgr.yd_xgr.dwlb=='住建/房管'&&this.modulesData.zjr.length<1&&this.modulesData.hd.hdmc!='申请'){
+                    this.state = 4 
+                }
                 if(this.state==3&&this.modulesData.zjr.length<1){
                     let zjrObj = {
                         dwlb:  '经纪企业',
@@ -504,9 +567,23 @@ export default {
                         zjhm: '',
                         zjlb: '',
                         zjrlb:  '经纪企业',
+                        dwxh: ''
                     
                     }
                     this.modulesData.zjr.push(zjrObj)
+                }
+                 if(this.state === 3 && this.modulesData.zjr.length > 0){
+                    this.initJjjgGrData();
+                }
+                 if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
+                    this.selectedDw = this.modulesData.zjr[0].dwqch
+                    this.dwOptions = await this.$http.post('v2/business/queryYxJjjgBaDwInfo', {dwqch:this.modulesData.zjr[0].dwqch,zjhm: '' })
+                    this.dwOptions.forEach(item=>{
+                        if(item.dwqch==this.selectedDw){
+                            this.selectedDwObj = item
+                        }
+                    })
+                    this.handleDwSelect(this.modulesData.zjr[0],this.selectedDw);
                 }
              
             
@@ -515,7 +592,6 @@ export default {
 				callback();
 			}
 		},
-
         //根据ywbh获取合同
 		async getHtFn(callback) {
             if(this.modulesData.zjr&&this.modulesData.zjr.length>0&&this.state==0){
@@ -555,7 +631,6 @@ export default {
 					await this.$loading.hide();
 				});
 		},
-
         
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
@@ -604,7 +679,7 @@ export default {
                                     if(this.validateFn()){
                                         if(this.$bit.deviceType=='PC'){
                                             this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
-                                                is.$api.saveData(this.modulesData)
+                                                this.$api.saveData(this.modulesData)
                                                 this.$bit.router.replace('/list_history');}}])
                                         }else{
                                             //这里添加业务序号
@@ -629,7 +704,6 @@ export default {
                         ]
                     }
                 }
-                
                 if(this.state == 0&&this.grInfo.dqdwlb == '经纪企业'&&this.modulesData.zjr.length>0){
                     this.btnType = {
                         backFn:'否',
@@ -649,14 +723,14 @@ export default {
                         backFn:'否',
                         btns:[
                             {
-                                str: '不同意',
+                                str: '不同意授权',
                                 color: 'primary',
                                 fn: async () => {
                                     this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                 }
                             },
                             {
-                                str: '同意',
+                                str: '同意授权',
                                 color: 'primary',
                                 fn: async () => {
                                     this.$loading.show()
@@ -668,7 +742,6 @@ export default {
                                 }
                             }
                         ]
-
                     }
                 }
                  //经纪机构发起且卖方未同意
@@ -764,11 +837,9 @@ export default {
                                 }
                             }
                         ]
-
                     }
                 }
-
-                if(this.state == 3){
+                if(this.state == 3||this.state == 4){
                     this.btnType = {
                         backFn:'否',
                         btns:[
@@ -792,22 +863,17 @@ export default {
                                 color: '#1976d2',
                                 fn: async () => {
                                     if(this.validateFn()){
-                                        if(this.$bit.deviceType=='PC'){
-                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
-                                                is.$api.saveData(this.modulesData)
-                                                this.$bit.router.replace('/list_history');}}])
-                                        }else{
-                                            //这里添加业务序号
-                                            this.$loading.show()
-                                            this.$api.saveData(this.modulesData).then(res=>{
-                                                this.getHtFn();//预刷新合同
-                                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
-                                                    this.$loading.show()
-                                                    this.$message.success('提交业务成功')
-                                                    this.$router.push({path:"/index"})
-                                                })
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData(this.modulesData).then(res=>{
+                                            this.getHtFn();//预刷新合同
+                                            this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                                this.$loading.show()
+                                                this.$message.success('提交业务成功')
+                                                this.$router.push({path:"/index"})
                                             })
-                                        }
+                                        })
+                                        
                                     }
                                 
                                 }
@@ -816,7 +882,6 @@ export default {
                     }
                 }
             }
-
             if(this.ywdy.hddy.sjywmc.indexOf('撤销')>=0){
                 this.canEdit = false
                 if(this.ywdy.hddy.hdwzh=='首活动'){
@@ -830,8 +895,6 @@ export default {
                 if(that.modulesData.hd.hdwzh=='尾活动'&&that.modulesData.hd.zt==1&&that.ywdy.hddy.sjywmc.indexOf('注销')<0){
                     that.initerweima()
                 }
-           
-              
             },50)
            
         },
@@ -847,7 +910,6 @@ export default {
             if(this.modulesData.hd.ywxlxh == '80038'){
                 logoImg = this.$refs.centerImg;
             }
-
             // 2. 等待 Logo 图片加载完成
             await new Promise((resolve) => {
                 if (logoImg.complete) {
@@ -856,7 +918,6 @@ export default {
                 logoImg.onload = resolve;  // 图片加载完成后执行
                 }
             });
-
             // 3. 生成基础二维码（绘制到 Canvas）
             const qrSize = 200;  // 二维码尺寸（宽高）
             await QRCode.toCanvas(
@@ -871,13 +932,11 @@ export default {
                 }
                 }
             );
-
             // 4. 将 Logo 图片融入二维码中心（Canvas 绘制）
             const ctx = canvas.getContext('2d');
             const logoSize = qrSize * 0.2;  // Logo 尺寸（建议为二维码的 1/5 ~ 1/4，避免影响识别）
             const x = (qrSize - logoSize) / 2;  // Logo 水平居中位置
             const y = (qrSize - logoSize) / 2;  // Logo 垂直居中位置
-
             // 绘制 Logo 到二维码中心（直接融入 Canvas）
             ctx.drawImage(logoImg, x, y, logoSize, logoSize);
         },
@@ -913,23 +972,137 @@ export default {
                 form =  false
                 this.$message.error('必填信息未填写完整，或格式错误')
             }
-
-            if(!this.$refs.submitform6.validate()){
-                this.tab = 'tab_jingjiren'
-                form =  false
-                this.$message.error('必填信息未填写完整，或格式错误')
-            }
+            // state=3时验证经纪机构/经纪人表单
+            // if(this.state === 3 && !this.$refs.submitform6.validate()){
+            //     this.tab = 'tab_jingjiren'
+            //     form =  false
+            //     this.$message.error('经纪机构/从业人员信息未填写完整，或格式错误')
+            // }
             return form
         },
 
+        // ========== 新增：经纪机构/经纪人查询相关方法 ==========
+        /**
+         * 初始化state=3时的经纪机构/经纪人数据
+         */
+        initJjjgGrData(){
+            this.dwqchInput = '';
+            this.dwOptions = [];
+            this.selectedDw = '';
+            this.selectedDwObj = {};
+            this.grOptions = [];
+        },
+
+        /**
+         * 经纪机构名称输入事件（触发模糊查询）
+         */
+        async handleDwInput(v){
+            // 接口要求：机构名称大于2字才查询
+            if(v.trim().length < 2){
+                this.dwOptions = [];
+                return;
+            }
+            this.dwLoading = true;
+            let res = await this.$http.post('v2/business/queryYxJjjgBaDwInfo', {
+                dwqch:v,
+                zjhm: '' // 非必须参数，留空
+            })
+                this.dwOptions = res;
+                this.selectedDwObj = res[0];
+                return this.dwOptions
+        },
+
+        /**
+         * 选中经纪机构事件（触发查询该机构下的经纪人）
+         */
+        async handleDwSelect(gr, selectedDw){
+            // 给当前zjr对象赋值机构名称
+            gr.dwqch = selectedDw;
+            gr.dwxh = this.selectedDwObj.dwxh; // 机构序号
+            // 调用接口：通过选中的机构查询经纪人（文档2）
+            this.grLoading = true;
+            try{
+                const res = await this.$http.post('v2/business/queryYxJjjgBaGrInfoList', {
+                    dwqch: this.selectedDwObj.dwqch, // 选中机构的全称
+                    zjhm: this.selectedDwObj.zjhm,  // 选中机构的备案证书编号
+                    grqch: '', // 非必须，留空
+                    grZjhm: '', // 非必须，留空
+                    grxh: '' // 非必须，留空
+                });
+                this.grOptions = res;
+                
+            }catch(err){
+                this.grOptions = [];
+                this.$message.error('从业人员查询失败：' + (err.message || '系统异常'));
+            }finally{
+                this.grLoading = false;
+            }
+        },
+
+        /**
+         * 选中经纪人事件（自动填充证件号、联系方式）
+         */
+        handleGrSelect(gr, selectedGrName){
+            // 找到选中的经纪人完整信息
+            const selectedGr = this.grOptions.find(item => item.grqch === selectedGrName);
+            if(selectedGr){
+                // 自动填充证件号、联系方式（不修改原有字段赋值逻辑，仅同步数据）
+                gr.zjhm = selectedGr.zjhm;
+                gr.lxdh = selectedGr.lxdh;
+                gr.zjlb = selectedGr.zjlb; // 自动填充证件类型
+            }
+        },
+        // =====================================================
+         //外设签名(先实名在签名)
+		signature(gr) {
+            let params = {
+                gr: {
+                    grqch: gr.grqch,
+                    zjhm: gr.zjhm,
+                    zjlb: gr.zjlb,
+                },
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                uuid: this.$bit.uuid(),
+            };
+            this.externalDevices.signature(params).then(async (res1) => {
+                this.$loading.show();
+                let arr = [
+                    {
+                    zjmc: "电子签名",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    suffix: "png",
+                    imgdata: res1.value.img,
+                    },
+                ];
+                if (params.name == "signbitKycFn") {
+                    arr.unshift({
+                    zjmc: "现场照",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    imgdata: res1.value.cameraImage,
+                    });
+                }
+                this.$bit.autoUpLoadFn(arr, this.ywbh).then(async (res) => {
+                    try {
+                    this.$parent.$parent.$children[
+                        this.$parent.$parent.$children.length - 1
+                    ].$children[0].refresh();
+                    await this.$loading.hide();
+                    } catch (e) {
+                    await this.$loading.hide();
+                    }
+                });
+            }).catch(err=>{
+                console.log(err)
+            });
+            
+             
+		},
     }
 }
 </script>
-
-
-
 <style lang="scss" scoped>
-
 .page-zjjg {
 	box-sizing: border-box;
 	width: 100%;
@@ -1008,7 +1181,6 @@ export default {
     align-items: center;
     border-top: 1px solid rgba(0, 0, 0, 0.02);
 }
-
 .bit-required-dtyq{
     color: #ff5252 !important;
     font-weight: 700;
@@ -1023,7 +1195,6 @@ export default {
 .page-zjjg-two{
      height: calc(100% - 60px);
 }
-
 /* 外层v-col内部的容器，用flex实现排列 */
 .select-container {
   display: flex;
@@ -1032,12 +1203,10 @@ export default {
   gap: 10px;  /* 选择器与label的间距 */
   width: 100%;  /* 占满v-col宽度 */
 }
-
 /* 选择器占满容器主要空间 */
 .select-component {
   flex: 1;  /* 自动填充剩余宽度 */
 }
-
 /* 后置label样式（匹配Vuetify设计风格） */
 .select-label {
   font-size: 0.875rem;  /* 与Vuetify默认label字体大小一致 */
@@ -1045,35 +1214,36 @@ export default {
   white-space: nowrap;  /* 防止label换行 */
   padding-right: 4px;  /* 右侧微间距，优化视觉 */
 }
-
 .option-item, .v-select {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
   font-size: 14px; /* 界面常用舒适字号 */
   line-height: 1.5; /* 优化行高，提升可读性 */
 }
-
 /* 选项标签样式 */
 .option-label {
   color: #333333; /* 深灰主色，比纯黑更柔和 */
   font-weight: 500; /* 轻微加粗，区分于选项文本 */
   margin-right: 8px;
 }
-
 /* 强调文本（原红色部分） */
 .emphasis-text {
   color: #dc3545; /* 规范强调色（替代刺眼的亮红） */
   font-weight: 500;
 }
-
 /* 下拉选择器字体样式 */
 .option-select {
   color: #495057; /* 选项文本用稍浅灰色，层级更清晰 */
   font-weight: 400;
 }
-
 /* 下拉选项 hover 优化 */
 ::v-deep .v-list-item-title {
   font-family: inherit;
   font-size: 14px;
+}
+/* 新增： autocomplete/select 样式统一 */
+::v-deep .v-autocomplete,
+::v-deep .v-select {
+  width: 100%;
+  margin-bottom: 0 !important;
 }
 </style>

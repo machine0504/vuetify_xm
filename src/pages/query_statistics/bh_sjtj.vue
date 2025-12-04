@@ -81,7 +81,9 @@
 				this.xzqhdmArr = this.$bit.returnQXArrFn('450500');
 				this.mxlx=[{dickey:'新增批准销售情况',dicvalue:'111'},
 				      {dickey:'月末累计可售情况',dicvalue:'112'},
-				      {dickey:'新建商品房交易情况',dicvalue:'113'},
+				      {dickey:'新建商品房交易情况（期房）',dicvalue:'105'},
+					  {dickey:'新建商品房交易情况（现房）',dicvalue:'106'},
+					  {dickey:'新建商品房交易情况（合计）',dicvalue:'107'},
 				      {dickey:'二手房网签情况',dicvalue:'114'}]
 			}
 		    this.searchFndata()

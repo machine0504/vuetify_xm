@@ -102,6 +102,12 @@
 									</v-btn> -->
                 </template>
               </template>
+              <template v-else-if="item.sjywmc.indexOf('房源核验')>=0&&hdmc != '申请'">
+                <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="error" @click="cancelFn(item)">
+                  删除
+                  <v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
+                </v-btn>
+              </template>
               <template v-else>
                 <template v-if="((item.clfzjjgddfq&&item.clfzjjgddfq=='true')||item.sjywmc.indexOf('存量房资金监管')<0||item.sjywmc.indexOf('存量房资金监管变更')>=0)&&item.isFQR=='是'&&item.hdmc == '申请'&&item.ywbh.length==13">
                   <v-btn class="ml-1 l0" color="error" @click="cancelFn(item)">

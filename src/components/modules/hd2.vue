@@ -600,6 +600,10 @@ export default {
       this.fkfsData = JSON.parse(window.localStorage.getItem('tempSelectList')).fkfs;
       this.fkfsData.push({ dickey: '按揭贷款' })
     }
+    if(this.versionType.indexOf('邢台')>=0&&this.ywdy.hddy.sjywmc=='现房买卖'){
+      this.fkfsData= this.fkfsData.filter(item=>item.dickey=='一次性付款')
+
+    }
     this.dklbData = JSON.parse(window.localStorage.getItem('tempSelectList')).dklb;
     if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {
       this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
