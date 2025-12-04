@@ -138,7 +138,7 @@
                 </v-expansion-panel-header>
                 <v-expansion-panel-content>
                   <v-row class="pa-0 ma-0">
-                    <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWBH">
+                    <v-col @click="goDetaile(item.YWBH)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWBH">
                       <bit-input disabled auto-grow label="业务编号" v-model="item.YWBH"></bit-input>
                     </v-col>
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="item.YWLB">
@@ -331,6 +331,16 @@ export default {
         await this.$loading.hide();
       }, 1500)
 
+    },
+    //添加前往详情
+    goDetaile(ywbh){
+      this.$loading.show()
+      this.$api.queryDetailData({ ywbh: ywbh }).then(res=>{
+        const baseUrl = window.location.href.split('#')[0];
+        const newUrl =`${baseUrl}#/detail_staff?ywbh=${ywbh}&ywxh=${res.ywxh}`
+        window.open(newUrl, '_blank');
+       
+      })
     },
     //邢台住建 查询存量房交易历史 缪代旭 2024-01-15
     async selectFwHistory(){

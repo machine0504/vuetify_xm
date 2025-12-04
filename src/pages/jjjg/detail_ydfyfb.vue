@@ -183,12 +183,12 @@
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="经纪机构名称" v-model="gr.dwqch" disabled></bit-input></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="备案证书编号" v-model="modulesData.businessinfo.jjjgbazh" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员姓名" v-model="gr.grqch" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件类型" v-model="gr.zjlb" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="证件号码" v-model="gr.zjhm" disabled></bit-input></v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="联系方式" v-model="gr.lxdh" disabled></bit-input></v-col>
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号"  disabled></bit-input></v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"><bit-input auto-grow label="从业人员编号" v-model="modulesData.businessinfo.jjjgcyrybh"  disabled></bit-input></v-col>
                                             </v-row>
                                         </v-card-text>
                                 
