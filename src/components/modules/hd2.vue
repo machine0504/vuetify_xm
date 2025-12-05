@@ -346,6 +346,18 @@
               <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房买卖') != -1||ywdy.hddy.sjywmc.indexOf('存量房转移') != -1)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input    label="首付款金额" :disabled="!canEdit('bhsfkje')" required  v-model="data.yd_ql.syq[0].sfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
+               <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-select required  :disabled='!caneditBc()' label="上次取得房屋方式" :rules="formRules.NOEmpty" v-model="data.businessinfo.scqdfwfs" :items="$selectList.scqdfwfs" itemText="dicvalue" itemValue="dickey"></bit-select>
+              </v-col>
+              <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+                  <bit-date :disabled='!caneditBc()' required :today="false"  auto-grow date label="上次取得房屋时间" :noDefault='true' :rules="formRules.NOEmpty" v-model='data.businessinfo.scqdfwrq'></bit-date>
+              </v-col>
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input :disabled='!caneditBc()'  required auto-grow label="上次取得房屋成本" :rules="formRules.NOEmpty " v-model="data.businessinfo.scqdfwjg"></bit-input>
+              </v-col>  
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input :disabled='!caneditBc()'  required auto-grow label="发票编码" :rules="formRules.NOEmpty " v-model="data.businessinfo.fpbm"></bit-input>
+              </v-col>  
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                   <template  v-for="(item,index) in data.jd_gr" >
                     <v-btn styl="margin-left:10px" @click="uploadVideo(item)" style="margin-left: 5px;margin-top: 5px;" :key="'sp'+index" v-if="ywdy.hddy.hdczqllb == item.qllb"  depressed small color="primary" >
@@ -624,6 +636,11 @@ export default {
   },
   mounted() { },
   methods: {
+    caneditBc(){
+      if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        return true;
+      }
+    },
     // 同步数组内所有元素的指定属性值
     syncArrayValues(field, value) {
       this.data.yd_ql.yyq.forEach((item, index) => {

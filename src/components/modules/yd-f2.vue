@@ -47,6 +47,7 @@
       <!-- 幢 -->
       <div v-else>
         <template v-if="data.yd_f.zhlist && data.yd_f.zhlist.length > 0">
+          
           <div class="modules-content" v-for="(zh, index) in data.yd_f.zhlist" :key="'index_zh' + index">
             <template v-if="zh.hlist && zh.hlist.length > 0">
               <v-card outlined class="pa-1">
@@ -65,9 +66,12 @@
                           v-model="f.hdjdydm"></bit-input>
                       </v-col>
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||ywdy.hddy.sjywmc == '存量房抵押变更'" :rules=" formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
+                        <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||ywdy.hddy.sjywmc == '存量房抵押变更'" :rules="formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
                         <bit-input v-else disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
+                      <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0||ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                        <bit-select required  :disabled='!caneditBc()' label="房屋朝向" :rules="formRules.NOEmpty" v-model="f.chx" :items="$selectList.cx" itemText="dicvalue" itemValue="dickey"></bit-select>
+                      </v-col>                                 
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
                       </v-col>
@@ -410,6 +414,11 @@ export default {
         return true;
       } else {
         return false;
+      }
+    },
+    caneditBc(){
+      if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是') {
+        return true;
       }
     },
     //拟售单价和最低限价校验
