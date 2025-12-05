@@ -714,7 +714,9 @@ export default {
 						postData.jd_f = {...res.jd_f,zhlist:postZhlist};
 					}
 					//删除代理人
-					if(res.jd_gr&&res.jd_gr.length>0){
+					if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc.indexOf('现售许可注销')>=0){
+						postData.jd_gr = res.jd_gr
+					}else if(res.jd_gr&&res.jd_gr.length>0){
 						postData.jd_gr = res.jd_gr.filter(gr=>{
 							gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
 							return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
@@ -924,7 +926,7 @@ export default {
 					this.$bit.router.push('/detail_clf_fb_delete', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} 
 				 else if (item.llywmc.indexOf('现售许可') != -1) {
-					this.$bit.router.push('/detailXianShou', { ywbh: item.ywbh, ywxh: this.ywxh });
+					this.$bit.router.push('/detailXian_Shou', { ywbh: item.ywbh, ywxh: this.ywxh });
 				} else if(item.llywmc.indexOf("房源委托")!=-1){
 					if(item.zl==null){
 					    await this.$loading.hide();
