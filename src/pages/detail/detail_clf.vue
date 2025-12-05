@@ -858,7 +858,7 @@ export default {
           if(item.zjhm == this.grInfo.zjhm&&item.grqch == this.grInfo.grqch){
              this.confirmData.isYD='是'
           }
-          if(item.zjhm == this.grInfo.dwinfo.zjhm&&item.grqch == this.grInfo.dwinfo.grqch){
+          if(item.zjhm == this.grInfo.dwinfo.zjhm&&item.grqch == this.grInfo.dwinfo.dwqch){
              this.confirmData.isYD='是'
           }
         })
