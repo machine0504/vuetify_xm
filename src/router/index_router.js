@@ -271,7 +271,7 @@ export default [{
     {
         path:'/cedu_weidu',
         name:'cedu_weidu',
-        component:()=>import('@/pages/cedu_weidu/index')
+        component:()=>import('@/pages/cedu_weidu/index2')
     }
 
 ]
