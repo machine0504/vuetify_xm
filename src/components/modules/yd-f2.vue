@@ -70,7 +70,7 @@
                         <bit-input v-else disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
                       <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0||ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                        <bit-select required  :disabled='!caneditBc()' label="房屋朝向" :rules="formRules.NOEmpty" v-model="f.cx" :items="$selectList.cx" itemText="dicvalue" itemValue="dickey"></bit-select>
+                        <bit-select required  :disabled='!caneditBc()' label="房屋朝向" :rules="formRules.NOEmpty" v-model="f.chx" :items="$selectList.cx" itemText="dicvalue" itemValue="dickey"></bit-select>
                       </v-col>                                 
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-input disabled auto-grow label="建筑结构" v-model="f.jzjg"></bit-input>
