@@ -355,7 +355,7 @@
               <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled='!caneditBc()'  required auto-grow label="上次取得房屋成本" :rules="formRules.NOEmpty " v-model="data.businessinfo.scqdfwjg"></bit-input>
               </v-col>  
-              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled='!caneditBc()'  required auto-grow label="发票编码" :rules="formRules.NOEmpty " v-model="data.businessinfo.fpbm"></bit-input>
               </v-col>  
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
