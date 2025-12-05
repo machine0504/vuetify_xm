@@ -23,7 +23,7 @@
         <template v-if="data.jd_gr.length == 0 || tlyydj">
           <template v-if="ywdy.hddy.sjywmc === '存量房异议登记'">
             <template v-for="(gr, index) in data.jd_gr">
-              <template>
+              <template v-if="gr.qllb == ywdy.hddy.hdczqllb && (gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
                 <div class="modules-content" :key="'index_jd_gr' + index">
                   <v-row class="pa-0 ma-0">
                   <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">

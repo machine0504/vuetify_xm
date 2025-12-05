@@ -1309,7 +1309,7 @@ export default {
 
             }
           }
-          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1){
+          else if(this.ywdy.hddy.sjywmc.indexOf('存量房主更物') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1||this.ywdy.hddy.sjywmc.indexOf('存量房异议登记') != -1){
               this.btnType = {
                 tip: `请确认以上信息,如实无误!`,
                 btns: [
@@ -1746,7 +1746,7 @@ export default {
                       }
                     },
                       {
-                        str: `分享二维码给共有人1`,
+                        str: `分享二维码给共有人`,
                         color: '#FF9652',
                         fn: async () => {
                           this.$bit.shareCodeFn(shareConfig1, '/validatecode_clf', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=yd_syq`, false);
@@ -1829,7 +1829,7 @@ export default {
                         }
                       },
                         {
-                          str: `分享二维码给共有人2`,
+                          str: `分享二维码给共有人`,
                           color: '#FF9652',
                           fn: async () => {
                             if (this.formValidateFn()) {
