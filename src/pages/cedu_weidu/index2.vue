@@ -178,9 +178,9 @@
                     <!-- <v-btn color="success" class="mr-2" @click="exportData" :disabled="tableData.length === 0">
                         <v-icon left>mdi-file-export</v-icon>导出
                     </v-btn> -->
-                    <v-btn color="warning" class="mr-2" @click="toggleShowSummary" v-if="showSummary">
+                    <!-- <v-btn color="warning" class="mr-2" @click="toggleShowSummary" v-if="showSummary">
                         <v-icon left>mdi-chart-bar</v-icon>{{ showSummary ? '隐藏汇总' : '显示汇总' }}
-                    </v-btn>
+                    </v-btn> -->
                 </v-col>
             </v-row>
         </v-card>
@@ -371,11 +371,11 @@ export default {
                 { text: '最小(MIN)', value: 'MIN' }
             ],
             
-            selectedWd: ['LLYWMC','SJYWMC', 'JZJG', 'GHYT'],
+            selectedWd: ['SJYWMC', 'JZJG', 'GHYT','jyzxz'],
             selectedCe: ['JZMJ', 'TNJZMJ', 'CJJG'],
             
             // 分组字段（汇总模式使用）
-            groupByFields: ['LLYWMC','SJYWMC', 'JZJG', 'GHYT'],
+            groupByFields: ['SJYWMC', 'JZJG', 'GHYT','jyzxz'],
             
             // 维度条件值
             dimensionValues: {},
@@ -497,9 +497,9 @@ export default {
         resetFilters() {
             this.cjsj = '';
             this.wcsj = '';
-            this.selectedWd = ['LLYWMC','SJYWMC', 'JZJG', 'GHYT'];
+            this.selectedWd = ['SJYWMC', 'JZJG', 'GHYT','jyzxz'];
             this.selectedCe = ['JZMJ', 'TNJZMJ', 'CJJG'];
-            this.groupByFields = ['LLYWMC','SJYWMC', 'JZJG', 'GHYT'];
+            this.groupByFields = ['SJYWMC', 'JZJG', 'GHYT','jyzxz'];
             this.currPageNo = 1;
             this.pageSize = 20;
             this.tableData = [];
