@@ -353,9 +353,9 @@
                   <bit-date :disabled='!caneditBc()' required :today="false"  auto-grow date label="上次取得房屋时间" :noDefault='true' :rules="formRules.NOEmpty" v-model='data.businessinfo.ssdjsj'></bit-date>
               </v-col>
               <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-input :disabled='!caneditBc()'  required auto-grow label="上次取得房屋成本" :rules="formRules.NOEmpty " v-model="data.businessinfo.ssqdfwjg"></bit-input>
+                <bit-input :disabled='!caneditBc()'  required auto-grow label="上次取得房屋成本" suffix="元" :rules="formRules.NOEmpty " v-model="data.businessinfo.ssqdfwjg"></bit-input>
               </v-col>  
-              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0&&ywdy.hddy.sjywmc!='现房买卖抵(抵押)')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled='!caneditBc()'  required auto-grow label="发票编码" :rules="formRules.NOEmpty " v-model="data.businessinfo.fpbm"></bit-input>
               </v-col>  
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
