@@ -747,6 +747,9 @@ export default {
           if (this.ywxlxh && (this.ywxlxh === '17819' || this.ywxlxh === '18283'||this.ywxlxh=='18200'||this.ywxlxh=='92276')) {
             //判决
             await this.createPJYWFn(item)
+            //邢台20251207要求能够多次抵押
+          } else if(this.ywdy.hddy.sjywmc == "存量房抵押"&&this.versionType.indexOf('邢台') != -1){
+            await this.createDYZXYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房房源核验"){
@@ -1174,6 +1177,28 @@ export default {
         }
         await this.$http.post(url, data, { bitload: false }).then(async res => {
           let indexModulesData = await this.$bit.modulesDataFn(res);
+          if(this.ywdy.hddy.sjywmc == "存量房抵押"&&this.versionType.indexOf('邢台')!=-1){
+            //邢台抵押业务 允许多次抵押
+            let syq = {}
+            indexModulesData.yd_gr.forEach(item=>{
+              if(item.qllb=='所有权'){
+                syq = item
+              }
+            })
+            indexModulesData.yd_ql.dyq.forEach(item=>{
+              item.zjhm = syq.zjhm
+              item.grqch = syq.grqch
+              item.djywzmzsh = ''
+              item.djywzmzshm = ''
+            })
+             indexModulesData.yd_gr.forEach(item=>{
+              if(item.qllb=='抵押权'){
+                item.zjhm = syq.zjhm
+                item.grqch = syq.grqch
+                item.djywzmzsh = ''
+              }
+            })
+          }
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记') {
             if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == '是') {
