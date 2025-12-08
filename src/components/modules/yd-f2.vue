@@ -69,7 +69,7 @@
                         <bit-input required v-if="ywdy.hddy.sjywmc == '存量房抵押更正'||ywdy.hddy.sjywmc == '存量房抵押变更'" :rules="formRules.NOEmpty " :disabled="!canEdit()"  auto-grow label="坐落" v-model="f.zl"></bit-input>
                         <bit-input v-else disabled auto-grow label="坐落" v-model="f.zl"></bit-input>
                       </v-col>
-                      <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0||ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                      <v-col  v-if="lb.indexOf('测试')>=0&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0||ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                         <bit-select required  :disabled='!caneditBc()' label="房屋朝向" :rules="formRules.NOEmpty" v-model="f.chx" :items="$selectList.cx" itemText="dicvalue" itemValue="dickey"></bit-select>
                       </v-col>                                 
                       <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -309,7 +309,8 @@ export default {
       //
       JYWQBASJ:null,
       dialogFWXX:false,
-      grInfo:JSON.parse(localStorage.getItem('_userinfo'))
+      grInfo:JSON.parse(localStorage.getItem('_userinfo')),
+      lb: window.baseConfig.lb,
     };
   },
   created() { 
