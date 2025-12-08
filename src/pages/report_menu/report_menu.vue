@@ -16,7 +16,7 @@
         </thead>
         <tbody>
           <tr v-for="(item,index) in list" :key="index">
-			<template v-if="item.show.indexOf(grInfo.dwinfo.dwlb) != -1">
+			<template v-if="item.show.indexOf(grInfo.dwinfo.dwlb) != -1 && item.show.indexOf(ywxh) != -1">
 				<td>{{index+1}}</td>
 				<td>{{item.name}}</td>
 				<td style="width:150px;">
@@ -81,7 +81,7 @@ export default {
 			name: "监管协议下全部楼栋信息",
 			path: "1.监管协议下楼栋信息",
 			param: "52133",
-			show: "住建/房管,行政审批局,开发企业,银行"
+			show: "住建/房管,行政审批局,开发企业,银行,18150"
         },
 		{
 			name: "商品房预售许可列表",
@@ -147,6 +147,7 @@ export default {
 	  versionType: window.baseConfig.versionType,
 	  //baseURL:window.baseConfig.baseUrl,
       qx: '',
+	  ywxh: '',
       startTime: "",
       endTime: "",
       grInfo: JSON.parse(this.$bit.storage.getItem('_userinfo'))
@@ -177,6 +178,9 @@ export default {
   mounted() {
     this.qxList = JSON.parse(localStorage.getItem('allXZQH'))[9].shiList[8].qxList
 	this.init();
+	if (this.$route.query.ywxh) {
+		this.ywxh = this.$route.query.ywxh
+	}
   },
   methods: {
 	async init(){
