@@ -554,15 +554,16 @@ export default {
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
+    const allowedGr=['盐城房投地产开发有限公司','盐城国辰置业有限公司','盐城宸楚置业有限公司','盐城中晟置业有限公司','江苏东亭置业有限公司']
     try {
       this.data.yd_gr.forEach(item=>{
         if(item.dwqch!=''&&item.dwqch!=undefined&&item.dwqch!=null){
-          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
+          if(allowedGr.includes(item.dwqch)){
             this.showHxg = true
           }
         }
         if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
-          if(item.grqch.indexOf('盐城房投地产开发有限公司')>=0||item.grqch.indexOf('盐城国辰置业有限公司')>=0||item.grqch.indexOf('盐城宸楚置业有限公司')>=0){
+          if(allowedGr.includes(item.grqch)){
             this.showHxg = true
           }
         }
