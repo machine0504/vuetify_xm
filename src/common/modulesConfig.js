@@ -1371,7 +1371,7 @@ const modulesConfig = [
 	{
 		"ywxh": "18431",
 		"llywmc": "商品期房限制备案/登记变更",
-		"sjywmc": "期房限制备案续封",
+		"sjywmc": "期房限制备案变更",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
