@@ -389,6 +389,10 @@ export default {
                 this.searchFn()
                 this.btnTypeFn();
               }
+              // 房屋租赁备案注销：需要加载列表并展示中介授权按钮，避免一直加载不结束
+              if (this.ywdy.hddy.sjywmc.indexOf('房屋租赁备案注销') != -1) {
+                await this.getListDataFn(true);
+              }
             } else {
               //2022-3-17 重庆以人查房不能直接查需要先输入不动产单元号   
               if (this.versionType.indexOf('重庆') < 0) {
