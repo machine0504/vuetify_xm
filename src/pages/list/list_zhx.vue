@@ -136,9 +136,9 @@
 								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
-						<template v-else-if="ywdy.hddy.sjywmc.indexOf('期房限制备案续封')!=-1">
+						<template v-else-if="ywdy.hddy.sjywmc.indexOf('期房限制备案变更')!=-1">
 							<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="beihaiapply(item)">
-								续封
+								变更
 								<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 							</v-btn>
 						</template>
@@ -352,6 +352,23 @@ export default {
 						},
 					]
 				}
+			}else if(this.ywxh == '18431'){
+				this.pageSetData.searchArea = {
+					show:true,
+					keywordArr:[
+					    {
+							label:'业务编号',
+							value:'query',
+							type:'input'
+						},
+						{
+							label:'查封/延期来文字号',
+							value:'jyywzmzshm',
+							type:'input'
+						},
+					
+					]
+				}
 			} else if(this.ywxh == '80420'){
                 this.pageSetData.searchArea = {
 					show:true,
@@ -425,7 +442,7 @@ export default {
 				{ text: '操作人', align: 'center', value: 'cjrmc' },
 				{ text: '操作', align: 'center nowrap', value: 'btns' },
 			];
-			if(this.ywxh == '15926'||this.ywxh == '16196'){
+			if(this.ywxh == '15926'||this.ywxh == '16196'||this.ywxh == '18431'){
 				this.headers = [
 					{ text: '业务编号', align: 'center nowrap', value: 'ywbh' },
 					{ text: '业务细类名称', align: 'center', value: 'ywxlmc' },
@@ -612,7 +629,8 @@ export default {
 						zlbw:res.hd.zlbw,
 						yzj:res.hd.yzj,
 						nzj:res.hd.nzj,
-						zhyt:res.hd.zhyt
+						zhyt:res.hd.zhyt,
+						ywxlxh:18445
 					},
 					jd_f:null,
 					yd_f:null,
@@ -628,6 +646,7 @@ export default {
 				if(res.jd_f&&res.jd_f.zhlist&&res.jd_f.zhlist.length>0&&res.jd_f.zhlist[0].hlist&&res.jd_f.zhlist[0].hlist.length>0){
 					postData.jd_f = {...res.jd_f};
 				}
+
 				//删除代理人
 				if(res.jd_gr&&res.jd_gr.length>0){
 					postData.jd_gr = res.jd_gr.filter(gr=>{
@@ -640,6 +659,19 @@ export default {
 						gr.grxx?gr.grxx = gr.grxx.filter(g=>{return ((g.grlb&&g.grlb.indexOf('代理')==-1)||(g.js&&g.js.indexOf('代理')==-1))}):'';
 						return ((gr.grlb&&gr.grlb.indexOf('代理')==-1)||!gr.grlb);
 					});
+				}
+				if(this.ywdy.hddy.sjywmc=='期房限制备案变更'){
+                  try {
+					postData.yd_ql.xzq.forEach(ql=>{
+						ql.sm = ''
+					})
+					postData.jd_ql.xzq.forEach(ql=>{
+						ql.sm = ''
+					})
+					
+				  } catch (error) {
+					
+				  }
 				}
 				
 				if(this.$bit.isYDFn(postData,this.ywdy.hddy)=='是'&&this.grInfo.dwinfo.dwlb.indexOf('有房家庭')==-1){

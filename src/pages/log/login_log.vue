@@ -86,7 +86,7 @@ export default {
     },
     listTypeFn() {
       this.headers = [
-        { text: '登录IP', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dlip' },
+        // { text: '登录IP', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dlip' },
         { text: '登录市', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dlshi' },
         { text: '登录区县', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dlqx' },
         { text: '登录人全称', align: 'center', sortable: false, class: 'bit-table-header', width: '', value: 'dlrqch' },

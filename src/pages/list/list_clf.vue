@@ -220,7 +220,7 @@
       </div>
     </template>
     <!-- 申请按钮 -->
-    <div class="create-btn-div" v-if="showSelect&&!isMiddleman"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请</span></div>
+    <div class="create-btn-div" v-if="showSelect&&!isMiddleman"><span class="create-btn" title="申请" @click.prevent="goApplyFn1(null)">申请1</span></div>
     <!-- 按钮 -->
     <btn v-if="isMiddleman" ref="btn" :btnType="btnType"></btn>
   </div>
@@ -820,6 +820,28 @@ export default {
                 indexModulesData = this.$bit.initKDXXFn(indexModulesData);
                 //获取房屋信息之后先保存一次,即先生成业务编号
                 //await this.$loading.hide();
+                if(this.ywdy.hddy.sjywmc == "存量房抵押"&&this.versionType.indexOf('邢台')!=-1){
+                  //邢台抵押业务 允许多次抵押
+                  let syq = {}
+                  indexModulesData.yd_gr.forEach(item=>{
+                    if(item.qllb=='所有权'){
+                      syq = item
+                    }
+                  })
+                  indexModulesData.yd_ql.dyq.forEach(item=>{
+                    item.zjhm = syq.zjhm
+                    item.grqch = syq.grqch
+                    item.djywzmzsh = ''
+                    item.djywzmzshm = ''
+                  })
+                  indexModulesData.yd_gr.forEach(item=>{
+                    if(item.qllb=='抵押权'){
+                      item.zjhm = syq.zjhm
+                      item.grqch = syq.grqch
+                      item.djywzmzsh = ''
+                    }
+                  })
+                }
                 console.log('初次保存的数据:', indexModulesData)
                 await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
                   await this.$loading.hide();
