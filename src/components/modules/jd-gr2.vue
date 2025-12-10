@@ -8,7 +8,7 @@
             <template slot="btn">
               <!-- 代理人模式 所有权-->
               <template
-                v-if="isStaff != '是' && (ywdy.hddy.hdczqllb === '所有权' || ywdy.hddy.hdczqllb === '用益权') && (canEdit() || ywdy.hddy.sjywmc == '房屋租赁备案注销') && data.hd.jfjfz != '是' && ywdy.hddy.hdbgdnr.indexOf('更内容') == -1 && versionType.indexOf('重庆') < 0 && ywdy.hddy.sjywmc.indexOf('存量房异议登记') == -1">
+                v-if="hasDlr&&isStaff != '是' && (ywdy.hddy.hdczqllb === '所有权' || ywdy.hddy.hdczqllb === '用益权') && (canEdit() || ywdy.hddy.sjywmc == '房屋租赁备案注销') && data.hd.jfjfz != '是' && ywdy.hddy.hdbgdnr.indexOf('更内容') == -1 && versionType.indexOf('重庆') < 0 && ywdy.hddy.sjywmc.indexOf('存量房异议登记') == -1">
                 <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式"
                   @change="zjrModelChangeFn"></v-switch>
               </template>
@@ -721,11 +721,24 @@ export default {
       //北海提供一个能够添加和删除代理人的按钮
       changedlr: false,
       //铜陵异议登记
-      tlyydj: false
+      tlyydj: false,
+      //有无代理人
+      hasDlr: true,
     };
   },
   async created() {
     console.log(884554, this.data)
+    //判断有无代理人
+    if(this.versionType.indexOf('北海') != -1&&this.ywdy.hddy.sjywmc.indexOf('房屋租赁备案注销') != -1){
+      this.hasDlr = false
+      this.$http.post('/v2/business/queryDlrInfoByYwbh',{
+        ywbh:this.ywbh
+      }).then(res=>{
+        if(res.hasDlr){
+          this.hasDlr = true
+        }
+      })
+    }
     //铜陵 期房业务 删除 买方那里删除资规局的数据 20240530
     if (this.versionType.indexOf('铜陵') != -1 && this.ywdy.hddy.sjywmc.indexOf('期房买卖') != -1 && this.grInfo.dqdwlb.indexOf('资规') != -1) {
       this.data.jd_gr = this.data.jd_gr.filter(item => item.zjlb !== '统一社会信用代码')

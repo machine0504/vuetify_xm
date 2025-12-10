@@ -528,6 +528,9 @@ export default {
 			let url = '';
 			let getListData = {};
 			getListData = {...this.tablePageData,ywdyxh:this.ywxh,...this.searchData,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
+			if(this.ywdy.hddy.sjywmc.indexOf('房屋租赁备案注销')!=-1){
+				getListData.dwqch = this.grInfo.dwinfo.dwqch
+			}
 			url = '/business/unite/handlerList';
 			if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案注销'){
                 url ='/bms/search/handlerListWithAggs'
