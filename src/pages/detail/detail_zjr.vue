@@ -466,7 +466,7 @@ export default {
             this.modulesData = this.$bit.initKDXXFn(this.modulesData);
           }
           res.items.forEach(item=>{
-            if(item.sfdyr&&item.sfdyr == '是'){
+            if(item.sfdyr&&item.sfdyr == '是'&& (this.ywdy.hddy.sjywmc != '房屋租赁备案' && this.ywdy.hddy.sjywmc != '房屋租赁备案注销')){
               if(item.qlrsfty!='同意')
               this.sfdyr = '是'
             }
