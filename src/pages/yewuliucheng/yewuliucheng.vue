@@ -46,8 +46,9 @@
 
          
 
-            <v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
+            <v-col v-if="(zt == 1 || zt == -1)&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
+              <bit-input v-if="zt == -1" auto-grow label="业务状态" v-model="已注销" disabled></bit-input>
+			  <bit-input v-else auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
             </v-col>
 
             <v-col cols="12" v-if="item.sjywmc=='单位管理'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" sm="12" md="6" lg="4">
