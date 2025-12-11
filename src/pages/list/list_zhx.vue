@@ -369,6 +369,7 @@ export default {
 					
 					]
 				}
+				this.pageSetData.btnArea.show = false;
 			} else if(this.ywxh == '80420'){
                 this.pageSetData.searchArea = {
 					show:true,
@@ -662,11 +663,15 @@ export default {
 				}
 				if(this.ywdy.hddy.sjywmc=='期房限制备案变更'){
                   try {
+					postData.hd.scxzxjfwrq = res.hd.xzxjfwrq
+					postData.hd.scxzwh = res.jd_ql.xzq[0].jyywzmzshm
 					postData.yd_ql.xzq.forEach(ql=>{
 						ql.sm = ''
+						ql.jyywzmzshm = ''
 					})
 					postData.jd_ql.xzq.forEach(ql=>{
 						ql.sm = ''
+						ql.jyywzmzshm = ''
 					})
 					
 				  } catch (error) {
@@ -685,6 +690,7 @@ export default {
 						return item.zjrlb == '将登代理人' || item.zjrlb == '已登代理人'
 					})
 				}
+				this.$loading.show()
 				this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(res1=>{
 					this.$loading.hide();
 					this.$message.success('业务生成成功!');
