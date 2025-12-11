@@ -320,7 +320,7 @@ router.beforeEach(async (to, from, next) => {
 	}
 	let quanxian = true
 	try {
-		if (storage.getItem('_token') && storage.getItem('_token')) {
+		if (storage.getItem('isToken') && storage.getItem('isToken')) {
 			let path = ''
 			let ywxh = ''
 			if (to.path.substring(0, 1) == '/') {
