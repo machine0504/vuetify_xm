@@ -507,6 +507,12 @@ export default [
 	
 	},
 	{
+		path: '/xt_sjtj',
+		name: 'xt_sjtj',
+		component: ( ) => import( '@/pages/query_statistics/xt_sjtj.vue' ),
+	
+	},
+	{
 		path: '/bh_zhcxtj',
 		name: 'bh_zhcxtj',
 		component: ( ) => import( '@/pages/query_statistics/comprehensive_query_statistics.vue' ),

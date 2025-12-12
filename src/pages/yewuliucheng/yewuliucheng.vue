@@ -47,7 +47,8 @@
          
 
             <v-col v-if="zt == 1&&(!isChongQing)" cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
+              <bit-input v-if="item.zt === -1" auto-grow label="业务状态" v-model="sfzx" disabled></bit-input>
+			  <bit-input v-else auto-grow label="业务状态" v-model="item.hdmc" disabled></bit-input>
             </v-col>
 
             <v-col cols="12" v-if="item.sjywmc=='单位管理'||item.sjywmc.indexOf('项目管理')>=0||item.sjywmc=='进度勘察'||item.sjywmc=='价格再会商'||item.sjywmc=='价格会商'||item.sjywmc=='预售方案'" sm="12" md="6" lg="4">
@@ -449,6 +450,7 @@ export default {
     },
 
     titletext: '业务处理',
+	sfzx:'已注销',
     listLoad: false,
     nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建','经纪机构备案注销'],
 
