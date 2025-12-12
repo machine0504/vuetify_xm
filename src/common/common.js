@@ -355,6 +355,13 @@ const bhqzts = (hddy={},ywbh='') =>{
 						resolve(true)
 					}
 				}])
+			}else if(hddy.sjywmc&&hddy.sjywmc=='房屋租赁备案注销'){
+				Vue.prototype.$confirm('请签正楷字,该电子签名将用于解除房屋租赁合同协议书、房屋租赁合同备案注销申请书，并同意向交易管理部门提交房屋租赁合同备案注销申请!',[{
+					text:'知道了',
+					onPress:()=>{
+						resolve(true)
+					}
+				}])
 			}else{
 				Vue.prototype.$confirm('请签正楷字,该电子签名将一并用于存量房买卖合同、监管协议(若已选择资金监管),并同意向交易管理部门提交备案申请!',[{
 					text:'知道了',

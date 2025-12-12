@@ -805,7 +805,11 @@ export default {
       } else if (this.ywdy.hddy.hdwzh == '首活动' && this.data.hd.hdwzh == '首活动' && this.$bit.isFQRFn(this.data, this.ywdy.hddy) == '是' && this.confirm.jd_hasty != '是' && this.confirm.yd_hasty != '是') {
         return true;
       } else {
-        return false;
+        if(this.ywdy.hddy.sjywmc == '房屋租赁备案注销'){
+          return true
+        }else{
+          return false;
+        }
       }
     },
     //标注 房屋性质 监管原因 是否可编辑

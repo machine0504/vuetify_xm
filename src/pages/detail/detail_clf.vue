@@ -856,7 +856,8 @@ export default {
         config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
         config11: '业务编号:',
         config22: this.ywbh,
-        config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`, config4: `业务类型:${this.ywdy.hddy.sjywmc}`
+        config3: this.ywdy.hddy.sjywmc=='房屋租赁备案注销'?`请出租方或承租方使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`:`请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`, 
+        config4: `业务类型:${this.ywdy.hddy.sjywmc}`
       }
       let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案' && this.modulesData.sfcjdyyw == '是') ? true : false;
 
