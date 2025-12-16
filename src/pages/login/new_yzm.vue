@@ -1,5 +1,5 @@
 <template>
-      <div class="final_wrap">
+  <div class="final_wrap">
     <div class="final_topimg">
       <img :src="topBannerImg" alt="" class="topimg" @load="resize_img">
     </div>
@@ -10,383 +10,542 @@
       </v-tabs>
     </div>
     <div class="final_form">
-        <v-container style="padding:0 24px">
-            <v-form ref="form" lazy-validation v-model="valid" class="nocq_main_content">
-                <v-row>
-                    <v-col cols="12">
-                        <v-text-field
-                            v-model="mobile"
-                            placeholder="请输入手机号"
-                            prepend-inner-icon="mdi-cellphone-android"
-                            filled
-                            rounded
-                            dense
-                            color="#3B94FF"
-                            background-color="#F6F7F9"
-                            :rules="usernameRules"
-                        ></v-text-field>
-                        <template>
-                            <v-text-field
-                                v-if="suffix"
-                                v-model="code"
-                                placeholder="请输入短信验证码"
-                                prepend-inner-icon="mdi-android-messages"
-                                filled
-                                rounded
-                                dense
-                                color="#3B94FF"
-                                background-color="#F6F7F9"
-                                :suffix="codeText"
-                            ></v-text-field>
-                            <v-text-field
-                                v-else
-                                v-model="code"
-                                placeholder="请输入短信验证码"
-                                prepend-inner-icon="mdi-android-messages"
-                                filled
-                                rounded
-                                dense
-                                color="#3B94FF"
-                                background-color="#F6F7F9"
-                                :rules="coderules"
-                                append-icon="mdi-email-send-outline"
-                                @click:append="sendCode"
-                            ></v-text-field>
-                        </template>
-                    </v-col>
-                </v-row>
-            </v-form>
-            <div class="footer_content">
-                <div class="btn_wrap">
-                    <button class="btn" @click="dxlogin">登录</button>
-                </div>
-            </div>
-            <!-- 新增图形验证码弹窗 -->
-            <v-dialog 
-                v-model="dialogVisible" 
-                max-width="500"
-                content-class="verify-dialog"
-            >
-                <v-card class="verify-card">
-                <v-card-title class="dialog-title">
-                    安全验证
-                    <v-icon class="ml-2" color="#2699FF">mdi-shield-check</v-icon>
-                </v-card-title>
+      <v-container style="padding:0 24px">
+        <v-form ref="form" lazy-validation v-model="valid" class="nocq_main_content">
+          <v-row>
+            <v-col cols="12">
+              <v-text-field
+                v-model="mobile"
+                placeholder="请输入手机号"
+                prepend-inner-icon="mdi-cellphone-android"
+                filled
+                rounded
+                dense
+                color="#3B94FF"
+                background-color="#F6F7F9"
+                :rules="usernameRules"
+              ></v-text-field>
+              <template>
+                <v-text-field
+                  v-if="suffix"
+                  v-model="code"
+                  placeholder="请输入短信验证码"
+                  prepend-inner-icon="mdi-android-messages"
+                  filled
+                  rounded
+                  dense
+                  color="#3B94FF"
+                  background-color="#F6F7F9"
+                  :suffix="codeText"
+                ></v-text-field>
+                <v-text-field
+                  v-else
+                  v-model="code"
+                  placeholder="请输入短信验证码"
+                  prepend-inner-icon="mdi-android-messages"
+                  filled
+                  rounded
+                  dense
+                  color="#3B94FF"
+                  background-color="#F6F7F9"
+                  :rules="coderules"
+                  append-icon="mdi-email-send-outline"
+                  @click:append="sendCode"
+                ></v-text-field>
+              </template>
+            </v-col>
+          </v-row>
+        </v-form>
+        <div class="footer_content">
+          <div class="btn_wrap">
+            <button class="btn" @click="dxlogin">登录</button>
+          </div>
+        </div>
+
+        <!-- 滑块验证码弹窗 -->
+        <v-dialog
+          v-model="dialogVisible"
+          max-width="340"
+          content-class="verify-dialog"
+          persistent
+        >
+          <v-card class="verify-card">
+            <v-card-title class="dialog-title">
+              安全验证
+              <v-spacer></v-spacer>
+              <v-icon small @click="dialogVisible = false">mdi-close</v-icon>
+            </v-card-title>
+
+            <v-card-text class="verify-content">
+              <div class="slide-verify" id="slideVerify" onselectstart="return false;">
                 
-                <v-card-text class="verify-content">
-                    <!-- 验证码图片 -->
-                    <div class="image-wrapper">
-                    <v-img 
-                        :src="imgUrl" 
-                        class="verify-image"
-                        @click="refreshImageCode"
-                    >
-                        <template v-slot:placeholder>
-                        <v-row class="fill-height" justify="center" align="center">
-                            <v-progress-circular indeterminate color="#2699FF"/>
-                        </v-row>
-                        </template>
-                    </v-img>
-                    <div class="refresh-hint">
-                        <v-icon small color="#999">mdi-autorenew</v-icon>
-                        <span>点击图片刷新验证码</span>
-                    </div>
-                    </div>
-
-                    <!-- 输入框 -->
-                    <v-text-field
-                    v-model="imgCode"
-                    outlined
-                    placeholder="请输入图中的验证码"
+                <div class="canvas-area" :class="{ 'loading': isImageLoading }">
+                  <v-progress-circular
+                    v-if="isImageLoading"
+                    indeterminate
                     color="#2699FF"
-                    hide-details
-                    class="verify-input"
-                    @keyup.enter="handleVerifyCode"
-                    >
-                    <template v-slot:prepend-inner>
-                        <v-icon color="#2699FF">mdi-image-filter-center-focus</v-icon>
-                    </template>
-                    </v-text-field>
-                </v-card-text>
+                    class="loading-icon"
+                  ></v-progress-circular>
+                  
+                  <!-- 背景图 -->
+                  <img 
+                    v-if="captchaData.bgImg" 
+                    :src="captchaData.bgImg" 
+                    class="canvas-bg" 
+                  />
+                  
+                  <!-- 滑块图 -->
+                  <img 
+                    v-if="captchaData.blockImg"
+                    :src="captchaData.blockImg" 
+                    class="canvas-block"
+                    :style="{ 
+                        left: sliderLeft + 'px', 
+                        top: captchaData.blockY + 'px' 
+                    }"
+                  />
+                  
+                  <div class="refresh-icon" @click="refreshVerify">
+                    <v-icon color="#fff" small>mdi-autorenew</v-icon>
+                  </div>
+                </div>
 
-                <v-card-actions class="dialog-actions">
-                    <v-btn 
-                    depressed
-                    color="#2699FF"
-                    dark
-                    class="action-btn"
-                    @click="handleVerifyCode"
+                <div class="slider-container">
+                  <div class="slider-mask" :style="{ width: sliderLeft + 'px' }">
+                    <div class="slider" 
+                        :style="{ left: sliderLeft + 'px' }"
+                        @mousedown="startDrag" 
+                        @touchstart="startDrag"
+                        :class="verifyStatus"
                     >
-                    确认发送
-                    </v-btn>
-                    <v-btn 
-                    text 
-                    color="#999" 
-                    class="action-btn"
-                    @click="dialogVisible = false"
-                    >
-                    取消
-                    </v-btn>
-                </v-card-actions>
-                </v-card>
-            </v-dialog>
-        </v-container>
+                        <v-icon size="20" color="#666" v-if="verifyStatus === ''">mdi-arrow-right</v-icon>
+                        <v-icon size="20" color="#fff" v-if="verifyStatus === 'success'">mdi-check</v-icon>
+                        <v-icon size="20" color="#fff" v-if="verifyStatus === 'fail'">mdi-close</v-icon>
+                    </div>
+                  </div>
+                  <div class="slider-text">{{ sliderText }}</div>
+                </div>
+              </div>
+            </v-card-text>
+          </v-card>
+        </v-dialog>
+      </v-container>
     </div>
     <div class="final_footerimg">
-        <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
+      <v-img :src="bottomBannerImg" width="100%" height="100%"></v-img>
     </div>
   </div>
 </template>
+
 <script>
+import res from '@/router/ctt/res';
+
+
+
 export default {
-    data(){
-        return{
-            tab: 0,
-            topBannerImg:require('../../assets/cq/new_login/final_mobile_login.png'),
-            bottomBannerImg:require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
-            //
-            valid:true,
-            mobile:'',
-            usernameRules: [v => !!v || '手机号不能为空'],
-            coderules: [v => !!v || "验证码不能为空"],
-            code:'',
-            uuid: '',
-            suffix:false,
-            codeText:'',
-            timer:null,
-            isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
-            imgUrl:'',
-            dialogVisible: false,
-            imgCode: '', // 用户输入的图形验证码
-        }
-    },
-    created(){
-        if(this.$bit.deviceType == 'Mobile'){
-            this.topBannerImg=require('../../assets/cq/new_login/final_mobile_login.png')
-            this.bottomBannerImg=require('../../assets/cq/new_login/final_mobile_login_footer.svg')
-        }else{
-            this.topBannerImg=require('../../assets/cq/new_login/final_pc_login.png')
-            this.bottomBannerImg=require('../../assets/cq/new_login/final_pc_login_footer.svg')
-        }
-    },
-    methods:{
-        refreshImageCode() {
-            this.imgUrl = window.baseConfig.baseUrl + 
-            `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(this.mobile)}&time=${Date.now()}`;
-        },
-        //获取图片加载完成事件
-        resize_img(){
-            let img=document.querySelector('.topimg')
-            let realWidth = img.width; //储存图片实际宽度
-            let realHeight = img.height; //储存图片实际高度
-            let w=img.parentNode.offsetWidth
-            let h=img.parentNode.offsetHeight
-            this.$bit.resizeImg(realWidth,realHeight,w,h).then(res=>{
-                //重新定位图片
-                img.style.cssText="position:absolute;top:"+-res.o.off_t+"px;left:"+-res.o.off_l+"px;width:"+res.n.w+"px;height:"+res.n.h+"px;";
-            })
-        },
-        //密码登录
-        login(){
-            if(this.tab==1){
-                this.$router.push('/login')
-            }
-        },
-        //短信登录
-        dxlogin(){
-            if (this.$refs.form.validate()) {
-                this.$http.post('/sys/login/loginWithSMSCode',{
-                    "uuid":this.uuid,
-                    "code":this.code,
-                    "phone":this.mobile,
-                }).then(async res => {
-                    localStorage["isLogin"] = true;
-                    localStorage["isToken"] = res;
-                    let isLogin = Boolean(localStorage["isLogin"]);
-                    this.$store.commit("isLogin", isLogin);
-                    this.$store.commit("isToken", res);
-                    //依据本地配置参数，跳转不同首页
-                    //获取用户信息
-                    await this.$api.getGrInfo().then(async res => {
-                        //存到vuex
-                        res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
-                        await this.$store.commit('userInfo/set', res);
-                        if (this.$route.query._id) {
-                            this.userid = res.userid;
-                            this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
-                        } else {
-                            this.$router.replace('/index');
-                        }
-                    });
-                })
-            }
-        },
-        // 新增方法：处理验证码验证
-        async handleVerifyCode() {
-            if (!this.imgCode) {
-                this.$message.error('请输入图形验证码');
-                return;
-            }
-            try {
-                // 这里需要根据实际情况验证图形验证码
-                // 示例使用简单的非空验证，实际情况可能需要调用API验证
-                if (this.imgCode) {
-                    this.dialogVisible = false;
-                    this.startCountdown();
-                    await this.sendSmsCode();
-                }
-            } catch (error) {
-                console.error('验证码验证失败:', error);
-                this.imgUrl += '&t=' + Date.now(); // 刷新验证码
-            }
-        },
-        // 新增方法：获取图形验证码
-        async getImageCode() {
-            this.imgUrl = window.baseConfig.baseUrl + `/v2/business/imgCodeCaptcha?phone=${encodeURIComponent(this.mobile)}&time=${Date.now()}`;
-        },
-        // 新增方法：发送短信验证码（抽离原有逻辑）
-        async sendSmsCode() {
-            let encrypt={
-                phone: this.mobile,
-                type: "wjmm"
-            }
-            encrypt.requestTime=Date.now()
-            encrypt.imgCode=this.imgCode
-            let jsData=JSON.stringify(encrypt)
-            encrypt=jsData
-            //加密处理
-            encrypt=this.$bit.sm2EncryptionFn(encrypt)
-            this.$http.post("/v1/user/sendVerificationCode",{encrypt:encrypt}).then(res => {
-                this.uuid = res;
-            }).catch(err=>{
-                clearInterval(this.timer);
-                this.codeText = "";
-                this.suffix=false
-                this.dialogVisible=true
-            });
-        },
-         // 新增方法：启动倒计时
-        startCountdown() {
-            let num = 120;
-            this.codeText = num + "秒";
-            this.suffix = true;
-            this.timer = setInterval(() => {
-                --num;
-                if (num > 0) {
-                    this.codeText = num > 9 ? `${num}秒` : `0${num}秒`;
-                } else {
-                clearInterval(this.timer);
-                    this.codeText = "";
-                    this.suffix = false;
-                }
-            }, 1000);
-        },
-        //发送验证码
-        async sendCode(){
-            if(this.mobile){
-                try {
-                    // 先获取图形验证码
-                    await this.getImageCode();
-                    this.dialogVisible = true;
-                } catch (error) {
-                    console.error('获取验证码失败:', error);
-                }
-            }else{
-                this.$message.error('请先输入手机号!')
-            }
-        },
+  data() {
+    return {
+      tab: 0,
+      topBannerImg: require('../../assets/cq/new_login/final_mobile_login.png'),
+      bottomBannerImg: require('../../assets/cq/new_login/final_mobile_login_footer.svg'),
+      valid: true,
+      mobile: '',
+      usernameRules: [v => !!v || '手机号不能为空'],
+      coderules: [v => !!v || "验证码不能为空"],
+      code: '',
+      uuid: '',
+      suffix: false,
+      codeText: '',
+      timer: null,
+      isHanzhong: window.baseConfig.versionType.indexOf('汉中') != -1,
+      dialogVisible: false,
+
+      // --- 滑块验证码相关数据 ---
+      isImageLoading: false,
+      containerWidth: 280, 
+      captchaData: {
+          bgImg: '',      
+          blockImg: '',   
+          blockY: 0,      
+          token: '',      
+          originalWidth: 0 
+      },
+      sliderLeft: 0,
+      isDragging: false,
+      originX: 0,
+      verifyStatus: '', 
+      sliderText: '向右滑动填充拼图',
     }
+  },
+  created() {
+    if (this.$bit.deviceType == 'Mobile') {
+      this.topBannerImg = require('../../assets/cq/new_login/final_mobile_login.png')
+      this.bottomBannerImg = require('../../assets/cq/new_login/final_mobile_login_footer.svg')
+    } else {
+      this.topBannerImg = require('../../assets/cq/new_login/final_pc_login.png')
+      this.bottomBannerImg = require('../../assets/cq/new_login/final_pc_login_footer.svg')
+    }
+  },
+  beforeDestroy() {
+    this.removeMoveEvents();
+  },
+  methods: {
+    resize_img() {
+      let img = document.querySelector('.topimg')
+      if(!img) return;
+      let realWidth = img.width; 
+      let realHeight = img.height; 
+      let w = img.parentNode.offsetWidth
+      let h = img.parentNode.offsetHeight
+      this.$bit.resizeImg(realWidth, realHeight, w, h).then(res => {
+        img.style.cssText = "position:absolute;top:" + -res.o.off_t + "px;left:" + -res.o.off_l + "px;width:" + res.n.w + "px;height:" + res.n.h + "px;";
+      })
+    },
+    login() {
+      if (this.tab == 1) {
+        this.$router.push('/login')
+      }
+    },
+    
+   
+
+    // 1. 初始化: 获取验证码
+    async initSlideVerify() {
+      this.isImageLoading = true;
+      this.verifyStatus = '';
+      this.sliderLeft = 0;
+      this.sliderText = '向右滑动填充拼图';
+      
+      this.captchaData = { 
+          bgImg: '', blockImg: '', blockY: 0, token: '', originalWidth: 0 
+      };
+      
+      try {
+        const res = await this.$http.get('/v2/captcha/get', { 
+            params: { phone: this.mobile } 
+        });
+        console.log(res);
+        // 【关键】：直接读取 res.data，绕过全局拦截器
+        // 根据你之前的截图，数据结构是 { id: "...", backgroundImage: "...", ... }
+        // 原生 axios 的响应结构是 { data: { ...后端返回的JSON... }, status: 200, ... }
+        const backendData = res;
+
+        if (backendData && backendData.id) {
+            this.captchaData.token = backendData.id;
+            this.captchaData.bgImg = backendData.backgroundImage;
+            this.captchaData.blockImg = backendData.sliderImage;
+            this.captchaData.blockY = backendData.y;
+
+            // 加载图片计算比例
+            const img = new Image();
+            img.onload = () => {
+                this.captchaData.originalWidth = img.width;
+                this.isImageLoading = false;
+            };
+            img.onerror = () => {
+                this.isImageLoading = false;
+                this.sliderText = '图片加载异常';
+            };
+            img.src = this.captchaData.bgImg;
+        } else {
+            throw new Error("返回数据无效");
+        }
+
+      } catch (error) {
+        console.error("验证码加载失败:", error);
+        this.isImageLoading = false;
+        this.sliderText = '加载失败，点击刷新';
+      }
+    },
+
+    // 2. 拖拽相关逻辑 (不变)
+    startDrag(e) {
+      if (this.verifyStatus === 'success' || this.isImageLoading) return;
+      this.isDragging = true;
+      this.originX = e.clientX || e.touches[0].clientX;
+      document.addEventListener('mousemove', this.onDragMove);
+      document.addEventListener('mouseup', this.onDragEnd);
+      document.addEventListener('touchmove', this.onDragMove);
+      document.addEventListener('touchend', this.onDragEnd);
+    },
+
+    onDragMove(e) {
+      if (!this.isDragging) return;
+      const clientX = e.clientX || e.touches[0].clientX;
+      const moveX = clientX - this.originX;
+      if (moveX < 0 || moveX > this.containerWidth - 50) return;
+      this.sliderLeft = moveX;
+    },
+
+    // 3. 拖拽结束: 校验验证码
+    async onDragEnd(e) {
+      if (!this.isDragging) return;
+      this.isDragging = false;
+      this.removeMoveEvents();
+
+      // 计算真实坐标
+      let realMoveX = this.sliderLeft;
+      if (this.captchaData.originalWidth && this.containerWidth) {
+          const ratio = this.captchaData.originalWidth / this.containerWidth;
+          realMoveX = Math.round(this.sliderLeft * ratio);
+      }
+
+      try {
+        this.$http.post('/v2/captcha/check', {
+            id: this.captchaData.token,
+            x: realMoveX,
+            phone: this.mobile
+        }).then(res=>{
+          this.uuid = res
+          
+          this.verifyStatus = 'success';
+          this.sliderText = '验证通过';
+          this.dialogVisible = false;
+          this.startCountdown();
+        })
+
+    
+
+      } catch (error) {
+        console.error("校验失败:", error);
+        this.verifyStatus = 'fail';
+        this.sliderText = '验证失败';
+        setTimeout(() => {
+          this.verifyStatus = '';
+          this.sliderLeft = 0;
+          this.sliderText = '向右滑动填充拼图';
+          this.refreshVerify();
+        }, 800);
+      }
+    },
+
+    removeMoveEvents() {
+      document.removeEventListener('mousemove', this.onDragMove);
+      document.removeEventListener('mouseup', this.onDragEnd);
+      document.removeEventListener('touchmove', this.onDragMove);
+      document.removeEventListener('touchend', this.onDragEnd);
+    },
+
+    refreshVerify() {
+      this.initSlideVerify();
+    },
+
+    async sendCode() {
+      if (this.mobile) {
+        this.dialogVisible = true;
+        this.$nextTick(() => {
+          this.initSlideVerify();
+        });
+      } else {
+        this.$message.error('请先输入手机号!');
+      }
+    },
+
+    // 这里的发送短信仍然保持原有的逻辑（通常需要加密等复杂操作，适合保留用统一封装的请求）
+    async sendSmsCode() {
+      let encrypt = {
+        phone: this.mobile,
+        type: "wjmm"
+      }
+      encrypt.requestTime = Date.now()
+      
+      let jsData = JSON.stringify(encrypt)
+      encrypt = this.$bit.sm2EncryptionFn(jsData)
+      
+      // 注意：这里仍然使用全局的 $http，因为短信接口通常是标准的
+      this.$http.post("/v1/user/sendVerificationCode", { encrypt: encrypt }).then(res => {
+        this.uuid = res;
+      }).catch(err => {
+        clearInterval(this.timer);
+        this.codeText = "";
+        this.suffix = false;
+      });
+    },
+
+    dxlogin() {
+      console.log(this.uuid);
+      if (this.$refs.form.validate()) {
+        this.$http.post('/sys/login/loginWithSMSCode', {
+          "uuid": this.uuid,
+          "code": this.code,
+          "phone": this.mobile,
+        }).then(async res => {
+          localStorage["isLogin"] = true;
+          localStorage["isToken"] = res;
+          let isLogin = Boolean(localStorage["isLogin"]);
+          this.$store.commit("isLogin", isLogin);
+          this.$store.commit("isToken", res);
+          
+          await this.$api.getGrInfo().then(async res => {
+            res.userinfo.dqdwlb = res.dqdwlb[0].dwlb;
+            await this.$store.commit('userInfo/set', res);
+            if (this.$route.query._id) {
+              this.userid = res.userid;
+              this.$router.replace(`/user/joinunit?dwid=${this.$route.query.dwid}&userid=${this.userid}&dwqch=${this.$route.query.dwqch}`);
+            } else {
+              this.$router.replace('/index');
+            }
+          });
+        })
+      }
+    },
+
+    startCountdown() {
+      let num = 120;
+      this.codeText = num + "秒";
+      this.suffix = true;
+      this.timer = setInterval(() => {
+        --num;
+        if (num > 0) {
+          this.codeText = num > 9 ? `${num}秒` : `0${num}秒`;
+        } else {
+          clearInterval(this.timer);
+          this.codeText = "";
+          this.suffix = false;
+        }
+      }, 1000);
+    },
+  }
 }
 </script>
+
 <style lang="scss" scoped>
 .verify-dialog {
   .verify-card {
-    border-radius: 12px !important;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    user-select: none;
 
     .dialog-title {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 600;
-      color: #333;
-      padding: 24px;
+      padding: 12px 20px;
+      background: #f8f9fa;
       border-bottom: 1px solid #eee;
-      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
     }
 
     .verify-content {
-      padding: 24px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
 
-      .image-wrapper {
-          margin: 0 auto;
-          max-width: 200px;
+      .slide-verify {
+        position: relative;
+        width: 280px; 
+        
+        .canvas-area {
+          position: relative;
+          width: 280px;
+          height: 155px;
+          background: #f2f2f2;
+          border-radius: 4px;
+          overflow: hidden;
 
-        .verify-image {
-          height: 80px;
-          width: 200px;
-          border: 1px solid #eee;
-          border-radius: 6px;
-          cursor: pointer;
-          transition: all 0.3s;
+          /* 背景图 */
+          .canvas-bg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover; 
+          }
 
-          &:hover {
-            box-shadow: 0 2px 12px rgba(38, 153, 255, 0.2);
+          /* 滑块图 */
+          .canvas-block {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 2;
+          }
+
+          .loading-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+          }
+
+          .refresh-icon {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            z-index: 4;
+            cursor: pointer;
+            background: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            &:hover {
+              background: rgba(0,0,0,0.6);
+            }
           }
         }
 
-        .refresh-hint {
-          font-size: 12px;
-          color: #999;
-          width: 100%;
-          text-align: center;
-          span {
-            margin-left: 4px;
+        .slider-container {
+          position: relative;
+          width: 280px;
+          height: 40px;
+          background: #f7f9fa;
+          border: 1px solid #e4e7eb;
+          border-radius: 2px;
+          margin-top: 15px;
+
+          .slider-mask {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 38px;
+            background: #D1E9FE;
+            border-color: #1991FA;
+            border-radius: 2px 0 0 2px;
           }
-        }
-      }
 
-      .verify-input {
-          max-width: 300px;
-          margin: 12px auto 0;
-        ::v-deep .v-input__slot {
-          fieldset {
-            border-color: #ddd !important;
+          .slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 38px;
+            background: #fff;
+            box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            
+            &:hover {
+              background: #1991FA;
+              .v-icon { color: #fff !important; }
+            }
+
+            &.success {
+              background: #52CCBA;
+              border-color: #52CCBA;
+            }
+
+            &.fail {
+              background: #f56c6c;
+              border-color: #f56c6c;
+            }
           }
 
-          &:hover fieldset {
-            border-color: #2699ff !important;
-          }
-        }
-
-        ::v-deep input::placeholder {
-          color: #999 !important;
-        }
-      }
-    }
-
-    .dialog-actions {
-      padding: 16px 24px;
-      border-top: 1px solid #eee;
-      justify-content: flex-end;
-
-      .action-btn {
-        margin-left: 12px;
-        min-width: 100px;
-        border-radius: 6px;
-        transition: all 0.3s;
-
-        &:first-child {
-          background: linear-gradient(135deg, #2699ff 0%, #1c7cd5 100%);
-
-          &:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-          }
-        }
-
-        &:last-child {
-          &:hover {
-            color: #2699ff !important;
+          .slider-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            line-height: 38px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            z-index: 1;
+            user-select: none;
           }
         }
       }
@@ -394,26 +553,6 @@ export default {
   }
 }
 
-@media (max-width: 600px) {
-  .verify-dialog {
-    margin: 16px;
-
-    .verify-card {
-      .dialog-title {
-        padding: 16px;
-        font-size: 18px;
-      }
-
-      .verify-content {
-        padding: 16px;
-      }
-
-      .dialog-actions {
-        padding: 12px 16px;
-      }
-    }
-  }
-}
 .final_wrap {
   width: 100%;
   height: 100vh;

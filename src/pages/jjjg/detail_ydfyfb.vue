@@ -735,7 +735,7 @@ export default {
                                     this.modulesData.hd.state = 1
                                     this.$api.saveData(this.modulesData).then(res=>{
                                         this.$loading.hide()
-                                        this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                        this.$confirm('同意该经纪从业人员对该房屋发起房源核验业务!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     })
                                 }
                             }
