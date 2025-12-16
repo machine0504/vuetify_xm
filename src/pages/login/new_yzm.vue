@@ -294,7 +294,8 @@ export default {
         this.$http.post('/v2/captcha/check', {
             id: this.captchaData.token,
             x: realMoveX,
-            phone: this.mobile
+            phone: this.mobile,
+            type: "wjmm"
         }).then(res=>{
           this.uuid = res
           
