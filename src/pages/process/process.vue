@@ -1574,6 +1574,9 @@ export default {
 				this.getNumPages(url);
 				this.dialog = true
 			}
+        } else if (this.versionType.indexOf('宝鸡') >= 0 && htmc == '登记费票' && url != null) {
+			console.log('宝鸡已经存在登记费票，不需要调用',url)
+			window.location.href = url;
         } else if (this.versionType.indexOf('宝鸡') >= 0 && (htmc == '抵押证明' || htmc == '产权证')) {
           this.$bit.router.push('/pdf-view', { pdfUrl: encodeURIComponent(window.baseConfig.baseUrl + url), wjmc: htmc, ywbh: this.ywbh });
         } else if (this.versionType.indexOf('北海') >= 0) {
