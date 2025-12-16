@@ -530,7 +530,7 @@ export default {
 			  if (this.ywdy.ywxl.length == 0) {
 			    this.ywdy.ywxl.push(this.ywdy.hddy);
 			  }
-				if(this.ywdy.hddy.llywmc.indexOf('存量房房源核验撤销')!=-1 ||this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
+				if(this.ywdy.hddy.llywmc.indexOf('存量房房源核验注销')!=-1 ||this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1 || this.ywdy.hddy.llywmc.indexOf('资金名录关联')!=-1 || this.ywdy.hddy.llywmc.indexOf('商品房资金监管协议变更')!=-1 || this.ywdy.hddy.llywmc.indexOf('房屋租赁备案变更')!=-1){
 					this.pageSetData.btnArea.show = false;
 				}
 				if(this.ywdy.hddy.llywmc.indexOf('测绘成果备案')!=-1&&this.versionType.indexOf('北海')>=0){
@@ -844,7 +844,7 @@ export default {
 					ssywbh:item.ywbh,
 					glywbh:item.ywbh
 				}
-				if(this.ywdy.hddy.sjywmc == '存量房房源核验撤销'){
+				if(this.ywdy.hddy.sjywmc == '存量房房源核验注销'){
 					postData.businessinfo = {
 						fyfbwtnr:res.businessinfo.fyfbwtnr,
 						fyfbqlnr:res.businessinfo.fyfbqlnr,
@@ -905,7 +905,7 @@ export default {
 			}else{
 				if(item.llywmc.indexOf('资金监管节点核定')!=-1){
 					this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: this.ywxh });
-				}else if (item.llywmc.indexOf('存量房房源核验撤销') != -1) {
+				}else if (item.llywmc.indexOf('存量房房源核验注销') != -1) {
 					this.$bit.router.push('/detail_ydfyfb', { ywbh: item.ywbh, ywxh: this.ywxh });
 				}else if (item.llywmc.indexOf('资金名录关联') != -1) {
 					this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: this.ywxh });

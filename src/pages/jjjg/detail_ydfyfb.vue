@@ -512,7 +512,7 @@ export default {
                     if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 							this.showTabItem = true
-                            if(this.ywdy.hddy.sjywmc=='存量房房源核验撤销'){
+                            if(this.ywdy.hddy.sjywmc=='存量房房源核验注销'){
                                 this.canEdit = false;
                             }
 						}else{
@@ -694,9 +694,7 @@ export default {
                                                     })
                                                 })
                                             })
-                                           
                                         }
-                                        
                                     }
                                 
                                 }
