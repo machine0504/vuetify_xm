@@ -973,7 +973,22 @@ export default {
         data.payUrl='http://debug.epayservice.cn/thirdpay/charge/cashier.do'
         data.deviceType=this.$bit.deviceType=='PC'?'pc':'phone'
       }
+      if(window.baseConfig.versionType.indexOf('延安') != -1){
+        let zrfcsfbz = ''
+        let str=peopleType
+        let money = 0
+        if (str == 'chengShouFang') {
+          money = this.zhiFuJinErCSF
+          zrfcsfbz = '0'
+        }
+        if (str == 'zhuanRangFang') {
+          money = this.zhuanRangZongJi
+          zrfcsfbz = '1'
+        }
+        data.zrfcsfbz = zrfcsfbz
+      }
       await this.$http.post('/pay/createOrder', data).then(res => {
+        console.log(res)
         // console.log('发起下单');
         // console.log(res);
         // window.open(res.payUrl, '_blank');
@@ -1064,7 +1079,11 @@ export default {
           // 生成云闪付二维码供扫码支付
           this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(payUrl)}`
           this.ysfCodeShow = true
-        } else {
+        } else if(window.baseConfig.versionType.indexOf('延安') != -1){
+            this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(res.payUrl)}`
+            this.ysfCodeShow = true
+        } 
+        else {
           this.$bit.router.push('/goThreePage', { payUrl: res.payUrl });
         }
         this.getPayList();
