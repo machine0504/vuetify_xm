@@ -468,7 +468,17 @@ export default {
                 this.$router.push('/list_history')
               })
             })
-          } else {
+          } else if(this.versionType.indexOf('邢台') >= 0){
+			this.$http.post("/v1/business/judgeXtfwqszmCando", { ywbh: this.ywbh }).then(async (res) => {
+			    if (res && res.doNextOP && res.doNextOP == "YES") {
+					  this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
+						this.$message.success('提交成功')
+						this.$loading.hide()
+						this.$router.push('/list_history')
+					  })
+			    }
+			  });  
+		  } else {
             this.$api.submitData({ hdxh: this.hdxh, ywbh: this.ywbh, yijian: "同意" }).then(res => {
               if (this.versionType.indexOf('铜陵') >= 0) {
                 this.ywPdfPushTrigger();
