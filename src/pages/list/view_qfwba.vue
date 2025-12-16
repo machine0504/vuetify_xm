@@ -32,8 +32,8 @@
 				<bit-input class="search-input" v-model="searchData.zl" auto-grow label="房屋坐落" placeholder="请输入房屋坐落"></bit-input>
 							<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.lh" auto-grow label="楼号" placeholder="请输入楼号"></bit-input>
 							<bit-input v-if="versionType.indexOf('邢台')!=-1" class="search-input" v-model="searchData.xmmc" auto-grow label="项目名称" placeholder="请输入项目名称"></bit-input>
-							<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
-							<bit-input v-if="versionType.indexOf('北海')!=-1" class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
+							<bit-input class="search-input" v-model="searchData.jyywzmzshm" auto-grow label="合同编号" placeholder="请输入合同编号"></bit-input>
+							<bit-input class="search-input" v-model="searchData.ywbh" auto-grow label="业务编号" placeholder="请输入业务编号"></bit-input>
 					</div> 
 				</div>
 				<template v-if="versionType.indexOf('北海')!=-1">
@@ -73,13 +73,16 @@
           <template v-slot:item="{ item }">
             <tr  :class="{ 'select-row':isItemSelected == item.zl }"  @click="handleSelect(item)" >
               <td v-for="header in headers" :key="header.value">
-                <div v-if="header.value!='zl'&&header.value!='jyywzmzshm'&&header.value!='btns'"> {{ item[header.value] }}</div>
+                <div v-if="header.value!='zl'&&header.value!='jyywzmzshm'&&header.value!='sfkje'&&header.value!='btns'"> {{ item[header.value] }}</div>
                 <div v-if="header.value=='zl'"> 
                   <span style="cursor: pointer;color: #1976d2;" @click="goYwDetail(item)">{{item.zl}}</span>
                 </div>
                 <div v-if="header.value=='jyywzmzshm'"> 
                   <span style="cursor: pointer;color: #66BB6A;" @click="seeHt(item)">{{item.jyywzmzshm}}</span>
                 </div>
+				<div v-if="header.value=='sfkje'">
+				  <span style="cursor: pointer;color: #66BB6A;" @click="goDetailFn(item)">{{item.sfkje}}</span>
+				</div>
                 <template v-if="header.value=='btns'"> 
                   <span style="width: 0 !important;"></span>
                   <v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="goDetailFn(item)">
@@ -413,20 +416,7 @@
 			ywbh: "",
 			pageFrom: 0,
 			pageEnd:0,
-			searchData:{
-				mc:'',
-				zjhm:'',
-				ydrmc:'',
-				ydrzjhm:'',
-				jdrmc:'',
-				jdrzjhm:'',
-				zl:'',
-				jyywzmzshm:'',
-				ywbh:'',
-				mode_qf:true,
-				mode_xf:true,
-				mode_clf:true
-			},
+			searchData:{},
 			xhPos:0,
 			listData: [],
             formRules,
@@ -543,8 +533,8 @@
 			},
 		},
 		async created() {
+			this.searchData = this.$getSearch('view_qfwba');
 		    this.searchFndata()
-      
 		},
         async mounted(){
             this.$refs.resultRef.style.height = `calc(100% - ${120}px)`
@@ -579,7 +569,7 @@
 					{ text: '序号', align: 'center', value: 'xh' },
 					{ text: '业务编号', align: 'center', value: 'ywbh' },
 					{ text: '业务名称', align: 'center', value: 'sjywmc' },
-					{ text: '网签合同号', align: 'center', value: 'htbh' },
+					{ text: '网签合同号', align: 'center', value: 'jyywzmzshm' },
 					{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 					{ text: '项目名称', align: 'center', value: 'xmmc' },
 					{ text: '楼栋号', align: 'center', value: 'lh' },
@@ -588,10 +578,11 @@
 					{ text: '规划用途', align: 'center', value: 'ghyt' },
 					{ text: '房屋性质', align: 'center', value: 'fwxz' },
 					{ text: '出卖人', align: 'center', value: 'cmr' },
-          { text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
+					{ text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
 					{ text: '买受人', align: 'center', value: 'gfr' },
 					{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
 					{ text: '合同总价', align: 'center', value: 'cjjg' },
+					{ text: '首付款金额', align: 'center', value: 'sfkje' },
 					{ text: '合同状态', align: 'center', value: 'htzt' },
 					{ text: '合同网签时间', align: 'center', value: 'cjsj' },
 					{ text: '合同备案时间', align: 'center', value: 'htbasj' },
@@ -606,7 +597,7 @@
 						{ text: '合同编号', align: 'center', value: 'jyywzmzshm' },
 						{ text: '房屋坐落', align: 'center', width:'300px', value: 'zl' },
 						{ text: '出卖人', align: 'center', width:'200px',value: 'cmr' },
-            { text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
+						{ text: '出卖人证件号', align: 'center', value: 'cmrzjhm' },
 						{ text: '买受人', align: 'center', value: 'gfr' },
 						{ text: '买受人证件号', align: 'center', value: 'gfrzjhm' },
 						{ text: '建筑面积(㎡)', align: 'center', value: 'jzmj' },
@@ -621,7 +612,7 @@
 					]
 				}
                 this.showLIstMore = false
-                this.listData = []
+                //this.listData = []
                 this.pageInfo = {
                     currPageNo : 1,
                     pageSize : 20,
@@ -698,7 +689,8 @@
 	
             //搜索时点击的方法
             searchDataFn(){
-              this.showStep=true
+				this.showStep=true
+				this.$setSearch('view_qfwba', this.searchData)
                 this.$loading.show()
 			    this.pageInfo={
                     currPageNo : 1,
@@ -808,8 +800,8 @@
 				this.searchDataFn();
 			},
             //初始化
-			async searchFn(copyData=''){
-				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":copyData?copyData:this.searchData};
+			async searchFn(){
+				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					if(res.rows&&res.rows.length&&res.rows.length>0){
@@ -822,7 +814,7 @@
 					}
 					this.pageEnd = res.pageEnd
 					this.xhPos = res.xhPos
-          this.total = res.total
+					this.total = res.total
 				})
 			},
 			//详情

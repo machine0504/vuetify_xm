@@ -83,9 +83,20 @@
             <v-col v-if="item.sjywmc=='预售许可新建'" cols="12" sm="12" md="6" lg="4">
               <bit-input label="预售面积"   suffix="㎡" disabled v-model='item.ysmj' :items="chongqingqx" item-text="dickey" item-value="dicvalue" clearable></bit-input>
             </v-col>
+			
+			<v-col v-if="item.llywmc.indexOf('预售许可') > -1 || item.sjywmc=='现售备案'" cols="12" sm="12" md="6" lg="4">
+			  <bit-input label="开发企业名称" disabled v-model='item.kfdwmc' clearable></bit-input>
+			</v-col>
+			<v-col v-if="item.llywmc.indexOf('预售许可') > -1 || item.sjywmc=='现售备案'" cols="12" sm="12" md="6" lg="4">
+			  <bit-input label="业务办结时间" disabled v-model='item.wcsj' clearable></bit-input>
+			</v-col>
+			<!-- <v-col v-if="item.llywmc.indexOf('预售许可') > -1 || item.sjywmc=='现售备案'" cols="12" sm="12" md="6" lg="4">
+			  <bit-input label="预售证号" disabled v-model='item.jyywzmzshm' clearable></bit-input>
+			</v-col> -->
 
             <v-col v-if='!isChongQing' cols="12" sm="12" md="6" lg="4">
-              <bit-input auto-grow label="坐落" disabled v-model='item.zl'></bit-input>
+              <bit-input v-if="item.llywmc.indexOf('预售许可') > -1 || item.sjywmc=='现售备案'" auto-grow label="坐落" disabled v-model='item.zzl'></bit-input>
+			  <bit-input v-else auto-grow label="坐落" disabled v-model='item.zl'></bit-input>
             </v-col>
             <v-col v-if='isBeiHai' cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="业务状态" disabled v-model='item.status'></bit-input>
