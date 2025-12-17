@@ -117,50 +117,69 @@
                                             <v-row class="pa-0 ma-0">
                                             
                                                 
-                                                <v-col v-if="modulesData.hd.ywxlxh == '80038'" cols="12" md="6" lg="4">
-                                                    <v-row align="center" no-gutters class="w-100">
-                                                    <!-- 下拉框：固定宽度50px -->
-                                                    <v-col cols="auto" style="width: 100px;" class="pr-2">
-                                                        <v-select
-                                                        required
-                                                        :items="quanli"
-                                                        :noDefault='true'
-                                                        itemValue="dicvalue"
-                                                        itemText="dickey"
-                                                        :disabled='!canEdit'
-                                                        :rules="formRules.NOEmpty" 
-                                                        v-model="modulesData.businessinfo.fyfbqlnr"
-                                                        variant="outlined"
-                                                      
-                                                        hide-details  
-                                                        ></v-select>
-                                                    </v-col>
-                                                    <!-- 右侧label -->
-                                                    <v-col cols="auto" style="margin-top: 20px;"  class="text-body-2 text-secondary">
-                                                        自己出租及其他经纪机构出租的权利
-                                                    </v-col>
-                                                    </v-row>
+                                                <v-col v-if="modulesData.hd.ywxlxh == '80038'" cols="12" md="12" lg="6">
+                                                    <!-- 优化后的容器：Flex布局保证垂直居中 -->
+                                                    <div class="d-flex align-center">
+                                                        <!-- 下拉框区域：固定宽度，去掉了臃肿的padding -->
+                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                            <v-select
+                                                                required
+                                                                :items="quanli"
+                                                                :noDefault='true'
+                                                                itemValue="dicvalue"
+                                                                itemText="dickey"
+                                                                :disabled='!canEdit'
+                                                                :rules="formRules.NOEmpty"
+                                                                v-model="modulesData.businessinfo.fyfbqlnr"
+                                                                variant="outlined"
+                                                                dense
+                                                                outlined
+                                                                hide-details
+                                                                class="pt-0 mt-0"
+                                                            ></v-select>
+                                                        </div>
+                                                        <!-- 右侧描述文字：紧跟下拉框，灰色字体 -->
+                                                        <div class="ml-3 text-body-2 grey--text text--darken-2">
+                                                            自己出租及其他经纪机构出租的权利
+                                                        </div>
+                                                    </div>
+                                                    <!-- 新增提示语：放在下方，红色小字 -->
+                                                    <div class="mt-1 text-caption error--text">
+                                                        <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
+                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                    </div>
                                                 </v-col>
-                                                <v-col v-else cols="12" md="6" lg="4">
-                                                    <v-row align="center" no-gutters class="w-100">
-                                                    <!-- 下拉框：固定宽度50px -->
-                                                    <v-col cols="auto" style="width: 100px;" class="pr-2">
-                                                        <v-select
-                                                        required
-                                                        :items="quanli"
-                                                        :noDefault='true'
-                                                        itemValue="dicvalue" itemText="dickey"
-                                                        :disabled='!canEdit' :rules="formRules.NOEmpty" v-model="modulesData.businessinfo.fyfbqlnr"
-                                                        variant="outlined"
-                                                        
-                                                        hide-details  
-                                                        ></v-select>
-                                                    </v-col>
-                                                    <!-- 右侧label -->
-                                                    <v-col cols="auto" style="margin-top: 20px;color:#ff5252 ;"  class="text-body-2 text-secondary">
-                                                        自己出售及其他机构出售的权利
-                                                    </v-col>
-                                                    </v-row>
+                                                <v-col v-else cols="12" md="12" lg="6">
+                                                    <!-- 优化后的容器 -->
+                                                    <div class="d-flex align-center">
+                                                        <!-- 下拉框区域 -->
+                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                            <v-select
+                                                                required
+                                                                :items="quanli"
+                                                                :noDefault='true'
+                                                                itemValue="dicvalue"
+                                                                itemText="dickey"
+                                                                :disabled='!canEdit'
+                                                                :rules="formRules.NOEmpty"
+                                                                v-model="modulesData.businessinfo.fyfbqlnr"
+                                                                variant="outlined"
+                                                                dense
+                                                                outlined
+                                                                hide-details
+                                                                class="pt-0 mt-0"
+                                                            ></v-select>
+                                                        </div>
+                                                        <!-- 右侧描述文字：红色高亮（保留原意） -->
+                                                        <div class="ml-3 text-body-2 error--text font-weight-medium">
+                                                            自己出售及其他机构出售的权利
+                                                        </div>
+                                                    </div>
+                                                    <!-- 新增提示语 -->
+                                                    <div class="mt-1 text-caption error--text">
+                                                        <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
+                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                    </div>
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
@@ -288,7 +307,7 @@
                         <v-form ref="submitform2" lazy-validation>
                         <div class="modules-div">
                             <div>
-                                <div class="bit-title"><bit-title title="房屋信息"></bit-title></div>
+                                <div class="bit-title"><bit-title title="房屋发布信息"></bit-title></div>
                                 <v-card outlined >
                                     <v-card-text v-for="zh in modulesData.yd_f.zhlist" :key="zh.zxh" class="pa-1 pb-3 pt-1"  >
                                         <v-row v-for="(h,index) in zh.hlist" :key="h.fbm"  class="pa-0 ma-0" style="margin-top:30px"  >
@@ -300,7 +319,18 @@
                                             </v-col>
                                             
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                <bit-input auto-grow   label="小区名称" required v-model="zh.xmmc"  :disabled='!canEdit' :rules="formRules.NOEmpty"  ></bit-input>
+                                                <bit-input 
+                                                    auto-grow 
+                                                    label="小区名称" 
+                                                    required 
+                                                    v-model="zh.xmmc" 
+                                                    :disabled='!canEdit' 
+                                                    :rules="formRules.NOEmpty"
+                                                ></bit-input>
+                                                <!-- 新增提示语 -->
+                                                <div style="color: red; font-size: 12px; line-height: 1.5; margin-top: -5px; padding-left: 4px;">
+                                                    填写提示：请从坐落中选取正确小区名称填写。
+                                                </div>
                                             </v-col>
                                             <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                 <bit-input disabled auto-grow label="规划用途" v-model='h.ghyt'></bit-input>
@@ -956,7 +986,7 @@ export default {
             let urltext = window.baseConfig.baseUrl
             let url = urltext.split('/ii-ui')[0] 
             let wxtext = ''
-			wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh
+			wxtext = url + '/ii/#/queryCqHouse?ywbh='  + this.ywbh+'&ywxlxh=' + this.modulesData.hd.ywxlxh 
             // 1. 获取 Canvas 元素和 Logo 图片
             const canvas = document.getElementById('qrCanvas');
             let logoImg = this.$refs.grimg;
