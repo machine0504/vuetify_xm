@@ -748,10 +748,15 @@ export default {
 
     //初始化
     async searchFn() {
-      this.pageInfoIndex = 0
-      let content = this.$refs.content.offsetHeight
-      this.$refs.scroll.style.height = `${content - 125}px`
-      this.resultRefH = this.$refs.scroll.offsetHeight
+      try {
+         this.pageInfoIndex = 0
+        let content = this.$refs.content.offsetHeight
+        this.$refs.scroll.style.height = `${content - 125}px`
+        this.resultRefH = this.$refs.scroll.offsetHeight
+      } catch (e) {
+
+      }
+ 
       if (this.ywxh == '80050') {
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },

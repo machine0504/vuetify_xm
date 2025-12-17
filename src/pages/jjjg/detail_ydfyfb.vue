@@ -512,7 +512,7 @@ export default {
                     if(this.ywdy.hddy.hdwzh=='首活动' && this.ywdy.hddy.xtmc == '一体化' ){
 							this.canEdit = true;
 							this.showTabItem = true
-                            if(this.ywdy.hddy.sjywmc=='存量房房源核验撤销'){
+                            if(this.ywdy.hddy.sjywmc=='存量房房源核验注销'){
                                 this.canEdit = false;
                             }
 						}else{
@@ -694,9 +694,7 @@ export default {
                                                     })
                                                 })
                                             })
-                                           
                                         }
-                                        
                                     }
                                 
                                 }
@@ -737,7 +735,7 @@ export default {
                                     this.modulesData.hd.state = 1
                                     this.$api.saveData(this.modulesData).then(res=>{
                                         this.$loading.hide()
-                                        this.$confirm('确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                        this.$confirm('同意该经纪从业人员对该房屋发起房源核验业务!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                     })
                                 }
                             }

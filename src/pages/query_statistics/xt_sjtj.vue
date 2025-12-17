@@ -103,7 +103,7 @@
 						llywmc = "商品期房限制备案/登记注销"
 					}
 					console.log('结束时间2',this.searchInfo.jssj)
-					http_no_response.post(url,{ kssj: kssj,jssj: jssj,llywmc:llywmc,tempid:this.searchInfo.bblx,istemplate:istemplate }).then(res=>{
+					http_no_response.post(url,{ kssj: kssj,jssj: jssj,llywmc:llywmc,tempid:'250',istemplate:istemplate }).then(res=>{
 						this.html = ''
 						this.showhtml = true
 						this.html = res.data.htmlStr

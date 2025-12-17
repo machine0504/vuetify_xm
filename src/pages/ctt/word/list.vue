@@ -1,5 +1,19 @@
 <template>
 	<v-container fluid>
+		<template v-if="ywxh!=16224">
+			<div class="bit-title">
+				<bit-title title="文档筛选"></bit-title>
+			</div>
+			<v-col cols="12" class="py-2">
+				<bit-input  label="业务编号" v-model="ywbh" placeholder="请输入业务编号" clearable></bit-input>
+				<bit-input  label="文档名称" v-model="wdmc" placeholder="支持模糊查询" clearable></bit-input>
+			</v-col>
+			<v-card-actions class="d-flex justify-space-around">
+				<v-btn color="primary" @click="submit">
+					查询
+				</v-btn>
+			</v-card-actions>
+		</template>
 		<div class="bit-title">
 			<bit-title :title="$CT.TITLE_YWCL">
 				<template slot="btn">
@@ -103,6 +117,8 @@
 			ziyuanItems: [],
 			ywdl: null,
 			ywxh: null, //业务序号
+			wdmc:null,
+			ywbh:null,
 			click_item: {},
 			dialog: {
 				flag: false
@@ -144,6 +160,21 @@
 				} else {
 					this.$setAppBar("文档")
 				}
+			},
+			//可操作的资源列表
+			submit() {
+				this.$http.post("/wd/queryWdList", {
+					currPageNo: 1,
+					pageSize: this.$CT.PAGESIZI_YEWU,
+					query: {
+						zt: 0,
+						ywxh: this.ywxh,
+						wdmc:this.wdmc,
+						ywbh:this.ywbh 
+					}
+				}).then(resp => {
+					this.yewuItems = resp.rows
+				})
 			},
 			//业务待处理列表
 			yewuFresh() {
