@@ -615,11 +615,13 @@ export default {
       this.$loading.show()
       let deviceType=this.$bit.deviceType=='PC'?'pc':'phone'
       this.$http.post('pay/createOrder',{ywbh:this.$route.query.ywbh,amount:money,zrfcsfbz:zrfcsfbz,deviceType:deviceType}).then(res=>{
-        this.isShowOnce = true
+        // 仅在走 thirdpay_widget 小部件时显示一次性支付容器，避免覆盖弹窗造成白屏
+        this.isShowOnce = !res.payUrl
         if(res.payUrl){
           if(window.baseConfig.versionType.indexOf('宝鸡') != -1){
             this.ysfCodeUrl = window.baseConfig.baseUrl + `/common/QRCode?content=${encodeURIComponent(res.payUrl)}`
-            this.ysfCodeShow = true
+            console.log(4555,this.ysfCodeUrl)
+            this.$nextTick(()=>{ this.ysfCodeShow = true })
           } else {
             console.log(res.payUrl)
             this.$bit.router.push('/goThreePage', { payUrl: res.payUrl })
