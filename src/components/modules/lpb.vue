@@ -41,7 +41,10 @@
         <div class="bit-lpb2-tool-2">
           <template v-if="!viewOnly">
             <template v-if="multipleChoice">
-              <template v-if="isCheckMore&&showSelectMs">
+              <template v-if="versionType.indexOf('盐城')!=-1">
+                <bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
+              </template>
+              <template v-else-if="isCheckMore&&showSelectMs">
                 <bit-checkbox style="margin-bottom: 3px;" color="#108ee9" v-model="isAllSelected" radio :items="[{ text: '全选', value: '1' }]" @change="selectAllFn"></bit-checkbox>
               </template>
               <template v-if="showSelectMs">
@@ -1215,13 +1218,93 @@ export default {
       }
     },
     //层点击
-    async cClickFn(c) {
+     async cClickFn(c) {
+      return;
+      // 必须在选择模式下且允许点击
+      if (!this.isCheckMore || !this.canClick) return;
 
+      // 1. 判断当前层是否已全选
+      let isAllSelected = true;
+      let hasSelectable = false;
+
+      if (c.h && c.h.length > 0) {
+        c.h.forEach(h => {
+          // 只处理有效的数据且允许被选择的房屋
+          if (h && h.canSelect === true) {
+            hasSelectable = true;
+            if (h.sfyx !== '1') {
+              isAllSelected = false;
+            }
+          }
+        });
+      }
+
+      // 如果该层没有可操作的房屋，直接返回
+      if (!hasSelectable) return;
+
+      // 2. 确定目标状态：如果当前已全选，则改为不选('0')；否则改为全选('1')
+      const targetState = isAllSelected ? '0' : '1';
+
+      // 3. 批量修改状态
+      c.h.forEach(h => {
+        if (h && h.canSelect === true) {
+          h.sfyx = targetState;
+        }
+      });
+
+      // 4. 触发全局状态判断（更新全选按钮状态）
+      await this.ztJudgeFn();
     },
-    //单元点击
-    async dyClickFn() {
 
+    // 单元点击 (表头点击) - 选中/取消选中 当前单元所有可操作房屋
+    async dyClickFn(dy) {
+      return;
+      // 必须在选择模式下且允许点击
+      if (!this.isCheckMore || !this.canClick) return;
 
+      // 1. 判断当前单元是否已全选
+      let isAllSelected = true;
+      let hasSelectable = false;
+
+      if (dy && dy.c && dy.c.length > 0) {
+        dy.c.forEach(c => {
+          if (c.h && c.h.length > 0) {
+            c.h.forEach(h => {
+              if (h && h.canSelect === true) {
+                hasSelectable = true;
+                if (h.sfyx !== '1') {
+                  isAllSelected = false;
+                }
+              }
+            });
+          }
+        });
+      }
+
+      // 如果该单元没有可操作的房屋，直接返回
+      if (!hasSelectable) return;
+
+      // 2. 确定目标状态
+      const targetState = isAllSelected ? '0' : '1';
+
+      // 3. 批量修改状态
+      dy.c.forEach(c => {
+        if (c.h && c.h.length > 0) {
+          c.h.forEach(h => {
+            if (h && h.canSelect === true) {
+              h.sfyx = targetState;
+            }
+          });
+        }
+      });
+
+      // 4. 更新单元头部的选中样式（对应模板中的 :class="{ dyselect: ... }"）
+      // 注意：这里需要确保 data.dy[dyIndex] 对象是响应式的，Vue 2中直接赋值属性通常没问题，
+      // 如果 dy 是数组里的对象，Vue 能够检测到内部属性的变化
+      dy.sfyx = targetState;
+
+      // 5. 触发全局状态判断
+      await this.ztJudgeFn();
     },
     //状态判断
     async ztJudgeFn() {

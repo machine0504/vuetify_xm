@@ -421,7 +421,6 @@ export default {
             btnType:{},
             showSubmit:false,
             modulesData:{},
-            isCreatePeople:false,
             quanli:[
                 {
                     dickey:'放弃',
@@ -585,6 +584,11 @@ export default {
                     })
                     this.handleDwSelect(this.modulesData.zjr[0],this.selectedDw);
                 }
+
+                if(this.modulesData.hd.sqsfty&&this.modulesData.hd.sqsfty=='不同意'&&this.grInfo.dqdwlb == '经纪企业'){
+                    this.$confirm('权利人不同意您发起该业务！请及时删除该业务或联系权利人处理!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                }
+             
              
             
 			})
@@ -701,15 +705,34 @@ export default {
                             }
                         ]
                     }
+                    if(this.grInfo.dqdwlb == '经纪企业'){
+                        this.btnType.btns =  [{
+                            str: `提交`,
+                            color: '#1976d2',
+                            fn: async () => {
+                                this.$loading.show()
+                                this.$api.saveData(this.modulesData).then(res=>{
+                                    this.getHtFn();//预刷新合同
+                                    this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                        this.$loading.show()
+                                        this.$message.success('提交业务成功')
+                                        this.$router.push({path:"/index"})
+                                    })
+                                })
+                            }
+                        }]
+                    }
                 }
                 if(this.state == 0&&this.grInfo.dqdwlb == '经纪企业'&&this.modulesData.zjr.length>0){
                     this.btnType = {
                         backFn:'否',
                         btns:[
                             {
-                                str: `分享二维码给委托人`,
+                                str: `保存并推送给权利人`,
                                 color: '#1976d2',
                                 fn: async () => {
+                                    this.$loading.show()
+                                    await this.$api.saveData(this.modulesData)
                                     this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                 }
                             }
@@ -724,6 +747,10 @@ export default {
                                 str: '不同意授权',
                                 color: 'primary',
                                 fn: async () => {
+                                    this.$loading.show()
+                                    this.modulesData.hd.sqsfty = '不同意'
+                                    await this.$api.saveData(this.modulesData)
+                                    this.$loading.hide()
                                     this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                 }
                             },
@@ -763,18 +790,37 @@ export default {
                                 }
                             },
                             {
-                                str: `分享二维码给委托人`,
+                                str: `签字确认`,
                                 color: '#1976d2',
                                 fn: async () => {
                                     if(this.validateFn()){
-                                        //这里添加业务序号
-                                        this.$loading.show()
-                                        this.$api.saveData(this.modulesData).then(res=>{
-                                            this.$loading.hide()
-                                            this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
-                                        })
+                                        if(this.$bit.deviceType=='PC'){
+                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                }}])
+                                        }else{
+                                            //这里添加业务序号
+                                            this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                this.$loading.show()
+                                                this.modulesData.hd.jjrsfty = '同意'
+                                                this.$api.saveData(this.modulesData).then(res=>{
+													this.getHtFn();//预刷新合同
+                                                    this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                                                })
+                                            })
+                                        }
                                     }
                                 
+                                }
+                            }
+                        ]
+                    }
+                    if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
+                        this.btnType.btns = [
+                              {
+                                str: `分享二维码给委托人`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
                                 }
                             }
                         ]
@@ -788,6 +834,10 @@ export default {
                                 str: '不同意',
                                 color: 'primary',
                                 fn: async () => {
+                                    this.modulesData.hd.jjrsfty = ''
+                                    this.$loading.show()
+                                    await this.$api.saveData(this.modulesData)
+                                    this.$loading.hide()
                                     this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                 }
                             },
@@ -886,7 +936,13 @@ export default {
                     this.zxcanEdit = true
                 }
             }
-         
+
+            if(this.modulesData.hd.sqsfty&&this.modulesData.hd.sqsfty=='不同意'){
+                  this.btnType = {}
+            }
+            if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
+                  this.canEdit = false
+            }
             this.ifShow = false
             let that = this
             setTimeout(()=>{

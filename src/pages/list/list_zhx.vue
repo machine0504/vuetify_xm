@@ -257,9 +257,9 @@ export default {
 		},
 		//初始化
 		async init(){
-			if(this.versionType.indexOf('盐城')>=0){
-				this.selectMs = false
-			}
+			// if(this.versionType.indexOf('盐城')>=0){
+			// 	this.selectMs = false
+			// }
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
