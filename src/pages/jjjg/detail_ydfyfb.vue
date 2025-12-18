@@ -28,7 +28,7 @@
                                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-select  :disabled='!canEdit' label="业务细类名称" :rules="formRules.NOEmpty" v-model="modulesData.hd.ywxlxh" :items="ywdy.ywxl" itemText="hdmc" itemValue="ywdyxh"></bit-select>
                                         </v-col>
-                                        <v-col v-if="ywdy.hddy.sjywmc.indexOf('撤销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-input v-model='modulesData.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                         </v-col>
                                     </v-row>
@@ -572,22 +572,26 @@ export default {
                      this.modulesData.yd_ql.syq[0].qljsrq = null
                 }
                 this.state = this.modulesData.hd.state
+                //经纪机构发起默认状态为0 用户授权变成1
                 if(this.state == ''||this.state == undefined||this.state == null){
                     this.state = 0
                 }
+                //个人发起为2
+                if(this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
+                    this.state = 2
+                }
+                //住建为3
                 if(this.modulesData.xgr.jd_xgr&&this.modulesData.xgr.jd_xgr.dwlb&&this.modulesData.xgr.jd_xgr.dwlb=='住建/房管'){
                     this.state = 3
                 }
                 if(this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb&&this.modulesData.xgr.yd_xgr.dwlb=='住建/房管'){
                     this.state = 3
                 }
-                if(this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
-                    this.state = 2
-                }
-                 //住建不等于申请的时候 需要判断页面是为个人发起还是中介发起
+                 //住建在审核阶段 没有经纪企业状态为4 
                 if(this.modulesData.xgr.yd_xgr&&this.modulesData.xgr.yd_xgr.dwlb&&this.modulesData.xgr.yd_xgr.dwlb=='住建/房管'&&this.modulesData.zjr.length<1&&this.modulesData.hd.hdmc!='申请'){
                     this.state = 4 
                 }
+                //住建发起默认给他添加一个经济企业
                 if(this.state==3&&this.modulesData.zjr.length<1){
                     let zjrObj = {
                         dwlb:  '经纪企业',
@@ -601,7 +605,8 @@ export default {
                     }
                     this.modulesData.zjr.push(zjrObj)
                 }
-                 if(this.state === 3 && this.modulesData.zjr.length > 0){
+                //查询经纪企业人员信息
+                if(this.state === 3 && this.modulesData.zjr.length > 0){
                     this.initJjjgGrData();
                 }
                  if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
@@ -614,9 +619,19 @@ export default {
                     })
                     this.handleDwSelect(this.modulesData.zjr[0],this.selectedDw);
                 }
-
+                //不同意授权为下方
                 if(this.modulesData.hd.sqsfty&&this.modulesData.hd.sqsfty=='不同意'&&this.grInfo.dqdwlb == '经纪企业'){
                     this.$confirm('权利人不同意您发起该业务！请及时删除该业务或联系权利人处理!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                }
+                //经纪企业注销
+                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length>0){
+                    this.state = 1
+                    if(this.grInfo.dqdwlb == '有房家庭'){
+                         this.$confirm('该业务完成后，该房屋的房源核验码将失效，房源信息同步从北海市房地产交易管理网下架!',[{text:'确认',onPress: ()=>{}}])
+                    }
+                }
+                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
+                    this.state = 2
                 }
              
              
@@ -714,7 +729,7 @@ export default {
                                         if(this.$bit.deviceType=='PC'){
                                             this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
                                                 this.$api.saveData(this.modulesData)
-                                                this.$bit.router.replace('/list_history');}}])
+                                                }}])
                                         }else{
                                             //这里添加业务序号
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
@@ -753,6 +768,7 @@ export default {
                         }]
                     }
                 }
+                //经纪机构发起且卖方未授权
                 if(this.state == 0&&this.grInfo.dqdwlb == '经纪企业'&&this.modulesData.zjr.length>0){
                     this.btnType = {
                         backFn:'否',
@@ -799,7 +815,7 @@ export default {
                         ]
                     }
                 }
-                 //经纪机构发起且卖方未同意
+                 //经纪机构发起且卖方未签字
                 if(this.state==1&&!this.showSubmit&&this.grInfo.dqdwlb == '经纪企业'){
                     this.btnType = {
                         backFn:'否',
@@ -876,7 +892,7 @@ export default {
                                 color: 'primary',
                                 fn: async () => {
                                     if(this.$bit.deviceType=='PC'){
-                                        this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
+                                        this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{}}])
                                     }
                                     else{
                                         let str = '您已放弃自己出售及其他机构出售您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋买卖备案业务!'
@@ -917,6 +933,8 @@ export default {
                         ]
                     }
                 }
+
+                //3 4都是住建发起的业务 3为有经纪企业参与 4没有
                 if(this.state == 3||this.state == 4){
                     this.btnType = {
                         backFn:'否',
@@ -959,11 +977,157 @@ export default {
                         ]
                     }
                 }
+                //注销三个模式
+                if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
+
+                    //经纪企业开始
+                    if(this.state==1&&this.grInfo.dqdwlb == '经纪企业'){
+                        this.btnType = {
+                        backFn:'否',
+                        btns:[
+                            {
+                                str: `保存`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.validateFn()){
+                                        //这里添加业务序号
+                                        this.$loading.show()
+                                        this.$api.saveData(this.modulesData).then(res=>{
+											this.getHtFn();//预刷新合同
+                                            this.$loading.hide()
+                                        })
+                                    }
+                                
+                                }
+                            },
+                            {
+                                str: `签字确认`,
+                                color: '#1976d2',
+                                fn: async () => {
+                                    if(this.validateFn()){
+                                        if(this.$bit.deviceType=='PC'){
+                                            this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                }}])
+                                        }else{
+                                            //这里添加业务序号
+                                            this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                this.$loading.show()
+                                                this.modulesData.hd.jjrsfty = '同意'
+                                                this.$api.saveData(this.modulesData).then(res=>{
+													this.getHtFn();//预刷新合同
+                                                    this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                                                })
+                                            })
+                                        }
+                                    }
+                                
+                                }
+                            }
+                        ]
+                        }
+                        if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
+                            this.btnType.btns = [
+                                {
+                                    str: `分享二维码给委托人`,
+                                    color: '#1976d2',
+                                    fn: async () => {
+                                        this.$bit.shareCodeFn(shareConfig2, '/detail_ydfyfb', `ywbh=${this.ywbh}&ywxh=${this.ywxh}&autofill=jd_syq`, false);
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                    if(this.state==1&&this.grInfo.dqdwlb == '有房家庭'){
+                        if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
+                        this.btnType = {
+                            backFn:'否',
+                            btns:[
+                              
+                                {
+                                    str: `同意注销核验`,
+                                    color: '#1976d2',
+                                    fn: async () => {
+                                        if(this.validateFn()){
+                                            if(this.$bit.deviceType=='PC'){
+                                                this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{}}])
+                                            }else{
+                                                //这里添加业务序号
+                                                this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                    this.$loading.show()
+                                                    this.$api.saveData(this.modulesData).then(res=>{
+                                                        this.getHtFn();//预刷新合同
+                                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                                            this.$loading.show()
+                                                            this.$message.success('提交业务成功')
+                                                            this.$router.push({path:"/index"})
+                                                        })
+                                                    })
+                                                })
+                                            }
+                                        }
+                                    
+                                    }
+                                }
+                            ]
+                        }
+                        }else{
+                            this.btnType = {
+                                backFn:'否',
+                                btns:[
+                                    {
+                                        str: `等待经纪企业填写原因`,
+                                        color: '#1976d2',
+                                        fn: async () => {}
+                                    }
+                                ]
+                            }
+                       }
+                    }
+                    //经纪企业结束
+                    //个人和住建开始
+                    if(this.state!=1){
+                        this.btnType = {
+                            backFn:'否',
+                            btns:[
+                            
+                                {
+                                    str: `同意注销核验`,
+                                    color: '#1976d2',
+                                    fn: async () => {
+                                        if(this.validateFn()){
+                                            if(this.$bit.deviceType=='PC'){
+                                                this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
+                                                   }}])
+                                            }else{
+                                                //这里添加业务序号
+                                                this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                    this.$loading.show()
+                                                    this.$api.saveData(this.modulesData).then(res=>{
+                                                        this.getHtFn();//预刷新合同
+                                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
+                                                            this.$loading.show()
+                                                            this.$message.success('提交业务成功')
+                                                            this.$router.push({path:"/index"})
+                                                        })
+                                                    })
+                                                })
+                                            }
+                                        }
+                                    
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
             }
-            if(this.ywdy.hddy.sjywmc.indexOf('撤销')>=0){
+            if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0){
                 this.canEdit = false
                 if(this.ywdy.hddy.hdwzh=='首活动'){
                     this.zxcanEdit = true
+                }
+                if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
+                    this.zxcanEdit = false
                 }
             }
 
@@ -971,7 +1135,8 @@ export default {
                   this.btnType = {}
             }
             if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
-                  this.canEdit = false
+                this.canEdit = false
+                this.zxcanEdit = false  
             }
             this.ifShow = false
             let that = this
