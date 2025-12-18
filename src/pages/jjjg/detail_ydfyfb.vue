@@ -634,12 +634,12 @@ export default {
                 callback();
                 return false
             }
-            if(this.modulesData.zjr&&this.modulesData.zjr.length<1){
+            /* if(this.modulesData.zjr&&this.modulesData.zjr.length<1){
                 this.htwh = [];
 			    this.htyl = [];
                 callback();
                 return false
-            }
+            } */
 			this.htwh = [];
 			this.htyl = [];
 			let dqwqlb = this.ywdy.hddy.hdczqllb;
