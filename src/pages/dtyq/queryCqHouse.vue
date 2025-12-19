@@ -218,6 +218,7 @@ export default {
     
     // 查询数据详情
     selectCont() {
+      this.$loading.show()
       this.$http
         .get("/query/query/adi/house?ywbh=" + this.$route.query.ywbh)
         .then((res) => {

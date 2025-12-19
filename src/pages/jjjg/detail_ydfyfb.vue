@@ -323,7 +323,7 @@
                                                     auto-grow 
                                                     label="小区名称" 
                                                     required 
-                                                    v-model="zh.xmmc" 
+                                                    v-model="zh.xqyh" 
                                                     :disabled='!canEdit' 
                                                     :rules="formRules.NOEmpty"
                                                 ></bit-input>
