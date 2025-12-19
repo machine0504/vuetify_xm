@@ -579,6 +579,11 @@ export default {
             this.searchData.xzqhdm = this.grInfo.dwinfo.xzqhxh;
           }
 
+          if(this.grInfo.dwinfo.dwqch=="宝鸡市不动产登记中心"){
+              this.searchData.xzqhdm = ''
+            // delete this.searchData.xzqhdm
+          }
+
           this.headerFn();
           this.isLoad = false;
           this.listLoad = false;

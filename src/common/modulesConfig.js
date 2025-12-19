@@ -2932,7 +2932,7 @@ const modulesConfig = [
 		},
 		{
 			"module": "jd_gr",
-			"showName": "被限制人",
+			"showName": "限制人",
 			"qllb": "限制权"
 		},
 		{
@@ -2942,7 +2942,7 @@ const modulesConfig = [
 		},
 		{
 			"module": "yd_gr",
-			"showName": "限制人",
+			"showName": "被限制人",
 			"qllb": "限制权"
 		},
 		{

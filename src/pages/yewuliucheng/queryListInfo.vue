@@ -488,6 +488,13 @@ export default {
           this.$bit.router.push('/zjjg_collect', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('资金监管付款') != -1) {
           this.$bit.router.push('/zjjg_pay', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        } else if (item.llywmc.indexOf('期转现') != -1) {
+            this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		} else if (item.llywmc.indexOf('现售许可') != -1) {
+				this.$bit.router.push('/detailXian_Shou', { ywbh: item.ywbh, ywxh: item.hddyxh });
+		} else if (item.sjywmc.indexOf('预售许可变更') != -1) {
+            await this.$loading.hide()
+            this.$bit.router.push('/detailYuShou_bg', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('预售许可') != -1) {
           if (item.sjywmc.indexOf('单位管理') != -1) {
             await this.$loading.hide()

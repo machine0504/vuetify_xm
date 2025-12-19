@@ -257,9 +257,9 @@ export default {
 		},
 		//初始化
 		async init(){
-			if(this.versionType.indexOf('盐城')>=0){
-				this.selectMs = false
-			}
+			// if(this.versionType.indexOf('盐城')>=0){
+			// 	this.selectMs = false
+			// }
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
@@ -842,8 +842,9 @@ export default {
 					yd_gr:res.yd_gr,
 					yd_ql:res.yd_ql,
 					ssywbh:item.ywbh,
-					glywbh:item.ywbh
+					glywbh:item.ywbh,
 				}
+				
 				if(this.ywdy.hddy.sjywmc == '存量房房源核验注销'){
 					postData.businessinfo = {
 						fyfbwtnr:res.businessinfo.fyfbwtnr,
@@ -851,7 +852,17 @@ export default {
 						fyfbfyxq:res.businessinfo.fyfbfyxq,
 
 					}
-			
+					//对应改成出租注销
+					if(res.hd.ywxlxh!='80610'){
+						postData.hd.ywxlxh = 80615
+					}
+					if(res.zjr&&res.zjr.length&&res.zjr.length>0){
+						postData.zjr = res.zjr
+						postData.zjr[0].grqch = this.grInfo.grqch
+						postData.zjr[0].zjhm = this.grInfo.zjhm
+						postData.zjr[0].lxdh = this.grInfo.lxdh
+					}
+					
 				}
 				this.$loading.show();
 				this.$bit.saveFn(postData,this.ywdy.hddy,this.ywxh,'').then(async res1=>{
