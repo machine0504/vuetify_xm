@@ -222,7 +222,7 @@ export default {
 			this.listLoad = true;
 			let size = Math.ceil(window.innerHeight / 50) + 2;
 			console.log('pagesize', size);
-			this.tablePageData.pageSize = size > 5 ? size : 5;
+			this.tablePageData.pageSize = size > 50 ? size : 50;
 			if(this.versionType.indexOf('盐城')>=0){
 				this.tablePageData.pageSize = 30
 			}
