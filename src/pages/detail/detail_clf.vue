@@ -113,7 +113,7 @@
       <template v-if="pageConfig && pageConfig.sort.length > 0">
         <template v-for="(sort, index) in pageConfig.sort">
           <template
-            v-if="(sort.module == 'jd_gr' && (modulesData.jd_gr.length > 0 || ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1))">
+            v-if="(sort.module == 'jd_gr' && (modulesData.jd_gr.length > 0 || ywdy.hddy.sjywmc.indexOf('存量房主更名') != -1||ywdy.hddy.sjywmc.indexOf('存量房异议登记') != -1))">
             <v-tab :href="`#tab_jd_gr_${index}`" :key="'index_jd_gr' + index">
               <span>{{ configName.group_jd_gr_name }}</span>
               <span class="bit-hidden">{{ initTabFn(`tab_jd_gr_${index}`) }}</span>

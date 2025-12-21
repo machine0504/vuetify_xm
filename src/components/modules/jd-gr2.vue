@@ -26,6 +26,19 @@
               <template
                 v-if="gr.qllb == ywdy.hddy.hdczqllb && (gr.grlb == '受让方' || gr.grlb == '抵押权人' || gr.grlb == '承租方' || gr.grlb == '限制方')">
                 <div class="modules-content" :key="'index_jd_gr' + index">
+                  <div class="tool-btn-div" v-if="grInfo && grInfo.dqdwlb && grInfo.dqdwlb.indexOf('资规') != -1">
+                    <template v-if="canEdit() && externalDevices && isStaff == '是'">
+                      <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+                    </template>
+                    <template v-if="canEdit({}, 'dlr') && isStaff == '是'">
+                      <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                    </template>
+                    <template v-if="canEdit() && (!zjrModel || (zjrModel && gr.grlb.indexOf('代理') == -1))">
+                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                        <v-icon size="36">mdi-minus-circle</v-icon>
+                      </v-btn>
+                    </template>
+                  </div>
                   <v-row class="pa-0 ma-0">
                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                       <bit-input auto-grow label="姓名" :rules="formRules.NOEmpty" required
