@@ -539,18 +539,12 @@ export default {
 									this.$loading.show();
                                     await this.saveDataFn();
                                     
-                                    // 中心/员工账号直接提交
-									if (this.isStaff) {
-                                        await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(() => {
-                                            this.$loading.hide();
-                                            this.$confirm('提交成功!', [{ text: '知道了', onPress: () => this.$bit.router.replace('/list_history') }]);
-                                        });
-									} else {
-                                        // 个人/企业需要人脸/签字
+                               
+                                    await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(() => {
                                         this.$loading.hide();
-                                        this.qianZiScan = true;
-                                        this.signType = 1; 
-									}
+                                        this.$confirm('提交成功!', [{ text: '知道了', onPress: () => this.$bit.router.replace('/list_history') }]);
+                                    });
+									
 								} else {
                                     this.$confirm('请完善红色必填项信息', [{ text: '知道了' }]);
                                 }
