@@ -38,7 +38,7 @@
 													label="更正原因" v-model="ywData.yd_ql.syq[0].sm"
 													:rules="formRules.NOEmpty"></bit-input>
 											</v-col>
-                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="12" lg="12">
+                                            <v-col class="pa-0 px-2"  cols="12" sm="12" md="6" lg="4">
 												<bit-input :disabled="!canEdit" auto-grow
 													label="备注" v-model="ywData.hd.bz"></bit-input>
 											</v-col>
@@ -198,14 +198,12 @@
 			<template>
 				<v-tab href="#tab_new_person" key="tab_new_person" title="新权利人">
 					<span>新权利人</span>
-					
 				</v-tab>
 				<v-tab-item :eager='showTabItem' value="tab_new_person" key="tab_new_person">
 					<div class="modules-div">
                         <v-form ref="form_new_person" lazy-validation>
                             <template v-for="(gr, index) in ywData.jd_gr">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
-                                    <div class="bit-title"><bit-title :title="`权利人 ${index+1}`"></bit-title></div>
                                     <v-card outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
@@ -214,9 +212,10 @@
                                                     <bit-input :disabled="!canEdit" required :rules="formRules.NOEmpty"
                                                         label="姓名/名称" v-model="gr.grqch"></bit-input>
                                                 </v-col>
-                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                     <bit-select :disabled="!canEdit" label="证件种类" :items="gr.zjlb" v-model="gr.zjlb"></bit-select>
-                                                </v-col> -->
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-select required auto-grow label="证件名称" :items="$selectList.zjzl_ty" itemValue="dickey"
+                                                    itemText="dicvalue"  v-model="gr.zjlb"></bit-select>
+                                                </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                                     <bit-input :disabled="!canEdit" required :rules="formRules.IDCard"
                                                         label="证件号码" v-model="gr.zjhm"></bit-input>
@@ -225,6 +224,10 @@
                                                     <bit-input :disabled="!canEdit" required :rules="formRules.Phone"
                                                         label="手机号" v-model="gr.lxdh"></bit-input>
                                                 </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input  disabled auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                                                </v-col>
+                                                
                                             </v-row>
                                         </v-card-text>
                                     </v-card>
@@ -243,27 +246,38 @@
 				<v-tab-item :eager='showTabItem' value="tab_new_own" key="tab_new_own">
 					<div class="modules-div">
                         <v-form ref="form_new_own" lazy-validation>
-                            <template v-for="(gr, index) in ywData.jd_gr">
+                            <template v-for="(gr, index) in ywData.jd_ql.syq">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
-                                    <div class="bit-title"><bit-title :title="`权利人 ${index+1}`"></bit-title></div>
+                                 
                                     <v-card outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <!-- 需求：姓名、身份证号、手机号 可修改 -->
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input :disabled="!canEdit" required :rules="formRules.NOEmpty"
+                                                    <bit-input disabled required :rules="formRules.NOEmpty"
                                                         label="姓名/名称" v-model="gr.grqch"></bit-input>
                                                 </v-col>
-                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                     <bit-select :disabled="!canEdit" label="证件种类" :items="gr.zjlb" v-model="gr.zjlb"></bit-select>
-                                                </v-col> -->
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input :disabled="!canEdit" required :rules="formRules.IDCard"
-                                                        label="证件号码" v-model="gr.zjhm"></bit-input>
+                                                    <bit-input disabled auto-grow label="共有情况" v-model="gr.gyqk"></bit-input>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="gr.gyqk == '按份共有'">
+                                                    <bit-input disabled auto-grow label="共有份额" v-model="gr.gyfe" suffix="%"></bit-input>
                                                 </v-col>
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                                    <bit-input :disabled="!canEdit" required :rules="formRules.Phone"
-                                                        label="手机号" v-model="gr.lxdh"></bit-input>
+                                                    <bit-input disabled auto-grow label="将登所有权证号" v-model="gr.djywzmzshm"></bit-input>
+                                                </v-col>
+                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input disabled auto-grow label="权利类型" v-model="gr.qllx"></bit-input>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-select :disabled="!canEdit"  required :rules="formRules.Phone" auto-grow noDefault label="权利性质" v-model="gr.qlxz" :items="$selectList.qlxz" itemValue="dicvalue" itemText="dickey"></bit-select>
+                                                </v-col>
+                                                
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input disabled auto-grow date label="土地使用起始日期" v-model="gr.qlqsrq"></bit-input>
+                                                </v-col>
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input disabled auto-grow date label="土地使用结束日期" v-model="gr.qljsrq"></bit-input>
                                                 </v-col>
                                             </v-row>
                                         </v-card-text>
@@ -275,7 +289,39 @@
 				</v-tab-item>
 			</template>
 
-         
+            <template v-for="(ht, index) in htwh">
+                <v-tab :href="`#tab_htwh_${index}`" :key="'index_htwh' + index">
+                    <span>{{ht.mc}}</span>
+                </v-tab>
+                <v-tab-item :eager='true' :value="`tab_htwh_${index}`" :key="'index_htwh' + index">
+                    <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                            <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htcol>
+                        </template>
+                        <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                            <htwh :isComponent="true" :urlStr="ht.lj" :ref="`tab_htwh_${index}`"></htwh>
+                        </template>
+                        <template v-else>
+                            <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                        </template>
+                </v-tab-item>
+            </template>
+            <!-- 这里是合同预览页签 -->
+            <template v-for="(ht, index) in htyl">
+                <v-tab  :href="`#tab_htyl_${index}`" :key="'index_htyl' + index">
+                    <span>{{ht.mc}}</span>
+                </v-tab>
+                <v-tab-item :eager='true' :value="`tab_htyl_${index}`" :key="'index_htyl' + index">
+                    <template v-if="ht.lj.indexOf('editContractCol') != -1">
+                        <htcol :isComponent="true" :urlStr="ht.lj" :ref="`tab_htyl_${index}`"></htcol>
+                    </template>
+                    <template v-else-if="ht.lj.indexOf('editContract') != -1">
+                        <htwh :isComponent="true" :urlStr="ht.lj"></htwh>
+                    </template>
+                    <template v-else>
+                        <htyl :isComponent="true" :urlStr="ht.lj"></htyl>
+                    </template>
+                </v-tab-item>
+            </template>
 
 
 			<!-- 9. 资料上传 -->
@@ -307,11 +353,13 @@
 import { formRules } from '@/common/validate-rules.js';
 import btn from '@/components/modules/btn';
 import upLoad from '@/components/uploads/zjdata';
-
+import htcol from '@/pages/ctt/ht/edit-contractcol';
+import htwh from '@/pages/ctt/ht/edit-contract';
+import htyl from '@/pages/pdfView/pdfView.vue';
 
 
 export default {
-	components: { btn, upLoad },
+	components: { htcol,htwh,htyl,btn, upLoad },
     name: 'detail_cqgz',
 	data() {
 		return {
@@ -339,6 +387,9 @@ export default {
 			signType: null,
             showTabItem:false,
             // 字典模拟
+
+            htwh:[],
+            htyl:[],
          
 		};
 	},
@@ -381,6 +432,25 @@ export default {
                 await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async resData => {
                     this.ywData = resData;
                     
+                     this.getHtFn()
+                    //记录人与权力对应关系
+                    this.ywData.jd_gr.forEach(item=>{
+                        if(item.qllb == '所有权'){
+                            item.change_zjhm = item.zjhm
+                        }
+                    })
+                    this.ywData.jd_ql.syq.forEach(item=>{
+                        item.change_zjhm = item.zjhm
+                    })
+                    this.ywData.jd_ql.dyq.forEach(item=>{
+                        item.change_zjhm = item.zjhm
+                    })
+                    this.ywData.jd_ql.xzq.forEach(item=>{
+                        item.change_zjhm = item.zjhm
+                    })
+                    this.ywData.jd_ql.yyq.forEach(item=>{
+                        item.change_zjhm = item.zjhm
+                    })
                 
                     // // 3. 处理开发企业逻辑：自动添加代理人
                     // if (this.isDeveloper && (!this.ywData.zjr || this.ywData.zjr.length === 0)) {
@@ -396,7 +466,7 @@ export default {
             });
 		},
         
-        // 开发企业账号下，申请人直接是代理人
+        
         addDeveloperAgent() {
             if (!this.ywData.zjr) this.ywData.zjr = [];
             this.ywData.zjr.push({
@@ -414,6 +484,33 @@ export default {
 				this.zjlbData = res.total;
 			});
 		},
+        //根据ywbh获取合同
+        async getHtFn(callback) {
+            this.htwh = [];
+            this.htyl = [];
+            let dqwqlb = this.ywdy.hddy.hdczqllb;
+            let ydjd = '';
+            if(this.$bit.isYDFn(this.ywData,this.ywdy.hddy)=='是'){
+                ydjd += '已登';
+            }
+            if(this.$bit.isJDFn(this.ywData,this.ywdy.hddy)=='是'){
+                ydjd += '将登';
+            }
+            let sfkbj = 0
+            await this.$api.queryhtpage({ywbh: `${this.ywbh}`,dqwqlb,ydjd,sfkbj}).then(async res => {
+                if (res.htwh) {
+                    this.htwh = res.htwh ? res.htwh : [];
+                }
+                if (res.htyl) {
+                    this.htyl = res.htyl ? res.htyl : [];
+                }
+                if (callback) {
+                    callback();
+                }
+            }).catch(async err => {
+                await this.$loading.hide();
+            });
+        },
 
 		btnTypeFn() {
 			if (this.canEdit) {
@@ -423,9 +520,10 @@ export default {
 					btns: [
 						{
 							str: `保存`,
-							color: '#FF9652',
+							color: '#1976d2',
 							fn: async () => {
 								this.saveDataFn(async () => {
+                                    this.init()
                                     this.$confirm('保存成功', [{ text: '知道了' }]);
 								});
 							}
@@ -471,6 +569,40 @@ export default {
 		async saveDataFn(callback) {
 			await this.$loading.show();
 			let saveDataObj = JSON.parse(JSON.stringify(this.ywData));
+            //这里将人权数据统一
+            saveDataObj.jd_ql.syq.forEach(ql=>{
+                saveDataObj.jd_gr.forEach(gr=>{
+                    if(ql.change_zjhm == gr.change_zjhm){
+                        ql.grqch = gr.grqch
+                        ql.zjhm = gr.zjhm
+                    }
+                })
+            })
+             saveDataObj.jd_ql.dyq.forEach(ql=>{
+                saveDataObj.jd_gr.forEach(gr=>{
+                    if(ql.change_zjhm == gr.change_zjhm){
+                        ql.grqch = gr.grqch
+                        ql.zjhm = gr.zjhm
+                    }
+                })
+            })
+             saveDataObj.jd_ql.xzq.forEach(ql=>{
+                saveDataObj.jd_gr.forEach(gr=>{
+                    if(ql.change_zjhm == gr.change_zjhm){
+                        ql.grqch = gr.grqch
+                        ql.zjhm = gr.zjhm
+                    }
+                })
+            })
+             saveDataObj.jd_ql.yyq.forEach(ql=>{
+                saveDataObj.jd_gr.forEach(gr=>{
+                    if(ql.change_zjhm == gr.change_zjhm){
+                        ql.grqch = gr.grqch
+                        ql.zjhm = gr.zjhm
+                    }
+                })
+            })
+      
 			await this.$api.saveData(saveDataObj).then(res => {
                 this.$loading.hide();
 				if (callback) callback();
