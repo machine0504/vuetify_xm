@@ -666,6 +666,14 @@ export default [
 			keepAlive: true,
 			auth: true
 		}
+	},  {
+		path: '/detail_cqgz',
+		name: 'detail_cqgz',
+		component: () => import('@/pages/detail/detail_cqgz'),
+		meta: {
+			keepAlive: true,
+			auth: true
+		}
 	}, {
 		path: '/detail_sglr',
 		name: 'detail_sglr',
