@@ -106,7 +106,7 @@ export default [
     {
         path: '/checking',
         name: 'checking',
-        component: () =>(window.baseConfig.versionType.indexOf( '北海' ) != -1&&window.baseConfig.lb.indexOf( '测试' ) != -1?import('../pages/login/new_yzm_img'):import('../pages/login/new_yzm')) 
+        component: () =>(import('../pages/login/new_yzm')) 
     },{
         path: '/xxuploads',
         name: 'xxuploads',
