@@ -4793,7 +4793,7 @@ const sfczValidateFn = async ( modulesData, hddy, callback ) => {
 	} else {
 		returnValidate = true;
 	}
-	if(hddy.sjywmc.indexOf('首次登记')!=-1||hddy.sjywmc.indexOf('补证换证')!=-1||hddy.fjywdyxh==9260||hddy.sjywmc.indexOf('存量房主更物')!=-1||hddy.sjywmc.indexOf('存量房主更名')!=-1){
+	if(hddy.sjywmc.indexOf('首次登记')!=-1||hddy.sjywmc.indexOf('补证换证')!=-1||hddy.fjywdyxh==9260||hddy.sjywmc.indexOf('存量房主更物')!=-1||hddy.sjywmc.indexOf('存量房主更名')!=-1|hddy.sjywmc.indexOf('存量房异议登记')!=-1){
 		returnValidate = true;
 	}
 	if ( returnValidate ) {

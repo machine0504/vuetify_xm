@@ -12,6 +12,10 @@
                 <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式"
                   @change="zjrModelChangeFn"></v-switch>
               </template>
+              <!-- 存量房异议登记 资规账号也可开启代理人模式 -->
+              <template v-else-if="ywdy.hddy.sjywmc === '存量房异议登记' && grInfo && grInfo.dqdwlb && grInfo.dqdwlb.indexOf('资规') != -1 && canEdit()">
+                <v-switch class="bit-list-switch" v-model="zjrModel" label="代理人模式" @change="zjrModelChangeFn"></v-switch>
+              </template>
               <template v-if="canEdit({}, 'dlr') && (isStaff == '是' || isAgent == '是' || zjrModel) && showadd">
                 <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
                   <v-icon size="36">mdi-plus-circle</v-icon>
@@ -60,7 +64,75 @@
               </template>
             </template>
           </template>
+          <template v-if="changedlr">
+            <template v-for="(gr, index) in data.zjr">
+              <div class="modules-content"
+                v-if="gr.zjrlb === '将登代理人' && (!gr.grlb || gr.grlb && gr.grlb.indexOf('解除限制') == -1)"
+                :key="'index_jd_dlr' + index">
+                <v-card outlined>
+                  <div class="tool-btn-div">
+                    <template>
+                      <template v-if="canEdit() && externalDevices && isStaff == '是'">
+                        <v-btn title="读卡" class="tool-btn" depressed color="primary" @click="cardOCR(gr)">读卡</v-btn>
+                      </template>
+                      <template v-if="canEdit({}, 'dlr') && isStaff == '是'">
+                        <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                      </template>
+                      <v-btn title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addzjr">
+                        <v-icon size="36">mdi-plus-circle</v-icon>
+                      </v-btn>
+                      <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                        <v-icon size="36">mdi-minus-circle</v-icon>
+                      </v-btn>
+                    </template>
+                  </div>
+                  <v-card-text class="pa-1 pb-3 pt-1">
+                    <v-row class="pa-0 ma-0">
+                      <template>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="ywdy.hddy.hdczqllb != '抵押权' || versionType.indexOf('延安') != -1">
+                          <bit-select :disabled="!canEdit() && +gr.sfyx != 1" required auto-grow label="角色"
+                            v-model="gr.grlb" :items="dllbOpts" itemValue="dicKey" itemText="dicValue"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input required auto-grow label="代理人全称" v-model="gr.grqch"></bit-input>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-select noDefault required auto-grow label="证件名称" v-model="gr.zjlb"
+                            :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                            :rules="formRules.NOEmpty"></bit-select>
+                        </v-col>
+                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                          <bit-input required auto-grow label="证件号码" v-model="gr.zjhm"></bit-input>
+                        </v-col>
+                        <template v-if="isStaff == '是'">
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input v-if="versionType.indexOf('北海') >= 0 && ywdy.hddy.sjywmc == '期房限制备案新建'" auto-grow
+                              label="电话号码" v-model="gr.lxdh"></bit-input>
+                            <bit-input v-else required auto-grow label="电话号码" v-model="gr.lxdh"
+                              :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
+                            <bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          </v-col>
+                        </template>
+                        <template v-else>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                            <bit-input required auto-grow label="电话号码" v-model="gr.lxdh"
+                              :rules="canEdit(gr) ? formRules.NOEmpty : []"></bit-input>
+                          </v-col>
+                          <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4" v-if="$bitconfig.showWX()">
+                            <bit-input auto-grow label="微信号" v-model="gr.wxno"></bit-input>
+                          </v-col>
+                        </template>
 
+                      </template>
+                    </v-row>
+                  </v-card-text>
+                </v-card>
+              </div>
+            </template>
+          </template>
         </template>
 
         <template v-if="data.jd_gr.length > 0 && !tlyydj">
@@ -826,6 +898,39 @@ export default {
       deep: true,
       immediate: true,
     },
+    'data.zjr': {
+      handler(newZjr, oldZjr) {
+        console.log('[watch] data.zjr =>', { newZjr, oldZjr });
+      },
+      deep: true,
+      immediate: true,
+    },
+    changedlr: {
+      handler(newVal, oldVal) {
+        const zjrArr = (this.data && Array.isArray(this.data.zjr)) ? this.data.zjr : [];
+        console.log('[watch] changedlr =>', {
+          oldVal,
+          newVal,
+          zjrModel: this.zjrModel,
+          zjrLen: zjrArr.length,
+          zjr: zjrArr,
+        });
+      },
+      immediate: true,
+    },
+    zjrModel: {
+      handler(newVal, oldVal) {
+        const zjrArr = (this.data && Array.isArray(this.data.zjr)) ? this.data.zjr : [];
+        console.log('[watch] zjrModel =>', {
+          oldVal,
+          newVal,
+          changedlr: this.changedlr,
+          zjrLen: zjrArr.length,
+          zjr: zjrArr,
+        });
+      },
+      immediate: true,
+    },
   },
   async mounted() {
     this.jd_length = 0
@@ -1016,44 +1121,81 @@ export default {
     //代理人模式 change
     zjrModelChangeFn(e) {
       this.data.hd.zjrModel = this.zjrModel;
+      const ensureAgentDefaults = (arr) => {
+        if (!arr || !Array.isArray(arr)) return;
+        arr.forEach(v => {
+          if (!v.zjrlb) v.zjrlb = '将登代理人';
+          if (!v.grlb) v.grlb = '受让方受托代理';
+        });
+      };
+      const toKey = v => `${v.zjrlb || ''}|${v.zjlb || ''}|${v.zjhm || ''}`;
+      const dedupeZjr = () => {
+        if (this.data && Array.isArray(this.data.zjr)) {
+          const map = new Map();
+          this.data.zjr.forEach(v => map.set(toKey(v), v));
+          this.$set(this.data, 'zjr', Array.from(map.values()));
+        }
+      };
+
       if (e) {
-        // 房屋租赁备案注销：保存当前 jd_gr 快照，仅添加代理人，避免清空丢失承租方信息
-        if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+        const zjrArr = (this.data && Array.isArray(this.data.zjr)) ? this.data.zjr : [];
+        ensureAgentDefaults(zjrArr);
+        const hasAgent = zjrArr.some(v => v.zjrlb === '将登代理人' && (!v.sfyx || v.sfyx !== '0'));
+
+        if (this.ywdy.hddy.sjywmc === '存量房异议登记') {
+          if (!hasAgent) {
+            this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+          }
+          this.changedlr = true;
+          ensureAgentDefaults(this.data.zjr || []);
+        } else if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+          // 保存当前 jd_gr 快照，仅添加代理人，避免清空丢失承租方信息
           this.jdGrSnapshot = JSON.parse(JSON.stringify(this.data.jd_gr));
-          this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+          if (!hasAgent) {
+            this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+          }
         } else {
-          // 其他业务：维持原行为
+          // 其他业务：维持原行为，但避免重复添加代理人
           this.data.jd_gr = [];
           this.addGrFn({});
-          this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+          if (!hasAgent) {
+            this.data = this.$bit.addZJRFn(this.data, '将登代理人');
+          }
         }
+        dedupeZjr();
       } else {
-        // 房屋租赁备案注销：仅删除代理人并恢复快照，保证承租方页签与数据保留
-        if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+        // 关闭代理人模式：清理代理人数据，避免再次开启出现重复
+        if (this.ywdy.hddy.sjywmc === '存量房异议登记') {
           this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+          if (this.data && Array.isArray(this.data.zjr)) {
+            this.data.zjr = this.data.zjr.filter(v => v.zjrlb !== '将登代理人');
+          }
+          this.changedlr = false;
+        } else if (this.ywdy.hddy.sjywmc === '房屋租赁备案注销') {
+          this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+          if (this.data && Array.isArray(this.data.zjr)) {
+            this.data.zjr = this.data.zjr.filter(v => v.zjrlb !== '将登代理人');
+          }
           if (this.jdGrSnapshot && Array.isArray(this.jdGrSnapshot)) {
-            // 以快照为基，按唯一键合并现有人员；防重复且保留用户在代理人模式期间的修改
-            const toKey = v => `${v.qllb}|${v.grlb}|${v.zjlb}|${v.zjhm}`;
+            const toKeyJd = v => `${v.qllb || ''}|${v.grlb || ''}|${v.zjlb || ''}|${v.zjhm || ''}`;
             const map = new Map();
-            this.jdGrSnapshot.forEach(v => {
-              map.set(toKey(v), JSON.parse(JSON.stringify(v)));
-            });
-            this.data.jd_gr.forEach(v => {
-              const key = toKey(v);
-              // 如果存在，则用当前数据覆盖快照，保留最新编辑；不存在则追加
+            this.jdGrSnapshot.forEach(v => { map.set(toKeyJd(v), JSON.parse(JSON.stringify(v))); });
+            (Array.isArray(this.data.jd_gr) ? this.data.jd_gr : []).forEach(v => {
+              const key = toKeyJd(v);
               map.set(key, JSON.parse(JSON.stringify(v)));
             });
-            // 写回去重后的数组
             this.data.jd_gr = Array.from(map.values());
-            // 移除无效数据
             this.data.jd_gr = this.data.jd_gr.filter(val => !(val.sfyx && val.sfyx === '0'));
           }
           this.jdGrSnapshot = null;
         } else {
-          // 其他业务：维持原行为
+          // 其他业务：维持原行为，同时确保移除代理人
           this.data.jd_gr = [];
           this.data = this.$bit.addJDGRFn(this.data, this.ywdy.hddy);
           this.data = this.$bit.delZJRFn(this.data, '将登代理人');
+          if (this.data && Array.isArray(this.data.zjr)) {
+            this.data.zjr = this.data.zjr.filter(v => v.zjrlb !== '将登代理人');
+          }
         }
       }
     },
@@ -1148,7 +1290,6 @@ export default {
               ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
             })
           } else {
-            console.log('1111')
             this.data.jd_gr.push({
               qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
               grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
@@ -1727,6 +1868,12 @@ export default {
       this.$forceUpdate();
     },
     gyqkfn() {
+      // 存量房异议登记：不限次数添加申请人，不受共有情况限制
+      if (this.ywdy && this.ywdy.hddy && this.ywdy.hddy.sjywmc === '存量房异议登记') {
+        this.showadd = true;
+        this.gyqk = this.tempSelectList.gyqk;
+        return;
+      }
       if (this.versionType.indexOf('延安') >= 0 || this.versionType.indexOf('北海') >= 0) {
         if (this.jd_length > 1) {
           this.gyqk = this.tempSelectList.gyqk.filter(item => {

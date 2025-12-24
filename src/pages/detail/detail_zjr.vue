@@ -589,7 +589,7 @@ export default {
         isCA = false
       }
       console.log('同意状态:', this.confirmData)
-      if (this.confirmData.isJJr == '是' && this.confirmData.isFQR == '是' && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
+      if (this.confirmData.isJJr == '是' && (this.confirmData.isFQR == '是'||this.ywdy.hddy.sjywmc == '房屋租赁备案注销') && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
         if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {
           if (isCA) {
             console.log('1')
