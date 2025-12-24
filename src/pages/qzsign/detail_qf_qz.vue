@@ -804,7 +804,7 @@ export default {
 										.post("/jgdzqz/tlbcdzqzQyKey", {
 											tyshxydm: tyshxydm,
 											ywbh: this.ywbh,
-											certinfo: certinfo,
+											certinfo: certinfo?certinfo:this.grInfo.dwinfo.zjhm,
 										})
 										.then(async (res) => {
 											//判断签章有效期
@@ -899,7 +899,7 @@ export default {
 											.post("/jgdzqz/tlbcdzqzQyKey", {
 											tyshxydm: tyshxydm,
 											ywbh: this.ywbh,
-											certinfo: certinfo,
+											certinfo: certinfo?certinfo:this.grInfo.dwinfo.zjhm,
 											})
 											.then(async (res) => {
 												//判断签章有效期
