@@ -63,6 +63,7 @@
           </template>
           <!-- 操作 -->
           <template v-slot:item.btns="{ item }">
+            
             <span style="width: 0 !important;"></span>
             <!-- 撤件 -->
             <template v-if="item.zt!=1">
@@ -543,8 +544,10 @@ export default {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if(item.sjywmc == '存量房银行更名' &&  this.grInfo.dwinfo.dwlb.indexOf( '担保企业' ) != -1){
 		    this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
-	}    else if (item.llywmc.indexOf('资金名录关联') != -1) {
+	    }else if (item.llywmc.indexOf('资金名录关联') != -1) {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('产权更正登记') != -1) {
+		  	this.$bit.router.push('/detail_cqgz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('首次登记') != -1) {
 		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('维修资金') != -1) {

@@ -756,6 +756,8 @@ export default {
             await this.createDYZXYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房抵押更正"){
             await this.createDYZXYWFn(item)
+          } else if(this.ywdy.hddy.sjywmc.indexOf( "产权更正登记")!=-1){
+            await this.createDYZXYWFn(item)
           } else if(this.ywdy.hddy.sjywmc == "存量房房源核验"){
             this.createXw(item)
           }else if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
@@ -1201,7 +1203,11 @@ export default {
         if(this.ywdy.hddy.sjywmc == "存量房国有建设用地使用权及房屋所有权注销登记"){
           url = "/businesslpb/getHouseDetail";
         }
+        if(this.ywdy.hddy.sjywmc.indexOf( "产权更正登记")!=-1){
+          url = "/businesslpb/getHouseDetail";
+        }
         await this.$http.post(url, data, { bitload: false }).then(async res => {
+       
           let indexModulesData = await this.$bit.modulesDataFn(res);
           if(this.ywdy.hddy.sjywmc == "存量房抵押"&&this.versionType.indexOf('邢台')!=-1){
             //邢台抵押业务 允许多次抵押
@@ -1225,6 +1231,7 @@ export default {
               }
             })
           }
+
           //注销
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1&&this.ywdy.hddy.sjywmc!='存量房国有建设用地使用权及房屋所有权注销登记') {
             if (this.$bit.isJDFn(indexModulesData, this.ywdy.hddy) == '是') {
@@ -1239,7 +1246,43 @@ export default {
               indexModulesData = this.$bit.addDLRFn(indexModulesData, this.ywdy.hddy, 'yd');
             }
           }
+          if(this.ywdy.hddy.sjywmc.indexOf('产权更正登记')!=-1){
+            indexModulesData.jd_f = indexModulesData.yd_f
+            indexModulesData.jd_gr = JSON.parse(JSON.stringify( indexModulesData.yd_gr))
+            indexModulesData.jd_ql = JSON.parse(JSON.stringify( indexModulesData.yd_ql))
+            indexModulesData.jd_gr.forEach(ITEM=>{
+              if(item.qllb == '所有权'){
+                item.grlb == '受让方'
+                item.js = '受让方'
+              }
+              if(item.qllb == '抵押权'){
+                item.grlb == '抵押权人'
+                item.js = '受让方'
+              }
+              if(item.qllb == '限制权'){
+                item.grlb == '限制方'
+                item.js = '受让方'
+              }
+              if(item.qllb == '用益权'){
+                item.grlb == '承租方'
+                item.js = '受让方'
+              }
+            })
+            indexModulesData.jd_ql.syq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.dyq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.xzq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.yyq.forEach(item=>{
+              item.js = '受让方'
+            })
+          }
 
+          
           indexModulesData.ywxh = this.ywxh;
           if (this.sjly) {
             indexModulesData.hd.sjly = this.sjly;
@@ -1269,6 +1312,13 @@ export default {
               if (index == 0) {
                 this.ywbh = res1;
               }
+              if(this.ywdy.hddy.sjywmc.indexOf('产权更正登记')!=-1){
+                await this.$loading.hide();
+                await this.$message.success('业务生成成功!');
+                await this.$bit.router.push('/detail_cqgz', { ywbh: this.ywbh, ywxh: this.ywxh })
+                return false
+              }
+             
               if (index == houseArr.length - 1) {
                 await this.$loading.hide();
                 await this.$message.success('业务生成成功!');

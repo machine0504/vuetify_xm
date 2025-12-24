@@ -2918,6 +2918,7 @@ export default {
             return false
           }
         }
+        
         this.$confirm(`是否按幢申请限制备案业务？`, [
 				  { text: '否' },
           {
@@ -2935,6 +2936,12 @@ export default {
                   dqdwlb: this.grInfo.dwinfo.dwlb,
                   llywmc: this.ywdy.hddy.llywmc,
                   sjywmc: this.ywdy.hddy.sjywmc,
+                }
+                obj = JSON.parse(JSON.stringify({...obj}))
+                try {
+                  delete obj.lpb
+                } catch (error) {
+                  
                 }
                 request.push( this.$http.post("/businesslpb/getlpb", {...obj}) )
               })
