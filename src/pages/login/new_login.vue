@@ -341,6 +341,7 @@ export default {
     // 滑块验证成功回调
     onSlideSuccess(resUuid) {
         this.uuid = resUuid;
+        this.startCountdown();
     },
 
     // 发送短信 (移植自文件1，适配北海)
