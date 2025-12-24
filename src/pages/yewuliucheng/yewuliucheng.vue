@@ -764,6 +764,14 @@ export default {
           { text: '房屋坐落', align: 'center', value: 'zlcount' },
           { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
         ]
+      }else if (this.ywxh == '11275' || this.ywxh == '11285' || this.ywxh == '11310') {
+        this.headers = [
+          { text: '业务名称 ', align: 'center', value: 'sjywmc' },
+          { text: '业务编号', align: 'center', value: 'ywbh' },
+		  { text: '合同编号', align: 'center', value: 'htbh' },
+          { text: '房屋坐落', align: 'center', value: 'zlcount' },
+          { text: '操作', align: 'center nowrap', value: 'btns', width: '255px' }
+        ]
       }else{
         this.headers = [
           { text: '业务名称 ', align: 'center', value: 'sjywmc' },
