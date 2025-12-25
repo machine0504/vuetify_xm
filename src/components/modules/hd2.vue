@@ -323,16 +323,24 @@
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="补贴金额" required v-model="data.businessinfo.btje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
+              <!-- 是否换新购 -->
               <v-col v-if="showHxg&&versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select noDefault :disabled="!canEdit()" label="是否换新购" v-model="data.businessinfo.sfhxg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
               </v-col>
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhxg&&data.businessinfo.sfhxg=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit()" label="换新购房票金额" required v-model="data.businessinfo.hxgfpje" suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
+              <!-- 共有产权 -->
+                <v-col v-if="lb.indexOf('测试')>=0&&showgycq&&versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-select noDefault required :rules="formRules.NOEmpty" :disabled="!canEdit()" label="是否与安居公司共有产权" v-model="data.businessinfo.sfgycq" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+              </v-col>
+              <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfgycq&&data.businessinfo.sfgycq=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-input  :disabled="!canEdit()"  label="共有产权结算凭证金额" required v-model="data.businessinfo.gycqjsje" suffix="元" :rules="formRules.moneyRules"></bit-input>
+              </v-col>
+
               <v-col v-if="versionType.indexOf('北海')>=0&&(ywdy.hddy.sjywmc=='期房买卖注销'||ywdy.hddy.sjywmc=='期房买卖抵(买卖)' || ywdy.hddy.sjywmc=='期房买卖')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <v-select :disabled="!canEdit()" prefix="工抵房" required @change="gdfxz"  v-model="data.hd.gfmd" :items="gdfinfo" itemText="text"  itemValue="value"></v-select>
               </v-col>
-
               <v-col v-if="showDdgh&&ywdy.hddy.hdczqllb.indexOf('用益权') == -1" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input  :disabled="!canEdit('ddgh')" label="卖方欠款金额" suffix="元" :required="canEdit('ddgh')" v-model="data.businessinfo.mfqkxx" :rules="canEdit('ddgh')?mfqkxxRules():[]"></bit-input>
               </v-col>
@@ -470,6 +478,7 @@ export default {
       //领证人
       lzrItems:[],
       showHxg:false,
+      showgycq:false,
       //带抵过户信息展示
       showDdgh:false,
       zyzj:''
@@ -554,6 +563,7 @@ export default {
     if(this.versionType.indexOf('铜陵')>=0){
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
+    const sfgycq = ['盐城城投国强置业有限公司','盐城国辰置业有限公司','江苏城投中庚房地产开发有限公司','盐城市房屋投资经营有限公司','盐城领城房地产开发有限公司','盐城城投置业有限公司','盐城李一房产置业有限公司']
     const allowedGr=['盐城房投地产开发有限公司','盐城国辰置业有限公司','盐城宸楚置业有限公司','盐城中晟置业有限公司','江苏东亭置业有限公司']
     try {
       this.data.yd_gr.forEach(item=>{
@@ -561,19 +571,55 @@ export default {
           if(allowedGr.includes(item.dwqch)){
             this.showHxg = true
           }
+          if(sfgycq.includes(item.dwqch)){
+            this.showgycq = true
+          }
         }
         if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
           if(allowedGr.includes(item.grqch)){
             this.showHxg = true
+          }
+           if(sfgycq.includes(item.dwqch)){
+            this.showgycq = true
           }
         }
       })
       if(this.data.businessinfo.sfhxg == null||this.data.businessinfo.sfhxg == ''||this.data.businessinfo.sfhxg == undefined){
         this.showHxg = false
       }
+   
     } catch (error) {
       console.log(error)
       this.showHxg = false
+      this.showgycq = false
+    }
+    try {
+      this.data.yd_gr.forEach(item=>{
+        if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
+          if(allowedGr.includes(item.grqch)){
+            this.showHxg = true
+          }
+          if(sfgycq.includes(item.grqch)){
+            this.showgycq = true
+          }
+        }
+        if(item.grqch!=''&&item.grqch!=undefined&&item.grqch!=null){
+          if(allowedGr.includes(item.grqch)){
+            this.showHxg = true
+          }
+           if(sfgycq.includes(item.grqch)){
+            this.showgycq = true
+          }
+        }
+      })
+      if(this.data.businessinfo.sfhxg == null||this.data.businessinfo.sfhxg == ''||this.data.businessinfo.sfhxg == undefined){
+        this.showHxg = false
+      }
+   
+    } catch (error) {
+      console.log(error)
+      this.showHxg = false
+      this.showgycq = false
     }
    
     //北海 存量房 带押交易 

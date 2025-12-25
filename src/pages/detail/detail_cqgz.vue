@@ -435,9 +435,7 @@ export default {
                      this.getHtFn()
                     //记录人与权力对应关系
                     this.ywData.jd_gr.forEach(item=>{
-                        if(item.qllb == '所有权'){
-                            item.change_zjhm = item.zjhm
-                        }
+                        item.change_zjhm = item.zjhm
                     })
                     this.ywData.jd_ql.syq.forEach(item=>{
                         item.change_zjhm = item.zjhm
@@ -563,6 +561,17 @@ export default {
 		async saveDataFn(callback) {
 			await this.$loading.show();
 			let saveDataObj = JSON.parse(JSON.stringify(this.ywData));
+            saveDataObj.jd_gr.forEach(item=>{
+              if(item.qllb=='所有权'){
+                    saveDataObj.jd_gr.forEach(ql=>{
+                        if(item.change_zjhm == ql.change_zjhm){
+                            ql.grqch = item.grqch
+                            ql.zjhm = item.zjhm
+                            ql.lxdh = item.lxdh
+                        }
+                    })
+                }
+            })
             //这里将人权数据统一
             saveDataObj.jd_ql.syq.forEach(ql=>{
                 saveDataObj.jd_gr.forEach(gr=>{
