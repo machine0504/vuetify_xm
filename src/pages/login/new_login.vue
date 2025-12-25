@@ -135,6 +135,7 @@
                                     :rules="passwordRules"
                                     :append-icon="pasShow ? 'mdi-eye' : 'mdi-eye-off'" :type="pasShow ? 'text' : 'password'" 
                                     @click:append="pasShow = !pasShow"
+                                    @click:prepend-inner="websocketFn"
                                 ></v-text-field>
                             </template>
                         </template>
