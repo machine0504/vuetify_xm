@@ -3690,6 +3690,25 @@ const saveFn = async ( modulesData, hddy, ywxh, ywbh ) => {
 				})
 				modulesData.yd_ql.dyq = lsDyqArr;
 			}
+
+			//20251225 铜陵 存量房异议登记修改jd_ql
+			if(window.baseConfig.versionType.indexOf('铜陵')!=-1&&hddy.sjywmc==='存量房异议登记'&&modulesData.hd.hdwzh == '首活动' && hddy.hdwzh == '首活动'){
+				// 取 jd_ql 数组里的 xgrmc/xgrxh/xgrzjhm/xgrzjlb 覆盖 grqch/grxh/zjhm/zjlb，并去重
+				if (modulesData.jd_ql && Array.isArray(modulesData.jd_ql.syq)) {
+					const arr = modulesData.jd_ql.syq;
+					if (arr.length > 0) {
+						const replaced = arr.map(v => {
+							const r = { ...v };
+							if (r.xgrmc) r.grqch = r.xgrmc;
+							if (r.xgrxh) r.grxh = r.xgrxh;
+							if (r.xgrzjhm) r.zjhm = r.xgrzjhm;
+							if (r.xgrzjlb) r.zjlb = r.xgrzjlb;
+							return r;
+						});
+						modulesData.jd_ql.syq = objArrayUniqueFn(replaced, ['grqch','zjlb','zjhm']);
+					}
+				}
+			}
 			//目前 价格存在2个地方 单套跟多套存的地方不一样 单套要给房子赋值
 			if (hddy.hdczqllb == '所有权' &&hddy.llywmc.indexOf('注销')==-1&&modulesData.yd_f&&modulesData.yd_f.zhlist&&modulesData.yd_f.zhlist.length>0) {
 				if(modulesData.yd_f.zhlist.length==1&&(modulesData.yd_f.zhlist[0].hlist&&modulesData.yd_f.zhlist[0].hlist.length==1)){
