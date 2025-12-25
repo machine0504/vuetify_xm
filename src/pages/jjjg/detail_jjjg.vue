@@ -45,6 +45,9 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-select  disabled label="是否重新制证" noDefault  v-model="saveObj.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></bit-select>
                                     </v-col>
+                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                        <bit-input v-model='saveObj.tsdh'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="投诉电话" ></bit-input>
+                                    </v-col>
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -94,7 +97,7 @@
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.fddbr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"   auto-grow label="法定代表人姓名" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.fddbr.grqch' :disabled='!canEdit' required :rules="formRules.NOEmpty"   auto-grow label="法定代表人(执法合伙人)或者负责人" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.fddbr.zjhm' :disabled='!canEdit' required :rules="formRules.NOEmpty"   auto-grow label="证件号码" ></bit-input>
@@ -113,7 +116,7 @@
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.lxrxx.grqch'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="联系人姓名" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.lxrxx.grqch'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="联系人" ></bit-input>
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.lxrxx.zjhm'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="证件号码" ></bit-input>
@@ -152,10 +155,10 @@
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-select noDefault :disabled='!canEdit' label="经纪机构是否加盟其他机构" v-model="saveObj.otherInfo.jmjgxx.sfjmjg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
+                                    <bit-select noDefault :disabled='!canEdit' label="经纪机构是否为加盟机构" v-model="saveObj.otherInfo.jmjgxx.sfjmjg" :items="shifou" itemText="text"  itemValue="value"></bit-select>
                                 </v-col>
                                 <v-col v-if="saveObj.otherInfo&&saveObj.otherInfo.jmjgxx&&saveObj.otherInfo.jmjgxx.sfjmjg&&saveObj.otherInfo.jmjgxx.sfjmjg == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.otherInfo.jmjgxx.jmjgmc'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="加盟的机构名称" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.jmjgxx.jmjgmc'  :rules="formRules.NOEmpty"  required :disabled='!canEdit' auto-grow label="品牌授权方" ></bit-input>
                                 </v-col>
                                
                                
@@ -189,8 +192,8 @@
                     <no_ywbh_fileup :ywbh="ywbh" :uploadAble="uploadAble" :uoloadList="jjjg_file"></no_ywbh_fileup>
                 </v-tab-item>
 
-                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="从业人员">
-					<span>从业人员</span>
+                <v-tab href="#tab_diyaren"  key="tab_diyaren" title="经纪从业人员">
+					<span>经纪从业人员</span>
 				</v-tab>
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
                     <v-card outlined >

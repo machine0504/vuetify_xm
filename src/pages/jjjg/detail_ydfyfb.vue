@@ -31,18 +31,22 @@
                                         <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-input v-model='modulesData.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                         </v-col>
+                                        <v-col v-if="state==2" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="发布截止日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                           
                                     </v-row>
                                 </v-card-text>
                             </v-card>
                             <div v-if="modulesData.hd.hdwzh=='尾活动'&&modulesData.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                                 <div class="bit-title">
-                                    <bit-title title="房源核验码"></bit-title>
+                                    <bit-title title="房源核验码编号"></bit-title>
                                 </div>
                                 <div  >
-                                    FYHY{{ywbh}}
+                                    <div v-if="modulesData.hd.ywxlxh == '80038'">CZHY{{ywbh}}</div>
+                                    <div v-else>CSHY{{ywbh}}</div>
                                 </div>
+                              
                                 <div class="bit-title">
-                                    <bit-title title="房源核验二维码(微信)"></bit-title>
+                                    <bit-title title="房源核验码"></bit-title>
                                 </div>
                                 <canvas id="qrCanvas"></canvas>
                                 <img 
@@ -780,7 +784,7 @@ export default {
                         backFn:'否',
                         btns:[
                             {
-                                str: `请等待委托人签字确认`,
+                                str: `请等待委托人确认`,
                                 color: '#1976d2',
                                 fn: async () => {
                                     this.$loading.show()
@@ -1030,7 +1034,7 @@ export default {
                         if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
                             this.btnType.btns = [
                                 {
-                                    str: `请等待委托人签字确认`,
+                                    str: `请等待委托人确认`,
                                     color: '#1976d2',
                                     fn: async () => {
                                         
@@ -1092,23 +1096,16 @@ export default {
                                     color: '#1976d2',
                                     fn: async () => {
                                         if(this.validateFn()){
-                                            if(this.$bit.deviceType=='PC'){
-                                                this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
-                                                   }}])
-                                            }else{
-                                                //这里添加业务序号
-                                                this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                            //这里添加业务序号
+                                            this.$loading.show()
+                                            this.$api.saveData(this.modulesData).then(res=>{
+                                                this.getHtFn();//预刷新合同
+                                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                                     this.$loading.show()
-                                                    this.$api.saveData(this.modulesData).then(res=>{
-                                                        this.getHtFn();//预刷新合同
-                                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
-                                                            this.$loading.show()
-                                                            this.$message.success('提交业务成功')
-                                                            this.$router.push({path:"/index"})
-                                                        })
-                                                    })
+                                                    this.$message.success('提交业务成功')
+                                                    this.$router.push({path:"/index"})
                                                 })
-                                            }
+                                            })
                                         }
                                     
                                     }

@@ -47,7 +47,8 @@
           <!-- 优化：将左侧label-cell宽度增加至40%，防止文字换行 -->
           <div class="bh-row data-row">
             <div class="bh-cell label-cell">房源核验码编号</div>
-            <div class="bh-cell value-cell font-bold" style="color: #000080;">{{ ywbh ? 'CSHY' + ywbh : '/' }}</div>
+            <div class="bh-cell value-cell font-bold" style="color: #000080;" v-if="ywxlxh!='80037'">{{ ywbh ? 'CZHY' + ywbh : '/' }}</div>
+            <div class="bh-cell value-cell font-bold" style="color: #000080;" v-else>{{ ywbh ? 'CSHY' + ywbh : '/' }}</div>
           </div>
           <div class="bh-row data-row">
             <div class="bh-cell label-cell">房屋坐落</div>
@@ -169,7 +170,7 @@ export default {
             this.show = false;
             if (res.bz && res.bz.indexOf('无效') >= 0) {
               this.sfyx = '无效';
-              this.$confirm("该房源核验码已无效或已下架！", [{ text: "知道了" }]);
+              this.$confirm(res.bz, [{ text: "知道了" }]);
             } else {
               this.showObj = res;
             }

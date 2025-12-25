@@ -20,7 +20,7 @@
                 </v-card-text>
             </v-card>
             <v-card outlined >
-                <bit-title :title="'录入经纪人信息'">
+                <bit-title :title="'录入经纪从业人员信息'">
                     <template slot="btn">
                         <!-- 代理人模式 所有权-->
                         <template >
