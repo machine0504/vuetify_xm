@@ -885,6 +885,12 @@ export default {
 			  }else{
 				 return [...this.formRules.moneyRules]; 
 			  }
+		  }else if(this.versionType.indexOf('盐城') != -1 && this.data.businessinfo.sfgycq && this.data.businessinfo.sfgycq =='1'){
+			  if (dw == '元') {
+			  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.575, '成交价格')];
+			  } else if (dw == '万元') {
+			  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.575, '成交价格')];
+			  } 
 		  }else{
 			 if (dw == '元') {
 			 		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];
