@@ -1653,17 +1653,28 @@ export default {
 		]);
 	},
     //支付结果状态查询
-    //支付结果状态查询
     payReload() {
-      let data = { ywbh: this.ywbh };
-      this.$http.post('/pay/queryPayResultYwbh', data).then(res => {
-        this.$confirm(res.msg, [
-          {
-            text: '确定',
-            onPress: () => { }
-          }
-        ]);
-      });
+      if(window.baseConfig.versionType.indexOf('宝鸡') != -1||window.baseConfig.versionType.indexOf('延安') != -1){
+        let data = { ywbh: this.ywbh,serviceName:"sxBaojiPay" };
+        this.$http.post('/pay/queryPayResult',data).then(res=>{
+          this.$confirm(res.msg, [
+            {
+              text: '确定',
+              onPress: () => { }
+            }
+          ]);
+        })
+      }else{
+        let data = { ywbh: this.ywbh };
+        this.$http.post('/pay/queryPayResultYwbh', data).then(res => {
+          this.$confirm(res.msg, [
+            {
+              text: '确定',
+              onPress: () => { }
+            }
+          ]);
+        });
+      }
     },
     //下载产权证OFD文件
     downloadOFD() {

@@ -959,6 +959,7 @@ export default {
           sfyx: '1'
         })
         this.data.jd_ql = this.data.yd_ql
+        this.data.jd_f = this.data.yd_f
       }
     }
   },
