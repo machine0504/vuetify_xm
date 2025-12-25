@@ -111,7 +111,7 @@
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col> -->
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
                                            
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -613,7 +613,7 @@ export default {
                 if(this.state === 3 && this.modulesData.zjr.length > 0){
                     this.initJjjgGrData();
                 }
-                 if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
+                if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
                     this.selectedDw = this.modulesData.zjr[0].dwqch
                     this.dwOptions = await this.$http.post('v2/business/queryYxJjjgBaDwInfo', {dwqch:this.modulesData.zjr[0].dwqch,zjhm: '' })
                     this.dwOptions.forEach(item=>{
@@ -917,6 +917,10 @@ export default {
                                                 }},
                                                 {text:'确定',onPress: ()=>{
                                                     this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                        //这里存一下开始时间
+                                                        this.modulesData.yd_ql.syq[0].qlqsrq = this.getDay()
+                                                        await this.$loading.show();
+                                                        await this.$api.saveData(this.modulesData)
                                                         await this.$loading.show();
                                                         await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
                                                             await this.$loading.hide();
@@ -1342,6 +1346,21 @@ export default {
             
              
 		},
+
+        getDay(){
+            var date = new Date();
+            var year = date.getFullYear();  // 年份
+            var month = date.getMonth() + 1;  // 月份，返回值为0-11，所以需要加1
+            var day = date.getDate();  // 日期
+
+            // 对月份和日期进行补零
+            month = month < 10 ? '0' + month : month.toString();
+            day = day < 10 ? '0' + day : day.toString();
+
+            var currentDate = year + '-' + month + '-' + day;
+            return currentDate;
+
+        },
     }
 }
 </script>
