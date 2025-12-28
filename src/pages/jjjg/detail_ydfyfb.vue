@@ -787,8 +787,7 @@ export default {
                                 str: `请等待委托人确认`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    this.$loading.show()
-                                    await this.$api.saveData(this.modulesData)
+                                   
                                    
                                 }
                             }
