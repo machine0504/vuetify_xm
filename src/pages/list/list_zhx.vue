@@ -98,7 +98,7 @@
 						</v-btn>
 					</template>
 					<template v-else-if="item.llywmc&&item.llywmc.indexOf('存量房房源核验')>=0 ">
-						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
+						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFyhy(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -829,6 +829,14 @@ export default {
 				await this.$message.warning('请先选择房屋!');
 			}
 			
+		},
+		applyFyhy(item){
+			let obj = item
+			if(this.grInfo.dqdwlb == '有房家庭'){
+			this.$confirm('该业务完成后，房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+			}else{
+			this.applyjjht(obj)
+			}
 		},
 		applyjjht(item){
             this.$loading.show();

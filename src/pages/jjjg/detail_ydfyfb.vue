@@ -631,7 +631,7 @@ export default {
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length>0){
                     this.state = 1
                     if(this.grInfo.dqdwlb == '有房家庭'){
-                         this.$confirm('该业务完成后，该房屋的房源核验码将失效，房源信息同步从北海市房地产交易管理网下架!',[{text:'确认',onPress: ()=>{}}])
+                         this.$confirm('经纪从业人员发起该房屋的房源核验注销业务，办结后房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'确认',onPress: ()=>{}}])
                     }
                 }
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
@@ -861,7 +861,7 @@ export default {
                                                 this.$api.saveData(this.modulesData).then(res=>{
 													this.getHtFn();//预刷新合同
                                                     this.$loading.hide()
-                                                  
+                                                    this.$confirm('确认成功,请等待权利人签字!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                                 })
                                             })
                                         }
@@ -906,11 +906,11 @@ export default {
                                         this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{}}])
                                     }
                                     else{
-                                        let str = '您已放弃自己出售及其他机构出售您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋买卖备案业务!'
+                                        let str = '您已选择独家委托，即委托期内，只有该经纪机构能发起您房屋的出售房源核验及房屋买卖合同网签备案业务！'
                                         if(this.modulesData.hd.ywxlxh == '80038'){
-                                            str = '您已放弃自己出租及其他机构出租您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋租赁登记备案业务!'
+                                            str = '您已选择独家委托，即委托期内，只有该经纪机构能发起您房屋的出租房源核验及房屋租赁登记备案业务！'
                                         }
-                                        if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
+                                        if(this.modulesData.businessinfo.fyfbqlnr == '独家委托'){
                                             this.$confirm(str,[
                                                 {text:'取消',onPress: ()=>{
                                                     this.$loading.hide()
@@ -1026,6 +1026,7 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.getHtFn();//预刷新合同
                                             this.$loading.hide()
+                                             this.$confirm('确认成功,请等待委托人确认!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                         })
                                            
                                         
@@ -1201,8 +1202,8 @@ export default {
             const timeDiff = Math.abs(date1.getTime() - date2.getTime());
             const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
 
-            if(this.modulesData.businessinfo.fyfbqlnr == '放弃' && dayDiff >= 92){
-                this.$message.error('委托时间期限需要在三个月以内!')
+            if(this.modulesData.businessinfo.fyfbqlnr == '独家委托' && dayDiff >= 92){
+                this.$message.error('已选择“独家委托”，委托期限不能超过90天!')
                 this.tab = 'tab_qixian'
                 form = false
             }

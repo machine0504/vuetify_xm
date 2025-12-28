@@ -1345,7 +1345,7 @@ export default {
     createXw(item){
       let obj = item
       if(this.grInfo.dqdwlb == '有房家庭'){
-        this.$confirm('该业务完成后您的房源及联系电话等信息将同步在北海市房地产交易管理网对外发布!',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+        this.$confirm('该业务完成后，您的房源及联系电话等信息将同步在北海市房地产交易管理网对外发布',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
       }else{
         this.createGRMM(obj)
       }
