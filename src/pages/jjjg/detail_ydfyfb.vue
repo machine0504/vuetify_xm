@@ -125,7 +125,7 @@
                                                     <!-- 优化后的容器：Flex布局保证垂直居中 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域：固定宽度，去掉了臃肿的padding -->
-                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -157,7 +157,7 @@
                                                     <!-- 优化后的容器 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域 -->
-                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -566,7 +566,8 @@ export default {
               
 				this.modulesData = res
                   //初始化一下权力起始日期
-                const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+                  const now = new Date();
+                const date1 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 时分秒默认设为00:00:00
                 const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
                 // 计算两个日期之间的毫秒差，并转换为天数
                 const timeDiff = Math.abs(date1.getTime() - date2.getTime());
