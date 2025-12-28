@@ -86,7 +86,7 @@
                                     <bit-input v-model='saveObj.otherInfo.dwxx.zczj'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="注册资金" ></bit-input>
                                 </v-col>
                                  <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                    <bit-input v-model='saveObj.tsdh'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="投诉电话" ></bit-input>
+                                    <bit-input v-model='saveObj.otherInfo.dwxx.tsdh'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="投诉电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
