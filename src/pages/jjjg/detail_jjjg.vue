@@ -45,9 +45,7 @@
                                     <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                         <bit-select  disabled label="是否重新制证" noDefault  v-model="saveObj.sfcz" :items="$selectList.boolean" itemText="dickey" itemValue="dickey"></bit-select>
                                     </v-col>
-                                    <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                                        <bit-input v-model='saveObj.tsdh'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="投诉电话" ></bit-input>
-                                    </v-col>
+                                   
                                 </v-row>
                             </v-card-text>
                         </v-card>
@@ -63,8 +61,6 @@
                         </bit-title>
                         <v-card-text class="pa-1 pb-3 pt-1"  >
                             <v-row class="pa-0 ma-0"  >
-                            
-                               
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.dwqch'  :rules="formRules.NOEmpty" required  :disabled='!canEdit' auto-grow label="机构名称" ></bit-input>
                                 </v-col>
@@ -88,6 +84,9 @@
                                 </v-col>
                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                     <bit-input v-model='saveObj.otherInfo.dwxx.zczj'  :rules="formRules.NOEmpty" suffix="万元" required  :disabled='!canEdit' auto-grow label="注册资金" ></bit-input>
+                                </v-col>
+                                 <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                    <bit-input v-model='saveObj.tsdh'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!canEdit' label="投诉电话" ></bit-input>
                                 </v-col>
                             </v-row>
                         </v-card-text>
@@ -197,7 +196,7 @@
 				</v-tab>
                 <v-tab-item  value="tab_diyaren" key="tab_diyaren">
                     <v-card outlined >
-                        <bit-title :title="'录入经纪人信息'">
+                        <bit-title :title="'录入经纪从业人员信息'">
                             <template slot="btn">
                                 <!-- 代理人模式 所有权-->
                                 <template >

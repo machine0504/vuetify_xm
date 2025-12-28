@@ -150,7 +150,7 @@
                                                     <!-- 新增提示语：放在下方，红色小字 -->
                                                     <div class="mt-1 text-caption error--text">
                                                         <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
-                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                        填写提醒：若选择“独家委托”，委托期限不能超过90天。
                                                     </div>
                                                 </v-col>
                                                 <v-col v-else cols="12" md="12" lg="6">
@@ -182,7 +182,7 @@
                                                     <!-- 新增提示语 -->
                                                     <div class="mt-1 text-caption error--text">
                                                         <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
-                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                        填写提醒：若选择“独家委托”，委托期限不能超过90天。
                                                     </div>
                                                 </v-col>
                                             </v-row>
@@ -457,12 +457,12 @@ export default {
             modulesData:{},
             quanli:[
                 {
-                    dickey:'放弃',
-                    dicvalue:'放弃'
+                    dickey:'独家委托',
+                    dicvalue:'独家委托'
                 },
                 {
-                    dickey:'保留',
-                    dicvalue:'保留'
+                    dickey:'非独家委托',
+                    dicvalue:'非独家委托'
                 }
             ],
             huxing:[{
@@ -1190,18 +1190,21 @@ export default {
        
         validateFn(){
             let form  = true
-            // 解析日期字符串为Date对象
-            const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+            // 获取当前日期（去除时分秒，仅保留年月日）
+            const now = new Date();
+            const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 时分秒默认设为00:00:00
+
+            const date1 = currentDate; // 使用格式化后的当前日期
             const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
-            
+
             // 计算两个日期之间的毫秒差，并转换为天数
             const timeDiff = Math.abs(date1.getTime() - date2.getTime());
             const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-       
-            if(this.modulesData.businessinfo.fyfbqlnr == '放弃'&& dayDiff >= 92){
+
+            if(this.modulesData.businessinfo.fyfbqlnr == '放弃' && dayDiff >= 92){
                 this.$message.error('委托时间期限需要在三个月以内!')
                 this.tab = 'tab_qixian'
-                form =  false
+                form = false
             }
            
             if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
