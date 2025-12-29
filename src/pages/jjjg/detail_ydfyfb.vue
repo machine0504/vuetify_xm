@@ -457,12 +457,12 @@ export default {
             modulesData:{},
             quanli:[
                 {
-                    dickey:'独家委托',
-                    dicvalue:'独家委托'
-                },
-                {
                     dickey:'非独家委托',
                     dicvalue:'非独家委托'
+                },
+                {
+                    dickey:'独家委托',
+                    dicvalue:'独家委托'
                 }
             ],
             huxing:[{
@@ -695,6 +695,9 @@ export default {
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
                 this.zjlbData = res.total; 
+                this.zjlbData = this.zjlbData.filter(item=>{
+                    item.wjmc!='房源核验码'
+                })
             })
         },
   
