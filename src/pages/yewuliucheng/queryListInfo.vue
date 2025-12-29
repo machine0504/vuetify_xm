@@ -98,7 +98,7 @@
 			  <bit-input label="开发企业名称" disabled v-model='item.kfdwmc' clearable></bit-input>
 			</v-col>
 			<v-col v-if="item.llywmc.indexOf('商品期房转移：网签资管备案|收款新建') > -1 || item.llywmc.indexOf('商品现房转移：网签资管备案|收款新建') > -1" cols="12" sm="12" md="6" lg="4">
-			  <bit-input label="买受人" disabled v-model='item.grqch' clearable></bit-input>
+			  <bit-input label="买受人" disabled v-model='item.xgr.jd_xgr.grqch' clearable></bit-input>
 			</v-col>
 			<v-col v-if="item.llywmc.indexOf('商品期房转移：网签资管备案|收款新建') > -1 || item.llywmc.indexOf('商品现房转移：网签资管备案|收款新建') > -1" cols="12" sm="12" md="6" lg="4">
 			  <bit-input label="建筑面积" disabled v-model='item.jzmj' clearable></bit-input>

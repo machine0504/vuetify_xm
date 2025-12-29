@@ -1883,8 +1883,7 @@ export default {
 
         //抵起押权转移
         if (this.ywdy.hddy.hdczqllb == '抵押权' && this.ywdy.hddy.hdbgdnr.indexOf('转移') != -1 && this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动') {
-          //20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意
-          console.log(8995556665, this.confirmData)
+
           if (this.ywdy.hddy.sjywmc.indexOf('注销') != -1) {
             if (this.confirmData.isFQR == '是') {
               if (this.confirmData.yd_qlrsfty == '同意' && this.confirmData.jd_qlrsfty == '同意') {

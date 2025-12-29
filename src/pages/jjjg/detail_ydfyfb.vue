@@ -31,18 +31,22 @@
                                         <v-col v-if="ywdy.hddy.sjywmc.indexOf('注销')>=0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                                             <bit-input v-model='modulesData.hd.zxyy'  :rules="formRules.NOEmpty" required auto-grow  :disabled='!zxcanEdit' label="注销原因" ></bit-input>
                                         </v-col>
+                                        <v-col v-if="state==2" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="发布截止日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
+                                           
                                     </v-row>
                                 </v-card-text>
                             </v-card>
                             <div v-if="modulesData.hd.hdwzh=='尾活动'&&modulesData.hd.zt==1&&ywdy.hddy.sjywmc.indexOf('注销')<0">
                                 <div class="bit-title">
-                                    <bit-title title="房源核验码"></bit-title>
+                                    <bit-title title="房源核验码编号"></bit-title>
                                 </div>
                                 <div  >
-                                    FYHY{{ywbh}}
+                                    <div v-if="modulesData.hd.ywxlxh == '80038'">CZHY{{ywbh}}</div>
+                                    <div v-else>CSHY{{ywbh}}</div>
                                 </div>
+                              
                                 <div class="bit-title">
-                                    <bit-title title="房源核验二维码(微信)"></bit-title>
+                                    <bit-title title="房源核验码"></bit-title>
                                 </div>
                                 <canvas id="qrCanvas"></canvas>
                                 <img 
@@ -107,7 +111,7 @@
                                     <v-card  outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
-                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col>
+                                                <!-- <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="开始日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qlqsrq'></bit-date></v-col> -->
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">  <bit-date :disabled='!canEdit' required :today="false"  auto-grow date label="结束日期" :noDefault='true' :rules="formRules.NOEmpty" v-model='modulesData.yd_ql.syq[0].qljsrq'></bit-date></v-col>
                                            
                                                 <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -121,7 +125,7 @@
                                                     <!-- 优化后的容器：Flex布局保证垂直居中 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域：固定宽度，去掉了臃肿的padding -->
-                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -146,14 +150,14 @@
                                                     <!-- 新增提示语：放在下方，红色小字 -->
                                                     <div class="mt-1 text-caption error--text">
                                                         <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
-                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                        填写提醒：若选择“独家委托”，委托期限不能超过90天。
                                                     </div>
                                                 </v-col>
                                                 <v-col v-else cols="12" md="12" lg="6">
                                                     <!-- 优化后的容器 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域 -->
-                                                        <div style="width: 110px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -178,7 +182,7 @@
                                                     <!-- 新增提示语 -->
                                                     <div class="mt-1 text-caption error--text">
                                                         <v-icon small color="error" class="mr-1">mdi-alert-circle-outline</v-icon>
-                                                        填写提醒：若选择“放弃”，委托期限不能超过90天。
+                                                        填写提醒：若选择“独家委托”，委托期限不能超过90天。
                                                     </div>
                                                 </v-col>
                                             </v-row>
@@ -453,12 +457,12 @@ export default {
             modulesData:{},
             quanli:[
                 {
-                    dickey:'放弃',
-                    dicvalue:'放弃'
+                    dickey:'独家委托',
+                    dicvalue:'独家委托'
                 },
                 {
-                    dickey:'保留',
-                    dicvalue:'保留'
+                    dickey:'非独家委托',
+                    dicvalue:'非独家委托'
                 }
             ],
             huxing:[{
@@ -562,7 +566,8 @@ export default {
               
 				this.modulesData = res
                   //初始化一下权力起始日期
-                const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+                  const now = new Date();
+                const date1 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 时分秒默认设为00:00:00
                 const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
                 // 计算两个日期之间的毫秒差，并转换为天数
                 const timeDiff = Math.abs(date1.getTime() - date2.getTime());
@@ -609,7 +614,7 @@ export default {
                 if(this.state === 3 && this.modulesData.zjr.length > 0){
                     this.initJjjgGrData();
                 }
-                 if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
+                if(this.state==3&&this.modulesData.zjr.length>0&&this.modulesData.zjr[0].dwqch!=''&&this.modulesData.zjr[0].dwqch!=null&&this.modulesData.zjr[0].dwqch!=undefined){
                     this.selectedDw = this.modulesData.zjr[0].dwqch
                     this.dwOptions = await this.$http.post('v2/business/queryYxJjjgBaDwInfo', {dwqch:this.modulesData.zjr[0].dwqch,zjhm: '' })
                     this.dwOptions.forEach(item=>{
@@ -627,7 +632,7 @@ export default {
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length>0){
                     this.state = 1
                     if(this.grInfo.dqdwlb == '有房家庭'){
-                         this.$confirm('该业务完成后，该房屋的房源核验码将失效，房源信息同步从北海市房地产交易管理网下架!',[{text:'确认',onPress: ()=>{}}])
+                         this.$confirm('经纪从业人员发起该房屋的房源核验注销业务，办结后房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'确认',onPress: ()=>{}}])
                     }
                 }
                 if(this.ywdy.hddy.sjywmc.indexOf('注销')>=0&&this.modulesData.zjr.length<1&&this.modulesData.xgr.yd_xgr.dwlb!='住建/房管'){
@@ -780,11 +785,10 @@ export default {
                         backFn:'否',
                         btns:[
                             {
-                                str: `请等待委托人签字确认`,
+                                str: `请等待委托人确认`,
                                 color: '#1976d2',
                                 fn: async () => {
-                                    this.$loading.show()
-                                    await this.$api.saveData(this.modulesData)
+                                   
                                    
                                 }
                             }
@@ -857,7 +861,7 @@ export default {
                                                 this.$api.saveData(this.modulesData).then(res=>{
 													this.getHtFn();//预刷新合同
                                                     this.$loading.hide()
-                                                  
+                                                    this.$confirm('确认成功,请等待权利人签字!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                                 })
                                             })
                                         }
@@ -902,17 +906,21 @@ export default {
                                         this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{}}])
                                     }
                                     else{
-                                        let str = '您已放弃自己出售及其他机构出售您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋买卖备案业务!'
+                                        let str = '您已选择独家委托，即委托期内，只有该经纪机构能发起您房屋的出售房源核验及房屋买卖合同网签备案业务！'
                                         if(this.modulesData.hd.ywxlxh == '80038'){
-                                            str = '您已放弃自己出租及其他机构出租您房屋的权利！意味着在委托期内，只有该经纪机构能发起您房屋的房源核验及房屋租赁登记备案业务!'
+                                            str = '您已选择独家委托，即委托期内，只有该经纪机构能发起您房屋的出租房源核验及房屋租赁登记备案业务！'
                                         }
-                                        if(this.modulesData.businessinfo.fyfbqlnr == '放弃'){
+                                        if(this.modulesData.businessinfo.fyfbqlnr == '独家委托'){
                                             this.$confirm(str,[
                                                 {text:'取消',onPress: ()=>{
                                                     this.$loading.hide()
                                                 }},
                                                 {text:'确定',onPress: ()=>{
                                                     this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                        //这里存一下开始时间
+                                                        this.modulesData.yd_ql.syq[0].qlqsrq = this.getDay()
+                                                        await this.$loading.show();
+                                                        await this.$api.saveData(this.modulesData)
                                                         await this.$loading.show();
                                                         await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
                                                             await this.$loading.hide();
@@ -1018,6 +1026,7 @@ export default {
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.getHtFn();//预刷新合同
                                             this.$loading.hide()
+                                             this.$confirm('确认成功,请等待委托人确认!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
                                         })
                                            
                                         
@@ -1030,7 +1039,7 @@ export default {
                         if(this.modulesData.hd.jjrsfty&&this.modulesData.hd.jjrsfty=='同意'){
                             this.btnType.btns = [
                                 {
-                                    str: `请等待委托人签字确认`,
+                                    str: `请等待委托人确认`,
                                     color: '#1976d2',
                                     fn: async () => {
                                         
@@ -1092,23 +1101,16 @@ export default {
                                     color: '#1976d2',
                                     fn: async () => {
                                         if(this.validateFn()){
-                                            if(this.$bit.deviceType=='PC'){
-                                                this.$confirm('请使用手机认证签字',[{text:'知道了',onPress: ()=>{
-                                                   }}])
-                                            }else{
-                                                //这里添加业务序号
-                                                this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                            //这里添加业务序号
+                                            this.$loading.show()
+                                            this.$api.saveData(this.modulesData).then(res=>{
+                                                this.getHtFn();//预刷新合同
+                                                this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                                     this.$loading.show()
-                                                    this.$api.saveData(this.modulesData).then(res=>{
-                                                        this.getHtFn();//预刷新合同
-                                                        this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
-                                                            this.$loading.show()
-                                                            this.$message.success('提交业务成功')
-                                                            this.$router.push({path:"/index"})
-                                                        })
-                                                    })
+                                                    this.$message.success('提交业务成功')
+                                                    this.$router.push({path:"/index"})
                                                 })
-                                            }
+                                            })
                                         }
                                     
                                     }
@@ -1189,18 +1191,21 @@ export default {
        
         validateFn(){
             let form  = true
-            // 解析日期字符串为Date对象
-            const date1 = new Date(this.modulesData.yd_ql.syq[0].qlqsrq);
+            // 获取当前日期（去除时分秒，仅保留年月日）
+            const now = new Date();
+            const currentDate = new Date(now.getFullYear(), now.getMonth(), now.getDate()); // 时分秒默认设为00:00:00
+
+            const date1 = currentDate; // 使用格式化后的当前日期
             const date2 = new Date(this.modulesData.yd_ql.syq[0].qljsrq);
-            
+
             // 计算两个日期之间的毫秒差，并转换为天数
             const timeDiff = Math.abs(date1.getTime() - date2.getTime());
             const dayDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-       
-            if(this.modulesData.businessinfo.fyfbqlnr == '放弃'&& dayDiff >= 92){
-                this.$message.error('委托时间期限需要在三个月以内!')
+
+            if(this.modulesData.businessinfo.fyfbqlnr == '独家委托' && dayDiff >= 92){
+                this.$message.error('已选择“独家委托”，委托期限不能超过90天!')
                 this.tab = 'tab_qixian'
-                form =  false
+                form = false
             }
            
             if(!this.$refs.submitform1.validate()&&this.modulesData.zjr.length>0){
@@ -1345,6 +1350,21 @@ export default {
             
              
 		},
+
+        getDay(){
+            var date = new Date();
+            var year = date.getFullYear();  // 年份
+            var month = date.getMonth() + 1;  // 月份，返回值为0-11，所以需要加1
+            var day = date.getDate();  // 日期
+
+            // 对月份和日期进行补零
+            month = month < 10 ? '0' + month : month.toString();
+            day = day < 10 ? '0' + day : day.toString();
+
+            var currentDate = year + '-' + month + '-' + day;
+            return currentDate;
+
+        },
     }
 }
 </script>

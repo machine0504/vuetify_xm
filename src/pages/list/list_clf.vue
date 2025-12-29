@@ -652,11 +652,21 @@ export default {
           await this.$message.warning('请输入坐落');
           return false;
         }
+       
+        
         
       }
       if(this.ywdy.hddy.sjywmc=='存量房房源核验'){
         if(!this.searchData.hdjdydm){
           await this.$message.warning('不动产单元号');
+          return false;
+        }
+         if (!this.searchData.zjhm) {
+          await this.$message.warning('请输入证件号码');
+          return false;
+        }
+        if (!this.searchData.grqch) {
+          await this.$message.warning('请输入姓名');
           return false;
         }
       }
@@ -1335,7 +1345,7 @@ export default {
     createXw(item){
       let obj = item
       if(this.grInfo.dqdwlb == '有房家庭'){
-        this.$confirm('该业务完成后您的房源及联系电话等信息将同步在北海市房地产交易管理网对外发布!',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+        this.$confirm('该业务完成后，您的房源及联系电话等信息将同步在北海市房地产交易管理网对外发布',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
       }else{
         this.createGRMM(obj)
       }

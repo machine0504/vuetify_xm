@@ -317,7 +317,7 @@
                 <bit-input :disabled="!zxyyCanEdit('zh')" required auto-grow :label="'解封来文字号'" v-model="data.jd_ql.xzq[0].jyywzmzshm" :rules="formRules.NOEmpty"></bit-input>
               </v-col>
 
-              <v-col v-if="versionType.indexOf('盐城')>=0&&ywdy.hddy.sjywmc.indexOf('期房买卖')>=0&&ywdy.hddy.sjywmc.indexOf('抵押')<0 " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('盐城')>=0&&(ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)&&ywdy.hddy.sjywmc.indexOf('抵押')<0 " class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select noDefault :disabled="!canEdit()" label="是否使用黄海明珠人才购房凭证" v-model="data.businessinfo.sfhhmzrc" :items="shifou" itemText="text"  itemValue="value"></bit-select>
               </v-col>
               <v-col v-if="versionType.indexOf('盐城')>=0&&data.businessinfo.sfhhmzrc&&data.businessinfo.sfhhmzrc=='1'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -885,6 +885,12 @@ export default {
 			  }else{
 				 return [...this.formRules.moneyRules]; 
 			  }
+		  }else if(this.versionType.indexOf('盐城') != -1 && this.data.businessinfo.sfgycq && this.data.businessinfo.sfgycq =='1'){
+			  if (dw == '元') {
+			  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.575, '成交价格')];
+			  } else if (dw == '万元') {
+			  		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg / 10000, 0.575, '成交价格')];
+			  } 
 		  }else{
 			 if (dw == '元') {
 			 		return [...this.formRules.moneyRules, ...this.formRules.aGEbn(this.data.yd_ql.syq[0].cjjg, 0.15, '成交价格')];

@@ -378,7 +378,10 @@ export const aGEbn = ( a,n,aLabel ) => {
 		v => {
 			console.log(a)
 			a = a?a:0;
-			return v>=a*n||`首付款比例应不低于${aLabel}的${n*100}%`
+			// 核心修改：修复浮点数精度，保留1位小数
+			const percent = Number((n * 100).toFixed(1)); 
+			//return v>=a*n||`首付款比例应不低于${aLabel}的${n*100}%`
+			return v >= a * n || `首付款比例应不低于${aLabel}的${percent}%`
 		},
 	]
 }

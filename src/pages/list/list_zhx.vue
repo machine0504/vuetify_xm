@@ -98,7 +98,7 @@
 						</v-btn>
 					</template>
 					<template v-else-if="item.llywmc&&item.llywmc.indexOf('存量房房源核验')>=0 ">
-						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyjjht(item)">
+						<v-btn  class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="applyFyhy(item)">
 							注销
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
@@ -547,6 +547,9 @@ export default {
 			let getListData = {};
 			getListData = {...this.tablePageData,ywdyxh:this.ywxh,...this.searchData,dqdwlb:this.grInfo.dwinfo.dwlb,llywmc:this.ywdy.hddy.llywmc}
 			getListData.dwqch = this.grInfo.dwinfo.dwqch
+			getListData.dwzjhm = this.grInfo.dwinfo.zjhm
+			getListData.grqch = this.grInfo.grqch
+			getListData.zjhm = this.grInfo.zjhm
 			url = '/business/unite/handlerList';
 			if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案注销'){
                 url ='/bms/search/handlerListWithAggs'
@@ -826,6 +829,14 @@ export default {
 				await this.$message.warning('请先选择房屋!');
 			}
 			
+		},
+		applyFyhy(item){
+			let obj = item
+			if(this.grInfo.dqdwlb == '有房家庭'){
+			this.$confirm('该业务完成后，房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+			}else{
+			this.applyjjht(obj)
+			}
 		},
 		applyjjht(item){
             this.$loading.show();
