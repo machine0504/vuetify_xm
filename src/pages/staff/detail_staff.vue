@@ -203,7 +203,7 @@
       </template>
       <!-- 水电气 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="$bitconfig.showGH(ywdy.hddy)&&ywdy.hddy.sjywmc.indexOf('存量房异议登记')==-1">
+        <template v-if="$bitconfig.showGH(ywdy.hddy)&&ywdy.hddy.sjywmc.indexOf('存量房异议登记')==-1&&ywdy.hddy.sjywmc.indexOf('存量房预告登记')==-1">
           <template>
             <v-tab :href="`#tab_gh_0`" :title="'联动过户'">
               <img src="../../assets/new_staff/水电选中.svg" v-if="tab==`tab_gh_0`&&$bit.deviceType == 'PC'">
@@ -278,7 +278,7 @@
 
       <!-- 土地出让金 -->
       <template v-if="pageConfig && pageConfig.sort.length > 0">
-        <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.sjywmc.indexOf('存量房异议登记') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
+        <template v-if="ywdy.hddy.sjywmc.indexOf('注销') == -1&&ywdy.hddy.sjywmc.indexOf('存量房异议登记') == -1&&ywdy.hddy.sjywmc.indexOf('存量房预告登记') == -1&&ywdy.hddy.hdczqllb=='所有权'&&ywdy.hddy.llywmc.indexOf('存量房') != -1&&versionType.indexOf('铜陵')!=-1">
           <template>
             <v-tab :href="`#tab_crj_0`" :key="'index_crj0'">
               <img src="../../assets/new_staff/默认选中.svg" v-if="tab==`tab_crj_0`&&$bit.deviceType == 'PC'">
