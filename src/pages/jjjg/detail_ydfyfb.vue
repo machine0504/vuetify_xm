@@ -696,9 +696,9 @@ export default {
         
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                this.zjlbData = res.total; 
+                this.zjlbData = res.total
                 this.zjlbData = this.zjlbData.filter(item=>{
-                    item.wjmc!='房源核验码'
+                    return item.wjmc!='房源核验码'
                 })
             })
         },
