@@ -728,6 +728,7 @@ export default {
                                 fn: async () => {
                                     if(this.validateFn()){
                                         //这里添加业务序号
+                                        this.initDate()
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
@@ -750,6 +751,7 @@ export default {
                                             //这里添加业务序号
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
+                                                this.initDate()
                                                 this.$api.saveData(this.modulesData).then(res=>{
 													this.getHtFn();//预刷新合同
                                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
@@ -773,6 +775,7 @@ export default {
                             fn: async () => {
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(res=>{
+                                    this.initDate()
                                     this.getHtFn();//预刷新合同
                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                         this.$loading.show()
@@ -842,6 +845,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
@@ -861,6 +865,7 @@ export default {
                                         }else{
                                             //这里添加业务序号
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                this.initDate()
                                                 this.$loading.show()
                                                 this.modulesData.hd.jjrsfty = '同意'
                                                 this.$api.saveData(this.modulesData).then(res=>{
@@ -898,6 +903,7 @@ export default {
                                 fn: async () => {
                                     this.modulesData.hd.jjrsfty = ''
                                     this.$loading.show()
+                                    this.initDate()
                                     await this.$api.saveData(this.modulesData)
                                     this.$loading.hide()
                                     this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
@@ -922,10 +928,10 @@ export default {
                                                 }},
                                                 {text:'确定',onPress: ()=>{
                                                     this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
-                                                        await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"})
                                                         //这里存一下开始时间
                                                         this.modulesData.yd_ql.syq[0].qlqsrq = this.getDay()
                                                         await this.$loading.show();
+                                                        this.initDate()
                                                         await this.$api.saveData(this.modulesData)
                                                         await this.$loading.show();
                                                         await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
@@ -967,6 +973,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
@@ -982,6 +989,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.getHtFn();//预刷新合同
                                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
@@ -1151,6 +1159,11 @@ export default {
                 }
             },50)
            
+        },
+        initDate(){
+            this.modulesData.yd_ql.syq.forEach(item=>{
+                item.qljsrq = this.modulesData.yd_ql.syq[0].qljsrq
+            })
         },
         async initerweima() {
             let urltext = window.baseConfig.baseUrl
