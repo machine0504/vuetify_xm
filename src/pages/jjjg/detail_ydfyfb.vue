@@ -125,7 +125,10 @@
                                                     <!-- 优化后的容器：Flex布局保证垂直居中 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域：固定宽度，去掉了臃肿的padding -->
-                                                        <div style="width: 130px; flex-shrink: 0;">
+                                                         <div class=" text-body-2 grey--text text--darken-2">
+                                                            委托方式:
+                                                        </div>
+                                                        <div style="width: 130px; flex-shrink: 0;;margin-left: 5px;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -143,9 +146,7 @@
                                                             ></v-select>
                                                         </div>
                                                         <!-- 右侧描述文字：紧跟下拉框，灰色字体 -->
-                                                        <div class="ml-3 text-body-2 grey--text text--darken-2">
-                                                            自己出租及其他经纪机构出租的权利
-                                                        </div>
+                                                        
                                                     </div>
                                                     <!-- 新增提示语：放在下方，红色小字 -->
                                                     <div class="mt-1 text-caption error--text">
@@ -156,8 +157,11 @@
                                                 <v-col v-else cols="12" md="12" lg="6">
                                                     <!-- 优化后的容器 -->
                                                     <div class="d-flex align-center">
+                                                        <div class="text-body-2 error--text font-weight-medium">
+                                                            委托方式:
+                                                        </div>
                                                         <!-- 下拉框区域 -->
-                                                        <div style="width: 130px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;margin-left: 5px;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -175,9 +179,7 @@
                                                             ></v-select>
                                                         </div>
                                                         <!-- 右侧描述文字：红色高亮（保留原意） -->
-                                                        <div class="ml-3 text-body-2 error--text font-weight-medium">
-                                                            自己出售及其他机构出售的权利
-                                                        </div>
+                                                      
                                                     </div>
                                                     <!-- 新增提示语 -->
                                                     <div class="mt-1 text-caption error--text">
@@ -920,6 +922,7 @@ export default {
                                                 }},
                                                 {text:'确定',onPress: ()=>{
                                                     this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(async res1=>{
+                                                        await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"})
                                                         //这里存一下开始时间
                                                         this.modulesData.yd_ql.syq[0].qlqsrq = this.getDay()
                                                         await this.$loading.show();
