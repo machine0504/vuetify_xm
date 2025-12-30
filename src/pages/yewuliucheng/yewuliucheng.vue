@@ -577,8 +577,6 @@ export default {
    created() {
     this.grInfo = JSON.parse(this.$bit.storage.getItem('_userinfo'));
     this.ywxh = this.$route.query.ywxh;
-    
-
   },
   async mounted() {
     this.searchData = this.$getSearch('yewuliucheng')
@@ -588,6 +586,9 @@ export default {
     }
     if(this.versionType.indexOf('邢台')>=0 && this.ywdy.hddy.llywmc != '预售许可新建' && this.ywdy.hddy.llywmc != '现售许可新建' ){
 	  this.showSelecte = true
+	}
+	if(this.versionType.indexOf('盐城')>=0 && (this.ywdy.hddy.llywmc.indexOf('商品期房转移') != -1 || this.ywdy.hddy.llywmc.indexOf('商品现房转移') != -1) ){
+		this.isYSShowHtbh = true
 	}
     this.searchFn()
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
