@@ -622,6 +622,7 @@ export default {
 			this.$loading.show()
 			this.selectYWBH = item.ywbh
 			this.$api.queryDetailData({ ywbh: this.selectYWBH}).then(async res=>{
+				this.$loading.show()
 				let postData = {
 					hd:{
 						zxyy:'',
