@@ -700,6 +700,11 @@ export default {
                 this.zjlbData = this.zjlbData.filter(item=>{
                     return item.wjmc!='房源核验码'
                 })
+                if(this.state == 2){
+                    this.zjlbData = this.zjlbData.filter(item=>{
+                        return item.wjmc!='委托协议'
+                    })
+                }
             })
         },
   
