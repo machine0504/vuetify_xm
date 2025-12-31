@@ -833,7 +833,7 @@ export default {
 		applyFyhy(item){
 			let obj = item
 			if(this.grInfo.dqdwlb == '有房家庭'){
-			this.$confirm('该业务完成后，房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.createGRMM(obj)}}])
+			this.$confirm('该业务完成后，房源核验码失效、房源信息从北海市房地产交易管理网下架',[{text:'取消',onPress:async()=>{this.$loading.hide()}},{text:'确定',onPress:async()=>{  this.applyjjht(obj)}}])
 			}else{
 			this.applyjjht(obj)
 			}
