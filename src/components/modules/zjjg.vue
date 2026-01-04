@@ -1032,7 +1032,7 @@ export default {
 					])
 				}
 			}else{
-				if(this.data.yd_f.zhlist[0].hlist.length>0){
+				if(this.data.yd_f.zhlist[0].hlist.length>1&&this.versionType.indexOf('北海')==-1){
 					const total = this.sumSpecifiedKeyInObjects(this.data.yd_f.zhlist[0].hlist,'cjjg')
 					if(Number(this.data.zjjg.jgxx.cjjg)>total){
 						this.$confirm('监管金额不能大于成交价格!',[

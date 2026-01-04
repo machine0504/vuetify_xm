@@ -11,6 +11,7 @@
                 :centered="false"
                 :grow="false"
                 :prev-icon="undefined"
+                v-if="!qianZiScan"
             >
                <!-- 1. 业务信息 -->
 			<template>
@@ -42,6 +43,9 @@
 												<bit-input :disabled="!canEdit" auto-grow
 													label="备注" v-model="ywData.hd.bz"></bit-input>
 											</v-col>
+                                            <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <v-select :disabled="!DZQMQZ()" prefix="是否开启电子签名签章" required v-model="sfqzqzvalue" :rules="formRules.NOEmpty"  :items="sfqzqzxz" itemText="text" @change="selectchange" itemValue="value"></v-select>
+                                            </v-col>
 										</v-row>
 									</v-card-text>
 								</v-card>
@@ -340,11 +344,15 @@
 				</v-tab-item>
 			</template>
 		</v-tabs>
-
+      
 		<!-- 按钮 -->
-		<btn ref="btn" :btnType="btnType"></btn>
+		<btn ref="btn" v-if="!qianZiScan" :btnType="btnType"></btn>
 	
 	</div>
+    <div v-if="qianZiScan" class="scan-div">
+        <scan :ywbh="$route.query.ywbh" :ywxh="$route.query.ywxh" v-if="qianZiScan" @closeSan="close" :grType="grType" :signType="signType" :confirm="confirmData"></scan>
+    </div>
+     
     </div>
 
 </template>
@@ -356,10 +364,11 @@ import upLoad from '@/components/uploads/zjdata';
 import htcol from '@/pages/ctt/ht/edit-contractcol';
 import htwh from '@/pages/ctt/ht/edit-contract';
 import htyl from '@/pages/pdfView/pdfView.vue';
+import scan from '@/components/modules/scan.vue';
 
 
 export default {
-	components: { htcol,htwh,htyl,btn, upLoad },
+	components: { scan,htcol,htwh,htyl,btn, upLoad },
     name: 'detail_cqgz',
 	data() {
 		return {
@@ -371,6 +380,7 @@ export default {
             isDeveloper: false, // 是否开发企业
             isStaff: false, // 是否中心账号
 			qianZiScan: false,
+            versionType: window.baseConfig.versionType,
 			btnType: {},
 			ywxh: '',
 			ywbh: '',
@@ -390,6 +400,9 @@ export default {
 
             htwh:[],
             htyl:[],
+
+            sfqzqzvalue: null,
+            sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
          
 		};
 	},
@@ -401,6 +414,7 @@ export default {
         }
     },
 	async mounted() {
+     
         // 角色判断
         if (this.grInfo.dwinfo) {
             if (this.grInfo.dwinfo.dwlb.indexOf('开发') >= 0) this.isDeveloper = true;
@@ -424,14 +438,29 @@ export default {
 			
 			this.isLoad = true;
 			this.btnType = {};
-
+            let config = await this.$api.getRightHolderConfirmData({ ywbh: `${this.ywbh}` })
+           
             // 1. 获取业务定义
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
                 // 2. 获取详情数据
                 await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async resData => {
                     this.ywData = resData;
-                    
+                    this.confirmData = this.$bit.confirmDataFn(config, this.ywData, this.ywdy.hddy);
+                    console.log(this.confirmData);
+                    if (this.versionType.indexOf('铜陵') >= 0||this.versionType.indexOf('济源') >= 0) {
+                        this.$http.post('/jgdzqz/hqywqzzt', { ywbh: this.ywbh }).then(res => {
+                            if (res && res.ywsfxyqz == '是') {
+                                this.sfqzqzvalue = '是'
+                            }
+                            if (res && res.ywsfxyqz == '否') {
+                                this.sfqzqzvalue = '否'
+                            }
+                            if(this.ywData.hd.tlsfqzsj == '远程签名'){
+                                this.sfqzqzvalue = '远程签名'
+                            }
+                        })
+                    }
                      this.getHtFn()
                     //记录人与权力对应关系
                     this.ywData.jd_gr.forEach(item=>{
@@ -530,20 +559,33 @@ export default {
 							str: `提交`,
 							color: '#1976d2',
 							fn: async () => {
-								if (this.formValidateFn()) {
-                                    // 检查是否上传了必须材料 (简单校验)
-                                    // if(this.zjlbData.length === 0) { ... }
-
-									this.$loading.show();
-                                    await this.saveDataFn();
-                                    
-                               
-                                    await this.$api.submitData({ hdxh: this.ywxh, ywbh: this.ywbh, yijian: '同意' }).then(() => {
-                                        this.$loading.hide();
-                                        this.$confirm('提交成功!', [{ text: '知道了', onPress: () => this.$bit.router.replace('/list_history') }]);
-                                    });
-									
-								} else {
+                                if (this.formValidateFn()) {
+                                    if (this.$bit.deviceType == 'PC' ) {
+                                        await this.$loading.show();
+                                        this.saveDataFn(()=>{
+                                            this.$loading.hide();
+                                            this.signType = 1
+                                            this.grType = { sfyd: '已登', qllb: '所有权', grlb: '出让方' }
+                                            this.qianZiScan = true
+                                            
+                                        })
+                                    } else {
+                                        this.saveDataFn(()=>{
+                                            this.$bit.bitFaceSignUpload(this.ywbh, this.ywdy.hddy).then(async res1 => {
+                                                this.$loading.show();
+                                                this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                                    this.$loading.hide();
+                                                    this.$confirm(`提交成功!`, [{
+                                                    text: '知道了', onPress: async () => {
+                                                        await this.$bit.router.replace('/list_history');
+                                                    }
+                                                    }])
+                                                })
+                                            })
+                                        })
+                                        
+                                    }
+                                }else {
                                     this.$confirm('请完善红色必填项信息', [{ text: '知道了' }]);
                                 }
 							}
@@ -665,6 +707,94 @@ export default {
             })
             
         },
+
+        DZQMQZ() {
+            if (this.ywdy.hddy.hdwzh == '首活动' && this.ywData.hd.hdwzh == '首活动' ) {
+                return true
+            } else {
+                return false
+            }
+        },
+        selectchange(e) {
+            if (e == '否') {
+                this.$confirm('确认取消电子签名或签章,如果取消将删除所有的电子签名签章数据!', [
+                {
+                    text: '取消', onPress: async () => {
+                    this.sfqzqzvalue = '是'
+                    }
+                },
+                {
+                    text: '确定', onPress: async () => {
+                    this.$loading.show()
+                    this.ywData.hd.tlsfqzsj = ''
+                    this.$api.saveData(this.ywData)
+                    await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+                    await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '否' })
+                    this.$eventBus.$emit("dzqzqz", '否')
+                    this.$loading.hide()
+                    }
+                },
+                ])
+            }else if(e == '远程签名'){
+                this.$confirm('确认需要开启远程签名？', [
+                {
+                    text: '取消', onPress: async () => {
+                    this.sfqzqzvalue = '否'
+                    }
+                },
+                {
+                    text: '确定', onPress: async () => {
+                    this.$loading.show()
+                    await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+                    await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+                    this.ywData.hd.tlsfqzsj = '远程签名'
+                    this.$api.saveData(this.ywData)
+                    await this.$http.post('/jgdzqz/tlskipqyqz', { ywbh: this.ywbh })
+                    this.$eventBus.$emit("dzqzqz", '是')
+                    this.$loading.hide()
+                    }
+                },
+                ])
+            
+            }
+            else {
+                this.$confirm('确认需要开启电子签名签章？', [
+                {
+                    text: '取消', onPress: async () => {
+                    this.sfqzqzvalue = '否'
+                    }
+                },
+                {
+                    text: '确定', onPress: async () => {
+                    this.$loading.show()
+                    this.ywData.hd.tlsfqzsj = ''
+                    this.$api.saveData(this.ywData)
+                    await this.$http.post('/jgdzqz/deleteDzqzInfo', { ywbh: this.ywbh })
+                    await this.$http.post('/jgdzqz/bcywsfxyqz', { ywbh: this.ywbh, ywsfxyqz: '是' })
+                    this.$eventBus.$emit("dzqzqz", '是')
+                    this.$loading.hide()
+                    }
+                },
+                ])
+
+
+            }
+        },
+        closeFn(e, res) {
+            // 创建自定义事件
+            var event = document.createEvent("HTMLEvents");
+            // 初始化testEvent事件
+            event.initEvent("signatureBack", false, true);
+            event.data = { imgdata: res };
+            document.querySelector(".bit-signature").remove();
+            // 触发自定义事件
+            window.dispatchEvent(event);
+        },
+        close(data) {
+            this.qianZiScan = data;
+            this.init();
+        },
+        
 	}
 };
 </script>
@@ -679,6 +809,11 @@ export default {
     left: 0;
    
     height: 100%;
+}
+.scan-div{
+    position: absolute;
+    top:50px;
+    left: calc(40%);
 }
 .page-content{
     box-sizing: border-box;
