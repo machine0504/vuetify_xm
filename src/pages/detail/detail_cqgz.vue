@@ -647,7 +647,7 @@ export default {
                     }
                 })
             })
-      
+            saveDataObj.jd_f = saveDataObj.yd_f
 			await this.$api.saveData(saveDataObj).then(res => {
                 this.$loading.hide();
 				if (callback) callback();
