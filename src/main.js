@@ -12,15 +12,6 @@ import desensitizeDirective from '@/directives/desensitize'
 Vue.prototype.$desensitize = desensitize;
 Vue.directive('desensitize', desensitizeDirective)
 
-//IM
-console.log('添加IM')
-import { TUIComponents, TUIChatKit, genTestUserSig } from "./TUIKit";
-
-// TUIChatKit add TUIComponents
-TUIChatKit.components(TUIComponents, Vue);
-// TUIChatKit init
-TUIChatKit.init();
-
 
 //图片懒加载
 import VueLazyload from 'vue-lazyload' 

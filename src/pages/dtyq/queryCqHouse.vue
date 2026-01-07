@@ -80,7 +80,7 @@
             <div v-if="sfyx == '有效'" class="bh-row data-row">
               <div class="bh-cell label-cell">核验主体</div>
               <div class="bh-cell value-cell">
-                 {{ showObj.jjjg ? showObj.jjjg : (showObj.gpcyry || '个人自行核验') }}
+                 {{ showObj.jjjg ? showObj.jjjg :  '个人' }}
               </div>
             </div>
             <div class="bh-row data-row">

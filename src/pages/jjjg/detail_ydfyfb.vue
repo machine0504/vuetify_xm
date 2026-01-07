@@ -125,7 +125,10 @@
                                                     <!-- 优化后的容器：Flex布局保证垂直居中 -->
                                                     <div class="d-flex align-center">
                                                         <!-- 下拉框区域：固定宽度，去掉了臃肿的padding -->
-                                                        <div style="width: 130px; flex-shrink: 0;">
+                                                         <div class=" text-body-2 grey--text text--darken-2">
+                                                            委托方式:
+                                                        </div>
+                                                        <div style="width: 130px; flex-shrink: 0;;margin-left: 5px;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -143,9 +146,7 @@
                                                             ></v-select>
                                                         </div>
                                                         <!-- 右侧描述文字：紧跟下拉框，灰色字体 -->
-                                                        <div class="ml-3 text-body-2 grey--text text--darken-2">
-                                                            自己出租及其他经纪机构出租的权利
-                                                        </div>
+                                                        
                                                     </div>
                                                     <!-- 新增提示语：放在下方，红色小字 -->
                                                     <div class="mt-1 text-caption error--text">
@@ -156,8 +157,11 @@
                                                 <v-col v-else cols="12" md="12" lg="6">
                                                     <!-- 优化后的容器 -->
                                                     <div class="d-flex align-center">
+                                                        <div class="text-body-2 error--text font-weight-medium">
+                                                            委托方式:
+                                                        </div>
                                                         <!-- 下拉框区域 -->
-                                                        <div style="width: 130px; flex-shrink: 0;">
+                                                        <div style="width: 130px; flex-shrink: 0;margin-left: 5px;">
                                                             <v-select
                                                                 required
                                                                 :items="quanli"
@@ -175,9 +179,7 @@
                                                             ></v-select>
                                                         </div>
                                                         <!-- 右侧描述文字：红色高亮（保留原意） -->
-                                                        <div class="ml-3 text-body-2 error--text font-weight-medium">
-                                                            自己出售及其他机构出售的权利
-                                                        </div>
+                                                      
                                                     </div>
                                                     <!-- 新增提示语 -->
                                                     <div class="mt-1 text-caption error--text">
@@ -457,12 +459,12 @@ export default {
             modulesData:{},
             quanli:[
                 {
-                    dickey:'独家委托',
-                    dicvalue:'独家委托'
-                },
-                {
                     dickey:'非独家委托',
                     dicvalue:'非独家委托'
+                },
+                {
+                    dickey:'独家委托',
+                    dicvalue:'独家委托'
                 }
             ],
             huxing:[{
@@ -694,7 +696,15 @@ export default {
         
         getfujian(){
             this.$api.getZjList({ ywbh: this.$route.query.ywbh }).then(res=>{
-                this.zjlbData = res.total; 
+                this.zjlbData = res.total
+                this.zjlbData = this.zjlbData.filter(item=>{
+                    return item.wjmc!='房源核验码'
+                })
+                if(this.state == 2){
+                    this.zjlbData = this.zjlbData.filter(item=>{
+                        return item.wjmc!='委托协议'
+                    })
+                }
             })
         },
   
@@ -723,6 +733,7 @@ export default {
                                 fn: async () => {
                                     if(this.validateFn()){
                                         //这里添加业务序号
+                                        this.initDate()
                                         this.$loading.show()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
@@ -745,6 +756,7 @@ export default {
                                             //这里添加业务序号
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
                                                 this.$loading.show()
+                                                this.initDate()
                                                 this.$api.saveData(this.modulesData).then(res=>{
 													this.getHtFn();//预刷新合同
                                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
@@ -768,6 +780,7 @@ export default {
                             fn: async () => {
                                 this.$loading.show()
                                 this.$api.saveData(this.modulesData).then(res=>{
+                                    this.initDate()
                                     this.getHtFn();//预刷新合同
                                     this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
                                         this.$loading.show()
@@ -837,6 +850,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
@@ -856,6 +870,7 @@ export default {
                                         }else{
                                             //这里添加业务序号
                                             this.$bit.bitFaceSignUpload(this.ywbh,this.ywdy.hddy).then(res=>{
+                                                this.initDate()
                                                 this.$loading.show()
                                                 this.modulesData.hd.jjrsfty = '同意'
                                                 this.$api.saveData(this.modulesData).then(res=>{
@@ -893,6 +908,7 @@ export default {
                                 fn: async () => {
                                     this.modulesData.hd.jjrsfty = ''
                                     this.$loading.show()
+                                    this.initDate()
                                     await this.$api.saveData(this.modulesData)
                                     this.$loading.hide()
                                     this.$confirm('不同意确认成功!',[{text:'知道了',onPress: ()=>{this.$bit.router.replace('/list_history');}}])
@@ -920,6 +936,7 @@ export default {
                                                         //这里存一下开始时间
                                                         this.modulesData.yd_ql.syq[0].qlqsrq = this.getDay()
                                                         await this.$loading.show();
+                                                        this.initDate()
                                                         await this.$api.saveData(this.modulesData)
                                                         await this.$loading.show();
                                                         await this.$bit.ywConfirm(this.ywbh,{sfyd:'已登',qllb:'所有权',grlb:"出让方"}).then(async res4=>{
@@ -961,6 +978,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
 											this.getHtFn();//预刷新合同
                                             this.$loading.hide()
@@ -976,6 +994,7 @@ export default {
                                     if(this.validateFn()){
                                         //这里添加业务序号
                                         this.$loading.show()
+                                        this.initDate()
                                         this.$api.saveData(this.modulesData).then(res=>{
                                             this.getHtFn();//预刷新合同
                                             this.$api.submitData({ywbh: this.$route.query.ywbh,yijian: '同意',ywxh: this.$route.query.ywxh}).then(async res=>{
@@ -1145,6 +1164,11 @@ export default {
                 }
             },50)
            
+        },
+        initDate(){
+            this.modulesData.yd_ql.syq.forEach(item=>{
+                item.qljsrq = this.modulesData.yd_ql.syq[0].qljsrq
+            })
         },
         async initerweima() {
             let urltext = window.baseConfig.baseUrl

@@ -14,17 +14,13 @@
 					<v-icon title="最小化" class="tool-icon" @click="CloseOpen">mdi-window-minimize</v-icon>
 				</div>
 			</div>
-			<chatIm></chatIm>
+			<!-- <chatIm></chatIm> -->
 		</div>
 	</div>
 </template>
 <script>
-import chatIm from '@/pages/chat/chat.vue';
-import { genTestUserSig } from "@/TUIKit";
-import { TUILogin } from "@tencentcloud/tui-core";
 export default {
   name: "bitChat",
-	components:{chatIm},
     props: {
 	isOpen:{
 		type: String,
@@ -58,33 +54,33 @@ export default {
 		async bitChatLogin(){
 			const userID = this.grInfo.grqch +  this.grInfo.zjhm.substr(this.grInfo.zjhm.length - 6); // User ID
 			console.log(userID)
-			const SDKAppID = 1600053167; // Your SDKAppID
-			const secretKey = "1eeeb7441207fd3a08db2852a8e9d1e96ff5922c79d72931231836a5841d178b"; //Your secretKey
-			// const SDKAppID = 1600013353; // Your SDKAppID
-			// const secretKey = "f477a1d755103799120bb6d5c8f176b344441bcab448bcb4629492508ff5acad"; //Your secretKey
+			// const SDKAppID = 1600053167; // Your SDKAppID
+			// const secretKey = "1eeeb7441207fd3a08db2852a8e9d1e96ff5922c79d72931231836a5841d178b"; //Your secretKey
+			// // const SDKAppID = 1600013353; // Your SDKAppID
+			// // const secretKey = "f477a1d755103799120bb6d5c8f176b344441bcab448bcb4629492508ff5acad"; //Your secretKey
 			
-			// TUICore login
-			let token = localStorage.getItem('isToken') 
-			let userSig = await this.$http.get('/chat/getTxUserSig?token='+token)
-			TUILogin.login({
-			  SDKAppID,
-			  userID,
-			  // UserSig 是用户登录即时通信 IM 的密码，其本质是对 UserID 等信息加密后得到的密文。
-			  // 该方法仅适合本地跑通 Demo 和功能调试，详情请参见 https://cloud.tencent.com/document/product/269/32688
-			//   userSig: genTestUserSig({
-			//     SDKAppID,
-			//     secretKey,
-			//     userID,
-			//   }).userSig,
-			  userSig:userSig,
-			  // 如果您需要发送图片、语音、视频、文件等富媒体消息，请设置为 true
-			  useUploadPlugin: true,
-			  // 本地审核可识别、处理不安全、不适宜的内容，为您的产品体验和业务安全保驾护航
-			  // 此功能为增值服务，请参考：https://cloud.tencent.com/document/product/269/79139
-			  // 如果您已购买内容审核服务，开启此功能请设置为 true
-			  useProfanityFilterPlugin: false,
-			  framework: "vue2",
-			});
+			// // TUICore login
+			// let token = localStorage.getItem('isToken') 
+			// let userSig = await this.$http.get('/chat/getTxUserSig?token='+token)
+			// TUILogin.login({
+			//   SDKAppID,
+			//   userID,
+			//   // UserSig 是用户登录即时通信 IM 的密码，其本质是对 UserID 等信息加密后得到的密文。
+			//   // 该方法仅适合本地跑通 Demo 和功能调试，详情请参见 https://cloud.tencent.com/document/product/269/32688
+			// //   userSig: genTestUserSig({
+			// //     SDKAppID,
+			// //     secretKey,
+			// //     userID,
+			// //   }).userSig,
+			//   userSig:userSig,
+			//   // 如果您需要发送图片、语音、视频、文件等富媒体消息，请设置为 true
+			//   useUploadPlugin: true,
+			//   // 本地审核可识别、处理不安全、不适宜的内容，为您的产品体验和业务安全保驾护航
+			//   // 此功能为增值服务，请参考：https://cloud.tencent.com/document/product/269/79139
+			//   // 如果您已购买内容审核服务，开启此功能请设置为 true
+			//   useProfanityFilterPlugin: false,
+			//   framework: "vue2",
+			// });
 			this.Open=true
 		},
     //打开 对话框
