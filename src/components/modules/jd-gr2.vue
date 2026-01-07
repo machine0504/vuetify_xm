@@ -264,7 +264,7 @@
                                 itemValue="dicKey" itemText="dicValue"></bit-select>
                             </template>
                             <template v-else>
-                              <template v-if="ywdy.hddy.ywdyxh != '92300'">
+                              <template v-if="ywdy.hddy.ywdyxh != '92300'&&ywdy.hddy.ywdyxh!='92400'">
                                 <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!sfczCanEdit(gr))"
                                   :required="canEdit(gr) || +gr.sfyx == 1 || sfczCanEdit(gr)" auto-grow label="是否持证"
                                   :hint="versionType.indexOf('铜陵') >= 0 ? '共同持证只需一人选是,其他共有人选否;单独持证,需所有转入方选是,每增加一本证工本费10元' : ''"
@@ -300,7 +300,7 @@
                         <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
                           v-if="ywdy.hddy.sjywmc != '商品房交易备案确认' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb) && ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
                           <template v-if="versionType.indexOf('铜陵') != -1">
-                            <template v-if="ywdy.hddy.ywdyxh != '92300'">
+                            <template v-if="ywdy.hddy.ywdyxh != '92300'&&ywdy.hddy.ywdyxh!='92400'">
                               <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!zftcCanEdit(gr))"
                                 :required="canEdit(gr) || +gr.sfyx == 1 || zftcCanEdit(gr)" auto-grow label="家庭住房套数"
                                 v-model="gr.jtzfts"
