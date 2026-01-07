@@ -226,9 +226,10 @@
 import { loginApi, ChongQingLogin } from '../../apis/login-login'
 // 引入滑块组件
 import SlideVerify from './SlideVerify.vue'
+import bitChat from '@/components/bitChat/bitChat.vue';
 
 export default {
-  components: { SlideVerify },
+  components: { SlideVerify, bitChat },
   inject: ['showOverlayCity', 'hideOverlayCity'],
   data() {
     return {
