@@ -1,3 +1,4 @@
+<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
   <div class="page-loupanbiao" ref="loupanbiaoDiv" v-if="!isLoad">
     <!-- 提示信息 -->

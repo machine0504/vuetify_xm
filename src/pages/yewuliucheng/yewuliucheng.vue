@@ -1,3 +1,4 @@
+<!-- [Element-UI] 使用了 el-date-picker 组件 -->
 <template>
   <div ref='content' class='yewu-box'>
     <template>
@@ -328,6 +329,7 @@
   </div>
 </template>
 
+<!-- [Element-UI] 使用了 el-date-picker 组件 -->
 <script>
 import validateRules from '@/common/validate-rules'
 
