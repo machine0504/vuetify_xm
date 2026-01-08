@@ -1,3 +1,4 @@
+<!-- [Element-UI] 使用了 el-pagination 组件 -->
 <template>
   <div class="pagenation-box">
     <el-pagination
