@@ -1,3 +1,4 @@
+<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef" v-if="versionType.indexOf('重庆') !=-1">

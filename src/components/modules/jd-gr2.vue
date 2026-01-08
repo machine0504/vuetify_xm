@@ -297,8 +297,9 @@
 
                         </v-col>
                         <!-- 房屋套次  20210319 根据实际情况 将登不含本次交易房屋-->
-                        <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
-                          v-if="ywdy.hddy.sjywmc != '商品房交易备案确认' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb) && ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
+                         <!-- 延安添加税费判断 -->
+                        <v-col  class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"
+                          v-if="(versionType.indexOf('延安')<0||data.businessinfo.yasfxsjf=='是')&&ywdy.hddy.sjywmc != '商品房交易备案确认' && $bitconfig.showZFTC(ywdy.hddy) && $bit.isGRFn(gr.zjlb) && ywdy.hddy.hdczqllb == '所有权' && ywdy.hddy.hdbgdnr.indexOf('转移') != -1">
                           <template v-if="versionType.indexOf('铜陵') != -1">
                             <template v-if="ywdy.hddy.ywdyxh != '92300'&&ywdy.hddy.ywdyxh!='92400'">
                               <bit-select :disabled="(!canEdit(gr) && +gr.sfyx != 1) && (!zftcCanEdit(gr))"

@@ -552,6 +552,8 @@ export default {
 			getListData.zjhm = this.grInfo.zjhm
 			url = '/business/unite/handlerList';
 			if(this.versionType.indexOf('北海')>=0&&this.ywdy.hddy.sjywmc=='期房限制备案注销'){
+				delete getListData.grqch
+				delete getListData.zjhm
                 url ='/bms/search/handlerListWithAggs'
 			}
 			
