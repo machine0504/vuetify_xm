@@ -141,6 +141,15 @@
             <v-col v-if="item.llywmc.indexOf('经纪机构备案') != -1" cols="12" sm="12" md="6" lg="4">
               <bit-input auto-grow label="经纪机构名称" v-model="item.dwqch"  disabled></bit-input>
             </v-col>
+			<v-col v-if="item.llywmc.indexOf('房屋权属查询证明') != -1" cols="12" sm="12" md="6" lg="4">
+			  <bit-input auto-grow label="查询机构名称" v-model="item.cjrdwmc"  disabled></bit-input>
+			</v-col>
+			<v-col v-if="item.llywmc.indexOf('房屋权属查询证明') != -1" cols="12" sm="12" md="6" lg="4">
+			  <bit-input auto-grow label="操作者" v-model="item.cjrmc"  disabled></bit-input>
+			</v-col>
+			<v-col v-if="item.llywmc.indexOf('房屋权属查询证明') != -1" cols="12" sm="12" md="6" lg="4">
+			  <bit-input auto-grow label="被查询人" v-model="item.grqch"  disabled></bit-input>
+			</v-col>
           </v-row>
         </v-card-text>
         <v-card-actions class="d-flex justify-space-around">
@@ -454,7 +463,7 @@ export default {
     titletext: '业务处理',
 	sfzx:'已注销',
     listLoad: false,
-    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建','经纪机构备案变更','经纪机构备案注销'],
+    nozzl:['商品房资金监管子账户冲正','房源发布','房源信息','房源委托','解除合同退款','经纪机构备案新建','经纪机构备案变更','经纪机构备案注销','房屋权属查询证明'],
 
     //特殊提交判断符
     showsubmitbox: false,
