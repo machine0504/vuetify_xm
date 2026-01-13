@@ -466,7 +466,7 @@ export default {
       chhongqingmc: '存量房买卖',
 
       sfqzqzvalue: null,
-      sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      sfqzqzxz: [ { text: '否', value: "否" },{ text: '是', value: "是" }],
       gdfinfo: [{ text: '是', value: "工抵房" }, { text: '否', value: "普通购房" }],
       shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
       //租赁业务 租赁月月
