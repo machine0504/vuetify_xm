@@ -4731,7 +4731,7 @@ const zftcValidateFn = async(modulesData, hddy, callback)=>{
 				ls_jd_gr.push( val );
 			}
 		} )
-		if(ls_jd_gr.length>1){
+		if(ls_jd_gr.length>1&&window.baseConfig.versionType.indexOf( '北海' ) < 0){
 			let sfyz = true;
 			ls_jd_gr.every((val,index)=>{
 				ls_jd_gr.every((val1,index1)=>{

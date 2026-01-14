@@ -355,7 +355,7 @@
                 <bit-input    label="首付款金额" :disabled="!canEdit('bhsfkje')" required  v-model="data.yd_ql.syq[0].sfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
                 <!-- 是否换新购 -->
-              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0||ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0||ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)&&ywdy.hddy.sjywmc.indexOf('抵押')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select  :disabled="!caneditBc()" required :rules="formRules.NOEmpty"  label="是否线上缴费" v-model="data.businessinfo.yasfxsjf" :items="sfqzqzxz" itemText="text"  itemValue="value"></bit-select>
               </v-col>
                <v-col  v-if="versionType.indexOf('延安')>=0&&data.businessinfo.yasfxsjf=='是'&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
