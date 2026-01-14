@@ -100,15 +100,15 @@
                     </v-card>
                 </div>
                 <div class="text-center pt-2" v-if="$bit.deviceType == 'PC'">
-                    <el-pagination
+                    <bit-pagenation
+                        :current-page="pageInfo.currPageNo"
+                        :page-size="pageInfo.pageSize"
+                        :total="total"
+                        :page-sizes="[10, 20, 50, 100]"
+                        :hide-on-single-page="true"
+                        @size-change="handleSizeChange"
                         @current-change="changepage"
-                        :current-page="pageInfo.currPageNo" 
-                        :page-size="10"
-                        layout="total,prev, pager, next, jumper"
-                        v-model="pageInfo.currPageNo"
-                        hide-on-single-page
-                        :total="total">
-                    </el-pagination>
+                    ></bit-pagenation>
                 </div>
                 
             </div>
@@ -432,12 +432,18 @@
             },
             changepage(newPage){
                 this.pageInfo.currPageNo = newPage
-                this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:10}).then(res=>{
+                this.$http.post('/bms/tjreport/simpleOlap',{...this.huancun,currPageNo:this.pageInfo.currPageNo,pageSize:this.pageInfo.pageSize}).then(res=>{
                     this.datainfo = res.rows
                     this.total = res.total
                     this.listLoad = false
                     
                 })
+            },
+            // 处理每页条数变化
+            handleSizeChange(val) {
+                this.pageInfo.pageSize = val
+                this.pageInfo.currPageNo = 1 // 切换每页条数时重置到第一页
+                this.search() // 重新搜索
             },
             reset(){
                 this.xhrSearch = {}
