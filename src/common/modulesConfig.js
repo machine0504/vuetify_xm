@@ -839,6 +839,45 @@ const modulesConfig = [
 		"needShare": "是"
 	},
 	{
+		"ywxh": "82055",
+		"llywmc": "净地抵押登记",
+		"sjywmc": "净地抵押登记",
+		"sort": [{
+			"module": "hd",
+			"showName": "业务",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "yd_f",
+			"showName": "不动产",
+			"qllb": "抵押权"
+		},
+	{
+			"module": "yd_gr",
+			"showName": "抵押人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_gr",
+			"showName": "抵押权人",
+			"qllb": "抵押权"
+		},
+		{
+			"module": "jd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		},
+	
+	
+		{
+			"module": "yd_ql",
+			"showName": "抵押权",
+			"qllb": "抵押权"
+		}
+		],
+		"needShare": "是"
+	},
+	{
 		"ywxh": "15841",
 		"llywmc": "商品期房抵押：网签资管备案|收款|预告登记新建",
 		"sjywmc": "在建工程最高额抵押",

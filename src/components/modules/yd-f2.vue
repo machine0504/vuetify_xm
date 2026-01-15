@@ -9,13 +9,13 @@
           <v-btn color="primary" @click="selectFwHistory" v-if="grInfo.dqdwlb.indexOf('住建')!=-1&&versionType.indexOf('邢台')!=-1">
             交易历史
           </v-btn>
-          </bit-title>
+        </bit-title>
       </div>
       <div v-if="ywdy.hddy.sjywmc=='在建工程抵押'">
           <v-row class="pa-0 ma-0" v-for="(item, i) in data.yd_f.zhlist" :key="i + 'loupan'">
             <lpb  :hddy="ywdy.hddy"  :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
           </v-row>          
-        </div>
+      </div>
       <!-- 宗地 -->
       <!-- <template>
 				<div class="modules-content">

@@ -193,7 +193,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                          m.hddyymxh = m.hddyymxh.replace('list_qf', 'list_staff');
                                     }
                                     else if (m.xtmc == '一体化') {
-                                        if(m.sjywmc=='国有建设用地使用权首次登记'){
+                                        if(m.sjywmc=='国有建设用地使用权首次登记'||m.sjywmc=='国有建设用地抵押权转移登记'){
                                             m.hddyymxh = m.hddyymxh.replace('apply_tddj', 'list_staff');
                                         }else{
                                             m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');

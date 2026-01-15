@@ -952,6 +952,7 @@ export default {
 		},
 
 		selectchange(v,index) {
+			console.log(v)
 			this.$nextTick(()=>{
 				if(this.versionType.indexOf('济源')>=0&&v.indexOf('调款')>=0){
 					if(v == '调款-重点'){
@@ -977,12 +978,13 @@ export default {
 					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0 
                     this.$forceUpdate();
 				} 
-				if(this.versionType.indexOf('北海')>=0){
+
+				if(this.ywdy.hddy.hdwzh === '首活动' &&this.versionType.indexOf('北海')>=0){
 					this.ywData.yd_f.zhlist[index].skdw = [{
 						khh:null,
 						yhzh:'',
 						dwqch:''
-					} ]
+					}]
 				}
 
 				

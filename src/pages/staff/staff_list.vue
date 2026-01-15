@@ -313,7 +313,7 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
-            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
+            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('国有建设用地抵押权转移登记') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
               <v-btn v-if="
                   ywdy.hddy.sjywmc == '期房预抵押注销'" 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
@@ -1129,8 +1129,8 @@ export default {
               this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
             }
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
-        if(this.ywxh=='81055'){
+      if(this.ywdy.hddy.sjywmc.indexOf('国有建设用地抵押权转移登记')>=0||this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
+        if(this.ywxh=='81055'||this.ywxh=='82055'){
           this.headers = [
             {
               text: "坐落",
@@ -1340,7 +1340,7 @@ export default {
           this.listLoad = false;
           await this.$loading.hide();
         })
-      }else if(this.versionType.indexOf('铜陵') != -1 &&(this.ywxh&&this.ywxh=='81055'||this.ywxh=='82055')){
+      }else if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&(this.ywxh=='81055'||this.ywxh=='82055')){
         //铜陵土地出让
         await this.$http.post('/businesslpb/gytdsyqscdj',{
           zl:'',
@@ -1861,21 +1861,89 @@ export default {
      this.createDYZXYWFn(item)
     },
     gytdsyqscdj(){
-       this.$loading.show();
+      this.$loading.show();
       let yzData = {};
       yzData.ywxh = this.ywxh;
       yzData.hd = {};
       yzData.hd.ywxlxh = 81050;
-      yzData.jd_f = this.jsscdj.jd_f
-      yzData.jd_gr = this.jsscdj.jd_gr
-      yzData.jd_gr.forEach(item=>{
-        item.grlb = '出让方'
-        item.dwlb = this.grInfo.dwinfo.dwlb
-      })
-      yzData.jd_ql = this.jsscdj.jd_ql
+      if(this.ywxh=='82055'){
+        yzData.yd_f = this.jsscdj.jd_f
+        yzData.yd_gr = this.jsscdj.jd_gr
+        //复制用户类型
+        let Jd_gr_ql = []
+        yzData.yd_gr.forEach(item=>{
+          let syq_gr ={...item}
+          syq_gr.grlb = '出让方' 
+          syq_gr.qllb = '所有权' 
+          syq_gr.js = '出让方' 
+          syq_gr.grlb = '开发企业'
+          syq_gr.dwlb = '开发企业'
+
+          let dyq_gr ={...item}
+          dyq_gr.grlb = '出让方' 
+          dyq_gr.qllb = '抵押权人' 
+          dyq_gr.js = '抵押权人' 
+          dyq_gr.grlb = '抵押权人'
+          dyq_gr.dwlb = '抵押权人'
+           dyq_gr.grlb = '开发企业'
+          dyq_gr.dwlb = '开发企业'
+
+          let xzq_gr ={...item}
+          xzq_gr.grlb = '限制方' 
+          xzq_gr.qllb = '限制权' 
+          xzq_gr.js = '被限制方'
+          xzq_gr.grlb = '开发企业'
+          xzq_gr.dwlb = '开发企业'
+
+          let yyq_gr ={...item}
+          yyq_gr.grlb = '承租方' 
+          yyq_gr.qllb = '用益权' 
+          yyq_gr.js = '出租方' 
+           yyq_gr.grlb = '开发企业'
+          yyq_gr.dwlb = '开发企业'
+          Jd_gr_ql.push(syq_gr)
+          Jd_gr_ql.push(dyq_gr)
+          Jd_gr_ql.push(xzq_gr)
+          Jd_gr_ql.push(yyq_gr)
+        })
+        yzData.yd_gr = [...Jd_gr_ql]
+        yzData.yd_ql = this.jsscdj.jd_ql
+        yzData.yd_ql.syq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "出让方"
+        })
+         yzData.yd_ql.xzq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "被限制方"
+        })
+         yzData.yd_ql.dyq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "抵押人"
+        })
+         yzData.yd_ql.yyq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "出租方"
+        })
+      }else{
+        yzData.jd_f = this.jsscdj.jd_f
+        yzData.jd_gr = this.jsscdj.jd_gr
+        yzData.jd_gr.forEach(item=>{
+          item.grlb = '出让方'
+          item.dwlb = this.grInfo.dwinfo.dwlb
+        })
+        yzData.jd_ql = this.jsscdj.jd_ql
+      }
+      
       this.$api.saveData(yzData).then(async (res) => {
           await this.$loading.hide();
           await this.$message.success("业务创建成功!");
+          if(this.ywxh=='82055'){
+            await this.$bit.router.replace("/detail_staff", {
+              ywbh: res,
+              ywxh: this.ywxh,
+            });
+            return
+          }
           await this.$bit.router.replace("/detail_scdj", {
             ywbh: res,
             ywxh: this.ywxh,
