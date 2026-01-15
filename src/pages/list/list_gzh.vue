@@ -337,7 +337,7 @@ export default {
       //根据一体化YWBH 查询七大段
       await this.$api.queryDetailData({ ywbh: item.ywbh }).then(async res => {
         //更内容
-        if (this.ywxh == '15821') {
+        if (this.ywxh == '15821'||this.ywxh=='15981') {
           let indexModulesData = await this.$bit.modulesDataFn({}, this.ywdy.hddy);
           let yd_gr = [];
           let jd_gr = [];
@@ -384,6 +384,10 @@ export default {
           await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '').then(async res1 => {
             await this.$message.success('业务生成成功!');
             await this.$loading.hide();
+            if(this.ywxh=='15981'){
+              await this.$bit.router.push('/detail_xf', { ywbh: res1, ywxh: this.ywxh });
+              return false
+            }
             await this.$bit.router.push('/detail_qf', { ywbh: res1, ywxh: this.ywxh });
           })
         } else {
