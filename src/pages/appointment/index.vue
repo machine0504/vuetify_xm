@@ -53,8 +53,7 @@
               </v-col>
               <v-col class="pa-0 px-2" cols="12">
                 <span class="lable" style="font-size:16px;">预约时间:</span>
-                <el-time-picker :disabled="!canEdit()" v-model="currentAppointment.yysjd" value-format="HH:mm" format="HH:mm" is-range :rules="formRules.NOEmpty" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间">
-                </el-time-picker>
+                <bit-time-range :disabled="!canEdit()" v-model="currentAppointment.yysjd" :rules="formRules.NOEmpty"></bit-time-range>
               </v-col>
             </v-row>
           </v-form>
