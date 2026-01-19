@@ -1876,30 +1876,24 @@ export default {
           syq_gr.grlb = '出让方' 
           syq_gr.qllb = '所有权' 
           syq_gr.js = '出让方' 
-          syq_gr.grlb = '开发企业'
           syq_gr.dwlb = '开发企业'
 
           let dyq_gr ={...item}
-          dyq_gr.grlb = '出让方' 
-          dyq_gr.qllb = '抵押权人' 
-          dyq_gr.js = '抵押权人' 
-          dyq_gr.grlb = '抵押权人'
-          dyq_gr.dwlb = '抵押权人'
-           dyq_gr.grlb = '开发企业'
+          dyq_gr.qllb = '抵押权' 
+          dyq_gr.js = '抵押人' 
+          dyq_gr.grlb = '抵押人'
           dyq_gr.dwlb = '开发企业'
 
           let xzq_gr ={...item}
-          xzq_gr.grlb = '限制方' 
+          xzq_gr.grlb = '被限制方' 
           xzq_gr.qllb = '限制权' 
           xzq_gr.js = '被限制方'
-          xzq_gr.grlb = '开发企业'
           xzq_gr.dwlb = '开发企业'
 
           let yyq_gr ={...item}
-          yyq_gr.grlb = '承租方' 
+          yyq_gr.grlb = '出租方' 
           yyq_gr.qllb = '用益权' 
           yyq_gr.js = '出租方' 
-           yyq_gr.grlb = '开发企业'
           yyq_gr.dwlb = '开发企业'
           Jd_gr_ql.push(syq_gr)
           Jd_gr_ql.push(dyq_gr)

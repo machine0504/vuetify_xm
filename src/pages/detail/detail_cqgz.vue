@@ -249,10 +249,26 @@
 				</v-tab>
 				<v-tab-item :eager='showTabItem' value="tab_new_own" key="tab_new_own">
 					<div class="modules-div">
+                           <bit-title title="新所有权">
+                                <template slot="btn">
+                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
+                                        <v-icon size="36">mdi-plus-circle</v-icon>
+                                    </v-btn>
+                                </template>
+                            </bit-title>
                         <v-form ref="form_new_own" lazy-validation>
                             <template v-for="(gr, index) in ywData.jd_ql.syq">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
-                                 
+                                    <div class="tool-btn-div" v-if="(isStaff == '是' || isAgent == '是' || zjrModel)">
+                                        <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
+                                            <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                        </template>
+                                        <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
+                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                                            <v-icon size="36">mdi-minus-circle</v-icon>
+                                        </v-btn>
+                                        </template>
+                                    </div>
                                     <v-card outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
@@ -403,9 +419,38 @@ export default {
 
             sfqzqzvalue: null,
             sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+
+            externalDevices:null,
          
 		};
 	},
+    
+       watch: {
+        'ywData.jd_gr': {
+            deep: true,
+            handler(nVal, oVal) {
+                if (this.ywdy.hddy.hdczqllb == '所有权') {
+                    this.syqrOptsFn();
+                    this.ywData.jd_ql.syq.forEach(ql => {
+                    let yx = false;
+                    this.ywData.jd_gr.forEach(gr => {
+                        if (gr.qllb == '所有权' && gr.grlb == '受让方' && gr.zjhm == ql.zjhm && gr.grqch == ql.grqch) {
+                        yx = true;
+                        }
+                    });
+                    if (!yx) {
+                        ql.sfyx = '0';
+                        if (this.ywData.jd_ql.syq.length == 1) {
+                            this.addQlFn()
+                        }
+                        this.ywData.jd_ql.syq.splice(this.ywData.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.ywData.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+                    }
+                    });
+                }
+            },
+        
+        },
+    },
 	computed: {
         // 是否可编辑全局控制
         canEdit() {
@@ -422,6 +467,10 @@ export default {
                 this.isStaff = true;
             }
         }
+
+        if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
@@ -794,7 +843,87 @@ export default {
             this.qianZiScan = data;
             this.init();
         },
-        
+         //外设签名(先实名在签名)
+		signature(gr) {
+            let params = {
+                gr: {
+                    grqch: gr.grqch,
+                    zjhm: gr.zjhm,
+                    zjlb: gr.zjlb,
+                },
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                uuid: this.$bit.uuid(),
+            };
+            this.externalDevices.signature(params).then(async (res1) => {
+                this.$loading.show();
+                let arr = [
+                    {
+                    zjmc: "电子签名",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    suffix: "png",
+                    imgdata: res1.value.img,
+                    },
+                ];
+                if (params.name == "signbitKycFn") {
+                    arr.unshift({
+                    zjmc: "现场照",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    imgdata: res1.value.cameraImage,
+                    });
+                }
+                this.$bit.autoUpLoadFn(arr, this.ywbh).then(async (res) => {
+                    try {
+                    this.$parent.$parent.$children[
+                        this.$parent.$parent.$children.length - 1
+                    ].$children[0].refresh();
+                    await this.$loading.hide();
+                    } catch (e) {
+                    await this.$loading.hide();
+                    }
+                });
+            }).catch(err=>{
+                console.log(err)
+            });
+            
+             
+		},
+           //返回syqrOpts
+        syqrOptsFn() {
+        if (this.ywdy.hddy.hdczqllb == '所有权') {
+            this.syqrOpts = [];
+            this.syqrOpts = this.ywData.jd_gr.filter(item => {
+            if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
+                return item;
+            }
+            });
+        }
+        },
+        //添加权利
+        addQlFn() {
+            this.ywData = this.$bit.addJDQLFn(this.ywData, this.ywdy.hddy, {});
+        },
+        //将登
+        addGrFn(gr) {
+             this.ywData.jd_gr.push({
+                qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
+                grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
+                grqch: gr.grqch ? gr.grqch : '',
+                zjlb: gr.zjlb ? gr.zjlb : '居民身份证',
+                zjhm: gr.zjhm ? gr.zjhm : '',
+                lxdh: gr.lxdh ? gr.lxdh : '',
+                hj: gr.hj ? gr.hj : '',
+                wxno: gr.wxno ? gr.wxno : '',
+                dz: gr.dz ? gr.dz : '',
+                mz: gr.mz ? gr.mz : '',
+                gj: gr.gj ? gr.gj : '',
+                sshy: gr.sshy ? gr.sshy : '',
+                fzjg: gr.fzjg ? gr.fzjg : '',
+                sfyx: '1',
+                ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
+            })
+        },
 	}
 };
 </script>

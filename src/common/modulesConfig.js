@@ -840,8 +840,8 @@ const modulesConfig = [
 	},
 	{
 		"ywxh": "82055",
-		"llywmc": "净地抵押登记",
-		"sjywmc": "净地抵押登记",
+		"llywmc": "国有建设用地抵押权转移登记",
+		"sjywmc": "国有建设用地抵押权转移登记",
 		"sort": [{
 			"module": "hd",
 			"showName": "业务",
@@ -867,8 +867,6 @@ const modulesConfig = [
 			"showName": "抵押权",
 			"qllb": "抵押权"
 		},
-	
-	
 		{
 			"module": "yd_ql",
 			"showName": "抵押权",
