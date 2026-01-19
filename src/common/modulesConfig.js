@@ -867,11 +867,7 @@ const modulesConfig = [
 			"showName": "抵押权",
 			"qllb": "抵押权"
 		},
-		{
-			"module": "yd_ql",
-			"showName": "抵押权",
-			"qllb": "抵押权"
-		}
+		
 		],
 		"needShare": "是"
 	},

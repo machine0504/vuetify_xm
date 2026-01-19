@@ -217,7 +217,7 @@
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
                                 
                                     <v-card outlined>
-                                        <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.zjr.length<1&&ywData.hd.hdmc=='申请'" >
+                                        <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" >
                                             <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                                         </div>
                                         <v-card-text class="pa-1 pb-3 pt-1">
@@ -466,32 +466,7 @@ export default {
 		};
 	},
     
-       watch: {
-        'ywData.jd_gr': {
-            deep: true,
-            handler(nVal, oVal) {
-                if (this.ywdy.hddy.hdczqllb == '所有权') {
-                    this.syqrOptsFn();
-                    this.ywData.jd_ql.syq.forEach(ql => {
-                    let yx = false;
-                    this.ywData.jd_gr.forEach(gr => {
-                        if (gr.qllb == '所有权' && gr.grlb == '受让方' && gr.zjhm == ql.zjhm && gr.grqch == ql.grqch) {
-                        yx = true;
-                        }
-                    });
-                    if (!yx) {
-                        ql.sfyx = '0';
-                        if (this.ywData.jd_ql.syq.length == 1) {
-                            this.addQlFn()
-                        }
-                        this.ywData.jd_ql.syq.splice(this.ywData.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0'), this.ywData.jd_ql.syq.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
-                    }
-                    });
-                }
-            },
-        
-        },
-    },
+     
 	computed: {
         // 是否可编辑全局控制
         canEdit() {

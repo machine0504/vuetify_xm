@@ -17,7 +17,7 @@
           </v-row>          
       </div>
       <!-- 宗地 -->
-      <!-- <template>
+      <template v-else-if="ywdy.hddy.sjywmc=='国有建设用地抵押权转移登记'">
 				<div class="modules-content">
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
@@ -35,7 +35,39 @@
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="宗地用途" 
+										label="权利类型" 
+										v-model="data.yd_f.qllx"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="宗地代码" 
+										v-model="data.yd_f.zddjdydm"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地使用权利起始时间" 
+										v-model="data.yd_f.qsrq"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地使用权利结束时间" 
+										v-model="data.yd_f.zzrq"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地用途" 
 										v-model="data.yd_f.tdyt"
 									></bit-input>
 								</v-col>
@@ -43,7 +75,7 @@
 						</v-card-text>
 					</v-card>
 				</div>
-			</template> -->
+			</template>
       <!-- 幢 -->
       <div v-else>
         <template v-if="data.yd_f.zhlist && data.yd_f.zhlist.length > 0">
