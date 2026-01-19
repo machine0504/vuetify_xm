@@ -206,9 +206,27 @@
 				<v-tab-item :eager='showTabItem' value="tab_new_person" key="tab_new_person">
 					<div class="modules-div">
                         <v-form ref="form_new_person" lazy-validation>
+                            <bit-title title="新所有权">
+                                <template slot="btn">
+                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
+                                        <v-icon size="36">mdi-plus-circle</v-icon>
+                                    </v-btn>
+                                </template>
+                            </bit-title>
                             <template v-for="(gr, index) in ywData.jd_gr">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
+                                
                                     <v-card outlined>
+                                        <div class="tool-btn-div" v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
+                                            <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
+                                                <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                            </template>
+                                            <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
+                                            <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                                                <v-icon size="36">mdi-minus-circle</v-icon>
+                                            </v-btn>
+                                            </template>
+                                        </div>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <!-- 需求：姓名、身份证号、手机号 可修改 -->
@@ -249,26 +267,11 @@
 				</v-tab>
 				<v-tab-item :eager='showTabItem' value="tab_new_own" key="tab_new_own">
 					<div class="modules-div">
-                           <bit-title title="新所有权">
-                                <template slot="btn">
-                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
-                                        <v-icon size="36">mdi-plus-circle</v-icon>
-                                    </v-btn>
-                                </template>
-                            </bit-title>
+                         
                         <v-form ref="form_new_own" lazy-validation>
                             <template v-for="(gr, index) in ywData.jd_ql.syq">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
-                                    <div class="tool-btn-div" v-if="(isStaff == '是' || isAgent == '是' || zjrModel)">
-                                        <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
-                                            <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
-                                        </template>
-                                        <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
-                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
-                                            <v-icon size="36">mdi-minus-circle</v-icon>
-                                        </v-btn>
-                                        </template>
-                                    </div>
+                                   
                                     <v-card outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
@@ -421,6 +424,7 @@ export default {
             sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
 
             externalDevices:null,
+            allOpts:[]
          
 		};
 	},
@@ -493,6 +497,7 @@ export default {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
                 // 2. 获取详情数据
+                this.getGrlbDicFn(this.ywdy)
                 await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async resData => {
                     this.ywData = resData;
                     this.confirmData = this.$bit.confirmDataFn(config, this.ywData, this.ywdy.hddy);
@@ -923,6 +928,25 @@ export default {
                 sfyx: '1',
                 ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
             })
+        },
+        async getGrlbDicFn(data) {
+            await this.$loading.show();
+            data.qllb = data.hdczqllb;
+            data.sfyd = '将登';
+            await this.$api.getGrlbDic(data).then(async res => {
+                this.allOpts = res;
+                this.allOpts.push({ dicValue: "申请执行人", dicKey: "申请执行人" });
+                this.allOpts.push({ dicValue: "送达人员", dicKey: "送达人员" });
+                this.grlbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') == -1 });
+                console.log(551145, this.grlbOpts)
+                this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+                if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.sjywmc != '房屋租赁备案注销') {
+                this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+                //20240619
+                this.allOpts = this.allOpts.concat(this.grlbOpts)
+                }
+                await this.$loading.hide();
+            });
         },
 	}
 };

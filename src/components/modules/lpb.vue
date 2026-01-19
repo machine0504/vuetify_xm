@@ -1199,7 +1199,6 @@ export default {
         }else{
           h.sfyx = h.sfyx == '1' ? '0' : '1';
         }
-        
         //北海期房限制新建添加状态响应
         this.$emit("changehouse", h)
         await this.ztJudgeFn();
