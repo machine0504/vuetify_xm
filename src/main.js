@@ -220,6 +220,10 @@ Vue.use(BitTitle)
 import BitTip from '@/components/ui/bit-tip/index.js'
 Vue.use(BitTip)
 
+//bit-time-range组件
+import BitTimeRange from '@/components/ui/bit-time-range/index.js'
+Vue.use(BitTimeRange)
+
 
 //资源-地籍区组件：bit-res-djq
 import BitResDjq from '@/components/res/bit-res-djq/index.js'
