@@ -410,8 +410,8 @@
         name:'list_clf_cz',
 		data(){
             return {
-                      total:0,
-              showStep:false,
+            total:0,
+            showStep:false,
 			versionType:window.baseConfig.versionType,
 			ywbh: "",
 			pageFrom: 0,
@@ -426,6 +426,7 @@
             pageInfo:{
                 currPageNo : 1,
 				pageSize : 20,
+				pageTotal: 0 
             },
             queryMap:{},
             listLoad:false,
@@ -762,7 +763,12 @@
 			},
             //滚动时列表查询
             pullLoadingFn(){
-				if(this.showLIstMore){
+				 // 调整三重校验：若总页数为0（首次搜索），则允许请求
+				const isLastPage = this.pageInfo.pageTotal > 0 && this.pageInfo.currPageNo >= this.pageInfo.pageTotal;
+				const isDataFull = this.total > 0 && this.listData.length >= this.total;
+				const isNoMore = this.showLIstMore;
+				  
+				if(isLastPage || isDataFull || isNoMore){
                     this.$message.error('已无更多数据')
 					return false
 				}
@@ -771,21 +777,34 @@
                 if(!this.listLoad){
                     this.listLoad= true
                     this.pageInfo.currPageNo =  this.pageInfo.currPageNo + 1
-					let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
+					let postData = {"currPageNo": this.pageInfo.currPageNo, "pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
 					let url = '/bms/search/pageQueryMmhttj'
 					this.$http.post(url,postData).then(res=>{
 						this.$loading.hide()
 						this.listLoad= false
-						if(res.rows.length<20){
-							this.$message.error('已无更多数据')
-							this.listData = [...this.listData,...res.rows]
-							this.showLIstMore = true
-						}
-						if(this.pageInfo.currPageNo==1){
-							this.listData = res.rows
-						}else{
-							this.listData = [...this.listData,...res.rows]
-						}
+						
+						 // 1. 校准页号和总页数（和后端保持一致）
+						this.pageInfo.currPageNo = res.currPageNo;
+						this.pageInfo.pageTotal = res.pageTotal; // 同步后端返回的总页数
+						  
+					    // 2. 过滤重复数据（依赖数据的唯一标识，比如“业务编号”，替换成你实际的字段名）
+						const uniqueNewData = res.rows.filter(newItem => {
+						  // 假设“业务编号”对应的字段是“ywbh”，需替换成你接口返回的唯一字段（比如截图里的“2025012100107”）
+						  return !this.listData.some(oldItem => oldItem.ywbh === newItem.ywbh);
+						});
+						
+						// 3. 合并数据（只加不重复的）
+						  this.listData = [...this.listData, ...uniqueNewData];
+						
+						  // 4. 重新判断“是否无更多数据”
+						  if (this.pageInfo.currPageNo >= this.pageInfo.pageTotal || this.listData.length >= this.total) {
+							this.showLIstMore = true;
+							this.$message.error('已无更多数据');
+						  } else if (res.rows.length < 20) {
+							this.showLIstMore = true;
+							this.$message.error('已无更多数据');
+						  }
+						  
 						for(let i = 0; this.listData.length > i; i++){
 							if(this.listData[i].kfdwmc && this.listData[i].kfdwmc.indexOf("有房家庭")>0){
 								this.listData[i].kfdwmc=this.listData[i].kfdwmc.replace("有房家庭",'')
@@ -801,7 +820,14 @@
 			},
             //初始化
 			async searchFn(){
-				let postData = {"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
+				// 关键：每次搜索新条件，重置所有分页状态！
+				  this.pageInfo.currPageNo = 1; // 当前页号重置为1
+				  this.pageInfo.pageTotal = 0; // 总页数重置为0
+				  this.showLIstMore = false; // “无更多数据”标记重置为false
+				  this.listData = []; // 列表数据清空
+				  this.pageEnd = 0; // 页结束索引重置（根据你的初始值，若初始是0就设0）
+				  this.xhPos = 0; // 序号偏移量重置（同理）
+				let postData = {"currPageNo": this.pageInfo.currPageNo,"pageFrom":this.pageEnd, "pageSize":20,"xhPos":this.xhPos,"queryMap":this.searchData};
                 this.listData = []
 				this.$http.post('/bms/search/pageQueryMmhttj',postData).then(res=>{
 					if(res.rows&&res.rows.length&&res.rows.length>0){
@@ -812,9 +838,11 @@
 							}
 						}
 					}
-					this.pageEnd = res.pageEnd
-					this.xhPos = res.xhPos
-					this.total = res.total
+					// 同步新搜索的分页状态（总页数、总条数）
+					this.pageInfo.pageTotal = res.pageTotal;
+					this.total = res.total;
+					this.pageEnd = res.pageEnd;
+					this.xhPos = res.xhPos;
 				})
 			},
 			//详情
