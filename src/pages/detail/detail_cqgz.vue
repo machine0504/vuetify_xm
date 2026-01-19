@@ -208,7 +208,7 @@
                         <v-form ref="form_new_person" lazy-validation>
                             <bit-title title="新所有权">
                                 <template slot="btn">
-                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addGrFn">
+                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addzjr">
                                         <v-icon size="36">mdi-plus-circle</v-icon>
                                     </v-btn>
                                 </template>
@@ -217,15 +217,8 @@
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
                                 
                                     <v-card outlined>
-                                        <div class="tool-btn-div" v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
-                                            <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
-                                                <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
-                                            </template>
-                                            <template  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'">
-                                            <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
-                                                <v-icon size="36">mdi-minus-circle</v-icon>
-                                            </v-btn>
-                                            </template>
+                                        <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.zjr.length<1&&ywData.hd.hdmc=='申请'" >
+                                            <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
                                         </div>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
@@ -254,6 +247,49 @@
                                         </v-card-text>
                                     </v-card>
                                 </div>
+                            </template>
+                             <template v-if="ywData.zjr.length > 0 ">
+                                <template v-for="(gr, index) in ywData.zjr">
+                                <div class="modules-content" v-if="gr.zjrlb === '将登代理人' ":key="'index_jd_dlr' + index">
+                                    <v-card outlined>
+                                    <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" >
+                                        <template>
+                                        <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                        </template>
+                                        <template>
+                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                                            <v-icon size="36">mdi-minus-circle</v-icon>
+                                        </v-btn>
+                                        </template>
+                                    </div>
+                                    <v-card-text class="pa-1 pb-3 pt-1">
+                                        <v-row class="pa-0 ma-0" >
+                                        <template>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :disabled="!canEdit" required auto-grow label="代理人全称"
+                                                   :rules="formRules.NOEmpty"  v-model="gr.grqch"></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-select :disabled="!canEdit" noDefault required auto-grow label="证件名称"
+                                                v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                                                :rules="formRules.NOEmpty"></bit-select>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :disabled="!canEdit" required auto-grow label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input>
+                                            </v-col>
+                                            <template >
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :disabled="!canEdit" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+                                                </v-col>
+                                            </template>
+                                         
+
+                                        </template>
+                                        </v-row>
+                                    </v-card-text>
+                                    </v-card>
+                                </div>
+                                </template>
                             </template>
                         </v-form>
 					</div>
@@ -400,6 +436,7 @@ export default {
             isStaff: false, // 是否中心账号
 			qianZiScan: false,
             versionType: window.baseConfig.versionType,
+            tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			btnType: {},
 			ywxh: '',
 			ywbh: '',
@@ -948,6 +985,28 @@ export default {
                 await this.$loading.hide();
             });
         },
+        addzjr() {
+            let zjrObj = {
+                dwlb: this.grInfo.dwinfo.dwlb,
+                dwqch: '',
+                dwxh: '',
+                grqch: '',
+                grxh: '',
+                zjhm: '',
+                zjlb: '',
+                zjrlb: '将登代理人',
+                grlb: '受让方受托代理',
+                js: '',
+                lxdh: '',
+                wxno: ''
+            }
+            this.ywData.zjr.push(zjrObj);
+            this.$forceUpdate()
+        },
+        delGrFn(gr) {
+            gr.sfyx = '0';
+            this.ywData.zjr.splice(this.ywData.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.ywData.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+         },
 	}
 };
 </script>
@@ -987,5 +1046,13 @@ export default {
 }
 ::v-deep .v-window__container{
    
+}
+.tool-btn-div {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: -4px;
+  padding: 2px 9px 0;
 }
 </style>
