@@ -251,6 +251,14 @@ export default {
     
     // 确认时间选择
     confirmTime() {
+      if (
+        this.selectedStartHour === null ||
+        this.selectedStartMinute === null ||
+        this.selectedEndHour === null ||
+        this.selectedEndMinute === null
+      ) {
+        return;
+      }
       const startTime = `${this.selectedStartHour.toString().padStart(2, '0')}:${this.selectedStartMinute.toString().padStart(2, '0')}`;
       const endTime = `${this.selectedEndHour.toString().padStart(2, '0')}:${this.selectedEndMinute.toString().padStart(2, '0')}`;
       
