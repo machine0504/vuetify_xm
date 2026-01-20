@@ -288,28 +288,52 @@ export default {
       }
     },
     //详情
-    async goDetailFn(item) {
+      async goDetailFn(item) {
       console.log(item)
       await this.$loading.show();
       if (item.llywmc.indexOf('补证换证') != -1) {
         this.$bit.router.push('/detail_clf', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      } else if (item.llywmc.indexOf('资金名录关联') != -1) {
-			this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else if (item.llywmc.indexOf('期转现') != -1) {
+      }else if(item.llywmc.indexOf('预购商品房预告登记注销') != -1&&this.$bit.isStaffFn(item, item) !== '是'){
+        this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
+		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('商品房资金监管主账户冲正') != -1) {
+		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if(item.sjywmc == '存量房银行更名' &&  this.grInfo.dwinfo.dwlb.indexOf( '担保企业' ) != -1){
+		    this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
+	    }else if (item.llywmc.indexOf('资金名录关联') != -1) {
+		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('产权更正登记') != -1) {
+		  	this.$bit.router.push('/detail_cqgz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('首次登记') != -1) {
+		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('维修资金') != -1) {
+        this.$bit.router.push('/detail_wxzj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      }else if (item.llywmc.indexOf('授权委托') != -1) {
+        this.$bit.router.push('/detail_grsqwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      }else if (item.llywmc.indexOf('存量房经纪服务合同网签新建') != -1) {
+        this.$bit.router.push('/detail_jjjgwt', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      } else if (item.llywmc.indexOf('经纪机构备案') != -1||item.llywmc.indexOf('经纪机构备案注销') !=-1) {
+        this.$bit.router.push('/detail_jjjg', { ywbh: item.ywbh, ywxh: item.hddyxh })
+      }  else if (item.llywmc.indexOf('期转现') != -1) {
         this.$bit.router.push('/detail_qzx', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('账户管理') != -1) {
         this.$bit.router.push('/zhglDetail', { ywbh: item.ywbh, ywxh: item.hddyxh })
-      } else if (item.llywmc.indexOf('首次登记') != -1) {
-		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (this.versionType.indexOf('汉中') != -1 && item.llywmc.indexOf('户新建') != -1) {
         this.$bit.router.push('/detail_zhxj', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('房屋权属查询证明') != -1) {
-        this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh })
+        if(this.versionType.indexOf('宝鸡') != -1){
+        this.$bit.router.push('/ownershipSearchbj', { ywbh: item.ywbh, ywxh: item.hddyxh })
+        }else{
+        this.$bit.router.push('/ownershipSearch', { ywbh: item.ywbh, ywxh: item.hddyxh }) 
+        }  
       } else if (item.llywmc.indexOf('标注') != -1) {
         this.$bit.router.push('/detail_bz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      } else if (item.llywmc.indexOf('测绘成果备案变更') != -1) {
+        this.$bit.router.push('/detail_chbg', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('测绘成果备案') != -1) {
         this.$bit.router.push('/detail_chxjsl', { ywbh: item.ywbh, ywxh: item.hddyxh });
-      } else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
+      }  else if (item.llywmc.indexOf('从业主体管理限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
       } else if (item.llywmc.indexOf('从业主体管理解除限制') != -1) {
         this.$bit.router.push('/limit_detail', { ywbh: item.ywbh, ywxh: item.hddyxh })
@@ -319,16 +343,22 @@ export default {
       else {
         if (item.llywmc.indexOf('资金监管节点核定') != -1) {
           this.$bit.router.push('/zjjg_audit', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        } else if (item.sjywmc.indexOf('期房预抵押注销') != -1) {
+          this.$bit.router.push('/detail_staff', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('出让国有建设用地使用权首次登记') != -1) {
           this.$bit.router.push('/detaile_tddj', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        } else if (item.sjywmc.indexOf('商品房资金监管子账户冲正') != -1) {
+          this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.sjywmc.indexOf('解除合同退款') != -1) {
           this.$bit.router.push('/detail_qf_tk', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        } else if (item.llywmc.indexOf("资金监管冲正") != -1) {
+          this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         }else if (item.llywmc.indexOf("现售备案新建") != -1) {
+          this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf("现售备案变更") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         }else if (item.llywmc.indexOf("现售备案注销") != -1) {
           this.$bit.router.push('/bhxsba_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf("资金监管冲正") != -1) {
-          this.$bit.router.push('/fwcz_clf_cz', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管') != -1) {
           this.$bit.router.push('/detail_clf_zijin', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('存量房资金监管退款') != -1) {
@@ -389,7 +419,9 @@ export default {
           this.$bit.router.push('/detailXian_Shou', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf("房源委托") != -1) {
           this.$bit.router.push('/fwwt_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
-        } else if (item.llywmc.indexOf('房源发布') != -1) {
+        } else if (item.llywmc.indexOf('存量房房源核验') != -1) {
+          this.$bit.router.push('/detail_ydfyfb', { ywbh: item.ywbh, ywxh: item.hddyxh });
+        }else if (item.llywmc.indexOf('房源发布') != -1) {
           this.$bit.router.push('/fwfb_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });
         } else if (item.llywmc.indexOf('房源复核') != -1) {
           this.$bit.router.push('/fwfh_xq', { ywbh: item.ywbh, ywxh: item.hddyxh });

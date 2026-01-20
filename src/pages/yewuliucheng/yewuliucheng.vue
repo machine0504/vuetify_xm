@@ -1349,6 +1349,8 @@ export default {
 		  }  
       } else if (item.llywmc.indexOf('商品房资金监管主账户调账') != -1) {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('产权更正登记') != -1) {
+		  	this.$bit.router.push('/detail_cqgz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('商品房资金监管主账户冲正') != -1) {
 		  	this.$bit.router.push('/detail_zjjgcz', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('授权委托') != -1) {
