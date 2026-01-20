@@ -625,7 +625,20 @@ export default {
 							str: `提交`,
 							color: '#1976d2',
 							fn: async () => {
+                            
                                 if (this.formValidateFn()) {
+                                    if(this.grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || this.grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 ){
+                                        this.$loading.show();
+                                            this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                                this.$loading.hide();
+                                                this.$confirm(`提交成功!`, [{
+                                                text: '知道了', onPress: async () => {
+                                                    await this.$bit.router.replace('/list_history');
+                                                }
+                                                }])
+                                        })
+                                        return
+                                    }
                                     if (this.$bit.deviceType == 'PC' ) {
                                         await this.$loading.show();
                                         this.saveDataFn(()=>{
