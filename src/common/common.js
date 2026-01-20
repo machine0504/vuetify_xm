@@ -1972,6 +1972,13 @@ const addJDQLFn = ( modulesData, hddy, grData, data ) => {
 					}
 				} );
 			})
+			if(hddy.sjywmc=='国有建设用地抵押权转移登记'){
+					modulesData.jd_ql.dyq.push( {
+					...defaultQLObj,
+					...defaultGRObj,
+					...data,
+				} );
+			}
 		} else if ( hddy.hdczqllb == '用益权' ) {
 			if ( modulesData.jd_ql.yyq && modulesData.jd_ql.yyq.length > 0 ) {
 				defaultQLObj = {
