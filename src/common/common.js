@@ -1531,9 +1531,6 @@ const dwqchIndexOfFn = ( qchStr1, qchStr2 ) => {
 			returnBoolean = true;
 		}
 	}
-	if(qchStr1=='铜陵市骏腾置业有限责任公司'){
-		return true
-	}
 	return returnBoolean
 }
 
@@ -5076,7 +5073,6 @@ const canEditJDFn = ( data, confirm ) => {
 	} else {
 		canEditBoolean = false;
 	}
-	console.log(canEditBoolean)
 	return canEditBoolean
 }
 const canEditYDFn = ( data, confirm ) => {
