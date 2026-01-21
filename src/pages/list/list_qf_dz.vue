@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
     <div class='yewu-box'>
         <div class="search-area" ref="searchRef">
@@ -25,42 +24,42 @@
         </div>
         <div class='table-div' ref='resultRef'>
             <div class="table-title">商品房预售资金监管自动对账结果</div>
-            <el-table :data="listData" border
+            <bit-table :data="listData" border
                 :header-cell-style="{ background: '#f5f7fa', color: '#606266', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
                 :cell-style="{ textAlign: 'center', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
                 style="width: 100%; min-width: 1200px;">
-                <el-table-column type="index" align='center' label="序号" width="60"
-                    :index="indexMethod"></el-table-column>
-                <el-table-column prop="jyfqsj" align='center' label="对账时间" width="120"></el-table-column>
-                <el-table-column prop="kfqymc" align='center' label="开发企业名称" width="150"></el-table-column>
-                <el-table-column prop="jgyh" align='center' label="监管银行" width="120"></el-table-column>
-                <el-table-column prop="yhzh" align='center' label="监管账号" width="150"></el-table-column>
-                <el-table-column align='center' label="系统进账合计">
-                    <el-table-column prop="zzhrz" align='center' label="子账户入账" width="100"></el-table-column>
-                    <el-table-column prop="bmkrz" align='center' label="不明入账" width="100"></el-table-column>
-                    <el-table-column prop="jzhj" align='center' label="合计" width="100">
+                <bit-table-column type="index" align='center' label="序号" width="60"
+                    :index="indexMethod"></bit-table-column>
+                <bit-table-column prop="jyfqsj" align='center' label="对账时间" width="120"></bit-table-column>
+                <bit-table-column prop="kfqymc" align='center' label="开发企业名称" width="150"></bit-table-column>
+                <bit-table-column prop="jgyh" align='center' label="监管银行" width="120"></bit-table-column>
+                <bit-table-column prop="yhzh" align='center' label="监管账号" width="150"></bit-table-column>
+                <bit-table-column align='center' label="系统进账合计">
+                    <bit-table-column prop="zzhrz" align='center' label="子账户入账" width="100"></bit-table-column>
+                    <bit-table-column prop="bmkrz" align='center' label="不明入账" width="100"></bit-table-column>
+                    <bit-table-column prop="jzhj" align='center' label="合计" width="100">
                         <!-- <template slot-scope="scope">
                           <span  v-if="scope.row.zfdrk==null||scope.row.brjl==null"></span>
                           <span  v-else>{{scope.row.zfdrk+scope.row.brjl}}</span>
                         </template> -->
-                    </el-table-column>
-                </el-table-column>
-                <el-table-column align='center' label="系统支付合计">
-                    <el-table-column prop="yk" align='center' label="用款" width="80"></el-table-column>
-                    <el-table-column prop="tk" align='center' label="退款" width="80"></el-table-column>
-                    <el-table-column prop="cz" align='center' label="冲正" width="80"></el-table-column>
-                    <el-table-column prop="cjhj" align='center' label="合计" width="80">
+                    </bit-table-column>
+                </bit-table-column>
+                <bit-table-column align='center' label="系统支付合计">
+                    <bit-table-column prop="yk" align='center' label="用款" width="80"></bit-table-column>
+                    <bit-table-column prop="tk" align='center' label="退款" width="80"></bit-table-column>
+                    <bit-table-column prop="cz" align='center' label="冲正" width="80"></bit-table-column>
+                    <bit-table-column prop="cjhj" align='center' label="合计" width="80">
                         <!-- <template slot-scope="scope">
                           <span  v-if="scope.row.yfzf==null||scope.row.tyzf==null||scope.row.tzlx==null"></span>
                           <span  v-else>{{scope.row.yfzf+scope.row.tyzf+scope.row.tzlx}}</span>
                         </template> -->
-                    </el-table-column>
-                </el-table-column>
-                <el-table-column align='center' label="银行出入账信息">
-                    <el-table-column prop="yhrzje" align='center' label="入账金额" width="100"></el-table-column>
-                    <el-table-column prop="yhzfje" align='center' label="支付金额" width="100"></el-table-column>
-                </el-table-column>
-                <el-table-column prop="sm" align='center' label="对账结果" width="120">
+                    </bit-table-column>
+                </bit-table-column>
+                <bit-table-column align='center' label="银行出入账信息">
+                    <bit-table-column prop="yhrzje" align='center' label="入账金额" width="100"></bit-table-column>
+                    <bit-table-column prop="yhzfje" align='center' label="支付金额" width="100"></bit-table-column>
+                </bit-table-column>
+                <bit-table-column prop="sm" align='center' label="对账结果" width="120">
 
                     <template slot-scope="scope">
                         <span class="result-text" v-if='scope.row.sfzzt == 1' @click='showDio(scope.row)'>核对一致</span>
@@ -72,8 +71,8 @@
                         <span class="result-text" v-if="scope.row.sfzzt != 1 && (scope.row.mx == '' || scope.row.mx == null)"
                             @click='showDio(scope.row)'>{{ scope.row.sm }}</span>
                     </template>
-                </el-table-column>
-            </el-table>
+                </bit-table-column>
+            </bit-table>
         </div>
 
         <ProgressBar v-if="progressBarVisible" />

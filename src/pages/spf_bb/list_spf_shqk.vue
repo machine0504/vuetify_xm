@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
@@ -58,39 +57,39 @@
             </v-row>
         </div>
         <div class='table-div' v-if='false'  ref='resultRef'>
-            <el-table
+            <bit-table
                 :data="listData"
                 style="width: 100%">
-                <el-table-column prop="1" align='center' label="项目区域" ></el-table-column>
-                <el-table-column  align='center' label="商品房" >
-                    <el-table-column prop="2" align='center' label="面积" ></el-table-column>
-                    <el-table-column prop="3" align='center' label="套数" ></el-table-column>
-                </el-table-column>
-                 <el-table-column prop="date" align='center' label="住宅" >
-                    <el-table-column prop="zcje" align='center' label="含保障房" >
-                        <el-table-column prop="4" align='center' label="面积" ></el-table-column>
-                        <el-table-column prop="5" align='center' label="套数" ></el-table-column>
-                    </el-table-column>
-                    <el-table-column prop="tkje" align='center' label="不含保障房" >
-                        <el-table-column prop="6" align='center' label="面积" ></el-table-column>
-                        <el-table-column prop="7" align='center' label="套数" ></el-table-column>
-                    </el-table-column>
-                </el-table-column>
-                <el-table-column prop="fwmj" align='center' label="非住宅" >
-                    <el-table-column prop="zcje" align='center' label="商业" >
-                        <el-table-column prop="8" align='center' label="面积" ></el-table-column>
-                        <el-table-column prop="9" align='center' label="套数" ></el-table-column>
-                    </el-table-column>
-                    <el-table-column prop="tkje" align='center' label="办公" >
-                        <el-table-column prop="10" align='center' label="面积" ></el-table-column>
-                        <el-table-column prop="11" align='center' label="套数" ></el-table-column>
-                    </el-table-column>
-                    <el-table-column prop="tkje" align='center' label="其他" >
-                        <el-table-column prop="12" align='center' label="面积" ></el-table-column>
-                        <el-table-column prop="13" align='center' label="套数" ></el-table-column>
-                    </el-table-column>
-                </el-table-column>
-            </el-table>
+                <bit-table-column prop="1" align='center' label="项目区域" ></bit-table-column>
+                <bit-table-column  align='center' label="商品房" >
+                    <bit-table-column prop="2" align='center' label="面积" ></bit-table-column>
+                    <bit-table-column prop="3" align='center' label="套数" ></bit-table-column>
+                </bit-table-column>
+                 <bit-table-column prop="date" align='center' label="住宅" >
+                    <bit-table-column prop="zcje" align='center' label="含保障房" >
+                        <bit-table-column prop="4" align='center' label="面积" ></bit-table-column>
+                        <bit-table-column prop="5" align='center' label="套数" ></bit-table-column>
+                    </bit-table-column>
+                    <bit-table-column prop="tkje" align='center' label="不含保障房" >
+                        <bit-table-column prop="6" align='center' label="面积" ></bit-table-column>
+                        <bit-table-column prop="7" align='center' label="套数" ></bit-table-column>
+                    </bit-table-column>
+                </bit-table-column>
+                <bit-table-column prop="fwmj" align='center' label="非住宅" >
+                    <bit-table-column prop="zcje" align='center' label="商业" >
+                        <bit-table-column prop="8" align='center' label="面积" ></bit-table-column>
+                        <bit-table-column prop="9" align='center' label="套数" ></bit-table-column>
+                    </bit-table-column>
+                    <bit-table-column prop="tkje" align='center' label="办公" >
+                        <bit-table-column prop="10" align='center' label="面积" ></bit-table-column>
+                        <bit-table-column prop="11" align='center' label="套数" ></bit-table-column>
+                    </bit-table-column>
+                    <bit-table-column prop="tkje" align='center' label="其他" >
+                        <bit-table-column prop="12" align='center' label="面积" ></bit-table-column>
+                        <bit-table-column prop="13" align='center' label="套数" ></bit-table-column>
+                    </bit-table-column>
+                </bit-table-column>
+            </bit-table>
         </div>
         <div class='scroll' v-if='showhtml' v-html='html'></div>
 	</div>

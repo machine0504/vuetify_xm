@@ -224,6 +224,9 @@ Vue.use(BitTip)
 import BitTimeRange from '@/components/ui/bit-time-range/index.js'
 Vue.use(BitTimeRange)
 
+//bit-table组件
+import BitTable from '@/components/ui/bit-table/index.js'
+Vue.use(BitTable)
 
 //资源-地籍区组件：bit-res-djq
 import BitResDjq from '@/components/res/bit-res-djq/index.js'
