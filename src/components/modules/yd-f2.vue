@@ -22,13 +22,21 @@
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地用途" 
+										v-model="data.yd_f.tdyt"
+									></bit-input>
+								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="宗地面积"
+										label="不动产坐落"
 										suffix="㎡"
-										v-model="data.yd_f.zdmj"
+										v-model="data.yd_f.zl"
 									></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -352,10 +360,15 @@ export default {
   },
   async mounted() {
     await this.gethouseinfo()
-    this.data.yd_f.zhlist.forEach(val => {
-      this.hCountNo += val.hlist.length;
-      this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
-    })
+    try {
+      this.data.yd_f.zhlist.forEach(val => {
+        this.hCountNo += val.hlist.length;
+        this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
+      })
+    } catch (error) {
+      
+    }
+    
     //在建工程抵押修改一下房子
   },
   methods: {

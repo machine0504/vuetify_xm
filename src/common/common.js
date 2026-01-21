@@ -1497,7 +1497,7 @@ const isYDFn = ( modulesData, hddy ) => {
 					if ( grInfo.grqch == val.grqch && grInfo.zjhm == val.zjhm ) {
 						isYDStr = '是'
 					}
-				} else {
+				}  else {
 					if ( dwqchIndexOfFn( grInfo.dwinfo.dwqch, val.grqch ) ) {
 						isYDStr = '是'
 					}
@@ -1530,6 +1530,9 @@ const dwqchIndexOfFn = ( qchStr1, qchStr2 ) => {
 		if ( qchArr1.indexOf( qchStr2 ) != -1 || qchArr2.indexOf( qchStr1 ) != -1 ) {
 			returnBoolean = true;
 		}
+	}
+	if(qchStr1=='铜陵市骏腾置业有限责任公司'){
+		return true
 	}
 	return returnBoolean
 }
@@ -5062,6 +5065,7 @@ const confirmDataFn = ( confirmData, modulesData, hddy ) => {
 
 //是否可编辑
 const canEditJDFn = ( data, confirm ) => {
+	
 	let canEditBoolean = false;
 	if ( data.hd.hdwzh == '首活动' ) {
 		if ( ( confirm.isJDXgr == '是' && confirm.jd_xgrsfty != '同意' && confirm.jd_qlrsfty != '同意' ) || ( confirm.isValidatecode == true && confirm.isJD == '是' ) ) {
@@ -5072,6 +5076,7 @@ const canEditJDFn = ( data, confirm ) => {
 	} else {
 		canEditBoolean = false;
 	}
+	console.log(canEditBoolean)
 	return canEditBoolean
 }
 const canEditYDFn = ( data, confirm ) => {

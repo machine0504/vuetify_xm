@@ -551,23 +551,29 @@ export default {
 		//按钮判断
 		async btnTypeFn(){			
 			this.btnType = {};
+			let shareConfigzl = '' 
+			try {
+				shareConfigzl = this.modulesData.yd_f.zhlist[0].hlist[0].zl
+			} catch (error) {
+				shareConfigzl = this.modulesData.yd_f.zl
+			}
 			let shareConfig1={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
 			}
 			let shareConfig2={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
 			}
 			let shareConfig3={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -575,7 +581,7 @@ export default {
 			console.log('同意状态:',this.confirmData,this.modulesData)
 			
 			// 商品期房
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'||this.ywdy.hddy.ywdyxh=='82055'){
 				//判断当前业务是否可扫码
 				if(this.ywdy.hddy.hdwzh == '首活动' && this.modulesData.hd.hdwzh == '首活动'){
 					if (this.autofill && this.autofill.indexOf('_') != -1){
@@ -982,6 +988,7 @@ export default {
 					this.btnType.btns = []
 				}
 			}
+			this.confirmData.isFQR = '是'
 			this.isLoad = false;
 			//动态设置高度
 			let timer = setTimeout(()=>{

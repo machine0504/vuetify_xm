@@ -1865,8 +1865,9 @@ export default {
       let yzData = {};
       yzData.ywxh = this.ywxh;
       yzData.hd = {};
-      yzData.hd.ywxlxh = 81050;
+     
       if(this.ywxh=='82055'){
+        yzData.hd.ywxlxh = 82051;
         yzData.yd_f = this.jsscdj.jd_f
         yzData.yd_gr = this.jsscdj.jd_gr
         //复制用户类型
@@ -1919,6 +1920,7 @@ export default {
           item.js = "出租方"
         })
       }else{
+         yzData.hd.ywxlxh = 81050;
         yzData.jd_f = this.jsscdj.jd_f
         yzData.jd_gr = this.jsscdj.jd_gr
         yzData.jd_gr.forEach(item=>{

@@ -1,12 +1,22 @@
 <template>
   <div class='content-box'>
+    
+    <!-- =======================
+         修改 1: 新增 Loading 遮罩层
+         说明: 当 isLoading 为 true 时显示，遮挡下方内容
+         ======================= -->
+    <div v-if="isLoading" class="page-loading-mask">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">正在加载房源信息...</div>
+    </div>
+
     <!-- 水印层 -->
     <div v-if="versionType.indexOf('北海') >= 0" class="watermark-overlay"></div>
 
     <div class="full-screen-container">
       <v-card class="wrap-card" flat tile v-if="!show">
         
-        <!-- 重庆版本 (保持原样) -->
+        <!-- 重庆版本 -->
         <div v-if="versionType.indexOf('北海') < 0" class="cq-wrap">
            <div class="card-div"><img src="../../assets/bdcselect.png" alt="" height="100" width="100" /></div>
            <div class="card-span"><span v-if="versionType.indexOf('重庆')>=0" style="display: block; font-size: 18px; font-weight: 500">该信息在重庆不动产登记库中真实存在</span></div>
@@ -25,21 +35,18 @@
            </div>
         </div>
 
-        <!-- ########################################################
-             北海版本 (修改：增加外层包裹，将落款移出表格)
-             ######################################################## -->
+        <!-- 北海版本 -->
         <div v-else class="beihai-wrapper">
-          
           <!-- 表格主体 -->
           <div class="beihai-flex-table">
-            <!-- 1. 标题行 -->
+            <!-- 标题行 -->
             <div class="bh-row title-row">
               <div class="bh-cell full-width center-text title-text">
                 {{ywxlxh!='80037'?'出租房源核验详情':'出售房源核验详情'}}
               </div>
             </div>
             
-            <!-- 2. 数据行 -->
+            <!-- 数据行 -->
             <div class="bh-row data-row">
               <div class="bh-cell label-cell">房源核验码编号</div>
               <div class="bh-cell value-cell font-bold" style="color: #000080;" v-if="ywxlxh!='80037'">{{ ywbh ? 'CZHY' + ywbh : '/' }}</div>
@@ -92,7 +99,7 @@
               <div class="bh-cell value-cell">{{ sfyx }}</div>
             </div>
 
-            <!-- 3. 温馨提示行 (内部落款已移除) -->
+            <!-- 温馨提示行 -->
             <div class="bh-row tips-row">
               <div class="bh-cell full-width tips-cell-inner">
                  <div class="tips-content-wrapper">
@@ -108,7 +115,7 @@
             </div>
           </div>
 
-          <!-- 4. 表格外落款 -->
+          <!-- 表格外落款 -->
           <div class="outside-sign">
              北海市房地产交易中心
           </div>
@@ -126,6 +133,9 @@ export default {
   name: 'queryCqHouse',
   data() {
     return {
+      // 修改 2: 添加 isLoading 状态变量
+      isLoading: false, 
+      
       valid: true,
       rules: [(v) => !!v || "不能为空"],
       show: true, 
@@ -139,7 +149,9 @@ export default {
   },
   mounted() {
     this.cksj = '';
-    this.$loading.show();
+    // 这里保留原来的 loading，如果你想完全用自己的 loading，可以注释掉下面这行
+    // this.$loading.show(); 
+    
     const now = new Date();
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -158,14 +170,23 @@ export default {
   },
   methods: {
     handleError() {
+      // 错误时也要关闭 loading
+      this.isLoading = false; 
+      this.$loading.hide(); // 关闭可能的全局loading
       this.$confirm("未查询到相关结果", [{ text: "知道了" }]);
     },
     selectCont() {
-      this.$loading.show()
+      // 修改 3: 请求开始前开启 loading
+      this.isLoading = true;
+   
+
       this.$http
         .get("/query/query/adi/house?ywbh=" + this.$route.query.ywbh)
         .then((res) => {
+          // 修改 3: 请求成功后关闭 loading
+          this.isLoading = false;
           this.$loading.hide();
+
           if (res) {
             this.show = false;
             if (res.bz && res.bz.indexOf('无效') >= 0) {
@@ -179,6 +200,8 @@ export default {
           }
         })
         .catch((err) => {
+          // 修改 3: 请求失败也要关闭 loading
+          this.isLoading = false;
           this.$loading.hide();
           this.handleError();
         });
@@ -189,7 +212,46 @@ export default {
 
 <style scoped>
 /* =========================================
-   1. 基础容器设置
+   修改 4: 新增 Loading 样式
+   ========================================= */
+.page-loading-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff; /* 纯白背景，遮挡底部内容 */
+  z-index: 10000; /* 确保在最上层 (高于水印) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3; /* 浅灰色背景圆环 */
+  border-top: 4px solid #1976d2; /* 蓝色旋转部分 */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+.loading-text {
+  color: #666;
+  font-size: 14px;
+  font-family: sans-serif;
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* =========================================
+   原有样式保持不变
    ========================================= */
 .content-box {
   position: absolute;
@@ -224,10 +286,7 @@ export default {
   background: #fff;
 }
 
-/* =========================================
-   2. Flex 表格核心样式 (北海专属)
-   ========================================= */
-/* 新增：北海整体包裹层，用于垂直排列表格和表格外落款 */
+/* 北海样式 */
 .beihai-wrapper {
   flex: 1;
   display: flex;
@@ -237,7 +296,7 @@ export default {
 }
 
 .beihai-flex-table {
-  flex: 1; /* 表格占据主要空间 */
+  flex: 1; 
   display: flex;
   flex-direction: column;
   border-top: 2px solid #000;
@@ -245,19 +304,11 @@ export default {
   color: #000;
 }
 
-/* --- 行样式 --- */
-.bh-row {
-  display: flex;
-  width: 100%;
-  border-bottom: 1px solid #000;
-}
-
+.bh-row { display: flex; width: 100%; border-bottom: 1px solid #000; }
 .title-row { flex: 1.2; border-bottom: 1px solid #000; }
 .data-row { flex: 1; }
-/* 提示行 Flex 比例，让其自然填充剩余空间 */
 .tips-row { flex: 4; border-bottom: 2px solid #000; }
 
-/* --- 单元格样式 --- */
 .bh-cell {
   border-right: 1px solid #000;
   display: flex;
@@ -276,63 +327,35 @@ export default {
   font-weight: bold;
   background-color: #fff;
 }
-.value-cell { 
-  width: 60%;
-  justify-content: flex-start;
-}
-
+.value-cell { width: 60%; justify-content: flex-start; }
 .center-text { justify-content: center; text-align: center; }
-.title-text { 
-  font-weight: bold; 
-  font-size: clamp(18px, 2.5vh, 22px);
-  letter-spacing: 1px;
-}
+.title-text { font-weight: bold; font-size: clamp(18px, 2.5vh, 22px); letter-spacing: 1px; }
 
-/* --- 温馨提示特有 --- */
 .tips-cell-inner {
   flex-direction: column; 
-  justify-content: flex-start; /* 改为从上排到下 */
+  justify-content: flex-start; 
   align-items: flex-start;
   padding: 12px 10px;
 }
 
-.tips-content-wrapper {
-  width: 100%;
-}
-.tips-title {
-  font-weight: bold;
-  font-size: clamp(13px, 1.8vh, 16px);
-  margin-bottom: 0.5vh;
-}
-.tips-text {
-  font-size: clamp(12px, 1.6vh, 14px);
-  line-height: 1.5;
-  text-align: justify;
-}
+.tips-content-wrapper { width: 100%; }
+.tips-title { font-weight: bold; font-size: clamp(13px, 1.8vh, 16px); margin-bottom: 0.5vh; }
+.tips-text { font-size: clamp(12px, 1.6vh, 14px); line-height: 1.5; text-align: justify; }
 
-/* --- 新增：表格外落款样式 --- */
 .outside-sign {
   width: 100%;
   text-align: center;
   font-weight: bold;
-  font-size: clamp(18px, 2.5vh, 24px); /* 字体稍大 */
+  font-size: clamp(18px, 2.5vh, 24px); 
   letter-spacing: 2px;
-
-  padding-top: 15px; /* 与表格的间距 */
+  padding-top: 15px; 
   padding-bottom: 5px;
 }
 
-.bh-link {
-  color: #1976d2;
-  text-decoration: underline;
-  font-weight: bold;
-  cursor: pointer;
-}
+.bh-link { color: #1976d2; text-decoration: underline; font-weight: bold; cursor: pointer; }
 .font-bold { font-weight: bold; }
 
-/* =========================================
-   3. 水印与杂项
-   ========================================= */
+/* 水印与杂项 */
 .watermark-overlay {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
