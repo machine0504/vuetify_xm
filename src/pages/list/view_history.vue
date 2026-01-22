@@ -305,6 +305,8 @@ export default {
 		  	this.$bit.router.push('/zjjg_directory_relation', { ywbh: item.ywbh, ywxh: item.hddyxh });
       }else if (item.llywmc.indexOf('产权更正登记') != -1) {
 		  	this.$bit.router.push('/detail_cqgz', { ywbh: item.ywbh, ywxh: item.hddyxh });
+      }else if (item.llywmc.indexOf('国有建设用地抵押权转移登记') != -1) {
+		  	this.$bit.router.push('/detail_qf', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('首次登记') != -1) {
 		  	this.$bit.router.push('/detail_scdj', { ywbh: item.ywbh, ywxh: item.hddyxh });
       } else if (item.llywmc.indexOf('维修资金') != -1) {

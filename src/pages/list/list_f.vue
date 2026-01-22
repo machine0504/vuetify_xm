@@ -528,6 +528,13 @@ export default {
 			this.$api.saveData(yzData).then(async (res) => {
 				await this.$loading.hide();
 				await this.$message.success("业务创建成功!");
+				if(this.ywdy.hddy.sjywmc.indexOf('国有建设用地抵押权转移登记')>=0){
+					this.$bit.router.replace("/detail_qf", {
+						ywbh: res,
+						ywxh: this.ywxh,
+					});
+					return
+				}
 				await this.$bit.router.replace("/detail_scdj", {
 					ywbh: res,
 					ywxh: this.ywxh,

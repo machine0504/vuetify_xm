@@ -362,7 +362,8 @@ export default {
     await this.gethouseinfo()
     try {
       this.data.yd_f.zhlist.forEach(val => {
-        this.hCountNo += val.hlist.length;
+        console.log(123,val.hlist.length)
+        this.hCountNo= this.hCountNo + val.hlist.length
         this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
       })
     } catch (error) {

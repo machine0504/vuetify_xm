@@ -62,7 +62,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
                                 }else if (m.sjywmc == '首次登记') {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
-                                }else if (m.sjywmc == '国有建设用地使用权首次登记') {
+                                }else if (m.sjywmc == '国有建设用地使用权首次登记'||m.sjywmc == '国有建设用地抵押权转移登记') {
                                     m.hddyymxh = m.hddyymxh.replace('apply_tddj', 'list_f')
                                 }else if (m.llywmc.indexOf('现房') != -1&&m.llywmc.indexOf('更内容') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
