@@ -99,7 +99,7 @@
               <bit-table ref="lpbTable" :data="listData[danyuanIndex].c" :span-method="objectSpanMethod" :show-header="false" border style="width: 100%; margin-top: 5px">
                 <bit-table-column prop="qsc" align="center" :width="width">
                 </bit-table-column>
-                <el-table-column v-for="(item,index) in itemArr" :key="index" :prop="item" width="120" align="center">
+                <bit-table-column v-for="(item,index) in itemArr" :key="index" :prop="item" width="120" align="center">
                   <template slot-scope="scope">
                     <template v-if="scope.row[item]">
                       <div class="table-card">
@@ -125,7 +125,7 @@
                       </div>
                     </template>
                   </template>
-                </el-table-column>
+                </bit-table-column>
               </bit-table>
             </v-row>
           </v-container>

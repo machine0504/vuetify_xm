@@ -287,6 +287,9 @@
           导出审批单
           <v-btn icon color="red" absolute :right="true" @click="()=>{  obj_daochu={
             yh: '',
+            startDate: '',
+            endDate: '',
+            timeHM: [],
             time: '',
             fwzl: '',
             zmf: '',
@@ -299,8 +302,9 @@
         <v-card-text>
           <v-form ref="form" v-model="valid">
             <bit-select noDefault label="监管银行" v-model="obj_daochu.yh" :items="yhList" item-text="dickey" item-value="dickey" clearable></bit-select>
-            <el-date-picker v-model="obj_daochu.time" value-format="yyyy-MM-dd HH:mm:ss" type="datetimerange" style="margin-top:10px;" range-separator="至" start-placeholder="开始时间" end-placeholder="结束时间">
-            </el-date-picker>
+            <bit-date label="开始日期" :today="false" v-model="obj_daochu.startDate" style="margin-top:10px;"></bit-date>
+            <bit-date label="结束日期" :today="false" v-model="obj_daochu.endDate" style="margin-top:10px;"></bit-date>
+            <bit-time-range v-model="obj_daochu.timeHM" style="margin-top:10px;"></bit-time-range>
             <bit-input label="坐落" v-model="obj_daochu.fwzl"></bit-input>
             <bit-input label="出卖方" v-model="obj_daochu.zmf"></bit-input>
             <bit-input label="买受方" v-model="obj_daochu.msf"></bit-input>
@@ -311,6 +315,9 @@
           <v-spacer></v-spacer>
           <v-btn color="red lighten-4" @click="()=>{obj_daochu={
             yh: '',
+            startDate: '',
+            endDate: '',
+            timeHM: [],
             time: '',
             fwzl: '',
             zmf: '',
@@ -573,6 +580,9 @@ export default {
     ],
     obj_daochu: {
       yh: '',
+      startDate: '',
+      endDate: '',
+      timeHM: [],
       time: '',
       fwzl: '',
       zmf: '',
@@ -605,7 +615,33 @@ export default {
     this.jzwzt = JSON.parse(localStorage.getItem("tempSelectList")).jzwzt
   },
 
+  watch: {
+    'obj_daochu.startDate'() {
+      this.updateExportTime();
+    },
+    'obj_daochu.endDate'() {
+      this.updateExportTime();
+    },
+    'obj_daochu.timeHM'() {
+      this.updateExportTime();
+    }
+  },
   methods: {
+    updateExportTime() {
+      const startDate = this.obj_daochu.startDate;
+      const endDate = this.obj_daochu.endDate;
+      const timeHM = this.obj_daochu.timeHM || [];
+      const startHM = timeHM[0] || '00:00';
+      const endHM = timeHM[1] || '00:00';
+      if (startDate && endDate) {
+        this.obj_daochu.time = [
+          `${startDate} ${startHM}:00`,
+          `${endDate} ${endHM}:00`
+        ];
+      } else {
+        this.obj_daochu.time = '';
+      }
+    },
     //解除限制
     js_dialog(item) {
       this.dialog1 = true;
