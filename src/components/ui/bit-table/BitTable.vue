@@ -1,5 +1,8 @@
 <template>
   <div class="bit-table-wrapper">
+    <div style="display:none">
+      <slot></slot>
+    </div>
     <v-data-table
       :ref="$attrs.ref"
       :headers="computedHeaders"
@@ -19,31 +22,36 @@
       <!-- 默认列渲染 -->
       <template v-slot:item="{ item, index }">
         <tr>
-          <td v-for="header in computedHeaders" :key="header.value" :style="{ textAlign: header.align || 'left', minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: header.align || 'flex-start', padding: '0 16px' }">
-            <!-- 检查是否有对应插槽 -->
-            <slot
-              v-if="hasNamedSlot(header.value)"
-              :name="header.value"
-              :row="item"
-              :$index="index"
-            ></slot>
-            <!-- 检查是否有prop -->
-            <template v-else-if="header.prop">
-              {{ getNestedValue(item, header.prop) }}
-            </template>
-            <!-- 索引列 -->
-            <template v-else-if="header.type === 'index'">
-              {{ indexMethod ? indexMethod(index, item) : index + 1 }}
-            </template>
-            <!-- 其他情况 -->
-            <template v-else>
-              <slot
-                v-if="hasDefaultSlot"
+          <td v-for="header in computedHeaders" :key="header.value" :class="`text-${header.align || 'start'}`">
+            <div :style="{ minHeight: '48px', display: 'flex', alignItems: 'center', justifyContent: header.align === 'center' ? 'center' : (header.align === 'right' ? 'flex-end' : 'flex-start') }">
+              <bit-table-cell
+                v-if="header.scopedSlots && header.scopedSlots.default"
+                :render-func="header.scopedSlots.default"
                 :row="item"
+                :index="index"
                 :column="header"
+              ></bit-table-cell>
+              <slot
+                v-else-if="hasNamedSlot(header.value)"
+                :name="header.value"
+                :row="item"
                 :$index="index"
               ></slot>
-            </template>
+              <template v-else-if="header.prop">
+                {{ getNestedValue(item, header.prop) }}
+              </template>
+              <template v-else-if="header.type === 'index'">
+                {{ indexMethod ? indexMethod(index, item) : index + 1 }}
+              </template>
+              <template v-else>
+                <slot
+                  v-if="hasDefaultSlot"
+                  :row="item"
+                  :column="header"
+                  :$index="index"
+                ></slot>
+              </template>
+            </div>
           </td>
         </tr>
       </template>
@@ -52,8 +60,37 @@
 </template>
 
 <script>
+const BitTableCell = {
+  functional: true,
+  props: {
+    renderFunc: Function,
+    row: Object,
+    index: Number,
+    column: Object
+  },
+  render(h, ctx) {
+    const { renderFunc, row, index, column } = ctx.props
+    return renderFunc({
+      row,
+      $index: index,
+      column,
+      ...row 
+    })
+  }
+}
+
 export default {
   name: 'BitTable',
+  components: {
+    BitTableCell
+  },
+  provide() {
+    return {
+      registerColumn: this.registerColumn,
+      unregisterColumn: this.unregisterColumn,
+      triggerLayout: this.triggerLayout
+    }
+  },
   props: {
     data: {
       type: Array,
@@ -80,56 +117,69 @@ export default {
   },
   data() {
     return {
-      columns: []
+      layoutTrigger: 0
     }
   },
   computed: {
     computedHeaders() {
-      // 从默认插槽中收集列定义
-      const headers = []
-      let index = 0
-      
-      // 处理子组件传递的列配置
-      this.$children.forEach(child => {
-        if (child.$options.name === 'BitTableColumn') {
-          this.processColumn(child, headers, '', index)
-          index++
-        }
-      })
-      
-      return headers
+      const _ = this.layoutTrigger
+      return this.getFlatHeaders(this.columns)
     }
   },
+  created() {
+    this.columns = []
+    if (this.$listeners.indexMethod) {
+      this.indexMethod = this.$listeners.indexMethod
+    }
+    this.triggerLayout = this.debounce(this.realTriggerLayout, 50)
+  },
   methods: {
-    processColumn(column, headers, parentPath = '', index = 0) {
-      const { prop, label, align, width, type, children } = column.$props
-      const columnKey = parentPath ? `${parentPath}.${index}` : `${index}`
-      
-      if (children && children.length > 0) {
-        // 有子列，创建分组列
-        const groupHeader = {
-          text: label,
-          align: align || 'left',
-          value: columnKey,
-          children: []
-        }
-        
-        children.forEach((child, childIndex) => {
-          this.processColumn(child, groupHeader.children, columnKey, childIndex)
-        })
-        
-        headers.push(groupHeader)
-      } else {
-        // 普通列
-        headers.push({
-          text: label,
-          value: prop || columnKey,
-          align: align || 'left',
-          width: width,
-          prop: prop,
-          type: type
-        })
+    debounce(func, wait) {
+      let timeout
+      return function(...args) {
+        clearTimeout(timeout)
+        timeout = setTimeout(() => func.apply(this, args), wait)
       }
+    },
+    realTriggerLayout() {
+      this.layoutTrigger++
+    },
+    registerColumn(column) {
+      this.columns.push(column)
+      this.triggerLayout()
+    },
+    unregisterColumn(column) {
+      const index = this.columns.indexOf(column)
+      if (index > -1) {
+        this.columns.splice(index, 1)
+        this.triggerLayout()
+      }
+    },
+    getFlatHeaders(columns) {
+      const headers = []
+      columns.forEach((col, index) => {
+        const children = col.childColumns && col.childColumns.length > 0 
+          ? col.childColumns 
+          : col.$props.children
+        
+        if (children && children.length > 0) {
+          headers.push(...this.getFlatHeaders(children))
+        } else {
+          const { prop, label, align, width, type } = col.$props
+          const scopedSlots = col.$scopedSlots || col.scopedSlots
+          
+          headers.push({
+            text: label,
+            value: prop || `column-${index}-${Math.random()}`, // Ensure unique value
+            align: align || 'left',
+            width: width,
+            prop: prop,
+            type: type,
+            scopedSlots: scopedSlots // 保存 scopedSlots
+          })
+        }
+      })
+      return headers
     },
     getNestedValue(obj, path) {
       if (!path) return ''
@@ -148,12 +198,6 @@ export default {
     },
     hasDefaultSlot() {
       return this.$scopedSlots.default !== undefined
-    }
-  },
-  created() {
-    // 从父组件获取indexMethod方法
-    if (this.$listeners.indexMethod) {
-      this.indexMethod = this.$listeners.indexMethod
     }
   }
 }

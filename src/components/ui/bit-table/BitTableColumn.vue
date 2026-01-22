@@ -8,6 +8,17 @@
 <script>
 export default {
   name: 'BitTableColumn',
+  inject: {
+    registerColumn: { default: null },
+    unregisterColumn: { default: null },
+    triggerLayout: { default: null }
+  },
+  provide() {
+    return {
+      registerColumn: this.registerChildColumn,
+      unregisterColumn: this.unregisterChildColumn
+    }
+  },
   props: {
     // 字段名
     prop: {
@@ -41,23 +52,45 @@ export default {
       default: () => []
     }
   },
-  data() {
-    return {
-      // 用于存储子列组件
-      childColumns: []
+  created() {
+    this.childColumns = []
+  },
+  methods: {
+    registerChildColumn(column) {
+      this.childColumns.push(column)
+      if (this.triggerLayout) {
+        this.triggerLayout()
+      }
+    },
+    unregisterChildColumn(column) {
+      const index = this.childColumns.indexOf(column)
+      if (index > -1) {
+        this.childColumns.splice(index, 1)
+        if (this.triggerLayout) {
+          this.triggerLayout()
+        }
+      }
+    },
+    getColumnConfig() {
+      return {
+        ...this.$props,
+        childColumns: this.childColumns,
+        scopedSlots: this.$scopedSlots
+      }
     }
   },
   mounted() {
-    // 收集子列组件
-    this.$children.forEach(child => {
-      if (child.$options.name === 'BitTableColumn') {
-        this.childColumns.push(child)
-      }
-    })
+    if (this.registerColumn) {
+      this.registerColumn(this)
+    }
+  },
+  beforeDestroy() {
+    if (this.unregisterColumn) {
+      this.unregisterColumn(this)
+    }
   }
 }
 </script>
 
 <style scoped>
-/* 这个组件不需要样式，因为它不渲染可见内容 */
 </style>
