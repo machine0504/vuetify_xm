@@ -28,8 +28,7 @@ import VueVirtualScroller from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 Vue.use(VueVirtualScroller)
 
-import element from './element/index'
-Vue.use(element)
+
 //引入wx jssdk
 import wx from "weixin-js-sdk";
 Vue.prototype.$wx = wx
@@ -224,6 +223,9 @@ Vue.use(BitTip)
 import BitTimeRange from '@/components/ui/bit-time-range/index.js'
 Vue.use(BitTimeRange)
 
+//bit-table组件
+import BitTable from '@/components/ui/bit-table/index.js'
+Vue.use(BitTable)
 
 //资源-地籍区组件：bit-res-djq
 import BitResDjq from '@/components/res/bit-res-djq/index.js'

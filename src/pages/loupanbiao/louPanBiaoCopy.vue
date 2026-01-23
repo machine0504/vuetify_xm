@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
   <div class="page-loupanbiao" ref="loupanbiaoDiv" v-if="!isLoad">
     <!-- 提示信息 -->
@@ -97,10 +96,10 @@
         <v-carousel-item v-for="(items1,index1) in listData" :key="index1">
           <v-container v-fixed-scroll="test" no-gutters style="height:100%;overflow-y: hidden;">
             <v-row id="waibu_row" cols="12" style="max-height:100%;overflow-y: scroll;border: solid 1px #d1d4d6;margin-top:-15px;" no-gutters>
-              <el-table ref="lpbTable" :data="listData[danyuanIndex].c" :span-method="objectSpanMethod" :show-header="false" border style="width: 100%; margin-top: 5px">
-                <el-table-column prop="qsc" align="center" :width="width">
-                </el-table-column>
-                <el-table-column v-for="(item,index) in itemArr" :key="index" :prop="item" width="120" align="center">
+              <bit-table ref="lpbTable" :data="listData[danyuanIndex].c" :span-method="objectSpanMethod" :show-header="false" border style="width: 100%; margin-top: 5px">
+                <bit-table-column prop="qsc" align="center" :width="width">
+                </bit-table-column>
+                <bit-table-column v-for="(item,index) in itemArr" :key="index" :prop="item" width="120" align="center">
                   <template slot-scope="scope">
                     <template v-if="scope.row[item]">
                       <div class="table-card">
@@ -126,8 +125,8 @@
                       </div>
                     </template>
                   </template>
-                </el-table-column>
-              </el-table>
+                </bit-table-column>
+              </bit-table>
             </v-row>
           </v-container>
         </v-carousel-item>

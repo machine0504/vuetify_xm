@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-time-picker 组件 -->
 <template>
   <div class="page-list pa-4">
     <v-btn class="mb-1 ml-2 mt-1" color="primary" @click="add()" v-if="grInfo.dqdwlb.indexOf('住建') == -1&&grInfo.dqdwlb.indexOf('资规') == -1">

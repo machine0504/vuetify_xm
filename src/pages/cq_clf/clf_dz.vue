@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
@@ -25,61 +24,59 @@
         </div>
         <div class='table-div'  ref='resultRef'>
             <div class="table-title">存量房资金监管自动对账表</div>
-            <el-table
+            <bit-table
                 :data="listData"
                  border
-                :header-cell-style="{ background: '#f5f7fa', color: '#606266', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
-                :cell-style="{ textAlign: 'center', borderRight: '1px solid #EBEEF5', borderBottom: '1px solid #EBEEF5' }"
                 style="width: 100%; min-width: 1200px;">
-                <el-table-column type="index" align="center" label="序号" width="70"></el-table-column>
-                <el-table-column prop="jyfqsj" align='center' label="对账时间" width="130"></el-table-column>
-                <el-table-column prop="dwqc" align='center' label="监管银行" width="160"></el-table-column>
-                <el-table-column prop="lzh" align='center' label="监管账号" width="210"></el-table-column>
-                <el-table-column prop="lzhye" align='center' label="监管金额" width="140"></el-table-column>
+                <bit-table-column type="index" align="center" label="序号" width="70"></bit-table-column>
+                <bit-table-column prop="jyfqsj" align='center' label="对账时间" width="130"></bit-table-column>
+                <bit-table-column prop="dwqc" align='center' label="监管银行" width="160"></bit-table-column>
+                <bit-table-column prop="lzh" align='center' label="监管账号" width="210"></bit-table-column>
+                <bit-table-column prop="lzhye" align='center' label="监管金额" width="140"></bit-table-column>
 
-                <el-table-column align='center' label="入账合计">
-                    <el-table-column align='center' label="入账金额" width="160">
+                <bit-table-column align='center' label="入账合计">
+                    <bit-table-column align='center' label="入账金额" width="160">
                         <template slot-scope="scope">
                           <span v-if="!scope.row.xzhbqfs && !scope.row.rzlx">—</span>
                           <span v-else>{{ (scope.row.xzhbqfs || 0) }} / {{ (scope.row.rzlx || 0) }}</span>
                         </template>
-                    </el-table-column>
-                    <el-table-column prop="jsje" align='center' label="利息" width="110"></el-table-column>
-                    <el-table-column  align='center' label="合计" width="140">
+                    </bit-table-column>
+                    <bit-table-column prop="jsje" align='center' label="利息" width="110"></bit-table-column>
+                    <bit-table-column  align='center' label="合计" width="140">
                         <template slot-scope="scope">
                           <span  v-if="scope.row.xzhbqfs==null && scope.row.rzlx==null">—</span>
                           <span  v-else>{{ (Number(scope.row.xzhbqfs||0) + Number(scope.row.rzlx||0)).toFixed(2) }}</span>
                         </template>
-                    </el-table-column>
-                </el-table-column>
+                    </bit-table-column>
+                </bit-table-column>
 
-                <el-table-column  align='center' label="转出合计">
-                    <el-table-column prop="sl" align='center' label="划款金额" width="140"></el-table-column>
-                    <el-table-column prop="xzhye" align='center' label="退款金额" width="140"></el-table-column>
-                    <el-table-column prop="fkjdbl" align='center' label="利息" width="110"></el-table-column>
-                    <el-table-column  align='center' label="合计" width="140">
+                <bit-table-column  align='center' label="转出合计">
+                    <bit-table-column prop="sl" align='center' label="划款金额" width="140"></bit-table-column>
+                    <bit-table-column prop="xzhye" align='center' label="退款金额" width="140"></bit-table-column>
+                    <bit-table-column prop="fkjdbl" align='center' label="利息" width="110"></bit-table-column>
+                    <bit-table-column  align='center' label="合计" width="140">
                         <template slot-scope="scope">
                           <span  v-if="scope.row.lzhbqfs==null && scope.row.jmje==null && scope.row.czlx==null">—</span>
                           <span  v-else>{{ (Number(scope.row.lzhbqfs||0) + Number(scope.row.jmje||0) + Number(scope.row.czlx||0)).toFixed(2) }}</span>
                         </template>
-                    </el-table-column>
-                </el-table-column>
+                    </bit-table-column>
+                </bit-table-column>
 
-                <el-table-column align='center' label="银行出入账信息">
-                    <el-table-column prop="jmje" align='center' label="入账金额" width="140"></el-table-column>
-                    <el-table-column prop="lzhbqfs" align='center' label="转出金额" width="140"></el-table-column>
-                    <el-table-column prop="sfzjs" align='center' label="主账户结息" width="140"></el-table-column>
-                </el-table-column>
+                <bit-table-column align='center' label="银行出入账信息">
+                    <bit-table-column prop="jmje" align='center' label="入账金额" width="140"></bit-table-column>
+                    <bit-table-column prop="lzhbqfs" align='center' label="转出金额" width="140"></bit-table-column>
+                    <bit-table-column prop="sfzjs" align='center' label="主账户结息" width="140"></bit-table-column>
+                </bit-table-column>
 
-                <el-table-column align='center' label="账务核对结果">
-                    <el-table-column align='center' label="是否相符" width="120">
+                <bit-table-column align='center' label="账务核对结果">
+                    <bit-table-column align='center' label="是否相符" width="120">
                         <template slot-scope="scope">
                           <span v-if='scope.row.sfzzt==1' class="result-text ok" @click='showDio(scope.row)'>是</span>
                           <span v-else class="result-text bad" @click='showDio(scope.row)'>否</span>
                         </template>
-                    </el-table-column>
-                </el-table-column>
-            </el-table>
+                    </bit-table-column>
+                </bit-table-column>
+            </bit-table>
         </div>
         <ProgressBar v-if="progressBarVisible" />
         <div  class="text-center pt-2" >
@@ -427,13 +424,7 @@ import { http_no_response } from '@/common/http';
   background: #f0f0f0;
 }
 
-::v-deep .el-table th{
-  background: #fff;
-  color: #333;
-}
-::v-deep .el-table--border, ::v-deep .el-table td, ::v-deep .el-table th.is-leaf{
-  border-color: #dcdfe6;
-}
+
 
 .result-text{
   cursor: pointer;

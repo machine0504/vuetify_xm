@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
@@ -23,26 +22,26 @@
             </v-row>
         </div>
         <div class='table-div'  ref='resultRef'>
-            <el-table
+            <bit-table
                 :data="listData"
                 style="width: 100%">
              
-                <el-table-column prop="dwqc" align='center' label="交存银行" ></el-table-column>
-                <el-table-column prop="lzh" align='center' label="银行账号" ></el-table-column>
-                <el-table-column prop="xq" align='center' label="小区名称" ></el-table-column>
-                <el-table-column prop="ld" align='center' label="楼栋号" ></el-table-column>
-                <el-table-column prop="fh" align='center' label="房号" ></el-table-column>
-                <el-table-column align='center' label="入金合计(收款+利息)" >
-                    <el-table-column prop="xzhbqfs" align='center' label="收款" ></el-table-column>
-                    <el-table-column prop="lx1"  align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column  align='center' label="出金合计（出款+退款+利息）" >
-                    <el-table-column prop="lzhbqfs" align='center' label="出款" ></el-table-column>
-                    <el-table-column prop="jmje" align='center' label="退款" ></el-table-column>
-                    <el-table-column prop="lx2" align='center' label="利息" ></el-table-column>
-                </el-table-column>
-                <el-table-column prop="lzhye" align='center' label="账户余额" ></el-table-column>
-            </el-table>
+                <bit-table-column prop="dwqc" align='center' label="交存银行" ></bit-table-column>
+                <bit-table-column prop="lzh" align='center' label="银行账号" ></bit-table-column>
+                <bit-table-column prop="xq" align='center' label="小区名称" ></bit-table-column>
+                <bit-table-column prop="ld" align='center' label="楼栋号" ></bit-table-column>
+                <bit-table-column prop="fh" align='center' label="房号" ></bit-table-column>
+                <bit-table-column align='center' label="入金合计(收款+利息)" >
+                    <bit-table-column prop="xzhbqfs" align='center' label="收款" ></bit-table-column>
+                    <bit-table-column prop="lx1"  align='center' label="利息" ></bit-table-column>
+                </bit-table-column>
+                <bit-table-column  align='center' label="出金合计（出款+退款+利息）" >
+                    <bit-table-column prop="lzhbqfs" align='center' label="出款" ></bit-table-column>
+                    <bit-table-column prop="jmje" align='center' label="退款" ></bit-table-column>
+                    <bit-table-column prop="lx2" align='center' label="利息" ></bit-table-column>
+                </bit-table-column>
+                <bit-table-column prop="lzhye" align='center' label="账户余额" ></bit-table-column>
+            </bit-table>
         </div>
         
         <div  class="text-center pt-2" >

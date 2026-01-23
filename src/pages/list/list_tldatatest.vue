@@ -1,27 +1,26 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef">
         </div>
         <div class='table-div'  ref='resultRef'>
-            <el-table
+            <bit-table
                 :data="listData"
                 style="width: 100%">
-                <el-table-column prop="cjsj" align='center' label="创建时间" ></el-table-column>
-                <el-table-column prop="ywbh" align='center' label="业务编号" ></el-table-column>
-                <el-table-column prop="llywmc" align='center' label="业务名称" ></el-table-column>
+                <bit-table-column prop="cjsj" align='center' label="创建时间" ></bit-table-column>
+                <bit-table-column prop="ywbh" align='center' label="业务编号" ></bit-table-column>
+                <bit-table-column prop="llywmc" align='center' label="业务名称" ></bit-table-column>
                
-                <el-table-column prop="zl" align='center' label="坐落" ></el-table-column>
-                <el-table-column prop="hdmc" align='center' label="业务步骤" ></el-table-column>
+                <bit-table-column prop="zl" align='center' label="坐落" ></bit-table-column>
+                <bit-table-column prop="hdmc" align='center' label="业务步骤" ></bit-table-column>
 
-                <el-table-column  align='center' label="操作" >
+                <bit-table-column  align='center' label="操作" >
                     <template slot-scope="scope">
                         <v-btn  color="primary" >进度</v-btn>
                         <v-btn style="margin-right: 5px;" @click='detail(scope.row)' color="primary" >详情</v-btn>
                     
                     </template>
-                </el-table-column>
-            </el-table>
+                </bit-table-column>
+            </bit-table>
         </div>
         
         <div  class="text-center pt-2" >
