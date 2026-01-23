@@ -601,7 +601,7 @@ const numUppercase = ( num ) => {
 //房屋分组
 const housesGroupFn = (data, hddy, addObj) => {
     let dqCity = window.baseConfig ? window.baseConfig.versionType : '';
-    console.log('原始数据:', JSON.stringify(data));
+    // console.log('原始数据:', JSON.stringify(data));
 
     if (!data) {
         data = [];
@@ -647,12 +647,12 @@ const housesGroupFn = (data, hddy, addObj) => {
             ...addObj
         };
         dyMask.push(data[i].dy);
-        
+
         // 修正起始层和终止层
         if (!data[i].zhzhc) {
             data[i].zhzhc = data[i].qsc;
         }
-        
+
         // 收集楼层信息用于补全
         if (data[i].qsc) {
             cMask.push(data[i].qsc);
@@ -671,8 +671,8 @@ const housesGroupFn = (data, hddy, addObj) => {
             hasYC = true;
         }
 
-        data[i].uuid = uuid();
-        data[i].canSelect = returnCanSelectFn(data[i], hddy);
+        data[i].uuid = uuid(); // 确保 uuid 函数存在
+        data[i].canSelect = returnCanSelectFn(data[i], hddy); // 确保此函数存在
         allCount++;
 
         if (data[i].syq == 'true') syqCount++;
@@ -688,7 +688,7 @@ const housesGroupFn = (data, hddy, addObj) => {
     // --- 第二步：构建三维数组 (单元 -> 层 -> 户) ---
     for (let k = 0; k < data.length; k++) {
         let index_dy = dyMask.indexOf(data[k].dy);
-        let index_c = cMask.indexOf(data[k].qsc); // 注意：这里初步分组按起始层分
+        let index_c = cMask.indexOf(data[k].qsc);
 
         if (!zhData.dy[index_dy]) {
             zhData.dy[index_dy] = {
@@ -697,21 +697,16 @@ const housesGroupFn = (data, hddy, addObj) => {
                 sfyx: '0'
             }
         }
-        // 初始化层对象
-        // 注意：这里可能同一个index_c会被多次访问，需要查找现有的
-        // 由于上面是用 indexOf(cMask)，这可能导致稀疏数组，后面需要 filter
-        // 建议直接查找已存在的层对象，或者保持原逻辑后续排序
         if (!zhData.dy[index_dy].c[index_c]) {
             zhData.dy[index_dy].c[index_c] = {
                 h: [],
                 qsc: data[k].qsc,
-                zhzhc: data[k].qsc, // 初始默认为起始层，后面跃层逻辑会处理
+                zhzhc: data[k].qsc,
                 dy: data[k].dy,
                 sfyx: '0'
             }
         }
 
-        // 插入房间
         if (reg.test(+((data[k].fh + '').replace(/[^0-9]/ig, '')))) {
             zhData.dy[index_dy].c[index_c].h.push({ ...data[k]
             })
@@ -721,32 +716,27 @@ const housesGroupFn = (data, hddy, addObj) => {
         }
     }
 
-    // 清除空单元和空层 (因为使用了 indexOf 可能会产生 empty slots)
+    // 清除空单元和空层
     zhData.dy = zhData.dy.filter(item => item);
     zhData.dy.forEach(dy => {
         dy.c = dy.c.filter(item => item);
     });
 
     // --- 第三步：计算层范围并补全缺失楼层 ---
-    // 必须在跃层处理前补全所有中间楼层，否则索引计算会出错
     zhData.dy.forEach(valDy => {
-        // 计算该单元的最大最小层
         let minC = null;
         let maxC = null;
 
         valDy.c.forEach(c => {
-            if (minC === null || c.qsc < minC) minC = c.qsc;
-            if (maxC === null || c.zhzhc > maxC) maxC = c.zhzhc;
-            // 同时更新当前层的最大终止层（如果有跃层数据进来）
+            if (minC === null || Number(c.qsc) < minC) minC = Number(c.qsc);
+            if (maxC === null || Number(c.zhzhc) > maxC) maxC = Number(c.zhzhc);
             c.h.forEach(h => {
-                if(h.zhzhc > maxC) maxC = h.zhzhc; 
+                if (Number(h.zhzhc) > maxC) maxC = Number(h.zhzhc);
             })
         });
 
-        // 补全 minC 到 maxC 之间的所有楼层
         if (minC !== null && maxC !== null) {
             for (let i = minC; i <= maxC; i++) {
-                // 排除0层（通常没有0层，除非特殊业务）
                 let cNum = +((i + '').replace(/[^0-9|-]/ig, ''));
                 if (cNum != 0) {
                     let exists = valDy.c.find(item => item.qsc == i);
@@ -765,23 +755,20 @@ const housesGroupFn = (data, hddy, addObj) => {
     });
 
     // --- 第四步：排序 (单元、层、户) ---
-    // 单元排序
     zhData.dy.sort((a, b) => {
         let szA = +((a.dy + '').replace(/[^0-9]/ig, ''));
         let szB = +((b.dy + '').replace(/[^0-9]/ig, ''));
         return (reg.test(szA) && reg.test(szB)) ? szA - szB : -1;
     });
 
-    // 层排序 (从高到低，视觉习惯)
     zhData.dy.forEach(val => {
         val.c.sort((a, b) => {
-            let szA = +((b.qsc + '').replace(/[^0-9|-]/ig, '')); // 注意这里是 b - a
+            let szA = +((b.qsc + '').replace(/[^0-9|-]/ig, ''));
             let szB = +((a.qsc + '').replace(/[^0-9|-]/ig, ''));
             return (reg.test(szA) && reg.test(szB)) ? szA - szB : -1;
         })
     });
 
-    // 户排序 (从左到右)
     zhData.dy.forEach(val => {
         val.c.forEach(va => {
             va.h.sort((a, b) => {
@@ -793,57 +780,83 @@ const housesGroupFn = (data, hddy, addObj) => {
     });
 
 
-    // --- 第五步：跃层处理 (关键修复) ---
+    // --- 第五步：跃层处理 (修复逻辑) ---
+    // 核心修复：先进行矩阵对齐，确保每一列代表相同的房号后缀，避免移动数据时覆盖错误
     if (hasYC) {
         try {
             zhData.dy.forEach(dy => {
-                let fhDone = []; // 记录已处理的房号
+                let fhDone = [];
 
-                // 1. 规整矩阵：计算最大列宽并补齐
-                // 这一步至关重要，保证每一层的 h 数组长度一致，可以直接通过索引操作
-                let maxLength = 0;
-                dy.c.forEach(c => {
-                    if (c.h.length > maxLength) maxLength = c.h.length;
+                // ============================================
+                // 5.1 矩阵对齐 (新增逻辑)
+                // ============================================
+                
+                // 1. 收集当前单元所有出现过的“房号后缀” (列标识)
+                let colKeys = new Set();
+                dy.c.forEach(layer => {
+                    layer.h.forEach(room => {
+                        if (room && room.fh) {
+                            // 尝试去除楼层号获取后缀 (例如 101->01, 1001->01)
+                            // 如果无法匹配，默认使用完整房号，保证数据不丢
+                            let strFh = room.fh + '';
+                            let strQsc = room.qsc + '';
+                            let suffix = strFh;
+                            if (strFh.startsWith(strQsc)) {
+                                suffix = strFh.substring(strQsc.length);
+                            }
+                            colKeys.add(suffix);
+                            // 将计算出的后缀暂存，方便后续匹配
+                            room._suffix = suffix; 
+                        }
+                    });
                 });
 
-                // 补齐所有层的房间数组
-                dy.c.forEach(c => {
-                    while (c.h.length < maxLength) {
-                        c.h.push(''); // 使用空字符串占位
-                    }
+                // 2. 对列标识进行排序 (保持视觉上的左->右顺序)
+                let sortedCols = Array.from(colKeys).sort((a, b) => {
+                    let szA = +((a + '').replace(/[^0-9]/ig, ''));
+                    let szB = +((b + '').replace(/[^0-9]/ig, ''));
+                    return (reg.test(szA) && reg.test(szB)) ? szA - szB : (a > b ? 1 : -1);
                 });
 
-                // 2. 移动跃层数据
-                // 反转数组，使楼层从低到高排列 (index 0 是最低层)，方便计算层差
-                // 注意：前面的排序是 高->低，所以 reverse 后变成 低->高
+                // 3. 重构每一层的 rooms 数组，使其严格对齐
+                dy.c.forEach(layer => {
+                    let newH = sortedCols.map(key => {
+                        // 在当前层查找匹配该后缀的房间
+                        let found = layer.h.find(r => r._suffix === key);
+                        return found || ''; // 如果该位置没有房间，填空字符串
+                    });
+                    layer.h = newH;
+                });
+                
+                // ============================================
+                // 5.2 移动跃层数据 (原有逻辑优化)
+                // ============================================
+
+                // 反转数组，从低层到高层处理
                 let c = dy.c.reverse(); 
 
                 for (let i = 0; i < c.length; i++) {
-                    // 遍历当前层的每一个房间
-                    for (let j = 0; j < maxLength; j++) { // 使用 maxLength 遍历
+                    // 使用重构后的固定长度进行遍历
+                    for (let j = 0; j < sortedCols.length; j++) { 
                         let house = c[i].h[j];
 
                         // 判断是否是有效的跃层数据
                         if (house && typeof house === 'object' && house.qsc && house.zhzhc) {
-                            
-                            // 仅处理跃层 (起始层 != 终止层) 且 未处理过的房号
                             if (house.qsc != house.zhzhc && fhDone.indexOf(house.fh) < 0) {
                                 fhDone.push(house.fh);
 
                                 let spliceH = { ...house };
-                                // 计算层数差 (由于我们已经补全了所有中间楼层，索引差等于层数差)
-                                // 注意：如果中间有0层被跳过，这里的逻辑可能需要根据 qsc 数值精确查找索引
-                                // 但通常补全逻辑已经处理了连续性。
-                                // 更稳妥的方式是查找目标层在数组中的 index
                                 
+                                // 查找目标层 (终止层) 的索引
                                 let targetLayerIndex = c.findIndex(layer => layer.qsc == house.zhzhc);
                                 
+                                // 只有当目标层存在且比当前层高时才移动
                                 if (targetLayerIndex > -1 && targetLayerIndex > i) {
-                                    // 1. 将数据移动到目标层（最高层）的对应位置 [j]
-                                    // 直接覆盖，不要 splice
-                                    if(c[targetLayerIndex].h.length > j) {
-                                        c[targetLayerIndex].h[j] = spliceH;
-                                    }
+                                    
+                                    // 1. 将数据移动到目标层 (因为矩阵已对齐，索引 j 是安全的)
+                                    // 即使目标位置有占位符 ''，也可以覆盖
+                                    // 如果目标位置已有数据（非空），说明数据有冲突，按跃层逻辑覆盖
+                                    c[targetLayerIndex].h[j] = spliceH;
 
                                     // 2. 清空当前层（起始层）的位置
                                     c[i].h[j] = '';
@@ -875,16 +888,16 @@ const housesGroupFn = (data, hddy, addObj) => {
         valDy.maxCNo = '';
 
         valDy.c.forEach(valC => {
-            // 重新计算最大户数 (因为跃层处理可能改变了行的内容，虽然长度没变，但统计逻辑保持)
-            // 过滤掉空字符串占位符来统计有效户数（如果是为了显示表格，其实 length 比较好）
-            // 这里保持原逻辑，统计 length
+            // 统计最大列数
             valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
 
             valC.h.forEach((valH) => {
                 if (valH && typeof valH === 'object') {
                     if (!valH.sfyx) valH.sfyx = '0';
                     
-                    // 重新计算最大最小层
+                    // 清理临时字段
+                    delete valH._suffix;
+
                     if (valDy.minCNo === '') {
                         valDy.minCNo = valH.qsc;
                     } else {
@@ -911,7 +924,7 @@ const housesGroupFn = (data, hddy, addObj) => {
     zhData.xzqCount = xzqCount;
     zhData.wqlCount = wqlCount;
 
-    console.log('处理后数据:', zhData);
+    // console.log('处理后数据:', zhData);
     return zhData;
 }
 
