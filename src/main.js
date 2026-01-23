@@ -28,8 +28,7 @@ import VueVirtualScroller from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 Vue.use(VueVirtualScroller)
 
-import element from './element/index'
-Vue.use(element)
+
 //引入wx jssdk
 import wx from "weixin-js-sdk";
 Vue.prototype.$wx = wx
