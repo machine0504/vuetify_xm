@@ -1,284 +1,302 @@
 <!DOCTYPE html>
 <html lang="en" style="width: 100%;overflow-x: hidden;">
-	<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
-		<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
-		<meta name="renderer" content="webkit">
-		<meta name="force-rendering" content="webkit">
-		<!-- <meta http-equiv="Content-Security-Policy" content="default-src *;script-src *;style-src *;img-src *;media-src *;font-src *;object-src *;child-src *;frame-ancestors *;connect-src *;worker-src *;manifest-src *;unsafe-eval *;"/>  -->
-		<!-- <meta http-equiv="Content-Security-Policy" content="default-src http: https: 'unsafe-eval' 'unsafe-inline' 'self' *;img-src * blob: data:"/>  -->
-		<link rel="icon" href="./logo.ico">
-		<title></title>
-		<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900">
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+	<meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1">
+	<meta name="renderer" content="webkit">
+	<meta name="force-rendering" content="webkit">
+	<!-- <meta http-equiv="Content-Security-Policy" content="default-src *;script-src *;style-src *;img-src *;media-src *;font-src *;object-src *;child-src *;frame-ancestors *;connect-src *;worker-src *;manifest-src *;unsafe-eval *;"/>  -->
+	<!-- <meta http-equiv="Content-Security-Policy" content="default-src http: https: 'unsafe-eval' 'unsafe-inline' 'self' *;img-src * blob: data:"/>  -->
+	<link rel="icon" href="./logo.ico">
+	<title></title>
+	<!-- <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900">
 					<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css"> -->
-		<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.min.css"/> -->
-		<link href="assets/cdn/fonts.css" />
-		<link href="assets/cdn/jsdelivr.css" />
-		<link href="assets/cdn/cloudflare.css" />
-		<script>
-			if (!Array.prototype.at) {
-				Array.prototype.at = function(index) {
-					// 处理负索引
-					const len = this.length;
-					index = index >= 0 ? index : len + index;
-					return index < 0 || index >= len ? undefined : this[index];
-				};
+	<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.0.0/animate.min.css"/> -->
+	<link href="assets/cdn/fonts.css" />
+	<link href="assets/cdn/jsdelivr.css" />
+	<link href="assets/cdn/cloudflare.css" />
+	<script>
+		if (!Array.prototype.at) {
+			Array.prototype.at = function (index) {
+				// 处理负索引
+				const len = this.length;
+				index = index >= 0 ? index : len + index;
+				return index < 0 || index >= len ? undefined : this[index];
+			};
+		}
+		function randomFn() {
+			function ran() {
+				return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
 			}
-			function randomFn(){
-				function ran() {
-					return (((1 + Math.random()) * 0x10000) | 0).toString(16).substring(1);
-				}
-				return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
-			}
-			document.write("<script type='text/javascript' src='./config.js?random=" + randomFn() + "'><\/script>");
-		</script>
-		<script type="text/javascript" src="./llqrcode.js" defer></script> 
-		<script type="text/javascript" src="./baseConfig.js"></script>
-		<script type="text/javascript" src="./sm2/crypto-js.js" ></script>
-		<script type="text/javascript" src="./sm2/sm2.js" ></script>
-		<!-- 盐城电子签章 key -->
-		<script>
-			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
-				document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
-				document.write("<script type='text/javascript' src='./json2.js'><\/script>");
-				document.write("<script type='text/javascript' src='./jsgxca-client-kits-A1-1.1.0.js'><\/script>");
-			}
-		</script>
-		<!-- <script type="text/javascript" src="./jquery.min.js"></script>
+			return (((new Date().getTime()).toString(36).substring(1)) + ran() + ran());
+		}
+		document.write("<script type='text/javascript' src='./config.js?random=" + randomFn() + "'><\/script>");
+	</script>
+	<script type="text/javascript" src="./llqrcode.js" defer></script>
+	<script type="text/javascript" src="./baseConfig.js"></script>
+	<script type="text/javascript" src="./sm2/crypto-js.js"></script>
+	<script type="text/javascript" src="./sm2/sm2.js"></script>
+	<!-- 盐城电子签章 key -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+			document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
+			document.write("<script type='text/javascript' src='./json2.js'><\/script>");
+			document.write("<script type='text/javascript' src='./jsgxca-client-kits-A1-1.1.0.js'><\/script>");
+		}
+	</script>
+
+	<!-- <script type="text/javascript" src="./jquery.min.js"></script>
 		<script type="text/javascript" src="./json2.js"></script>
 		<script type="text/javascript" src="./jsgxca-client-kits-A1-1.1.0.js"></script> -->
-		<!-- 必特思维 -->          
-		 <script type="text/javascript" src="bitplus://bitservice-plug/cordova.js"></script> 
-		<!-- 皖事通 -->
-		<script >
-			if(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('马鞍山')!=-1){
-                document.write("<script type='text/javascript' src='./jsSDK/croods.js'><\/script>");
-				document.write("<script type='text/javascript' src='./jsSDK/webcam.js'><\/script>");
-			}
-		</script>
-		<!-- <script type="text/javascript" src="./jsSDK/croods.js"></script>
+	<!-- 必特思维 -->
+	<script type="text/javascript" src="bitplus://bitservice-plug/cordova.js"></script>
+	<!-- 皖事通 -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1 || window.baseConfig.versionType.indexOf('马鞍山') != -1) {
+			document.write("<script type='text/javascript' src='./jsSDK/croods.js'><\/script>");
+			document.write("<script type='text/javascript' src='./jsSDK/webcam.js'><\/script>");
+		}
+	</script>
+	<!-- <script type="text/javascript" src="./jsSDK/croods.js"></script>
 		<script type="text/javascript" src="./jsSDK/webcam.js"></script> -->
-		<!-- 皖事通人脸识别 安卓调用 -->
-		<script >
-			if(window.baseConfig.versionType.indexOf('铜陵')!=-1||window.baseConfig.versionType.indexOf('马鞍山')!=-1){
-                document.write("<script type='text/javascript' src='./jsSDK/wst_hydra_1.0.1.js'><\/script>");
+	<!-- 皖事通人脸识别 安卓调用 -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('铜陵') != -1 || window.baseConfig.versionType.indexOf('马鞍山') != -1) {
+			document.write("<script type='text/javascript' src='./jsSDK/wst_hydra_1.0.1.js'><\/script>");
+		}
+	</script>
+	<!-- <script type="text/javascript" src="./jsSDK/wst_hydra_1.0.1.js" charset="utf-8"></script> -->
+	<!-- 我的连云港 -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('连云港') != -1) {
+			document.write("<script type='text/javascript' src='./jsSDK/dsbridge.js'><\/script>");
+		}
+	</script>
+	<!-- 我的盐城 -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('盐城') != -1) {
+			// document.write("<script type='text/javascript' src='./jsSDK/jpasc-0.4.0.js'><\/script>");
+			document.write("<script type='text/javascript' src='https://static.myyancheng.com.cn/api/jpasc-0.4.7.js'><\/script>");
+		}
+	</script>
+	<script>
+		if (window.baseConfig.versionType.indexOf('宝鸡') != -1) {
+			document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
+			if (window.baseConfig.lb.indexOf('测试') == -1) {
+				document.write("<script type='text/javascript' src='https://api.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
+			} else {
+				document.write("<script type='text/javascript' src='https://debug.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
+
 			}
-		</script>
-		<!-- <script type="text/javascript" src="./jsSDK/wst_hydra_1.0.1.js" charset="utf-8"></script> -->
-		<!-- 我的连云港 -->
-		<script >
-			if(window.baseConfig.versionType.indexOf('连云港')!=-1){
-                document.write("<script type='text/javascript' src='./jsSDK/dsbridge.js'><\/script>");
+
+		}
+	</script>
+	<!-- 北海 智桂通 -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('北海') != -1) {
+			document.write("<script type='text/javascript' src='https://zgtapp.zwfw.gxzf.gov.cn/zgt-h5/js/transferPlatformTool.min.js'><\/script>");
+		}
+	</script>
+	<!-- 苏服办 -->
+	<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
+	<script>
+		let ua = navigator.userAgent
+		if (ua.indexOf('hanweb') != -1) {
+			if (window.baseConfig.versionType.indexOf('盐城') != -1 && window.baseConfig.lb.indexOf('测试') == -1) {
+				document.write("<script type='text/javascript' src='https://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
+			} else {
+				document.write("<script type='text/javascript' src='http://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
 			}
-		</script>
-		<!-- 我的盐城 -->
-		<script >
-			if(window.baseConfig.versionType.indexOf('盐城')!=-1){
-                // document.write("<script type='text/javascript' src='./jsSDK/jpasc-0.4.0.js'><\/script>");
-				document.write("<script type='text/javascript' src='https://static.myyancheng.com.cn/api/jpasc-0.4.7.js'><\/script>");
-			}
-		</script>
-		<script >
-			if(window.baseConfig.versionType.indexOf('宝鸡')!=-1){
-				document.write("<script type='text/javascript' src='./jquery.min.js'><\/script>");
-				if(window.baseConfig.lb.indexOf('测试')==-1){
-                    document.write("<script type='text/javascript' src='https://api.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
-				}else{
-					document.write("<script type='text/javascript' src='https://debug.epayservice.cn/thirdpay/resources/widget/js/thirdpay_widget.js'><\/script>");
-					
-				}
-                
-			}
-		</script>
-		<!-- 苏服办 -->
-		<!-- <script type="text/javascript" src="http://www.jszwfw.gov.cn/jmopen/jssdk/index.js"></script> -->
-		<script>
-			let ua = navigator.userAgent
-			if(ua.indexOf('hanweb')!=-1){
-				if(window.baseConfig.versionType.indexOf('盐城')!=-1&&window.baseConfig.lb.indexOf('测试')==-1){
-					document.write("<script type='text/javascript' src='https://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
-				}else{
-					document.write("<script type='text/javascript' src='http://www.jszwfw.gov.cn/jmopen/jssdk/index.js'><\/script>");
-				}
-			}
-		</script>
-		<!-- 手机端打印查看 -->
-		<script src="https://unpkg.com/vconsole/dist/vconsole.min.js" defer></script>
-		<script>
-			// let userAgentInfo = navigator.userAgent;
-			// let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
-			// let flag = true;
-			// Agents.forEach( val => {
-			// 	if ( userAgentInfo.indexOf( val ) != -1 ) {
-			// 		flag = false;
-			// 	}
-			// } )
-			// const deviceType = flag ? "PC" : "Mobile";
-			// if(sessionStorage.getItem('openConsole')=='open'||(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1)){
-			// 	var vConsole = new window.VConsole();
-			// }
-		</script>
-		<!-- 重庆 -->
-		<!-- <script src="https://yth.bit-service.com:30762/download/js/face.min.js"></script> -->
-		
-		<!-- <script >
+		}
+	</script>
+	<!-- 手机端打印查看 -->
+	<script src="https://unpkg.com/vconsole/dist/vconsole.min.js" defer></script>
+	<script>
+		// let userAgentInfo = navigator.userAgent;
+		// let Agents = [ "Android", "webOS", "iPhone", "iPod", "iPad", "BlackBerry", "SymbianOS", "Windows Phone" ];
+		// let flag = true;
+		// Agents.forEach( val => {
+		// 	if ( userAgentInfo.indexOf( val ) != -1 ) {
+		// 		flag = false;
+		// 	}
+		// } )
+		// const deviceType = flag ? "PC" : "Mobile";
+		// if(sessionStorage.getItem('openConsole')=='open'||(window.baseConfig.versionType.indexOf('宝鸡')!=-1&&window.baseConfig.lb.indexOf('测试')!=-1)){
+		// 	var vConsole = new window.VConsole();
+		// }
+	</script>
+	<!-- 重庆 -->
+	<!-- <script src="https://yth.bit-service.com:30762/download/js/face.min.js"></script> -->
+
+	<!-- <script >
 			if(window.baseConfig.versionType.indexOf('重庆')!=-1){
                 document.write("<script type='text/javascript' src='./jsSDK/face.min.js'><\/script>");
 			}
 		</script> -->
-		<!-- <script src="https://openstandard.isigning.cn/authentication/sdk/face.min.js"></script> -->
-		<script>
-			if(window.baseConfig.versionType.indexOf('重庆')!=-1){
-				if(window.baseConfig.lb.indexOf('测试')==-1){
-					document.write("<script defer src='https://open.isigning.cn/authentication/sdk/face.min.js'><\/script>")
-				}else{
-					document.write("<script defer src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
-				}
+	<!-- <script src="https://openstandard.isigning.cn/authentication/sdk/face.min.js"></script> -->
+	<script>
+		if (window.baseConfig.versionType.indexOf('重庆') != -1) {
+			if (window.baseConfig.lb.indexOf('测试') == -1) {
+				document.write("<script defer src='https://open.isigning.cn/authentication/sdk/face.min.js'><\/script>")
+			} else {
+				document.write("<script defer src='https://openstandard.isigning.cn/authentication/sdk/face.min.js'><\/script>")
 			}
-		</script>
-		<style>
-			#loader-wrapper {
-				position: fixed;
-				top: 0;
-				left: 0;
-				width: 100vw;
-				height: 100vh;
-				z-index: 999999;
+		}
+	</script>
+	<style>
+		#loader-wrapper {
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 100vw;
+			height: 100vh;
+			z-index: 999999;
+		}
+
+		#loader {
+			display: block;
+			position: relative;
+			left: 50%;
+			top: 40%;
+			z-index: 1001;
+			width: 90px;
+			height: 90px;
+			margin: -45px 0 0 -45px;
+			border-radius: 50%;
+			border: 3px solid transparent;
+			border-top-color: #fe9501;
+			-webkit-animation: spin 2s linear infinite;
+			-ms-animation: spin 2s linear infinite;
+			-moz-animation: spin 2s linear infinite;
+			-o-animation: spin 2s linear infinite;
+			animation: spin 2s linear infinite;
+		}
+
+		#loader:before {
+			content: "";
+			position: absolute;
+			top: 5px;
+			left: 5px;
+			right: 5px;
+			bottom: 5px;
+			border-radius: 50%;
+			border: 3px solid transparent;
+			border-top-color: #fe9501;
+			-webkit-animation: spin 3s linear infinite;
+			-moz-animation: spin 3s linear infinite;
+			-o-animation: spin 3s linear infinite;
+			-ms-animation: spin 3s linear infinite;
+			animation: spin 3s linear infinite;
+		}
+
+		#loader:after {
+			content: "";
+			position: absolute;
+			top: 15px;
+			left: 15px;
+			right: 15px;
+			bottom: 15px;
+			border-radius: 50%;
+			border: 3px solid transparent;
+			border-top-color: #fe9501;
+			-moz-animation: spin 1.5s linear infinite;
+			-o-animation: spin 1.5s linear infinite;
+			-ms-animation: spin 1.5s linear infinite;
+			-webkit-animation: spin 1.5s linear infinite;
+			animation: spin 1.5s linear infinite;
+		}
+
+		@-webkit-keyframes spin {
+			0% {
+				-webkit-transform: rotate(0deg);
+				-ms-transform: rotate(0deg);
+				transform: rotate(0deg);
 			}
 
-			#loader {
-				display: block;
-				position: relative;
-				left: 50%;
-				top: 40%;
-				z-index: 1001;
-				width: 90px;
-				height: 90px;
-				margin: -45px 0 0 -45px;
-				border-radius: 50%;
-				border: 3px solid transparent;
-				border-top-color: #fe9501;
-				-webkit-animation: spin 2s linear infinite;
-				-ms-animation: spin 2s linear infinite;
-				-moz-animation: spin 2s linear infinite;
-				-o-animation: spin 2s linear infinite;
-				animation: spin 2s linear infinite;
+			100% {
+				-webkit-transform: rotate(360deg);
+				-ms-transform: rotate(360deg);
+				transform: rotate(360deg);
+			}
+		}
+
+		@keyframes spin {
+			0% {
+				-webkit-transform: rotate(0deg);
+				-ms-transform: rotate(0deg);
+				transform: rotate(0deg);
 			}
 
-			#loader:before {
-				content: "";
-				position: absolute;
-				top: 5px;
-				left: 5px;
-				right: 5px;
-				bottom: 5px;
-				border-radius: 50%;
-				border: 3px solid transparent;
-				border-top-color: #fe9501;
-				-webkit-animation: spin 3s linear infinite;
-				-moz-animation: spin 3s linear infinite;
-				-o-animation: spin 3s linear infinite;
-				-ms-animation: spin 3s linear infinite;
-				animation: spin 3s linear infinite;
+			100% {
+				-webkit-transform: rotate(360deg);
+				-ms-transform: rotate(360deg);
+				transform: rotate(360deg);
 			}
+		}
 
-			#loader:after {
-				content: "";
-				position: absolute;
-				top: 15px;
-				left: 15px;
-				right: 15px;
-				bottom: 15px;
-				border-radius: 50%;
-				border: 3px solid transparent;
-				border-top-color: #fe9501;
-				-moz-animation: spin 1.5s linear infinite;
-				-o-animation: spin 1.5s linear infinite;
-				-ms-animation: spin 1.5s linear infinite;
-				-webkit-animation: spin 1.5s linear infinite;
-				animation: spin 1.5s linear infinite;
-			}
+		/* 仅针对webkit内核浏览器内使用 */
+		body::-webkit-scrollbar {
+			display: none
+		}
 
-			@-webkit-keyframes spin {
-				0% {
-					-webkit-transform: rotate(0deg);
-					-ms-transform: rotate(0deg);
-					transform: rotate(0deg);
-				}
-
-				100% {
-					-webkit-transform: rotate(360deg);
-					-ms-transform: rotate(360deg);
-					transform: rotate(360deg);
-				}
-			}
-
-			@keyframes spin {
-				0% {
-					-webkit-transform: rotate(0deg);
-					-ms-transform: rotate(0deg);
-					transform: rotate(0deg);
-				}
-
-				100% {
-					-webkit-transform: rotate(360deg);
-					-ms-transform: rotate(360deg);
-					transform: rotate(360deg);
-				}
-			}
-			/* 仅针对webkit内核浏览器内使用 */
-			body::-webkit-scrollbar {
-				display:none
-			}
-			/* body{
+		/* body{
 				padding-top: constant(safe-area-inset-top) !important;
 				padding-top: env(safe-area-inset-top) !important;
 				padding-bottom: constant(safe-area-inset-bottom) !important;
 				padding-bottom: env(safe-area-inset-bottom) !important;
 			} */
-		</style>
-	</head>
-	<body style="width: 100%;overflow-x: hidden;">
+	</style>
+</head>
+
+<body style="width: 100%;overflow-x: hidden;">
 	<div class="m-crm">
 		<!--<button type="button" class="btn btn-primary btn-lg btn-block" onclick="url()">URL接入方式</button>-->
 		<!--<button type="button" class="btn btn-default btn-lg " onclick="openSdk()">客服系统</button>-->
 	</div>
-		<!--七鱼智能问答-->
-		<script>
-			// (function (w, d, n, a, j) {
-			// 	w[n] = w[n] || function () {
-			// 		(w[n].a = w[n].a || []).push(arguments);
-			// 	};
-			// 	j = d.createElement('script');
-			// 	j.async = true;
-			// 	j.src ='https://qiyukf.com/script/2a62c411a00805317103359015a1a7c4.js?hidden=1';
-			// 	d.body.appendChild(j);
-			// })(window, document, 'ysf');
-			// var isSdkReady = false;
-			// ysf('onready', function () {
-			// 	isSdkReady = true;
-			// })
+	<!--七鱼智能问答-->
+	<script>
+		// (function (w, d, n, a, j) {
+		// 	w[n] = w[n] || function () {
+		// 		(w[n].a = w[n].a || []).push(arguments);
+		// 	};
+		// 	j = d.createElement('script');
+		// 	j.async = true;
+		// 	j.src ='https://qiyukf.com/script/2a62c411a00805317103359015a1a7c4.js?hidden=1';
+		// 	d.body.appendChild(j);
+		// })(window, document, 'ysf');
+		// var isSdkReady = false;
+		// ysf('onready', function () {
+		// 	isSdkReady = true;
+		// })
 
-			// window.openSdk = function () {
-			// 	if (isSdkReady) {
-			// 		ysf('open');
-			// 	} else {
-			// 		alert('sdk尚未加载成功,请稍后再试');
-			// 	}
-			// }
-		</script>
-		<!--七鱼智能问答-->
-		<noscript>
-			<strong>您的浏览器无法加载javascript，请升级浏览器版本或更换高级浏览器。</strong>
-		</noscript>
-		<div id="app">
-			<!-- 添加loading,改善首页白屏问题,提示用户体验 -->
-			<div id="loader-wrapper">
-				<div id="loader"></div>
-			</div>
+		// window.openSdk = function () {
+		// 	if (isSdkReady) {
+		// 		ysf('open');
+		// 	} else {
+		// 		alert('sdk尚未加载成功,请稍后再试');
+		// 	}
+		// }
+		//北海智桂通
+		if (window.baseConfig.versionType.indexOf('北海') != -1) {
+			if (croods.load){
+				croods.load(function () {})
+			}
+		}
+	</script>
+	<!--七鱼智能问答-->
+	<noscript>
+		<strong>您的浏览器无法加载javascript，请升级浏览器版本或更换高级浏览器。</strong>
+	</noscript>
+	<div id="app">
+		<!-- 添加loading,改善首页白屏问题,提示用户体验 -->
+		<div id="loader-wrapper">
+			<div id="loader"></div>
 		</div>
-		<!-- built files will be auto injected -->
-	
-	</body>
+	</div>
+	<!-- built files will be auto injected -->
+
+</body>
+
 </html>

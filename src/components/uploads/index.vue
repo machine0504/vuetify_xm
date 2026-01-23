@@ -2,21 +2,23 @@
   <v-container>
     <v-form>
       <v-row align="center">
-        <v-col  v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
+        <v-col v-for="(item1, index1) in uoloadList" :key="index1" cols="4" lg="2" xl="1" style="position: relative">
           <img v-if="
-              $bit
-                .returnImgUrl(item1)
-                .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
-              $bit
-                .returnImgUrl(item1)
-                .substring($bit.returnImgUrl(item1).length - 3) != 'PDF' &&
-              $bit
-                .returnImgUrl(item1)
-                .substring($bit.returnImgUrl(item1).length - 3) != 'dwg'  
-            " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100"  @click="priviewImg(item1)" />
+            $bit
+              .returnImgUrl(item1)
+              .substring($bit.returnImgUrl(item1).length - 3) != 'pdf' &&
+            $bit
+              .returnImgUrl(item1)
+              .substring($bit.returnImgUrl(item1).length - 3) != 'PDF' &&
+            $bit
+              .returnImgUrl(item1)
+              .substring($bit.returnImgUrl(item1).length - 3) != 'dwg'
+          " v-lazy="compressImg(item1, 0)" :src="$bit.returnImgUrl(item1)" width="100" height="100"
+            @click="priviewImg(item1)" />
           <!-- <img v-else-if="$bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" src="../../assets/cad.png" width="100" height="100" class="content" /> -->
-          <v-img v-else src="../../assets/Pdf.png" width="100" height="100" class="content" @click="seePDF(item1, item1.wjxh)" />
-          <v-img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm)||!xtdelete" style="
+          <v-img v-else src="../../assets/Pdf.png" width="100" height="100" class="content"
+            @click="seePDF(item1, item1.wjxh)" />
+          <v-img src="../../assets/delete.png" v-if="(uploadAble && !disCdzm) || !xtdelete" style="
               cursor: pointer;
               position: absolute;
               top: 15px;
@@ -33,7 +35,8 @@
             " width="25" height="25" @click="download(item1)">
             <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
-          <div v-if="!uploadAble && $bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'" style="
+          <div v-if="!uploadAble && $bit.returnImgUrl(item1).substring($bit.returnImgUrl(item1).length - 3) == 'dwg'"
+            style="
               cursor: pointer;
               position: absolute;
               top: 15px;
@@ -44,7 +47,8 @@
             <v-icon size="25" style="width: 22px; height: 20px; color: #3e3e3e">mdi-arrow-down-bold-outline</v-icon>
           </div>
         </v-col>
-        <v-col cols="4" lg="2" xl="1" v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !xtadd">
+        <v-col cols="4" lg="2" xl="1"
+          v-if="(uploadAble && !disXcz && !disSfz && !disSp && !disWszm && !disCdzm && !disWqbaht) || !xtadd">
           <div class="upload" @click="takePhoto">
             <img src="../../assets/add.png" alt />
           </div>
@@ -112,7 +116,8 @@
         <v-card-title class="headline"> 点击进入高拍仪 </v-card-title>
         <v-card-text>
           <v-row class="mx-6">
-            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary" @click="goGpy">进入高拍仪</v-btn>
+            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary"
+              @click="goGpy">进入高拍仪</v-btn>
             <v-btn title="返回主页" class="search-btn mb-2 ml-2" large color="primary" @click="goIndex">返回主页</v-btn>
           </v-row>
         </v-card-text>
@@ -130,7 +135,8 @@
         <v-card-title class="headline"> 点击获取摄像头列表 </v-card-title>
         <v-card-text>
           <v-row class="mx-6">
-            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary" @click="goList">获取摄像头列表</v-btn>
+            <v-btn title="点击进入高拍仪" style="margin-right: 10px" class="search-btn mb-2 ml-2" large color="primary"
+              @click="goList">获取摄像头列表</v-btn>
           </v-row>
         </v-card-text>
         <v-card-actions>
@@ -185,7 +191,8 @@
         </v-toolbar>
         <v-list style='position:relative' three-line subheader>
           <div class='dingge'></div>
-          <v-row justify="start" class="wrap"><iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe" ref="pdfIframe"></iframe></v-row>
+          <v-row justify="start" class="wrap"><iframe class="pdf-iframe" :src="allUrlBazm" id="pdfIframe"
+              ref="pdfIframe"></iframe></v-row>
         </v-list>
         <v-divider></v-divider>
       </v-card>
@@ -260,18 +267,18 @@ export default {
       disXcz: false,
       disWszm: false, //完税证明
       disCdzm: false,//查档证明
-      xtadd:true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
-      xtdelete:true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
+      xtadd: true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
+      xtdelete: true,//邢台-所有业务都能补删件 除了办结一步只能补 20231229
       disSp: false,
       disWqbaht: false,//网签备案合同
 
       isChongQing: window.baseConfig.versionType.indexOf('重庆') != -1,
       //
-      dialogwszm:false,
-      dialog_xiazai:false,
-      wszmlj:'',
-      allUrlBazm:'',
-      govermentList:['住建/房管','资规局','行政审批局']
+      dialogwszm: false,
+      dialog_xiazai: false,
+      wszmlj: '',
+      allUrlBazm: '',
+      govermentList: ['住建/房管', '资规局', '行政审批局']
     }
   },
   props: {
@@ -319,11 +326,11 @@ export default {
         return {}
       },
     },
-    zjchange:{
+    zjchange: {
       type: String,
       default: '',
     },
-    filelist:{
+    filelist: {
       type: Array,
       default: [],
     }
@@ -336,33 +343,33 @@ export default {
           window.localStorage.setItem('ext-device-code', val)
         }
       }
-    },  
+    },
     imgdata(val) {
       this.uoloadList = val
       this.$previewRefresh()
     },
   },
   created() {
-    console.log(15233,this.modulesData)
+    console.log(15233, this.modulesData)
     if (this.wjmc.indexOf('现场照') != -1) {
-      if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1||this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1)) {
+      if (window.baseConfig.versionType.indexOf('邢台') != -1 && (this.modulesData.hd.sjywmc.indexOf('期房买卖注销') != -1 || this.govermentList.indexOf(this.grInfo.dqdwlb) != -1)) {
         this.disXcz = false
-      } else if(window.baseConfig.versionType.indexOf('铜陵') != -1){
+      } else if (window.baseConfig.versionType.indexOf('铜陵') != -1) {
         //铜陵20240905修改
         this.disXcz = false
-      }else {
+      } else {
         this.disXcz = this.xczuploadxcz
       }
     } else {
       this.disXcz = false
     }
-    if(window.baseConfig.versionType.indexOf('邢台') != -1&& this.grInfo.dqdwlb.indexOf('住建') != -1){
-      if(this.modulesData.hd.hdwzh=='尾活动'&&this.modulesData.hd.zt==1){
+    if (window.baseConfig.versionType.indexOf('邢台') != -1 && this.grInfo.dqdwlb.indexOf('住建') != -1) {
+      if (this.modulesData.hd.hdwzh == '尾活动' && this.modulesData.hd.zt == 1) {
         //业务最后一步
-        this.xtadd=false
-      }else{
-        this.xtadd=false
-        this.xtdelete=false
+        this.xtadd = false
+      } else {
+        this.xtadd = false
+        this.xtdelete = false
       }
     }
     if (this.wjmc.indexOf('税票') != -1 && window.baseConfig.versionType.indexOf('延安') == -1) {
@@ -402,10 +409,10 @@ export default {
       ) {
         //铜陵20240905修改
         this.disSfz = false
-      }else if(
-        (window.baseConfig.versionType.indexOf('邢台') != -1||window.baseConfig.versionType.indexOf('济源') != -1) &&
-        this.govermentList.indexOf(this.grInfo.dqdwlb)!=-1
-      ){
+      } else if (
+        (window.baseConfig.versionType.indexOf('邢台') != -1 || window.baseConfig.versionType.indexOf('济源') != -1) &&
+        this.govermentList.indexOf(this.grInfo.dqdwlb) != -1
+      ) {
         this.disSfz = false
       } else {
         if (this.sfzlist.indexOf(this.wjmc) != -1) {
@@ -421,8 +428,8 @@ export default {
       }
     }
     //所以新增的身份证/现场照等 是否能上传的判断 都加在下方
-    if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc&&this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1){
-      this.disSfz=false
+    if (window.baseConfig.versionType.indexOf('邢台') != -1 && this.modulesData.hd.sjywmc && this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)') != -1 && this.grInfo.dqdwlb.indexOf('有房家庭') == -1) {
+      this.disSfz = false
     }
     this.cordovash = this.$app()
     if (/iphone/i.test(navigator.userAgent)) {
@@ -470,26 +477,26 @@ export default {
     this.$previewRefresh()
   },
   methods: {
-    changetest(){
+    changetest() {
       this.$message.success('成果')
     },
     //放大展示图片
     priviewImg(item) {
       let imglist = []
-      this.filelist.forEach(list=>{
-        list.uploadList.forEach(file=>{
-          if(this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'pdf'&&this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'PDF'){
+      this.filelist.forEach(list => {
+        list.uploadList.forEach(file => {
+          if (this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'pdf' && this.$bit.returnImgUrl(file).substring(this.$bit.returnImgUrl(file).length - 3) != 'PDF') {
             imglist.push(this.$bit.returnImgUrl(file))
           }
         })
       })
       let url = this.$bit.returnImgUrl(item)
       let index = imglist.indexOf(url)
-      this.$hevueImgPreview({multiple: true, nowImgIndex: index, imgList:imglist})
+      this.$hevueImgPreview({ multiple: true, nowImgIndex: index, imgList: imglist })
     },
-    downloadDwg(item){
-      var a=document.createElement('a')
-      a.setAttribute('href',item.zjlj)
+    downloadDwg(item) {
+      var a = document.createElement('a')
+      a.setAttribute('href', item.zjlj)
       document.body.appendChild(a)
       a.click()
     },
@@ -681,16 +688,16 @@ export default {
     //盐城APP上传
     takePhoto() {
       //小程序环境
-      if(window.__wxjs_environment == 'miniprogram'){
-         window.bitPlugins.wxChooseImage().then(data=>{
-          console.log('wxChooseImage',data)
-            this.$bit.dealImage( data,1400,
-              (dataurl) => {
-                this.uploadImg(dataurl);
-              }
-            );
-         })
-      }else{
+      if (window.__wxjs_environment == 'miniprogram') {
+        window.bitPlugins.wxChooseImage().then(data => {
+          console.log('wxChooseImage', data)
+          this.$bit.dealImage(data, 1400,
+            (dataurl) => {
+              this.uploadImg(dataurl);
+            }
+          );
+        })
+      } else {
         //判断是否是盐城app
         if (
           window.baseConfig.versionType.indexOf('盐城') != -1 &&
@@ -715,9 +722,13 @@ export default {
         ) {
           //调用北海app原生相机方法
           window.bitPlugins.camera().then(async (res) => {
-            await this.$bit.dealImage(res, 1400, (dataurl) => {
-              this.uploadImg(dataurl)
-            })
+            res.forEach(async (v) => {
+              await this.$bit.dealImage(v.file, 1400,
+                (dataurl) => {
+                  this.uploadImg(dataurl)
+                }
+              );
+            });
           })
         } else {
           //高拍仪
@@ -755,8 +766,8 @@ export default {
             if (
               window.baseConfig.versionType.indexOf('盐城') != -1 &&
               this.$bit.deviceType == 'PC' &&
-              (this.grInfo.dqdwlb.indexOf('资规') != -1||this.grInfo.dqdwlb.indexOf('银行') != -1)&&window.location.href.indexOf('staff')!=-1
-              &&(window.location.href.indexOf('file_search_apply')==-1||window.baseConfig.lb.indexOf('测试')==-1)
+              (this.grInfo.dqdwlb.indexOf('资规') != -1 || this.grInfo.dqdwlb.indexOf('银行') != -1) && window.location.href.indexOf('staff') != -1
+              && (window.location.href.indexOf('file_search_apply') == -1 || window.baseConfig.lb.indexOf('测试') == -1)
             ) {
               //李木 查档证明 测试环境 调用本地的上传
               if (this.$root.$children[0].$refs.externalDevices) {
@@ -790,7 +801,7 @@ export default {
               if (
                 (window.baseConfig.versionType.indexOf('北海') != -1) &&
                 this.$bit.deviceType == 'PC' &&
-                (this.grInfo.dqdwlb.indexOf('住建') != -1||this.grInfo.dqdwlb.indexOf('资规') != -1)&&this.zjchange!='change'
+                (this.grInfo.dqdwlb.indexOf('住建') != -1 || this.grInfo.dqdwlb.indexOf('资规') != -1) && this.zjchange != 'change'
               ) {
                 if (this.$root.$children[0].$refs.externalDevices) {
                   this.externalDevices =
@@ -810,11 +821,11 @@ export default {
                   })
                 }
               } else {
-                if(window.baseConfig.versionType.indexOf('邢台') != -1&&this.modulesData.hd.sjywmc&&this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)')!=-1&&this.grInfo.dqdwlb.indexOf('有房家庭')==-1&&this.wjmc.indexOf('身份证')!=-1){
-                  this.$idcardUpload( this.ywbh, '', this.grInfo, this.wjxh, this.wjmc ).then(res=>{
-                      this.$emit('refresh')
+                if (window.baseConfig.versionType.indexOf('邢台') != -1 && this.modulesData.hd.sjywmc && this.modulesData.hd.sjywmc.indexOf('期房买卖抵(抵押)') != -1 && this.grInfo.dqdwlb.indexOf('有房家庭') == -1 && this.wjmc.indexOf('身份证') != -1) {
+                  this.$idcardUpload(this.ywbh, '', this.grInfo, this.wjxh, this.wjmc).then(res => {
+                    this.$emit('refresh')
                   })
-                }else{
+                } else {
                   this.dialog = true
                 }
               }
@@ -866,13 +877,13 @@ export default {
           type == 'gif' ||
           type == 'bmp' ||
           type == 'pdf' ||
-          v.name.indexOf('dwg')!=-1
+          v.name.indexOf('dwg') != -1
         ) {
           if (v.size > 1024 * 1024 * 80) {
             //大文件分片上传
             this.segmentedUpload(v)
           } else {
-            if (type != 'pdf'&&v.name.indexOf('dwg')==-1) {
+            if (type != 'pdf' && v.name.indexOf('dwg') == -1) {
               let reader = new FileReader()
               reader.readAsDataURL(v)
               const that = this
@@ -891,11 +902,11 @@ export default {
                 //   that.uploadImg(that.valueUrl.split(',')[1]);
                 // };
               }
-            }else  {
-              if(v.name.indexOf('dwg')!=-1){
+            } else {
+              if (v.name.indexOf('dwg') != -1) {
                 let herader = {}
-                if(this.zjchange == 'change'){
-                  herader = {headers:{change_data:this.grInfo.zjhm}}
+                if (this.zjchange == 'change') {
+                  herader = { headers: { change_data: this.grInfo.zjhm } }
                 }
                 let reader = new FileReader()
                 reader.readAsDataURL(v)
@@ -910,17 +921,17 @@ export default {
                       imgdata: that.valueUrl.split(',')[1],
                       suffix: 'dwg',
                       sjly: '现场拍摄',
-                    },herader)
+                    }, herader)
                     .then((res) => {
                       that.uoloadList.push(res)
                       that.$refs.inputer.value = ''
                       that.$previewRefresh()
                     })
                 }
-              }else{
+              } else {
                 let herader = {}
-                if(this.zjchange == 'change'){
-                  herader = {headers:{change_data:this.grInfo.zjhm}}
+                if (this.zjchange == 'change') {
+                  herader = { headers: { change_data: this.grInfo.zjhm } }
                 }
                 let reader = new FileReader()
                 reader.readAsDataURL(v)
@@ -935,7 +946,7 @@ export default {
                       imgdata: that.valueUrl.split(',')[1],
                       suffix: 'pdf',
                       sjly: '现场拍摄',
-                    },herader)
+                    }, herader)
                     .then((res) => {
                       that.uoloadList.push(res)
                       that.$refs.inputer.value = ''
@@ -1159,8 +1170,8 @@ export default {
     //压缩后上传
     async uploadImg(dataURL) {
       let herader = {}
-      if(this.zjchange=='change'){
-        herader = {headers:{change_data:this.grInfo.zjhm}}
+      if (this.zjchange == 'change') {
+        herader = { headers: { change_data: this.grInfo.zjhm } }
       }
       await this.wordOcr(this.wjmc, this.ywbh, dataURL)
       //重庆修改附件需要添加 头部参数
@@ -1171,7 +1182,7 @@ export default {
           zjmc: this.wjmc,
           imgdata: dataURL,
           sjly: '现场拍摄',
-        },herader)
+        }, herader)
         .then((res) => {
           this.uoloadList.push(res)
           if (this.$refs.inputer) {
@@ -1185,10 +1196,10 @@ export default {
       //阻止冒泡
       e.stopPropagation()
       let herader = {}
-      if(this.zjchange=='change'){
-        herader = {headers:{change_data:this.grInfo.zjhm}}
+      if (this.zjchange == 'change') {
+        herader = { headers: { change_data: this.grInfo.zjhm } }
       }
-      this.$http.get(`/file/delete?id=${item}`,herader).then((res) => {
+      this.$http.get(`/file/delete?id=${item}`, herader).then((res) => {
         this.uoloadList.splice(
           this.uoloadList.findIndex((val) => val.wjxh && val.wjxh === item),
           1
@@ -1198,25 +1209,25 @@ export default {
     //预览PDF
     seePDF(item, wjxh) {
       if (window.baseConfig.versionType.indexOf('盐城') >= 0 && item.wjmc == '税票') {
-            this.wszmlj = window.baseConfig.baseUrl +`/file/downloadpdf?id=${wjxh}`
-            let encrypt= this.$bit.sm2EncryptionFn(`id=${wjxh}`)
-            this.getNumPages(`/file/downloadpdf?encrypt=${encrypt}`);
-            this.dialogwszm = true
-          }else{
-            //20230521 PC端预览pdf为打开一个新的窗口
-            if(this.$bit.deviceType == 'PC'&&window.baseConfig.versionType.indexOf('重庆')<0){
-              let url = window.location.href.split('/ii/#')[0] + '/ii/#/pdf-view?pdfUrl=' + encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${wjxh}`)
-              window.open(url)
-            }else{
-              this.$bit.router.push('/pdf-view', {
-              pdfUrl: encodeURIComponent(
-                window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
-              ),
-              downloadurl: encodeURIComponent(item.zjlj),
-            })
-            }
-            
-          }
+        this.wszmlj = window.baseConfig.baseUrl + `/file/downloadpdf?id=${wjxh}`
+        let encrypt = this.$bit.sm2EncryptionFn(`id=${wjxh}`)
+        this.getNumPages(`/file/downloadpdf?encrypt=${encrypt}`);
+        this.dialogwszm = true
+      } else {
+        //20230521 PC端预览pdf为打开一个新的窗口
+        if (this.$bit.deviceType == 'PC' && window.baseConfig.versionType.indexOf('重庆') < 0) {
+          let url = window.location.href.split('/ii/#')[0] + '/ii/#/pdf-view?pdfUrl=' + encodeURIComponent(window.baseConfig.baseUrl + `/file/download?id=${wjxh}`)
+          window.open(url)
+        } else {
+          this.$bit.router.push('/pdf-view', {
+            pdfUrl: encodeURIComponent(
+              window.baseConfig.baseUrl + `/file/download?id=${wjxh}`
+            ),
+            downloadurl: encodeURIComponent(item.zjlj),
+          })
+        }
+
+      }
     },
     //vue-pdf预览方法
     getNumPages(url) {
@@ -1339,6 +1350,7 @@ export default {
   cursor: pointer;
   position: absolute;
 }
+
 .upload {
   width: 90px;
   height: 100px;
@@ -1349,6 +1361,7 @@ export default {
   flex-wrap: wrap;
   cursor: pointer;
 }
+
 .upload img {
   width: 30px;
   height: 30px;
@@ -1358,6 +1371,7 @@ export default {
   transform: translate(-50%, -50%);
   border-radius: 20px;
 }
+
 .dingge {
   width: 100%;
   height: 35px;
@@ -1366,6 +1380,7 @@ export default {
   top: 0px;
   left: 0px;
 }
+
 .pdf-iframe {
   width: 100%;
   height: calc(100vh - 60px);
@@ -1373,9 +1388,13 @@ export default {
   margin: 0;
   background-color: black;
 }
-.img-index{
+
+.img-index {
   z-index: 500;
 }
+
 /* 图片无法点击的时候就加入这个参数 */
-img{ pointer-events: auto !important; }
+img {
+  pointer-events: auto !important;
+}
 </style>

@@ -178,9 +178,13 @@
               ) {
                 //调用北海app原生相机方法
                 window.bitPlugins.camera().then(async (res) => {
-                    await this.$bit.dealImage(res, 1400, (dataurl) => {
-                    this.uploadImg(dataurl)
-                    })
+                  res.forEach(async (v) => {
+                    await this.$bit.dealImage( v.file,1400,
+                      (dataurl) => {
+                        this.uploadImg(dataurl)
+                      }
+                    );
+                  });
                 })
               } else {
                   //北海线下住建代办业务

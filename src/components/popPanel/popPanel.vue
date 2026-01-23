@@ -11,15 +11,8 @@
       <v-list>
         <v-list-item-group color="primary">
           <v-list-item style="position: relative;z-index: 1;">
-            <input
-              type="file"
-							capture="camera" 
-              @change="uploadFile1($event)"
-              accept="image/*"
-              class="upload-file"
-              ref="inputer"
-              multiple
-            />
+            <input type="file" capture="camera" @change="uploadFile1($event)" accept="image/*" class="upload-file"
+              ref="inputer" multiple />
             <v-list-item-icon>
               <v-icon>mdi-folder-image</v-icon>
             </v-list-item-icon>
@@ -42,8 +35,8 @@ export default {
     return {
       cordovash: null,
       msg: "",
-      againBack: () => {},
-      callBack: () => {},
+      againBack: () => { },
+      callBack: () => { },
       isShow: false,
       dialog: false,
     };
@@ -54,29 +47,29 @@ export default {
   methods: {
     //拍照上传
     //暂不考虑线下
-		againBackFn(){
-			this.againBack();
-			this.isShow = false;
-		},
+    againBackFn() {
+      this.againBack();
+      this.isShow = false;
+    },
     async takePhoto() {
       //小程序环境
-      if(window.__wxjs_environment == 'miniprogram'){
-         window.bitPlugins.wxChooseImage().then(async data=>{
+      if (window.__wxjs_environment == 'miniprogram') {
+        window.bitPlugins.wxChooseImage().then(async data => {
           await this.$loading.show();
-          console.log('wxChooseImage',data)
-            this.$bit.dealImage( data,1400,
-              async (dataurl) => {
-                  imgArr.push(dataurl);
-                  if(index===data.length-1){
-                    //返回图片数组
-                    await this.$loading.hide();
-                    this.callBack(imgArr);
-                    this.isShow = false;
-                  }
+          console.log('wxChooseImage', data)
+          this.$bit.dealImage(data, 1400,
+            async (dataurl) => {
+              imgArr.push(dataurl);
+              if (index === data.length - 1) {
+                //返回图片数组
+                await this.$loading.hide();
+                this.callBack(imgArr);
+                this.isShow = false;
               }
-            );
-         })
-      }else{
+            }
+          );
+        })
+      } else {
         if (this.$bit.deviceType == "Mobile") {
           let imgArr = [];
           //判断是否是盐城app
@@ -86,13 +79,13 @@ export default {
           ) {
             window.bitPlugins.uploadFile().then(async (data) => {
               await this.$loading.show();
-              data.forEach(async (v,index) => {
+              data.forEach(async (v, index) => {
                 await this.$bit.dealImage(
                   "data:image/jpeg;base64," + v,
                   1400,
                   async (dataurl) => {
                     imgArr.push(dataurl);
-                    if(index===data.length-1){
+                    if (index === data.length - 1) {
                       //返回图片数组
                       await this.$loading.hide();
                       this.callBack(imgArr);
@@ -102,7 +95,7 @@ export default {
                 );
               });
             });
-          } 
+          }
           else if (
             window.baseConfig.versionType.indexOf("北海") != -1 &&
             !this.cordovash
@@ -110,14 +103,17 @@ export default {
             //调用北海app原生相机方法
             window.bitPlugins.camera().then(async (res) => {
               await this.$loading.show();
-              await this.$bit.dealImage(res, 1400, async (dataurl) => {
-                imgArr.push(dataurl);
-                //返回图片数组
-                await this.$loading.hide();
-                this.callBack(imgArr);
-                this.isShow = false;
+              res.forEach(async (v) => {
+                await this.$bit.dealImage(v.file, 1400,
+                  (dataurl) => {
+                    imgArr.push(dataurl);
+                    //返回图片数组
+                    this.$loading.hide();
+                    this.callBack(imgArr);
+                    this.isShow = false;
+                  }
+                );
               });
-              
             });
           }
           else {
@@ -143,19 +139,19 @@ export default {
         });
         //成功回调
         function takeSuccess(imageData) {
-					that.$loading.show();
+          that.$loading.show();
           that.$bit.dealImage(
             "data:image/jpeg;base64," + imageData,
             1400,
             (dataurl) => {
               imgArr.push(dataurl);
-							//返回图片数组
-							that.callBack(imgArr);
-							that.$loading.hide();
-							that.isShow = false;
+              //返回图片数组
+              that.callBack(imgArr);
+              that.$loading.hide();
+              that.isShow = false;
             }
           );
-					
+
         }
         //失败回调
         function onFail(message) {
@@ -168,7 +164,7 @@ export default {
     //上传图片、pdf
     uploadFile1(e) {
       this.dialog = false;
-			let imgArr = [];
+      let imgArr = [];
       let file = Array.from(e.target.files);
       file.forEach((v) => {
         let reader = new FileReader();
@@ -178,11 +174,11 @@ export default {
           let valueUrl = this.result;
           that.$bit.dealImage(valueUrl, 1400, (dataurl) => {
             imgArr.push(dataurl);
-						//返回图片数组
-						that.isShow = false;
-						that.callBack(imgArr);
+            //返回图片数组
+            that.isShow = false;
+            that.callBack(imgArr);
           });
-					
+
         };
       });
     },
@@ -199,6 +195,7 @@ export default {
   top: 0px;
   background: rgba(0, 0, 0, 0.2);
 }
+
 .confirm-wrap {
   width: 80%;
   max-width: 400px;
@@ -214,6 +211,7 @@ export default {
   transform: translate(-50%, -50%);
   border-radius: 5px;
 }
+
 .confirm-wrap .message {
   text-align: center;
   font-size: 18px;
@@ -222,6 +220,7 @@ export default {
   color: #ffffff;
   word-break: break-all;
 }
+
 .confirm-wrap .handle {
   width: 100%;
   display: flex;
@@ -230,6 +229,7 @@ export default {
   box-sizing: border-box;
   margin-bottom: 25px;
 }
+
 .confirm-wrap .handle .btn {
   background-color: #cfd8dc;
   font-size: 16px;
@@ -240,13 +240,15 @@ export default {
   border-radius: 5px;
   text-align: center;
   line-height: 45px;
-	margin: 0 10px;
+  margin: 0 10px;
 }
+
 .confirm-wrap .handle .active {
   background-color: #4caf50;
   margin-left: 10px;
   color: #ffffff;
 }
+
 .upload-file {
   width: 258px !important;
   height: 56px !important;

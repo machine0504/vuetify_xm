@@ -5,28 +5,28 @@ const storage = window.localStorage || localStorage;
 const pluginsFn = (versionType) => {
 	let plugins = {};
 	//是否是小程序环境
-	if(window.__wxjs_environment == 'miniprogram'){
+	if (window.__wxjs_environment == 'miniprogram') {
 		//人脸识别-小程序webview 
 		plugins.bitKyc = async (kycObj) => {
-			return new Promise((resolve,reject)=>{
+			return new Promise((resolve, reject) => {
 				// reject('小程序人脸识别暂未对接!')
-				let isToken=''
-				let dqurl=window.location.href.split('#')[1]
-				let versionType=window.baseConfig.versionType
-				let ywbh=kycObj.ywbh ? kycObj.ywbh:''
+				let isToken = ''
+				let dqurl = window.location.href.split('#')[1]
+				let versionType = window.baseConfig.versionType
+				let ywbh = kycObj.ywbh ? kycObj.ywbh : ''
 				Vue.prototype.$message.success(versionType)
-				if(localStorage.getItem('isToken')){
-					isToken=localStorage.getItem('isToken')
+				if (localStorage.getItem('isToken')) {
+					isToken = localStorage.getItem('isToken')
 				}
-				Vue.prototype.$bit.wxface(kycObj,{isToken:isToken,dqurl:dqurl,versionType:versionType,ywbh:ywbh})
+				Vue.prototype.$bit.wxface(kycObj, { isToken: isToken, dqurl: dqurl, versionType: versionType, ywbh: ywbh })
 			})
 		}
 		//扫一扫-小程序webview 
 		plugins.bitScan = async () => {
-			return new Promise((resolve,reject)=>{
+			return new Promise((resolve, reject) => {
 				//通过接口 获取后台基本参数
-				let dqurl=window.location.href.split('#')[0]
-				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
+				let dqurl = window.location.href.split('#')[0]
+				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res => {
 					Vue.prototype.$wx.config({
 						debug: false,
 						appId: res.appid,
@@ -35,30 +35,30 @@ const pluginsFn = (versionType) => {
 						signature: res.signature, // 由后端生成
 						jsApiList: ['scanQRCode']
 					})
-					setTimeout(()=>{
-						Vue.prototype.$wx.ready(()=>{
+					setTimeout(() => {
+						Vue.prototype.$wx.ready(() => {
 							Vue.prototype.$wx.scanQRCode({
-							needResult: 1,
-							scanType: ['qrCode', 'barCode'],
-							success: res=> {
+								needResult: 1,
+								scanType: ['qrCode', 'barCode'],
+								success: res => {
 									var result = res.resultStr; // 扫码成功后的结果
-									console.log('scanQRCode',result);
-									resolve({result:result})
+									console.log('scanQRCode', result);
+									resolve({ result: result })
 								},
-							fail: err=> {
+								fail: err => {
 									reject(err)
 								}
 							})
 						})
-					},300)
+					}, 300)
 				})
 			})
 		}
 		//分享-小程序webview 
 		plugins.bitShare = async (shareObj) => {
 			return new Promise(async (resolve, reject) => {
-				let dqurl=window.location.href.split('#')[0]
-				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
+				let dqurl = window.location.href.split('#')[0]
+				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res => {
 					Vue.prototype.$wx.config({
 						debug: false,
 						appId: res.appid,
@@ -67,32 +67,32 @@ const pluginsFn = (versionType) => {
 						signature: res.signature, // 由后端生成
 						jsApiList: ['updateAppMessageShareData']
 					})
-					setTimeout(()=>{
-						Vue.prototype.$wx.ready(()=>{
+					setTimeout(() => {
+						Vue.prototype.$wx.ready(() => {
 							Vue.prototype.$wx.updateAppMessageShareData({
-							title: '幸福智能-二维码', // 分享标题
-							desc: '请进入幸福智能小程序,扫描此二维码', // 分享描述
-							link: 'https://www.fangwinwin.com.cn/ii/#/', // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
-							imgUrl: shareObj.imageUrl, // 分享图标
-							success: res=> {
+								title: '幸福智能-二维码', // 分享标题
+								desc: '请进入幸福智能小程序,扫描此二维码', // 分享描述
+								link: 'https://www.fangwinwin.com.cn/ii/#/', // 分享链接，该链接域名或路径必须与当前页面对应的公众号JS安全域名一致
+								imgUrl: shareObj.imageUrl, // 分享图标
+								success: res => {
 									resolve('分享成功!')
 								},
-							fail: err=> {
+								fail: err => {
 									reject('分享失败!')
 								}
 							})
 						})
-					},300)
+					}, 300)
 				})
 			});
 		};
 		//保存图片到本地相册-小程序webview(无直接分享好友功能提供)
 		plugins.getPhoto = async (base64) => {
-			console.log('getPhoto',base64)
+			console.log('getPhoto', base64)
 			return new Promise((resolve, reject) => {
 				Vue.prototype.$wx.miniProgram.postMessage({
 					data: {
-					  imgData: base64, // 刚才拿到的base64 数据
+						imgData: base64, // 刚才拿到的base64 数据
 					},
 				});
 				Vue.prototype.$wx.miniProgram.navigateBack({
@@ -102,103 +102,103 @@ const pluginsFn = (versionType) => {
 			})
 		}
 		//上传照片-小程序webview 
-		plugins.wxChooseImage = async () =>{
-			return new Promise((resolve,reject)=>{
+		plugins.wxChooseImage = async () => {
+			return new Promise((resolve, reject) => {
 				//通过接口 获取后台基本参数
-				let dqurl=window.location.href.split('#')[0]
-				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res=>{
+				let dqurl = window.location.href.split('#')[0]
+				Vue.prototype.$http.get(`/v2/business/sign?url=${dqurl}`).then(res => {
 					Vue.prototype.$wx.config({
 						debug: false,
 						appId: res.appid,
 						timestamp: res.timestamp, // 由后端生成
 						nonceStr: res.noncestr, // 由后端生成
 						signature: res.signature, // 由后端生成
-						jsApiList: ['chooseImage','uploadImage','downloadImage','getLocalImgData']
+						jsApiList: ['chooseImage', 'uploadImage', 'downloadImage', 'getLocalImgData']
 					})
-					setTimeout(()=>{
-						Vue.prototype.$wx.ready(()=>{
+					setTimeout(() => {
+						Vue.prototype.$wx.ready(() => {
 							Vue.prototype.$wx.chooseImage({
-									count: 1, // 默认9
-									sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有
-									sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
-									success: res1=>{
+								count: 1, // 默认9
+								sizeType: ['original', 'compressed'], // 可以指定是原图还是压缩图，默认二者都有
+								sourceType: ['album', 'camera'], // 可以指定来源是相册还是相机，默认二者都有
+								success: res1 => {
 									var localIds = res1.localIds; // 返回选定照片的本地ID列表，localId可以作为img标签的src属性显示图片
 									Vue.prototype.$wx.uploadImage({
 										localId: localIds[0], // 需要上传的图片的本地ID，由chooseImage接口获得
 										isShowProgressTips: 1, // 默认为1，显示进度提示
-										success: res2=> {
-											console.log('uploadImage',res2.serverId)
+										success: res2 => {
+											console.log('uploadImage', res2.serverId)
 
 											var serverId = res2.serverId; // 返回图片的服务器端ID
 											Vue.prototype.$wx.downloadImage({
 												serverId: serverId, // 需要下载的图片的服务器端ID，由uploadImage接口获得
 												isShowProgressTips: 1, // 默认为1，显示进度提示
-												success: res3=> {
-												  var localId = res3.localId; // 返回图片下载后的本地ID
-												  Vue.prototype.$wx.getLocalImgData({
-													localId: localId, // 图片的localID
-													success: res4=> {
-													  var localData = res4.localData; // localData是图片的base64数据，可以用img标签显示
-													  if (localData.indexOf('data:image') == -1) {
-															//判断是否有这样的头部
-															localData = 'data:image/jpeg;base64,' +  localData
+												success: res3 => {
+													var localId = res3.localId; // 返回图片下载后的本地ID
+													Vue.prototype.$wx.getLocalImgData({
+														localId: localId, // 图片的localID
+														success: res4 => {
+															var localData = res4.localData; // localData是图片的base64数据，可以用img标签显示
+															if (localData.indexOf('data:image') == -1) {
+																//判断是否有这样的头部
+																localData = 'data:image/jpeg;base64,' + localData
+															}
+															localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
+															resolve(localData)
+														},
+														fail: err4 => {
+															reject(err4)
 														}
-													  localData = localData.replace(/\r|\n/g, '').replace('data:image/jgp', 'data:image/jpeg')
-													  resolve(localData)
-													},
-													fail:err4=>{
-														reject(err4)
-													}
-												})
+													})
 												},
-												fail:err3=>{
+												fail: err3 => {
 													reject(err3)
 												}
 											})
 										},
-										fail:err2=>{
+										fail: err2 => {
 											reject(err2)
 										}
 									})
 								},
-								fail:err1=>{
+								fail: err1 => {
 									reject(err1)
 								}
 							})
 						})
-					},300)
+					}, 300)
 				})
 			})
 		}
-		function onBridgeReady(res){
+		function onBridgeReady(res) {
 			WeixinJSBridge.invoke('getBrandWCPayRequest', {
-				appId:'wx826500d4df851e31', //公众号ID，由商户传入 需要后台接口返回 目前没有
-				timeStamp:`${res.extendInfo.tiemStamp}`,
-				nonceStr:res.extendInfo.randomStr,
-				package:`prepay_id=${res.extendInfo.prepay_id}`,
-				signType:'RSA',
-				paySign:res.extendInfo.paySign
+				appId: 'wx826500d4df851e31', //公众号ID，由商户传入 需要后台接口返回 目前没有
+				timeStamp: `${res.extendInfo.tiemStamp}`,
+				nonceStr: res.extendInfo.randomStr,
+				package: `prepay_id=${res.extendInfo.prepay_id}`,
+				signType: 'RSA',
+				paySign: res.extendInfo.paySign
 			},
-			function(response){
-				console.log('wxpay',response)
-				return response
-			})
+				function (response) {
+					console.log('wxpay', response)
+					return response
+				})
 		}
 		//微信支付
-		plugins.wxPay= async () =>{
-			return new Promise((resolve,reject)=>{
+		plugins.wxPay = async () => {
+			return new Promise((resolve, reject) => {
 				//创建订单-测试数据
-				Vue.prototype.$http.post('/sfzj/member/topup',{
-					openid:"onqKY5R1qcEqMG-bLQKlWK2whQv8",//由小程序传入openid到webview 需存储起来
-					payType:"gr",
-					vipLevel:{
+				Vue.prototype.$http.post('/sfzj/member/topup', {
+					openid: "onqKY5R1qcEqMG-bLQKlWK2whQv8",//由小程序传入openid到webview 需存储起来
+					payType: "gr",
+					vipLevel: {
 						id: "1",
 						je: 0.01,
 						qx: "1年",
 						yj: 99
 					},
-					yx:"544088599@qq.com"
-				}).then(res=>{
+					yx: "544088599@qq.com"
+				}).then(res => {
 					if (typeof WeixinJSBridge == "undefined") {
 						if (document.addEventListener) {
 							document.addEventListener('WeixinJSBridgeReady', onBridgeReady, false);
@@ -207,19 +207,19 @@ const pluginsFn = (versionType) => {
 							document.attachEvent('onWeixinJSBridgeReady', onBridgeReady);
 						}
 					} else {
-						let response=onBridgeReady(res);
+						let response = onBridgeReady(res);
 						if (response.err_msg == "get_brand_wcpay_request:ok") {
 							// 使用以上方式判断前端返回,微信团队郑重提示：
 							//res.err_msg将在用户支付成功后返回ok，但并不保证它绝对可靠。
 							resolve('支付成功!')
-						}else{
+						} else {
 							reject('支付失败!')
 						}
 					}
 				})
 			})
 		}
-	}else{
+	} else {
 		//亚马逊 cordova
 		if (versionType.indexOf('体验区') != -1) {
 			//人脸识别 
@@ -273,7 +273,7 @@ const pluginsFn = (versionType) => {
 					return new Promise((resolve, reject) => {
 						if (window.cordova) {
 							window.cordova.plugins.KYCPlugin.kyc(kycObjData, function (res) {
-								console.log('kyc',res)
+								console.log('kyc', res)
 								let resobj = JSON.parse(res)
 								if (resobj.type && resobj.type == 'success') {
 									resobj.cameraImage = ''
@@ -478,7 +478,7 @@ const pluginsFn = (versionType) => {
 						userNumber: grInfo.zjhm,
 						userName: grInfo.grqch,
 						CertificateType: CertificateType,
-						wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
+						wstLoginToken: localStorage.getItem('_wstToken') ? localStorage.getItem('_wstToken') : ''
 					}).then(res => {
 						if (window.hydra) {
 							window.hydra.customPlugin({
@@ -489,7 +489,7 @@ const pluginsFn = (versionType) => {
 										accessToken: res1.accessToken
 									}).then(res2 => {
 										res1.fvtoken = res.fvtoken;
-										res1.token=res.token;
+										res1.token = res.token;
 										res1.msg = '活体核验成功'
 										resolve(res1)
 									})
@@ -513,7 +513,7 @@ const pluginsFn = (versionType) => {
 						zjhm: grInfo.zjhm,
 						bdcdyh: hdjdydm,
 						bdcqzh: bdcqzh,
-						wstLoginToken:localStorage.getItem('_wstToken')?localStorage.getItem('_wstToken'):''
+						wstLoginToken: localStorage.getItem('_wstToken') ? localStorage.getItem('_wstToken') : ''
 					}).then(res => {
 						if (window.hydra) {
 							window.hydra.customPlugin({
@@ -524,7 +524,7 @@ const pluginsFn = (versionType) => {
 										accessToken: res1.accessToken
 									}, { errorHandle: false }).then(res2 => {
 										res1.fvtoken = res.fvtoken;
-										res1.token=res.token;
+										res1.token = res.token;
 										res1.msg = '活体核验成功'
 										resolve(res1)
 									}).catch(err2 => {
@@ -603,38 +603,38 @@ const pluginsFn = (versionType) => {
 					return new Promise((resolve, reject) => {
 						let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
 						lightAppJssdk.face.authFaceCode({
-							arg0:kycObj.grqch,
-							arg1:kycObj.zjhm,
-							arg2:grInfo.lxdh,
-							success:data=>{
+							arg0: kycObj.grqch,
+							arg1: kycObj.zjhm,
+							arg2: grInfo.lxdh,
+							success: data => {
 								let facetoken = JSON.parse(JSON.parse(data).data).certify_token
 								console.log(facetoken)
-								if(facetoken){
+								if (facetoken) {
 									lightAppJssdk.face.livenessFaceAuth({
-										arg0:'ythjydjns',
-										arg1:facetoken,
-										arg2:'1',
-										success:function(data1){
+										arg0: 'ythjydjns',
+										arg1: facetoken,
+										arg2: '1',
+										success: function (data1) {
 											console.log(data1)
-											let returnObj={}
-											let returnCode=JSON.parse(data1).msg
+											let returnObj = {}
+											let returnCode = JSON.parse(data1).msg
 											console.log(returnCode)
-											if(returnCode=='000000'){
-												returnObj.msg='活体核验成功'
+											if (returnCode == '000000') {
+												returnObj.msg = '活体核验成功'
 												resolve(data1)
-											}else{
+											} else {
 												reject('活体检测失败!')
 											}
 										},
-										fail:function(err1){
+										fail: function (err1) {
 											reject('活体核验失败!')
 										}
 									})
-								}else{
+								} else {
 									reject('获取身份码失败!')
 								}
 							},
-							fail:function(err){
+							fail: function (err) {
 								reject('调取身份码失败!')
 							}
 						})
@@ -909,38 +909,38 @@ const pluginsFn = (versionType) => {
 					return new Promise((resolve, reject) => {
 						let grInfo = JSON.parse(localStorage.getItem('_userinfo'));
 						lightAppJssdk.face.authFaceCode({
-							arg0:kycObj.grqch,
-							arg1:kycObj.zjhm,
-							arg2:grInfo.lxdh,
-							success:data=>{
+							arg0: kycObj.grqch,
+							arg1: kycObj.zjhm,
+							arg2: grInfo.lxdh,
+							success: data => {
 								let facetoken = JSON.parse(JSON.parse(data).data).certify_token
 								console.log(facetoken)
-								if(facetoken){
+								if (facetoken) {
 									lightAppJssdk.face.livenessFaceAuth({
-										arg0:'ythjydjns',
-										arg1:facetoken,
-										arg2:'1',
-										success:function(data1){
+										arg0: 'ythjydjns',
+										arg1: facetoken,
+										arg2: '1',
+										success: function (data1) {
 											console.log(data1)
-											let returnObj={}
-											let returnCode=JSON.parse(data1).retcode
+											let returnObj = {}
+											let returnCode = JSON.parse(data1).retcode
 											console.log(returnCode)
-											if(returnCode=='000000'){
-												returnObj.msg='活体核验成功'
+											if (returnCode == '000000') {
+												returnObj.msg = '活体核验成功'
 												resolve(returnObj)
-											}else{
+											} else {
 												reject('活体检测失败!')
 											}
 										},
-										fail:function(err1){
+										fail: function (err1) {
 											reject('活体核验失败!')
 										}
 									})
-								}else{
+								} else {
 									reject('获取身份码失败!')
 								}
 							},
-							fail:function(err){
+							fail: function (err) {
 								reject('调取身份码失败!')
 							}
 						})
@@ -1023,30 +1023,30 @@ const pluginsFn = (versionType) => {
 					})
 				}
 				//打开新的window并隐藏导航栏
-				plugins.newWindowHide = async (url) =>{
-					return new Promise((resolve,reject)=>{
+				plugins.newWindowHide = async (url) => {
+					return new Promise((resolve, reject) => {
 						lightAppJssdk.navigation.hide({
-							url:url,
-							success:(data)=>{
+							url: url,
+							success: (data) => {
 								resolve(data)
 							},
-							fail:(err)=>{
+							fail: (err) => {
 								reject(err)
 							}
 						})
 					})
 				}
 				//打开新的window并显示导航栏
-				plugins.newWindowShow = async (url,title) =>{
-					return new Promise((resolve,reject)=>{
+				plugins.newWindowShow = async (url, title) => {
+					return new Promise((resolve, reject) => {
 						lightAppJssdk.navigation.show({
-							url:url,
-							title:title,
-							isgoback:'0',
-							success:(data)=>{
+							url: url,
+							title: title,
+							isgoback: '0',
+							success: (data) => {
 								resolve(data)
 							},
-							fail:(err)=>{
+							fail: (err) => {
 								reject(err)
 							}
 						})
@@ -1069,234 +1069,234 @@ const pluginsFn = (versionType) => {
 					.then(data => {
 						// alert("0000");
 						// alert(JSON.stringify(data));
-						let initCode= data.data.initCode;
+						let initCode = data.data.initCode;
 						sc.config({
 							debug: false, // 是否开启调试模式,调用的所有 api 的返回值会在客户端 alert 出来
 							appId: '9defdb75a1504f7390ff07c5ac180915', // 在统一 APP 开放平台服务器申请的 appId
 							initCode
 						});
-						sc.ready(()=>{
-						//人脸识别
-						plugins.bitKyc = async (kycObj) => {
-							let Base64 = require('js-base64').Base64
-							let data = {};
-							data.appId = APPID;
-							//手机号码
-							data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
-							return new Promise(async (resolve, reject) => {
-								// 人脸识别
-								if (sc.isYCSMT()) {//我的盐城平台
-									sc.faceCheck(
-										{
-											appId: APPID // 政企号appid
-										}, (res) => {
-											const CODE = {
-												// 有效期内，⽆需拉起
-												VALID_TIME: 1,
-												// 成功调起⼈脸核验
-												SUCCESS: 0,
-												// 调起⼈脸核验失败
-												FAILED: -1,
-												// API不⽀持
-												NOT_SUPPORT: -2
-											}
-											if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
-												//获取人脸认证图片
-												//9.18 人脸识别通过不通过调接口存取状态 张永胜
-												Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-													ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-													grqch: kycObj.grqch,
-													zjhm: kycObj.zjhm,
-													rzbd: 1,//1是通过 0是不通过
-													cwyy: res
-												}).then(res1 => {
-													if (data.mobileNo) {
-														axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-															.then((res2) => {
-																res.cameraImage = "";
-																res.msg = '活体核验成功';
-																if (res2.data) {
-																	//响应成功
-																	if (res2.data.code == '200') {
-																		if (res2.data.data) {
-																			if (res2.data.data.base64Image) {
-																				res.cameraImage = res2.data.data.base64Image;
-																				resolve(res)
+						sc.ready(() => {
+							//人脸识别
+							plugins.bitKyc = async (kycObj) => {
+								let Base64 = require('js-base64').Base64
+								let data = {};
+								data.appId = APPID;
+								//手机号码
+								data.mobileNo = Base64.encode(JSON.parse(storage.getItem('_userinfo')).lxdh)
+								return new Promise(async (resolve, reject) => {
+									// 人脸识别
+									if (sc.isYCSMT()) {//我的盐城平台
+										sc.faceCheck(
+											{
+												appId: APPID // 政企号appid
+											}, (res) => {
+												const CODE = {
+													// 有效期内，⽆需拉起
+													VALID_TIME: 1,
+													// 成功调起⼈脸核验
+													SUCCESS: 0,
+													// 调起⼈脸核验失败
+													FAILED: -1,
+													// API不⽀持
+													NOT_SUPPORT: -2
+												}
+												if (res.code === CODE.SUCCESS) {// ⼈脸核验成功
+													//获取人脸认证图片
+													//9.18 人脸识别通过不通过调接口存取状态 张永胜
+													Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+														ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+														grqch: kycObj.grqch,
+														zjhm: kycObj.zjhm,
+														rzbd: 1,//1是通过 0是不通过
+														cwyy: res
+													}).then(res1 => {
+														if (data.mobileNo) {
+															axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+																.then((res2) => {
+																	res.cameraImage = "";
+																	res.msg = '活体核验成功';
+																	if (res2.data) {
+																		//响应成功
+																		if (res2.data.code == '200') {
+																			if (res2.data.data) {
+																				if (res2.data.data.base64Image) {
+																					res.cameraImage = res2.data.data.base64Image;
+																					resolve(res)
+																				} else {
+																					reject('4.4.base64Image不存在!请重试')
+																				}
 																			} else {
-																				reject('4.4.base64Image不存在!请重试')
+																				reject('3.3.data不能为null!请重试')
 																			}
-																		} else {
-																			reject('3.3.data不能为null!请重试')
 																		}
+																		else {
+																			reject('2.2.' + res2.data.msg + '/' + data.mobileNo)
+																		}
+																	} else {
+																		reject('1.1.实名认证截图调用失败!请重试')
 																	}
-																	else {
-																		reject('2.2.' + res2.data.msg + '/' + data.mobileNo)
-																	}
-																} else {
-																	reject('1.1.实名认证截图调用失败!请重试')
-																}
-															})
-															.catch((error) => {
-																reject(error)
-															});
-													} else {
-														reject('1.0.手机号获取失败' + '/' + data.mobileNo)
-													}
-												})
-											} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
-												//9.18 人脸识别通过不通过调接口存取状态 张永胜
-												Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-													ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-													grqch: kycObj.grqch,
-													zjhm: kycObj.zjhm,
-													rzbd: 1,//1是通过 0是不通过
-													cwyy: res
-												}).then(res1 => {
-													if (data.mobileNo) {
-														//获取人脸认证图片
-														axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
-															.then((res2) => {
-																res.cameraImage = "";
-																res.msg = '活体核验成功';
-																if (res2.data) {
-																	//响应成功
-																	if (res2.data.code == '200') {
-																		if (res2.data.data) {
-																			if (res2.data.data.base64Image) {
-																				res.cameraImage = res2.data.data.base64Image;
-																				resolve(res)
+																})
+																.catch((error) => {
+																	reject(error)
+																});
+														} else {
+															reject('1.0.手机号获取失败' + '/' + data.mobileNo)
+														}
+													})
+												} else if (res.code === CODE.VALID_TIME) {// 已⼈脸核验，且在有效期内
+													//9.18 人脸识别通过不通过调接口存取状态 张永胜
+													Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+														ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+														grqch: kycObj.grqch,
+														zjhm: kycObj.zjhm,
+														rzbd: 1,//1是通过 0是不通过
+														cwyy: res
+													}).then(res1 => {
+														if (data.mobileNo) {
+															//获取人脸认证图片
+															axios.post('https://app.myyancheng.com.cn/api/platform/faceSecondCheck/getFacePic', data)
+																.then((res2) => {
+																	res.cameraImage = "";
+																	res.msg = '活体核验成功';
+																	if (res2.data) {
+																		//响应成功
+																		if (res2.data.code == '200') {
+																			if (res2.data.data) {
+																				if (res2.data.data.base64Image) {
+																					res.cameraImage = res2.data.data.base64Image;
+																					resolve(res)
+																				} else {
+																					reject('4-4.base64Image不存在!请重试')
+																				}
 																			} else {
-																				reject('4-4.base64Image不存在!请重试')
+																				reject('3-3.data不能为null!请重试')
 																			}
-																		} else {
-																			reject('3-3.data不能为null!请重试')
 																		}
+																		else {
+																			reject('2-2.' + res2.data.msg + '/' + data.mobileNo)
+																		}
+																	} else {
+																		reject('1-1.实名认证截图调用失败!请重试')
 																	}
-																	else {
-																		reject('2-2.' + res2.data.msg + '/' + data.mobileNo)
-																	}
-																} else {
-																	reject('1-1.实名认证截图调用失败!请重试')
-																}
-															})
-															.catch((error) => {
-																reject(error)
-															});
-													} else {
-														reject('1-0.手机号获取失败' + '/' + data.mobileNo)
-													}
-												})
-											} else {
-												// 其他情况
-												let msg = '活体核验失败';
-												//9.18 人脸识别通过不通过调接口存取状态 张永胜
-												Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-													ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-													grqch: kycObj.grqch,
-													zjhm: kycObj.zjhm,
-													rzbd: 0,//1是通过 0是不通过
-													cwyy: res
-												}).then(res1 => {
-													reject(msg)
-												})
+																})
+																.catch((error) => {
+																	reject(error)
+																});
+														} else {
+															reject('1-0.手机号获取失败' + '/' + data.mobileNo)
+														}
+													})
+												} else {
+													// 其他情况
+													let msg = '活体核验失败';
+													//9.18 人脸识别通过不通过调接口存取状态 张永胜
+													Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+														ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+														grqch: kycObj.grqch,
+														zjhm: kycObj.zjhm,
+														rzbd: 0,//1是通过 0是不通过
+														cwyy: res
+													}).then(res1 => {
+														reject(msg)
+													})
+												}
 											}
-										}
-									)
-								} else {
-									//其他平台
-									reject("请从'我的盐城APP'进入")
-								}
+										)
+									} else {
+										//其他平台
+										reject("请从'我的盐城APP'进入")
+									}
 
-							});
-						};
-						//扫描
-						plugins.bitScan = async () => {
-							return new Promise(async (resolve, reject) => {
-								if (sc.isYCSMT()) {//我的盐城平台
-									sc.qrCode(function (res) {
-										if (res.code === 0) {
-											// 成功
-											resolve({ text: res.data.scanString, result: res.data.scanString });
-										} else {
-											// 失败
-											reject(`二维码解析失败,请扫码重试:${JSON.stringify(res)}`);
-										}
-									});
-								} else {
-									//其他平台
-									reject("请从'我的盐城APP'进入")
-								}
-							});
-						};
-						//分享
-						plugins.bitShare = async (shareObj) => {
-							return new Promise(async (resolve, reject) => {
-								if (sc.isYCSMT()) {//我的盐城平台
-									sc.share(
-										{
-											image: shareObj.imageUrl,
-											title: '二维码分享',
-											content: "请登录 不动产服务系统 扫描此二维码!",
-											shareUrl: shareObj.imageUrl
-										},
-										function (res) {
+								});
+							};
+							//扫描
+							plugins.bitScan = async () => {
+								return new Promise(async (resolve, reject) => {
+									if (sc.isYCSMT()) {//我的盐城平台
+										sc.qrCode(function (res) {
 											if (res.code === 0) {
 												// 成功
+												resolve({ text: res.data.scanString, result: res.data.scanString });
 											} else {
-												reject(res.data);
+												// 失败
+												reject(`二维码解析失败,请扫码重试:${JSON.stringify(res)}`);
 											}
-										}
-									);
-								} else {
-									//其他平台
-									reject("请从'我的盐城APP'进入")
-								}
-
-							});
-						};
-						//上传图片
-						plugins.uploadFile = async () => {
-							return new Promise(async (resolve, reject) => {
-								if (sc.isYCSMT()) {//我的盐城平台
-									//判断苹果还是安卓 
-									let u = navigator.userAgent;
-									let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
-									let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-									if(isIOS){
-										sc.iOSChooseImage({
-											count: 9,
-											sizeType: ['original'],
-											sourceType: ['album', 'camera']
-										},
-											function (res) {
-												if (res.data) {
-													resolve(res.data)
-												} else {
-													reject('调用失败')
-												}
-											}
-										)
-									}else{
-										sc.chooseImage({
-											count: 9,
-											sizeType: ['original'],
-											sourceType: ['album', 'camera']
-										},
-											function (res) {
-												if (res.data) {
-													resolve(res.data)
-												} else {
-													reject('调用失败')
-												}
-											}
-										)
+										});
+									} else {
+										//其他平台
+										reject("请从'我的盐城APP'进入")
 									}
-								} else {
-									//其他平台
-									reject("请从'我的盐城APP'进入")
-								}
-							})
-						}
+								});
+							};
+							//分享
+							plugins.bitShare = async (shareObj) => {
+								return new Promise(async (resolve, reject) => {
+									if (sc.isYCSMT()) {//我的盐城平台
+										sc.share(
+											{
+												image: shareObj.imageUrl,
+												title: '二维码分享',
+												content: "请登录 不动产服务系统 扫描此二维码!",
+												shareUrl: shareObj.imageUrl
+											},
+											function (res) {
+												if (res.code === 0) {
+													// 成功
+												} else {
+													reject(res.data);
+												}
+											}
+										);
+									} else {
+										//其他平台
+										reject("请从'我的盐城APP'进入")
+									}
+
+								});
+							};
+							//上传图片
+							plugins.uploadFile = async () => {
+								return new Promise(async (resolve, reject) => {
+									if (sc.isYCSMT()) {//我的盐城平台
+										//判断苹果还是安卓 
+										let u = navigator.userAgent;
+										let isAndroid = u.indexOf('Android') > -1 || u.indexOf('Linux') > -1; //g
+										let isIOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
+										if (isIOS) {
+											sc.iOSChooseImage({
+												count: 9,
+												sizeType: ['original'],
+												sourceType: ['album', 'camera']
+											},
+												function (res) {
+													if (res.data) {
+														resolve(res.data)
+													} else {
+														reject('调用失败')
+													}
+												}
+											)
+										} else {
+											sc.chooseImage({
+												count: 9,
+												sizeType: ['original'],
+												sourceType: ['album', 'camera']
+											},
+												function (res) {
+													if (res.data) {
+														resolve(res.data)
+													} else {
+														reject('调用失败')
+													}
+												}
+											)
+										}
+									} else {
+										//其他平台
+										reject("请从'我的盐城APP'进入")
+									}
+								})
+							}
 						})
 						sc.error(response => {
 							Vue.prototype.$message.error(response)
@@ -1315,101 +1315,218 @@ const pluginsFn = (versionType) => {
 			}
 		}
 		//北海市 珠海E登
+		// if (versionType.indexOf('北海') != -1) {
+		// 	//扫描
+		// 	plugins.bitScan = async () => {
+		// 		return new Promise(async (resolve, reject) => {
+		// 			window.qrCodeScanCallBack = function (result) {
+		// 				let url = {
+		// 					result: result
+		// 				}
+		// 				resolve(url)
+		// 			}
+		// 			if (typeof openQRScan !== "undefined") {
+		// 				return openQRScan()
+		// 			}
+		// 			else if (typeof androidjs !== "undefined") {
+		// 				return androidjs.openQRScan()
+		// 			}
+		// 		});
+		// 	};
+		// 	//相机功能
+		// 	plugins.camera = async () => {
+		// 		return new Promise(async (resolve, reject) => {
+		// 			window.albumCallback = function (base64) {//单张上传 
+		// 				let base = "data:image/jpeg;base64," + base64;
+		// 				resolve(base)
+		// 			};
+		// 			if (typeof opencamera !== "undefined") {
+		// 				opencamera('albumCallback');
+		// 			} else if (typeof androidjs !== "undefined") {
+		// 				androidjs.opencamera('albumCallback');
+		// 			}
+		// 		})
+		// 	};
+		// 	//相册功能
+		// 	plugins.album = async () => {
+		// 		return new Promise(async (resolve, reject) => {
+		// 			window.parent.albumArrayCallback = function (base64Array) {//多张上传 
+		// 				$scope.base64Array = JSON.parse(base64Array);
+		// 				if ($scope.base64Array.length === 0) {
+		// 					funcService.goToast("未选择照片");
+		// 					return;
+		// 				}
+		// 				resolve($scope.base64Array)
+		// 			};
+		// 			if (typeof openalbum !== "undefined") {
+		// 				openalbum('albumArrayCallback');
+		// 			} else if (typeof androidjs !== "undefined") {
+		// 				androidjs.openalbum('albumArrayCallback');
+		// 			}
+		// 		})
+		// 	}
+		// 	//人脸识别
+		// 	plugins.bitKyc = async (kycObj) => {
+		// 		let certName = kycObj.grqch
+		// 		let certNo = kycObj.zjhm
+		// 		let AuthStyleTips = '网签备案'
+		// 		return new Promise((resolve, reject) => {
+		// 			window.openZFBCreditCallback = function (result) {
+		// 				//1识别成功 0识别失败
+		// 				let resobj = JSON.parse(result)
+		// 				if (resobj.StateCode == 1) {
+		// 					resobj.msg = '活体核验成功'
+		// 					//9.18 人脸识别通过不通过调接口存取状态 张永胜
+		// 					Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+		// 						ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+		// 						grqch: kycObj.grqch,
+		// 						zjhm: kycObj.zjhm,
+		// 						rzbd: 1,//1是通过 0是不通过
+		// 						cwyy: resobj
+		// 					}).then(res1 => {
+		// 						resolve(resobj)
+		// 					})
+		// 				}
+		// 				else if (resobj.StateCode == 0) {
+		// 					// Vue.prototype.$message.error(resobj.Message)
+		// 					resobj.msg = '活体核验失败'
+		// 					//9.18 人脸识别通过不通过调接口存取状态 张永胜
+		// 					Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+		// 						ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+		// 						grqch: kycObj.grqch,
+		// 						zjhm: kycObj.zjhm,
+		// 						rzbd: 0,//1是通过 0是不通过
+		// 						cwyy: resobj
+		// 					}).then(res1 => {
+		// 						reject(resobj.msg)
+		// 					})
+		// 				}
+		// 			}
+		// 			if (typeof openZFBCredit !== 'undefined') {
+		// 				return openZFBCredit(certName, certNo, AuthStyleTips)
+		// 			}
+		// 			else if (typeof androidjs !== "undefined") {
+		// 				return androidjs.openZFBCredit(certName, certNo, AuthStyleTips)
+		// 			}
+		// 		})
+		// 	}
+
+		// }
+		//北海市 智桂通
 		if (versionType.indexOf('北海') != -1) {
 			//扫描
 			plugins.bitScan = async () => {
 				return new Promise(async (resolve, reject) => {
-					window.qrCodeScanCallBack = function (result) {
-						let url = {
-							result: result
-						}
-						resolve(url)
-					}
-					if (typeof openQRScan !== "undefined") {
-						return openQRScan()
-					}
-					else if (typeof androidjs !== "undefined") {
-						return androidjs.openQRScan()
-					}
+					croods.customPlugin({
+						action: 'QRCodePlugin.scanCode',
+						params: {
+							scanType: "1"
+						},
+						success: function (res) {
+							console.log(res.result)
+							resolve({ text: res.result, result: res.result });
+						},
+						fail: function (msg) {
+							reject(msg)
+						},
+					})
 				});
 			};
 			//相机功能
 			plugins.camera = async () => {
 				return new Promise(async (resolve, reject) => {
-					window.albumCallback = function (base64) {//单张上传 
-						let base = "data:image/jpeg;base64," + base64;
-						resolve(base)
-					};
-					if (typeof opencamera !== "undefined") {
-						opencamera('albumCallback');
-					} else if (typeof androidjs !== "undefined") {
-						androidjs.opencamera('albumCallback');
-					}
+					croods.customPlugin({
+						action: "ServicePermissionPlugin.uploadMaterial",
+						params: {
+							reason: "获取相机/相册权限",
+							imgCount: "",
+							uploadTitle: "",
+							uploadType: "4",
+							quality: ""
+						},
+						success: function (res) {
+							if (res.flag) {
+								resolve(res.files)
+							}
+						},
+						fail: function (msg) {
+							reject(msg)
+						}
+					});
 				})
 			};
-			//相册功能
-			plugins.album = async () => {
-				return new Promise(async (resolve, reject) => {
-					window.parent.albumArrayCallback = function (base64Array) {//多张上传 
-						$scope.base64Array = JSON.parse(base64Array);
-						if ($scope.base64Array.length === 0) {
-							funcService.goToast("未选择照片");
-							return;
-						}
-						resolve($scope.base64Array)
-					};
-					if (typeof openalbum !== "undefined") {
-						openalbum('albumArrayCallback');
-					} else if (typeof androidjs !== "undefined") {
-						androidjs.openalbum('albumArrayCallback');
-					}
-				})
-			}
 			//人脸识别
 			plugins.bitKyc = async (kycObj) => {
 				let certName = kycObj.grqch
 				let certNo = kycObj.zjhm
-				let AuthStyleTips = '网签备案'
 				return new Promise((resolve, reject) => {
-					window.openZFBCreditCallback = function (result) {
-						//1识别成功 0识别失败
-						let resobj = JSON.parse(result)
-						if (resobj.StateCode == 1) {
-							resobj.msg = '活体核验成功'
-							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-								grqch: kycObj.grqch,
-								zjhm: kycObj.zjhm,
-								rzbd: 1,//1是通过 0是不通过
-								cwyy: resobj
-							}).then(res1 => {
-								resolve(resobj)
+					Vue.prototype.$http.post('/beihai/zgt/faceCertify', {
+						userName: certName,
+						cardNo: certNo
+					}).then(res => {
+						if (res.certifyUrl) {
+							croods.customPlugin({
+								action: 'ALIFacePlugin.aliFaceVerify',
+								params: {
+									certifyUrl: res.certifyUrl,
+									certifyId: res.certifyId
+								},
+								success: function (res) {
+									if (JSON.parse(res.flag)) {
+										console.log('认证成功');//返回则人脸认证成功
+										let resobj = {}
+										resobj.msg = '活体核验成功'
+										//9.18 人脸识别通过不通过调接口存取状态 张永胜
+										Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+											ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+											grqch: kycObj.grqch,
+											zjhm: kycObj.zjhm,
+											rzbd: 1,//1是通过 0是不通过
+											cwyy: res.flag
+										}).then(res1 => {
+											resolve(resobj)
+										})
+									}
+								},
+								fail: function (msg) {
+									//9.18 人脸识别通过不通过调接口存取状态 张永胜
+									Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
+										ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
+										grqch: kycObj.grqch,
+										zjhm: kycObj.zjhm,
+										rzbd: 0,//1是通过 0是不通过
+										cwyy: msg
+									}).then(res1 => {
+										reject(msg)
+									})
+								}
 							})
 						}
-						else if (resobj.StateCode == 0) {
-							// Vue.prototype.$message.error(resobj.Message)
-							resobj.msg = '活体核验失败'
-							//9.18 人脸识别通过不通过调接口存取状态 张永胜
-							Vue.prototype.$http.post('/electronicPhotoLib/dzzzsl/saveRzbd', {
-								ywbh: kycObj.ywbh ? kycObj.ywbh : '1001',
-								grqch: kycObj.grqch,
-								zjhm: kycObj.zjhm,
-								rzbd: 0,//1是通过 0是不通过
-								cwyy: resobj
-							}).then(res1 => {
-								reject(resobj.msg)
-							})
-						}
-					}
-					if (typeof openZFBCredit !== 'undefined') {
-						return openZFBCredit(certName, certNo, AuthStyleTips)
-					}
-					else if (typeof androidjs !== "undefined") {
-						return androidjs.openZFBCredit(certName, certNo, AuthStyleTips)
-					}
+					})
 				})
 			}
+			//分享
+			plugins.bitShare = async (shareObj) => {
+				let contentUrl=shareObj.imageUrl.split('?content=')[1]
+				return new Promise((resolve, reject) => {
+					croods.customPlugin({
+						action: 'AppSharePlugin.share',
+						params: {
+							platform: 'Wechat',
+							title: '二维码分享',
+							url: contentUrl,
+							text: '请登录智桂通APP扫描此二维码',
+							imageUrl: shareObj.imageUrl
+						},
+						success: function (res) {
+							resolve('分享成功')
+						},
+						fail: function (msg) {
+							reject(msg)
+						}
+					})
+				})
+			};
 
 		}
 		//重庆市 PC端
@@ -1651,7 +1768,7 @@ const pluginsFn = (versionType) => {
 					reject('window.CacheClear 不存在');
 				}
 			})
-		}	
+		}
 	}
 	window.bitPlugins = plugins
 };

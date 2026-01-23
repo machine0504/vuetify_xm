@@ -905,8 +905,12 @@ export default {
 				) {
 					//调用北海app原生相机方法
 					window.bitPlugins.camera().then(async (res) => {
-						await this.$bit.dealImage(res, 1400, (dataurl) => {
-							this.bankOcr(dataurl,type)
+						res.forEach(async (v) => {
+							await this.$bit.dealImage( v.file,1400,
+								(dataurl) => {
+									this.bankOcr(dataurl,type)
+								}
+							);
 						});
 					});
 				} else {
