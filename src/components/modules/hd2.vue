@@ -355,19 +355,19 @@
                 <bit-input    label="首付款金额" :disabled="!canEdit('bhsfkje')" required  v-model="data.yd_ql.syq[0].sfkje"  suffix="元" :rules="formRules.moneyRules"></bit-input>
               </v-col>
                 <!-- 是否换新购 -->
-              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房买卖')>=0||ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
-                <bit-select noDefault :disabled="!canEdit()" label="是否线上缴费" v-model="data.businessinfo.yasfxsjf" :items="sfqzqzxz" itemText="text"  itemValue="value"></bit-select>
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0||ywdy.hddy.sjywmc.indexOf('期房买卖')>=0||ywdy.hddy.sjywmc.indexOf('现房买卖')>=0)&&ywdy.hddy.sjywmc.indexOf('抵押')<0" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <bit-select  :disabled="!caneditBc()" required :rules="formRules.NOEmpty"  label="是否线上缴费" v-model="data.businessinfo.yasfxsjf" :items="sfqzqzxz" itemText="text"  itemValue="value"></bit-select>
               </v-col>
-               <v-col  v-if="lb.indexOf('测试')>=0&&versionType.indexOf('延安')>=0&&data.businessinfo.yasfxsjf=='是'&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+               <v-col  v-if="versionType.indexOf('延安')>=0&&data.businessinfo.yasfxsjf=='是'&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-select required  :disabled='!caneditBc()' label="上次取得房屋方式" :rules="formRules.NOEmpty" v-model="data.businessinfo.ssqdfwfs" :items="$selectList.scqdfwfs" itemText="dicvalue" itemValue="dickey"></bit-select>
               </v-col>
-              <v-col  v-if="lb.indexOf('测试')>=0&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
+              <v-col  v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4"> 
                   <bit-date :disabled='!caneditBc()' required :today="false"  auto-grow date label="上次取得房屋时间" :noDefault='true' :rules="formRules.NOEmpty" v-model='data.businessinfo.ssdjsj'></bit-date>
               </v-col>
-              <v-col v-if="lb.indexOf('测试')>=0&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('存量房转移')>=0)" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled='!caneditBc()'  required auto-grow label="上次取得房屋成本" suffix="元" :rules="formRules.NOEmpty " v-model="data.businessinfo.ssqdfwjg"></bit-input>
               </v-col>  
-              <v-col v-if="lb.indexOf('测试')>=0&&data.businessinfo.yasfxsjf=='是'&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0&&ywdy.hddy.sjywmc!='现房买卖抵(抵押)')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+              <v-col v-if="data.businessinfo.yasfxsjf=='是'&&versionType.indexOf('延安')>=0&&(ywdy.hddy.sjywmc.indexOf('现房买卖')>=0&&ywdy.hddy.sjywmc!='现房买卖抵(抵押)')" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
                 <bit-input :disabled='!caneditBc()'  required auto-grow label="发票编码" :rules="formRules.NOEmpty " v-model="data.businessinfo.fpbm"></bit-input>
               </v-col>  
               <!-- <v-col v-if="versionType.indexOf('铜陵')>=0&& sfqzqzvalue == '是'" class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
@@ -466,7 +466,7 @@ export default {
       chhongqingmc: '存量房买卖',
 
       sfqzqzvalue: null,
-      sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+      sfqzqzxz: [ { text: '否', value: "否" },{ text: '是', value: "是" }],
       gdfinfo: [{ text: '是', value: "工抵房" }, { text: '否', value: "普通购房" }],
       shifou: [{ text: '是', value: 1 }, { text: '否', value:0 }],
       //租赁业务 租赁月月
@@ -568,7 +568,7 @@ export default {
       //this.sfqzqzxz.push({text:'远程签名',value:'远程签名'})
     }
     const sfgycq = ['盐城城投国强置业有限公司','盐城国辰置业有限公司','江苏城投中庚房地产开发有限公司','盐城市房屋投资经营有限公司','盐城领城房地产开发有限公司','盐城城投置业有限公司','盐城李一房产置业有限公司']
-    const allowedGr=['盐城房投地产开发有限公司','盐城国辰置业有限公司','盐城宸楚置业有限公司','盐城中晟置业有限公司','江苏东亭置业有限公司']
+    const allowedGr=['盐城房投地产开发有限公司','盐城国辰置业有限公司','盐城宸楚置业有限公司','盐城中晟置业有限公司','江苏东亭置业有限公司','盐城鹿铭置业有限公司','盐城悦达置业发展有限公司']
     try {
       this.data.yd_gr.forEach(item=>{
         if(item.dwqch!=''&&item.dwqch!=undefined&&item.dwqch!=null){

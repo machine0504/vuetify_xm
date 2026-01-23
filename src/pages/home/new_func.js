@@ -62,16 +62,14 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
                                 }else if (m.sjywmc == '首次登记') {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_f')
-                                }else if (m.sjywmc == '国有建设用地使用权首次登记') {
+                                }else if (m.sjywmc == '国有建设用地使用权首次登记'||m.sjywmc == '国有建设用地抵押权转移登记') {
                                     m.hddyymxh = m.hddyymxh.replace('apply_tddj', 'list_f')
-                                }else if (m.llywmc.indexOf('现房') != -1) {
+                                }else if (m.llywmc.indexOf('现房') != -1&&m.llywmc.indexOf('更内容') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_xf');
-                                    console.log(m)
                                 } else if (m.llywmc.indexOf('期房') != -1&&m.llywmc.indexOf('更内容') == -1&&m.llywmc.indexOf('更人名') == -1&&m.llywmc.indexOf('更物') == -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_qf');
                                 } else if (m.llywmc.indexOf('存量房') != -1) {
                                     m.hddyymxh = m.hddyymxh.replace('list', 'list_clf');
-
                                 }
                                 if(window.baseConfig.versionType.indexOf('铜陵') != -1&&m.sjywmc=='存量房转移（买卖）'){
                                     Vue.prototype.$DialogTitle({path:'list',name:'clfzy'}).then(res=>{
@@ -195,7 +193,7 @@ function menuAddClickFn(menu,shzt,dwlb,ywmcxh) {
                                          m.hddyymxh = m.hddyymxh.replace('list_qf', 'list_staff');
                                     }
                                     else if (m.xtmc == '一体化') {
-                                        if(m.sjywmc=='国有建设用地使用权首次登记'){
+                                        if(m.sjywmc=='国有建设用地使用权首次登记'||m.sjywmc=='国有建设用地抵押权转移登记'){
                                             m.hddyymxh = m.hddyymxh.replace('apply_tddj', 'list_staff');
                                         }else{
                                             m.hddyymxh = m.hddyymxh.replace('list', 'list_staff');

@@ -9,33 +9,73 @@
           <v-btn color="primary" @click="selectFwHistory" v-if="grInfo.dqdwlb.indexOf('住建')!=-1&&versionType.indexOf('邢台')!=-1">
             交易历史
           </v-btn>
-          </bit-title>
+        </bit-title>
       </div>
       <div v-if="ywdy.hddy.sjywmc=='在建工程抵押'">
           <v-row class="pa-0 ma-0" v-for="(item, i) in data.yd_f.zhlist" :key="i + 'loupan'">
             <lpb  :hddy="ywdy.hddy"  :data="$bit.housesGroupFn(item.hlist)" :zl="item.zl" ref="lpb"></lpb>
           </v-row>          
-        </div>
+      </div>
       <!-- 宗地 -->
-      <!-- <template>
+      <template v-else-if="ywdy.hddy.sjywmc=='国有建设用地抵押权转移登记'">
 				<div class="modules-content">
 					<v-card outlined>
 						<v-card-text class="pa-1 pb-3 pt-1">
 							<v-row class="pa-0 ma-0">
-								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="宗地面积"
-										suffix="㎡"
-										v-model="data.yd_f.zdmj"
+										label="土地用途" 
+										v-model="data.yd_f.tdyt"
 									></bit-input>
 								</v-col>
 								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
 									<bit-input 
 										disabled 
 										auto-grow 
-										label="宗地用途" 
+										label="不动产坐落"
+										suffix="㎡"
+										v-model="data.yd_f.zl"
+									></bit-input>
+								</v-col>
+								<v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="权利类型" 
+										v-model="data.yd_f.qllx"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="宗地代码" 
+										v-model="data.yd_f.zddjdydm"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地使用权利起始时间" 
+										v-model="data.yd_f.qsrq"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地使用权利结束时间" 
+										v-model="data.yd_f.zzrq"
+									></bit-input>
+								</v-col>
+                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+									<bit-input 
+										disabled 
+										auto-grow 
+										label="土地用途" 
 										v-model="data.yd_f.tdyt"
 									></bit-input>
 								</v-col>
@@ -43,7 +83,7 @@
 						</v-card-text>
 					</v-card>
 				</div>
-			</template> -->
+			</template>
       <!-- 幢 -->
       <div v-else>
         <template v-if="data.yd_f.zhlist && data.yd_f.zhlist.length > 0">
@@ -320,10 +360,16 @@ export default {
   },
   async mounted() {
     await this.gethouseinfo()
-    this.data.yd_f.zhlist.forEach(val => {
-      this.hCountNo += val.hlist.length;
-      this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
-    })
+    try {
+      this.data.yd_f.zhlist.forEach(val => {
+        console.log(123,val.hlist.length)
+        this.hCountNo= this.hCountNo + val.hlist.length
+        this.maxEndIndex = this.maxEndIndex > val.hlist.length ? this.maxEndIndex : val.hlist.length;
+      })
+    } catch (error) {
+      
+    }
+    
     //在建工程抵押修改一下房子
   },
   methods: {

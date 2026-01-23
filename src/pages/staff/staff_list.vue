@@ -33,7 +33,7 @@
 					  </v-btn>
 					</div>
 				</template>
-        <template v-else-if="ywxh&&(ywxh=='15941'||ywxh=='81055')">
+        <template v-else-if="ywxh&&(ywxh=='15941'||ywxh=='81055'||ywxh=='82055')">
 					<div class="r">
 					  <!-- 面对面 -->
 					  <template>
@@ -313,14 +313,14 @@
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
             </template>
-            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
+            <template v-if="ywdy.hddy.llywmc.indexOf('期房') != -1||ywdy.hddy.llywmc.indexOf('国有建设用地抵押权转移登记') != -1||ywdy.hddy.llywmc.indexOf('首次登记') != -1||ywdy.hddy.llywmc.indexOf('在建工程抵押') != -1">
               <v-btn v-if="
                   ywdy.hddy.sjywmc == '期房预抵押注销'" 
                   class="ml-1 l0" color="primary" @click="ydyzx(item)">
                   申请
                 <v-icon style="width: 10px; margin-top: 2px">mdi-chevron-right</v-icon>
               </v-btn>
-              <v-btn v-if="ywxh=='81055'" 
+              <v-btn v-if="ywxh=='81055'||ywxh=='82055'" 
               
                   class="ml-1 l0" color="primary" @click="gytdsyqscdj">
                   申请
@@ -1129,8 +1129,8 @@ export default {
               this.headers.splice(5, 0, { text: '是否已居住', align: 'center', sortable: false, class: 'bit-table-header', value: 'sfjz' })
             }
       }
-      if(this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
-        if(this.ywxh=='81055'){
+      if(this.ywdy.hddy.sjywmc.indexOf('国有建设用地抵押权转移登记')>=0||this.ywdy.hddy.sjywmc.indexOf('首次登记')>=0||this.ywdy.hddy.sjywmc.indexOf('不动产在建工程抵押注销')>=0){
+        if(this.ywxh=='81055'||this.ywxh=='82055'){
           this.headers = [
             {
               text: "坐落",
@@ -1340,7 +1340,7 @@ export default {
           this.listLoad = false;
           await this.$loading.hide();
         })
-      }else if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&this.ywxh=='81055'){
+      }else if(this.versionType.indexOf('铜陵') != -1 &&this.ywxh&&(this.ywxh=='81055'||this.ywxh=='82055')){
         //铜陵土地出让
         await this.$http.post('/businesslpb/gytdsyqscdj',{
           zl:'',
@@ -1861,21 +1861,85 @@ export default {
      this.createDYZXYWFn(item)
     },
     gytdsyqscdj(){
-       this.$loading.show();
+      this.$loading.show();
       let yzData = {};
       yzData.ywxh = this.ywxh;
       yzData.hd = {};
-      yzData.hd.ywxlxh = 81050;
-      yzData.jd_f = this.jsscdj.jd_f
-      yzData.jd_gr = this.jsscdj.jd_gr
-      yzData.jd_gr.forEach(item=>{
-        item.grlb = '出让方'
-        item.dwlb = this.grInfo.dwinfo.dwlb
-      })
-      yzData.jd_ql = this.jsscdj.jd_ql
+     
+      if(this.ywxh=='82055'){
+        yzData.hd.ywxlxh = 82051;
+        yzData.yd_f = this.jsscdj.jd_f
+        yzData.yd_gr = this.jsscdj.jd_gr
+        //复制用户类型
+        let Jd_gr_ql = []
+        yzData.yd_gr.forEach(item=>{
+          let syq_gr ={...item}
+          syq_gr.grlb = '出让方' 
+          syq_gr.qllb = '所有权' 
+          syq_gr.js = '出让方' 
+          syq_gr.dwlb = '开发企业'
+
+          let dyq_gr ={...item}
+          dyq_gr.qllb = '抵押权' 
+          dyq_gr.js = '抵押人' 
+          dyq_gr.grlb = '抵押人'
+          dyq_gr.dwlb = '开发企业'
+
+          let xzq_gr ={...item}
+          xzq_gr.grlb = '被限制方' 
+          xzq_gr.qllb = '限制权' 
+          xzq_gr.js = '被限制方'
+          xzq_gr.dwlb = '开发企业'
+
+          let yyq_gr ={...item}
+          yyq_gr.grlb = '出租方' 
+          yyq_gr.qllb = '用益权' 
+          yyq_gr.js = '出租方' 
+          yyq_gr.dwlb = '开发企业'
+          Jd_gr_ql.push(syq_gr)
+          Jd_gr_ql.push(dyq_gr)
+          Jd_gr_ql.push(xzq_gr)
+          Jd_gr_ql.push(yyq_gr)
+        })
+        yzData.yd_gr = [...Jd_gr_ql]
+        yzData.yd_ql = this.jsscdj.jd_ql
+        yzData.yd_ql.syq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "出让方"
+        })
+         yzData.yd_ql.xzq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "被限制方"
+        })
+         yzData.yd_ql.dyq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "抵押人"
+        })
+         yzData.yd_ql.yyq.forEach(item=>{
+          item.grlb = '出让方'
+          item.js = "出租方"
+        })
+      }else{
+         yzData.hd.ywxlxh = 81050;
+        yzData.jd_f = this.jsscdj.jd_f
+        yzData.jd_gr = this.jsscdj.jd_gr
+        yzData.jd_gr.forEach(item=>{
+          item.grlb = '出让方'
+          item.dwlb = this.grInfo.dwinfo.dwlb
+        })
+        yzData.jd_ql = this.jsscdj.jd_ql
+      }
+      
       this.$api.saveData(yzData).then(async (res) => {
           await this.$loading.hide();
           await this.$message.success("业务创建成功!");
+          if(this.ywxh=='82055'){
+            await this.$bit.router.replace("/detail_staff", {
+              ywbh: res,
+              ywxh: this.ywxh,
+            });
+            return
+          }
           await this.$bit.router.replace("/detail_scdj", {
             ywbh: res,
             ywxh: this.ywxh,
@@ -1985,7 +2049,7 @@ export default {
                 await this.$loading.show();
                 this.selected = [item];
                 await this.jfjfzCreateYWBBHFn();
-              } else if (this.ywdy.hddy.sjywmc == "存量房房源核验"){
+              } else if (this.ywdy.hddy.sjywmc == "存量房房源核验"||this.ywdy.hddy.sjywmc == "产权更正登记"){
                 await this.createfyhy(item)
               }  else if (this.ywdy.hddy.sjywmc == "存量房抵押注销"||this.ywdy.hddy.sjywmc == "存量房抵押更正") {
                 await this.createDYZXYWFn(item);
@@ -2494,7 +2558,7 @@ export default {
           });
       }
     },
-    //房源核验生成业务
+    //存量房特殊发起都走这里
     async createfyhy(item){
 
       
@@ -2507,7 +2571,6 @@ export default {
         if (this.sjly) {
           indexModulesData.hd.sjly = this.sjly;
         }
-       
         indexModulesData.hd.ywxlxh = this.ywdy.ywxl[0].ywdyxh;
         indexModulesData.sfcjdyyw = item.sfcjdyyw;
         this.$bit.getLxxxFn(indexModulesData, this.ywdy.hddy).then(async (resModulesData) => {
@@ -2515,10 +2578,48 @@ export default {
           indexModulesData = this.$bit.initKDXXFn(indexModulesData);
           indexModulesData.zjr = []
           // indexModulesData.zjr.push(zjrObj);
-
+          if(this.ywdy.hddy.sjywmc.indexOf('产权更正登记')!=-1){
+            indexModulesData.jd_f = indexModulesData.yd_f
+            indexModulesData.jd_gr = JSON.parse(JSON.stringify( indexModulesData.yd_gr))
+            indexModulesData.jd_ql = JSON.parse(JSON.stringify( indexModulesData.yd_ql))
+            indexModulesData.jd_gr.forEach(ITEM=>{
+              if(item.qllb == '所有权'){
+                item.grlb == '受让方'
+                item.js = '受让方'
+              }
+              if(item.qllb == '抵押权'){
+                item.grlb == '抵押权人'
+                item.js = '受让方'
+              }
+              if(item.qllb == '限制权'){
+                item.grlb == '限制方'
+                item.js = '受让方'
+              }
+              if(item.qllb == '用益权'){
+                item.grlb == '承租方'
+                item.js = '受让方'
+              }
+            })
+            indexModulesData.jd_ql.syq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.dyq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.xzq.forEach(item=>{
+              item.js = '受让方'
+            })
+            indexModulesData.jd_ql.yyq.forEach(item=>{
+              item.js = '受让方'
+            })
+          } 
           let ywbh = await this.$bit.saveFn(indexModulesData, this.ywdy.hddy, this.ywxh, '')
           if(this.ywdy.hddy.sjywmc == '存量房房源核验'){
             this.$router.replace(`detail_ydfyfb?ywbh=${ywbh}&ywxh=${this.ywxh}`)
+            return false
+          }
+          if(this.ywdy.hddy.sjywmc == '产权更正登记'){
+            this.$router.replace(`detail_cqgz?ywbh=${ywbh}&ywxh=${this.ywxh}`)
             return false
           }
           this.$router.replace(`fwmm_xq?ywbh=${ywbh}&ywxh=${this.ywxh}`)

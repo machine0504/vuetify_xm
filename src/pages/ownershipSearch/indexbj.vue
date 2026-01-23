@@ -249,6 +249,10 @@ export default {
           if (res.hd.hdmc == '申请') {
             this.canShenhe = true
             this.disabled = false
+			if(this.grInfo.dwinfo.dwlb.indexOf('法院') != -1){
+				this.isappear = true
+				this.isApFresh = true
+			}
           } else if (res.hd.hdmc == '审核') {
             this.canShenhe = false
             this.disabled = true

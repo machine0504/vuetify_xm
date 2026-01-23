@@ -111,10 +111,13 @@
       <!-- 抵押权 -->
       <!-- 首次抵押时，显示分组名称为：抵押权；二次抵押时，显示分组名称为：新抵押权。 -->
       <template v-if="ywdy.hddy.hdczqllb=='抵押权'">
+      
         <template v-if="data.jd_ql.dyq.length == 0">
+          
           <div class="modules-content"></div>
         </template>
         <template v-if="data.jd_ql.dyq.length > 0">
+        
           <!-- <div class="modules-content" v-for="(ql, index) in data.jd_ql.dyq" :key="'index_jd_ql_dyq' + index"> -->
           <div class="modules-content" v-for="(ql, index) in $bit.objArrayUniqueFn(data.jd_ql.dyq,['grqch','zjhm','dklb','zl'],(versionType.indexOf( '铜陵' ) != -1||versionType.indexOf( '邢台' ) != -1||versionType.indexOf( '济源' ) != -1))" :key="'index_jd_ql_dyq' + index">
             <v-card outlined>

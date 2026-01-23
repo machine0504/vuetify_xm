@@ -85,7 +85,7 @@
 				>
 				<!-- 操作 -->
 				<template v-slot:item.btns="{ item }">
-					<template v-if="ywxh!='81055'">
+					<template v-if="ywxh!='81055'&&ywxh!='82055'">
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="switchExpandFn(item)">
 							楼盘表
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
@@ -97,7 +97,7 @@
 							<v-icon style="width: 10px; margin-top: 1.5px">mdi-chevron-right</v-icon>
 						</v-btn>
 					</template>
-					<template v-if="ywxh=='81055'">
+					<template v-if="ywxh=='81055'||ywxh=='82055'">
 
 						<v-btn class="mb-1 ml-2 mt-1 bit-table-2-btn" color="primary" @click="gytdsyqscdj">
 							申请
@@ -121,7 +121,7 @@
 				</v-data-table>
 			</div>
 			<!-- 按钮区域 -->
-			<div class="btn-area" ref="btnRef" v-if="ywxh!='81055'">
+			<div class="btn-area" ref="btnRef" v-if="ywxh!='81055'&&ywxh!='82055'">
 				<div class="btn-tip" v-if="pageSetData.btnArea.show">
 					<span>{{pageSetData.btnArea.tip}}</span>
 				</div>
@@ -253,7 +253,7 @@ export default {
 				}else if(this.ywdy.hddy.sjywmc == '在建工程抵押'&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
-				}else if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记')&&this.versionType.indexOf('铜陵')>=0){
+				}else if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地抵押权转移登记')&&this.versionType.indexOf('铜陵')>=0){
 					this.listLoad = false;
 					this.isLoad = false;
 				}else{
@@ -324,7 +324,7 @@ export default {
 					required:true,
 					rules:'NOEmpty'
 				})
-			}if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记')&&this.versionType.indexOf('铜陵')>=0){
+			}if((this.ywdy.hddy.sjywmc == '首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地使用权首次登记'||this.ywdy.hddy.sjywmc == '国有建设用地抵押权转移登记')&&this.versionType.indexOf('铜陵')>=0){
 				this.pageSetData.searchArea.keywordArr.push({
 					label:'宗地代码',
 					value:'zddm',
@@ -365,7 +365,7 @@ export default {
 		},
 		//列表头部
 		headersFn(){
-			if(this.ywxh=='81055'){
+			if(this.ywxh=='81055'||this.ywxh=='82055'){
 				this.headers = [
 					{ text: '坐落', align: 'center', value: 'zl' },
 					{ text: '操作', align: 'center nowrap', value: 'btns' },
@@ -459,17 +459,82 @@ export default {
 			let yzData = {};
 			yzData.ywxh = this.ywxh;
 			yzData.hd = {};
-			yzData.hd.ywxlxh = 81050;
-			yzData.jd_f = this.jsscdj.jd_f
-			yzData.jd_gr = this.jsscdj.jd_gr
-			yzData.jd_gr.forEach(item=>{
+			if(this.ywxh=='82055'){
+				yzData.hd.ywxlxh = 82051;
+				//宗地抵押登记
+				yzData.yd_f = this.jsscdj.jd_f
+				yzData.yd_gr = this.jsscdj.jd_gr
+				//复制用户类型
+				let Jd_gr_ql = []
+				yzData.yd_gr.forEach(item=>{
+				let syq_gr ={...item}
+				syq_gr.grlb = '出让方' 
+				syq_gr.qllb = '所有权' 
+				syq_gr.js = '出让方' 
+				syq_gr.dwlb = '开发企业'
+
+				let dyq_gr ={...item}
+				dyq_gr.qllb = '抵押权' 
+				dyq_gr.js = '抵押人' 
+				dyq_gr.grlb = '抵押人'
+				dyq_gr.dwlb = '开发企业'
+
+				let xzq_gr ={...item}
+				xzq_gr.grlb = '被限制方' 
+				xzq_gr.qllb = '限制权' 
+				xzq_gr.js = '被限制方'
+				xzq_gr.dwlb = '开发企业'
+
+				let yyq_gr ={...item}
+				yyq_gr.grlb = '出租方' 
+				yyq_gr.qllb = '用益权' 
+				yyq_gr.js = '出租方' 
+				yyq_gr.dwlb = '开发企业'
+				Jd_gr_ql.push(syq_gr)
+				Jd_gr_ql.push(dyq_gr)
+				Jd_gr_ql.push(xzq_gr)
+				Jd_gr_ql.push(yyq_gr)
+				})
+				yzData.yd_gr = [...Jd_gr_ql]
+				yzData.yd_ql = this.jsscdj.jd_ql
+				yzData.yd_ql.syq.forEach(item=>{
 				item.grlb = '出让方'
-				item.dwlb = this.grInfo.dwinfo.dwlb
-			})
-			yzData.jd_ql = this.jsscdj.jd_ql
+				item.js = "出让方"
+				})
+				yzData.yd_ql.xzq.forEach(item=>{
+				item.grlb = '出让方'
+				item.js = "被限制方"
+				})
+				yzData.yd_ql.dyq.forEach(item=>{
+				item.grlb = '出让方'
+				item.js = "抵押人"
+				})
+				yzData.yd_ql.yyq.forEach(item=>{
+				item.grlb = '出让方'
+				item.js = "出租方"
+				})
+			}else{
+				//土地出让登记
+				yzData.hd.ywxlxh = 81050;
+				yzData.jd_f = this.jsscdj.jd_f
+				yzData.jd_gr = this.jsscdj.jd_gr
+				yzData.jd_gr.forEach(item=>{
+					item.grlb = '出让方'
+					item.dwlb = this.grInfo.dwinfo.dwlb
+				})
+				yzData.jd_ql = this.jsscdj.jd_ql
+			}
+		
 			this.$api.saveData(yzData).then(async (res) => {
 				await this.$loading.hide();
 				await this.$message.success("业务创建成功!");
+				if(this.ywdy.hddy.sjywmc.indexOf('国有建设用地抵押权转移登记')>=0){
+					this.$bit.router.replace("/detail_qf", {
+						ywbh: res,
+						ywxh: this.ywxh,
+					});
+					return
+				}
 				await this.$bit.router.replace("/detail_scdj", {
 					ywbh: res,
 					ywxh: this.ywxh,
@@ -487,7 +552,7 @@ export default {
 			else{
 				url = '/v2/business/bdc/house/list';
 			}
-			if(this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1&&this.versionType.indexOf('铜陵')>=0){
+			if((this.ywdy.hddy.llywmc.indexOf('国有建设用地使用权首次登记')!=-1||this.ywdy.hddy.llywmc.indexOf('国有建设用地抵押权转移登记')!=-1)&&this.versionType.indexOf('铜陵')>=0){
 				//铜陵土地出让
 				await this.$http.post('/businesslpb/gytdsyqscdj',{
 				zl:'',

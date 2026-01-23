@@ -394,7 +394,7 @@ export default {
             this.saveObj.otherInfo.zyfqrxx = [{}]
         }
         try {
-            let xzqh = JSON.parse(Vue.prototype.$bit.storage.getItem('allXZQH'))
+            let xzqh = JSON.parse(window.localStorage.getItem('allXZQH'))
             xzqh.forEach(item=>{
                 if(item.dickey=='广西壮族自治区'){
                     item.shiList.forEach(s=>{
@@ -405,6 +405,7 @@ export default {
                  
                 }
             })
+            
         } catch (error) {
             console.log(error)
         }

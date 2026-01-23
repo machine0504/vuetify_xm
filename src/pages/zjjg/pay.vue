@@ -852,6 +852,8 @@ export default {
 			show8:true,
 			show9:true,
 			show10:true,
+
+			cacheZjlbList : []
 		};
 	},
 	async mounted() {
@@ -952,10 +954,10 @@ export default {
 		},
 
 		selectchange(v,index) {
+			console.log(v)
 			this.$nextTick(()=>{
 				if(this.versionType.indexOf('济源')>=0&&v.indexOf('调款')>=0){
 					if(v == '调款-重点'){
-						console.log('1111')
 						this.ywData.yd_f.zhlist[index].fzdBqzcfs = 0
 						this.ywData.yd_f.zhlist[index].zdSqzcjy  = this.ywData.yd_f.zhlist[index].zhssye
 						this.$forceUpdate();
@@ -968,7 +970,7 @@ export default {
 					return false
 
 				}
-
+  
 				if(v.indexOf('非重点')>=0){
 					this.ywData.yd_f.zhlist[index].zdBqzcfs = 0
 					this.ywData.yd_f.zhlist[index].zdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].zdSqzcjy) - 0
@@ -978,6 +980,28 @@ export default {
 					this.ywData.yd_f.zhlist[index].fzdBqzcjy = parseFloat(this.ywData.yd_f.zhlist[index].fzdSqzcjy) - 0 
                     this.$forceUpdate();
 				} 
+
+				if(this.ywdy.hddy.hdwzh === '首活动' &&this.versionType.indexOf('北海')>=0){
+					let oldVal = this.cacheZjlbList[index];
+					// 获取当前传入的值 (处理 null/undefined 情况)
+					let newVal = v || '';
+
+					// 如果新值等于旧值，说明是页面加载或保存刷新导致的触发
+					// 此时直接返回，不要清空数据，也不要重置金额
+					if (oldVal === newVal) {
+						return false;
+					}
+
+					this.cacheZjlbList[index] = newVal;
+					// 北海版本清空收款单位的逻辑
+					if(this.ywdy.hddy.hdwzh === '首活动' && this.versionType.indexOf('北海')>=0){
+						this.ywData.yd_f.zhlist[index].skdw = [{
+							khh: null,
+							yhzh: '',
+							dwqch: ''
+						}];
+					}
+				}
 
 				
 			})
@@ -1178,6 +1202,15 @@ export default {
 					.then(res => {
 						this.ywData = res;
 						this.qypx()
+
+						//存储资金监管类别
+						this.cacheZjlbList = [];
+						if (this.ywData.yd_f && this.ywData.yd_f.zhlist) {
+							this.ywData.yd_f.zhlist.forEach((item, i) => {
+								// 如果是空或者是undefined，存为空字符串方便比对
+								this.cacheZjlbList[i] = item.zjlb || '';
+							});
+						}
 						this.ywxh = res.ywxh;
 						//将项目/个人信息取出来进行展示 防止因为缺失信息导致页面不显示或报错
 						try {

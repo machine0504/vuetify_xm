@@ -17,18 +17,20 @@
 			</div>
 			<!-- 搜索区域 -->
 			<div class="search-area" ref="searchRef">
-				<div class="search-div">
+				<div class="search-div" :class="{'two-rows': ywxh == '15926' || ywxh == '16196'}">
 					<div class="r" v-if="pageSetData.searchArea.show">
 						<template>
 							<bit-input v-for="(search,index) in pageSetData.searchArea.keywordArr" req :key="index" class="search-input" v-model="searchData[search.value]" auto-grow :label="search.label" :placeholder="search.placeholder?search.placeholder:'请输入'+search.label"></bit-input>
-							<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
-								<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
-								搜索
-							</v-btn>
-							<v-btn v-if="ywxh == '15926'||ywxh == '16196'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
-								
-								重置
-							</v-btn>
+							<div class="btn-right">
+								<v-btn class="mb-1 ml-2 mt-1" color="primary" @click="searchFn">
+									<v-icon size="20" style="width: 10px; margin-top: 4px; margin-right: 6px">mdi-magnify</v-icon>
+									搜索
+								</v-btn>
+								<v-btn v-if="ywxh == '15926'||ywxh == '16196'" class="mb-1 ml-2 mt-1" color="primary" @click="initsearchFn">
+									
+									重置
+								</v-btn>
+							</div>
 						</template>
 					</div>
 				</div>
@@ -257,9 +259,10 @@ export default {
 		},
 		//初始化
 		async init(){
-			// if(this.versionType.indexOf('盐城')>=0){
-			// 	this.selectMs = false
-			// }
+			if(this.versionType.indexOf('盐城')<0){
+				this.selectMs = true
+			}
+			
 			await this.$loading.show();
 			this.isLoad = true;
 			this.listLoad = true;
@@ -1125,6 +1128,24 @@ export default {
 				margin-right: 20px;
 			}
 		}
+	}
+	.search-div.two-rows {
+		.r {
+			justify-content: flex-start;
+			flex-wrap: wrap;
+			.search-input {
+				flex: 0 0 calc(50% - 30px);
+				margin-right: 20px;
+				margin-bottom: 15px;
+			}
+		}
+	}
+	.btn-right {
+		width: 100%;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		margin-top: -10px;
 	}
 }
 @media screen and (max-width: 959px) {

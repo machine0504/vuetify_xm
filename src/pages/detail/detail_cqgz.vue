@@ -206,9 +206,20 @@
 				<v-tab-item :eager='showTabItem' value="tab_new_person" key="tab_new_person">
 					<div class="modules-div">
                         <v-form ref="form_new_person" lazy-validation>
+                            <bit-title title="新所有权">
+                                <template slot="btn">
+                                    <v-btn v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" title="添加" class="add-btn px-0 ml-3" depressed text color="primary" @click="addzjr">
+                                        <v-icon size="36">mdi-plus-circle</v-icon>
+                                    </v-btn>
+                                </template>
+                            </bit-title>
                             <template v-for="(gr, index) in ywData.jd_gr">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
+                                
                                     <v-card outlined>
+                                        <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" >
+                                            <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                        </div>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
                                                 <!-- 需求：姓名、身份证号、手机号 可修改 -->
@@ -237,6 +248,49 @@
                                     </v-card>
                                 </div>
                             </template>
+                             <template v-if="ywData.zjr.length > 0 ">
+                                <template v-for="(gr, index) in ywData.zjr">
+                                <div class="modules-content" v-if="gr.zjrlb === '将登代理人' ":key="'index_jd_dlr' + index">
+                                    <v-card outlined>
+                                    <div class="tool-btn-div"  v-if="(grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 )&&ywData.hd.hdmc=='申请'" >
+                                        <template>
+                                        <v-btn title="签名" class="tool-btn" depressed color="primary" @click="signature(gr)">签名</v-btn>
+                                        </template>
+                                        <template>
+                                        <v-btn title="移除" class="del-btn" depressed text color="error" @click="delGrFn(gr)">
+                                            <v-icon size="36">mdi-minus-circle</v-icon>
+                                        </v-btn>
+                                        </template>
+                                    </div>
+                                    <v-card-text class="pa-1 pb-3 pt-1">
+                                        <v-row class="pa-0 ma-0" >
+                                        <template>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :disabled="!canEdit" required auto-grow label="代理人全称"
+                                                   :rules="formRules.NOEmpty"  v-model="gr.grqch"></bit-input>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                            <bit-select :disabled="!canEdit" noDefault required auto-grow label="证件名称"
+                                                v-model="gr.zjlb" :items="tempSelectList.zjzl_ty" itemValue="dickey" itemText="dicvalue"
+                                                :rules="formRules.NOEmpty"></bit-select>
+                                            </v-col>
+                                            <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                <bit-input :disabled="!canEdit" required auto-grow label="证件号码" :rules="formRules.NOEmpty" v-model="gr.zjhm"></bit-input>
+                                            </v-col>
+                                            <template >
+                                                <v-col class="pa-0 px-2" cols="12" sm="12" md="6" lg="4">
+                                                    <bit-input :disabled="!canEdit" required auto-grow label="电话号码" v-model="gr.lxdh" :rules="formRules.NOEmpty"></bit-input>
+                                                </v-col>
+                                            </template>
+                                         
+
+                                        </template>
+                                        </v-row>
+                                    </v-card-text>
+                                    </v-card>
+                                </div>
+                                </template>
+                            </template>
                         </v-form>
 					</div>
 				</v-tab-item>
@@ -249,10 +303,11 @@
 				</v-tab>
 				<v-tab-item :eager='showTabItem' value="tab_new_own" key="tab_new_own">
 					<div class="modules-div">
+                         
                         <v-form ref="form_new_own" lazy-validation>
                             <template v-for="(gr, index) in ywData.jd_ql.syq">
                                 <div v-if="gr.qllb=='所有权'" class="modules-content" :key="'new_gr_'+index">
-                                 
+                                   
                                     <v-card outlined>
                                         <v-card-text class="pa-1 pb-3 pt-1">
                                             <v-row class="pa-0 ma-0">
@@ -381,6 +436,7 @@ export default {
             isStaff: false, // 是否中心账号
 			qianZiScan: false,
             versionType: window.baseConfig.versionType,
+            tempSelectList: JSON.parse(this.$bit.storage.getItem('tempSelectList')),
 			btnType: {},
 			ywxh: '',
 			ywbh: '',
@@ -403,9 +459,14 @@ export default {
 
             sfqzqzvalue: null,
             sfqzqzxz: [{ text: '是', value: "是" }, { text: '否', value: "否" }],
+
+            externalDevices:null,
+            allOpts:[]
          
 		};
 	},
+    
+     
 	computed: {
         // 是否可编辑全局控制
         canEdit() {
@@ -422,6 +483,10 @@ export default {
                 this.isStaff = true;
             }
         }
+
+        if(this.$root.$children[0].$refs.externalDevices){
+			this.externalDevices = this.$root.$children[0].$refs.externalDevices;
+		}
 
 		if (this.$route.query.ywbh && this.$route.query.ywxh) {
 			this.ywxh = this.$route.query.ywxh;
@@ -444,6 +509,7 @@ export default {
 			await this.$api.getYwdy({ ywmcxh: this.ywxh }).then(async res => {
 				this.ywdy = res;
                 // 2. 获取详情数据
+                this.getGrlbDicFn(this.ywdy)
                 await this.$api.queryDetailData({ ywbh: this.ywbh }).then(async resData => {
                     this.ywData = resData;
                     this.confirmData = this.$bit.confirmDataFn(config, this.ywData, this.ywdy.hddy);
@@ -559,7 +625,20 @@ export default {
 							str: `提交`,
 							color: '#1976d2',
 							fn: async () => {
+                            
                                 if (this.formValidateFn()) {
+                                    if(this.grInfo.dwinfo.dwlb.indexOf( '资规' ) != -1 || this.grInfo.dwinfo.dwlb.indexOf( '住建' ) != -1  || this.grInfo.dwinfo.dwlb.indexOf( '审批' ) != -1 ){
+                                        this.$loading.show();
+                                            this.$bit.submitFn(this.modulesData, this.ywxh, this.ywbh, this.ywdy.hddy).then(async res4 => {
+                                                this.$loading.hide();
+                                                this.$confirm(`提交成功!`, [{
+                                                text: '知道了', onPress: async () => {
+                                                    await this.$bit.router.replace('/list_history');
+                                                }
+                                                }])
+                                        })
+                                        return
+                                    }
                                     if (this.$bit.deviceType == 'PC' ) {
                                         await this.$loading.show();
                                         this.saveDataFn(()=>{
@@ -794,7 +873,128 @@ export default {
             this.qianZiScan = data;
             this.init();
         },
-        
+         //外设签名(先实名在签名)
+		signature(gr) {
+            let params = {
+                gr: {
+                    grqch: gr.grqch,
+                    zjhm: gr.zjhm,
+                    zjlb: gr.zjlb,
+                },
+                name: "signbitKycFn", //signature 只进行签名 需进行人脸核身签名时需传入参数 signbitKycFn
+                uuid: this.$bit.uuid(),
+            };
+            this.externalDevices.signature(params).then(async (res1) => {
+                this.$loading.show();
+                let arr = [
+                    {
+                    zjmc: "电子签名",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    suffix: "png",
+                    imgdata: res1.value.img,
+                    },
+                ];
+                if (params.name == "signbitKycFn") {
+                    arr.unshift({
+                    zjmc: "现场照",
+                    czzt: gr.grqch,
+                    czztdm: gr.zjhm,
+                    imgdata: res1.value.cameraImage,
+                    });
+                }
+                this.$bit.autoUpLoadFn(arr, this.ywbh).then(async (res) => {
+                    try {
+                    this.$parent.$parent.$children[
+                        this.$parent.$parent.$children.length - 1
+                    ].$children[0].refresh();
+                    await this.$loading.hide();
+                    } catch (e) {
+                    await this.$loading.hide();
+                    }
+                });
+            }).catch(err=>{
+                console.log(err)
+            });
+            
+             
+		},
+           //返回syqrOpts
+        syqrOptsFn() {
+        if (this.ywdy.hddy.hdczqllb == '所有权') {
+            this.syqrOpts = [];
+            this.syqrOpts = this.ywData.jd_gr.filter(item => {
+            if (item.qllb == '所有权' && item.grlb == '受让方' && item.zjhm) {
+                return item;
+            }
+            });
+        }
+        },
+        //添加权利
+        addQlFn() {
+            this.ywData = this.$bit.addJDQLFn(this.ywData, this.ywdy.hddy, {});
+        },
+        //将登
+        addGrFn(gr) {
+             this.ywData.jd_gr.push({
+                qllb: gr.qllb ? gr.qllb : this.ywdy.hddy.hdczqllb,
+                grlb: gr.grlb ? gr.grlb : this.allOpts[0].dicKey,
+                grqch: gr.grqch ? gr.grqch : '',
+                zjlb: gr.zjlb ? gr.zjlb : '居民身份证',
+                zjhm: gr.zjhm ? gr.zjhm : '',
+                lxdh: gr.lxdh ? gr.lxdh : '',
+                hj: gr.hj ? gr.hj : '',
+                wxno: gr.wxno ? gr.wxno : '',
+                dz: gr.dz ? gr.dz : '',
+                mz: gr.mz ? gr.mz : '',
+                gj: gr.gj ? gr.gj : '',
+                sshy: gr.sshy ? gr.sshy : '',
+                fzjg: gr.fzjg ? gr.fzjg : '',
+                sfyx: '1',
+                ql_gyqk: gr.ql_gyqk ? gr.ql_gyqk : '',
+            })
+        },
+        async getGrlbDicFn(data) {
+            await this.$loading.show();
+            data.qllb = data.hdczqllb;
+            data.sfyd = '将登';
+            await this.$api.getGrlbDic(data).then(async res => {
+                this.allOpts = res;
+                this.allOpts.push({ dicValue: "申请执行人", dicKey: "申请执行人" });
+                this.allOpts.push({ dicValue: "送达人员", dicKey: "送达人员" });
+                this.grlbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') == -1 });
+                console.log(551145, this.grlbOpts)
+                this.dllbOpts = res.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+                if (this.ywdy.hddy.llywmc.indexOf('注销') != -1 && this.ywdy.hddy.sjywmc != '房屋租赁备案注销') {
+                this.allOpts = this.allOpts.filter((val) => { return val.dicValue.indexOf('代理') != -1 });
+                //20240619
+                this.allOpts = this.allOpts.concat(this.grlbOpts)
+                }
+                await this.$loading.hide();
+            });
+        },
+        addzjr() {
+            let zjrObj = {
+                dwlb: this.grInfo.dwinfo.dwlb,
+                dwqch: '',
+                dwxh: '',
+                grqch: '',
+                grxh: '',
+                zjhm: '',
+                zjlb: '',
+                zjrlb: '将登代理人',
+                grlb: '受让方受托代理',
+                js: '',
+                lxdh: '',
+                wxno: ''
+            }
+            this.ywData.zjr.push(zjrObj);
+            this.$forceUpdate()
+        },
+        delGrFn(gr) {
+            gr.sfyx = '0';
+            this.ywData.zjr.splice(this.ywData.zjr.findIndex(val => val.sfyx && val.sfyx === '0'), this.ywData.zjr.findIndex(val => val.sfyx && val.sfyx === '0') > -1 ? 1 : 0);
+         },
 	}
 };
 </script>
@@ -834,5 +1034,13 @@ export default {
 }
 ::v-deep .v-window__container{
    
+}
+.tool-btn-div {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: -4px;
+  padding: 2px 9px 0;
 }
 </style>

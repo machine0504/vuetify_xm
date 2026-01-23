@@ -757,23 +757,29 @@ export default {
 			//开发企业发起  开发企业->买方确认->开发企业提交
 			//流程图请参考 《期房买卖流程图v20201209-1.pdf》
 			this.btnType = {};
+			let shareConfigzl = '' 
+			try {
+				shareConfigzl = this.modulesData.yd_f.zhlist[0].hlist[0].zl
+			} catch (error) {
+				shareConfigzl = this.modulesData.yd_f.zl
+			}
 			let shareConfig1={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请共有人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
 			}
 			let shareConfig2={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请${this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
 			}
 			let shareConfig3={
 				config1: '坐落:',
-				config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+				config2: shareConfigzl,
 				config11: '业务编号:',
 				config22: this.ywbh,
 				config3: `请${this.configName.ydStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -781,7 +787,7 @@ export default {
 			let isCA = (this.ywdy.hddy.hdjgx && this.ywdy.hddy.hdjgx == '串案'&&this.modulesData.sfcjdyyw=='是')?true:false;
 			console.log('同意状态:',this.confirmData)
 			// 商品期房
-			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'){
+			if(this.ywdy.hddy.llywmc.indexOf('期房')!=-1||this.ywdy.hddy.ywdyxh=='92300'||this.ywdy.hddy.ywdyxh=='82055'){
 				//所有权转移
 				if(this.ywdy.hddy.hdczqllb=='所有权'&&(this.ywdy.hddy.hdbgdnr.indexOf('注销')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更内容')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更名')!=-1||this.ywdy.hddy.hdbgdnr.indexOf('更物')!=-1)&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
@@ -1198,7 +1204,7 @@ export default {
 																	await this.$loading.hide();
 																	this.$bit.shareCodeFn({
 																		config1: '坐落:',
-																		config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																		config2: shareConfigzl,
 																		config11: '业务编号:',
 																		config22: res.ywbh,
 																		config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -1520,7 +1526,7 @@ export default {
 											fn: async () => {
 												this.$bit.shareCodeFn({
 													config1: '坐落:',
-													config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+													config2:shareConfigzl,
 													config11: '业务编号:',
 													config22: this.ywbh,
 													config3: `请抵买方使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -1548,7 +1554,7 @@ export default {
 																	await this.$loading.hide();
 																	this.$bit.shareCodeFn({
 																		config1: '坐落:',
-																		config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+																		config2: shareConfigzl,
 																		config11: '业务编号:',
 																		config22: res.ywbh,
 																		config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -1573,7 +1579,7 @@ export default {
 											fn: async () => {
 												this.$bit.shareCodeFn({
 													config1: '坐落:',
-													config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+													config2: shareConfigzl,
 													config11: '业务编号:',
 													config22: this.ywbh,
 													config3: `请抵买方使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -1615,7 +1621,7 @@ export default {
 					}
 				}
 				//抵押权转移 目前已登发起
-				if(this.ywdy.hddy.hdczqllb=='抵押权'&&this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
+				if(this.ywdy.hddy.hdczqllb=='抵押权'&&(this.ywdy.hddy.hdbgdnr.indexOf('转移')!=-1||this.ywdy.hddy.jsywmc=='国有建设用地抵押权转移登记')&&this.ywdy.hddy.hdwzh=='首活动'&&this.modulesData.hd.hdwzh=='首活动'){
 					
 					//20210117 第一次分享的时候 抵押人都可以分享给抵押权人 且不需要抵押人同意
 					if(this.ywdy.hddy.sjywmc.indexOf('注销')!=-1){
@@ -2192,7 +2198,7 @@ export default {
 										fn: async () => {
 											this.$bit.shareCodeFn({
 												config1: '坐落:',
-												config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+												config2: shareConfigzl,
 												config11: '业务编号:',
 												config22: this.ywbh,
 												config3: `请抵押权人使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
@@ -2433,7 +2439,7 @@ export default {
 				}
 				let  revokeShareObj= {
 					config1: '坐落:',
-					config2: this.modulesData.yd_f.zhlist[0].hlist[0].zl,
+					config2: shareConfigzl,
 					config11: '业务编号:',
 					config22: this.ywbh,
 					config3: `请${this.configName.ydStr}${this.confirmData.isJD=='是'?'':'/'+this.configName.jdStr}使用${this.$bit.setAppName('APP应用')}扫描此二维码,待对方全部完成确定操作后返回`
