@@ -599,333 +599,361 @@ const numUppercase = ( num ) => {
 }
 
 //房屋分组
-const housesGroupFn = (data, hddy, addObj) => {
-    let dqCity = window.baseConfig ? window.baseConfig.versionType : '';
-    // console.log('原始数据:', JSON.stringify(data));
+const housesGroupFn = ( data,hddy,addObj ) => {
+	let dqCity = window.baseConfig.versionType;
+	if ( !data ) {
+		data = [ ]
+	}
+	if ( hddy == void 0 ) {
+		hddy = {}
+	};
+	if ( addObj == void 0 ) {
+		addObj = {}
+	};
+	let reg = /\d/;
+	// data.forEach(item=>{
+	// 	try {
+	// 		item.qsc = parseInt(item.qsc)
+	// 	} catch (error) {
+			
+	// 	}
+	// })
+	//去重
+	let unique = function( arr ) {
+		for ( let j = 0, len = arr.length; j < len; j++ ) {
+			for ( let v = j + 1; v < len; v++ ) {
+				if ( arr[ j ] === arr[ v ] ) {
+					arr.splice( v, 1 );
+					len--;
+					v--;
+				}
+			}
+		}
+		return arr
+	}
+	let zhData = {
+		dy: [ ]
+	};
+	let dyMask = [ ],
+		cMask = [ ],
+		hasYC = false,
+		allCount = 0,
+		syqCount = 0,
+		dyqCount = 0,
+		yyqCount = 0,
+		xzqCount = 0,
+		wqlCount = 0;
+	for ( let i = 0; i < data.length; i++ ) {
+		data[ i ] = {...data[ i ],...addObj};
+		dyMask.push( data[ i ].dy );
+		//如果没有终止层 起始层就是终止层
+		if(!data[ i ].zhzhc){
+			data[ i ].zhzhc = data[ i ].qsc;
+		}
+		//如果有起始层
+		if(data[ i ].qsc){
+			cMask.push( data[ i ].qsc );
+		}else{
+			cMask.unshift(data[ i ].qsc);
+		}
 
-    if (!data) {
-        data = [];
-    }
-    if (hddy == void 0) {
-        hddy = {};
-    };
-    if (addObj == void 0) {
-        addObj = {};
-    };
-    let reg = /\d/;
+		if(data[ i ].zhzhc){
+			cMask.push( data[ i ].zhzhc );
+		}else{
+			cMask.unshift(data[ i ].zhzhc);
+		}
 
-    // 数组去重
-    let unique = function(arr) {
-        for (let j = 0, len = arr.length; j < len; j++) {
-            for (let v = j + 1; v < len; v++) {
-                if (arr[j] === arr[v]) {
-                    arr.splice(v, 1);
-                    len--;
-                    v--;
-                }
-            }
-        }
-        return arr
-    }
+		if(data[ i ].qsc!=data[ i ].zhzhc){
+			hasYC = true;
+		}
 
-    let zhData = {
-        dy: []
-    };
-    let dyMask = [],
-        cMask = [],
-        hasYC = false, // 是否有跃层
-        allCount = 0,
-        syqCount = 0,
-        dyqCount = 0,
-        yyqCount = 0,
-        xzqCount = 0,
-        wqlCount = 0;
+		data[ i ].uuid = uuid( );
+		data[ i ].canSelect = returnCanSelectFn( data[ i ],hddy );
+		allCount++;
 
-    // --- 第一步：基础数据清洗与统计 ---
-    for (let i = 0; i < data.length; i++) {
-        data[i] = { ...data[i],
-            ...addObj
-        };
-        dyMask.push(data[i].dy);
+		if ( data[ i ].syq=='true' ) {
+			syqCount++;
+		}else{
+			wqlCount++;
+		}
+		if ( data[ i ].dyq=='false' ) {
+			dyqCount++;
+		}
+		if ( data[ i ].yyq=='false' ) {
+			yyqCount++;
+		}
+		if ( data[ i ].xzq=='false' ) {
+			xzqCount++;
+		}
+	}
+	dyMask = unique( dyMask );
+	cMask = unique( cMask );
+	
+	for ( let k = 0; k < data.length; k++ ) {
+		let index_dy = dyMask.indexOf( data[ k ].dy );
+		let index_c = cMask.indexOf( data[ k ].qsc);
+		
+		if ( !zhData.dy[ index_dy ] ) {
+			zhData.dy[ index_dy ] = {
+				c: [ ],
+				dy: data[ k ].dy
+			}
+		}
+		if ( !zhData.dy[ index_dy ].c[ index_c ] ) {
+			zhData.dy[ index_dy ].c[ index_c ] = {
+				h: [ ],
+				qsc: data[ k ].qsc,
+				zhzhc: data[ k ].qsc,
+				dy: data[ k ].dy
+			}
+		}
+		if(reg.test(+( ( data[ k ].fh + '' ).replace(/[^0-9]/ig,'') ))){
+			zhData.dy[ index_dy ].c[ index_c ].h.push( {
+				...data[ k ],
+			} )
+		}else{
+			zhData.dy[ index_dy ].c[ index_c ].h.unshift( {
+				...data[ k ],
+			} )
+		}
+		
+	}
+  
+	zhData.dy.forEach( valDy => {
+		if ( !valDy.sfyx ) {
+			valDy.sfyx = '0';
+		}
+		valDy.cHMaxNo = 0;
+		valDy.minCNo ='';
+		valDy.maxCNo ='';
+		valDy.c.forEach( valC => {
+			if ( !valC.sfyx ) {
+				valC.sfyx = '0';
+			}
+			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
+			valC.h.forEach( ( valH, index ) => {
+				if(valH){
+					if ( !valH.sfyx ) {
+						valH.sfyx = '0';
+					}
+					if(valDy.minCNo+''){
+						valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
+					}else{
+						valDy.minCNo = valH.qsc;
+					}
+					if(valDy.maxCNo+''){
+						valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
+					}else{
+						valDy.maxCNo = valH.zhzhc;
+					}	
+				}
+				
+			} )
+		} )
+	} )
+	zhData.dy.forEach(valDy=>{
+		for (let i=valDy.minCNo;i<=valDy.maxCNo;i++) {
+			let c = +( ( i + '' ).replace(/[^0-9|-]/ig,'') );
+			if(c!='0'){
+				let cIindex = valDy.c.findIndex((item)=>{return item&&item.qsc&&item.qsc==i});
+				if(cIindex==-1){
+					let cObj = {
+						dy: valDy.dy,
+						h: [],
+						qsc: i,
+						sfyx: "0",
+						zhzhc: i
+					}
+					valDy.c.push(cObj)
+				}
+			}
+		}
+	})
 
-        // 修正起始层和终止层
-        if (!data[i].zhzhc) {
-            data[i].zhzhc = data[i].qsc;
-        }
+	//排序 单元
+	zhData.dy.sort( ( a, b ) => {
+		let szA = +( ( a.dy + '' ).replace(/[^0-9]/ig,'') );
+		let szB = +( ( b.dy + '' ).replace(/[^0-9]/ig,'') );
+		if(reg.test(szA)&&reg.test(szB)){
+			return szA - szB;
+		}else{
+			return -1;
+		}
+	} );
+	//排序 层
+	zhData.dy.forEach( val => {
+		val.c.sort( ( a, b ) => {
+			let szA = +( ( b.qsc + '' ).replace(/[^0-9|-]/ig,'') );
+			let szB = +( ( a.qsc + '' ).replace(/[^0-9|-]/ig,'') );
+			if(reg.test(szA)&&reg.test(szB)){
+				return szA - szB;
+			}else{
+				return -1;
+			}
+		} )
+	} )
+	//排序 户
+	zhData.dy.forEach( val => {
+		val.c.forEach( va => {
+			va.h.sort( ( a, b ) => {
+				let szA = +( ( a.fh + '' ).replace(/[^0-9]/ig,'') );
+				let szB = +( ( b.fh + '' ).replace(/[^0-9]/ig,'') );
+				if(reg.test(szA)&&reg.test(szB)){
+					return szA - szB;
+				}else{
+					return -1;
+				}
+			} )
+		} )
+	} )
+	//删除null dy  c
+	zhData.dy = zhData.dy.filter( ( dy ) => {
+		return dy;
+	} )
+	zhData.dy.forEach( val => {
+		val.c = val.c.filter( ( c ) => {
+			return c;
+		} )
+	} )
+	
+	
+	if ( !zhData.sfyx ) {
+		zhData.sfyx = '0';
+	}
+	zhData.allCount = allCount;
+	zhData.syqCount = syqCount;
+	zhData.dyqCount = dyqCount;
+	zhData.yyqCount = yyqCount;
+	zhData.xzqCount = xzqCount;
+	zhData.wqlCount = wqlCount;
+	
+	//20220927 房排序
+	let modelSelete = false
+	//跃层兼容
+	
+	let InitJson = JSON.parse(JSON.stringify(zhData.dy))
+	if(hasYC&&dqCity.indexOf('北海')>=0){
+		try {
+			let maxLength = 0
+			let fh = []
+			zhData.dy.forEach(dy=>{
+				dy.c.forEach(c=>{
+					if(c.h.length>maxLength){
+						maxLength = c.h.length
+					}
+				})
+				for(let i = 0 ;i<dy.c.length;i++){
+					if(dy.c[i].h.length<maxLength){
+						let Number = maxLength - dy.c[i].h.length
+						let concatArr = []
+						for(let j = 0;j<Number;j++){
+							concatArr.push('')
+						}
+						dy.c[i].h = dy.c[i].h.concat(concatArr)
+					}
+				}
+			})
+			zhData.dy.forEach(dy=>{
+				let c = dy.c.reverse();
+				for(let i = 0 ;i<c.length;i++){
+					//先循环层
+					for(let j = 0 ;j<c[i].h.length;j++){
+						//查询层中房屋 跃层位置
+						if(c[i].h[j].qsc&&c[i].h[j].zhzhc&&c[i].h[j]!=''){
+							if(fh.indexOf(c[i].h[j].fh)<0){
+								fh.push(c[i].h[j].fh)
+								if(c[i].qsc!=c[i].h[j].zhzhc){
+									let spliceH = {...c[i].h[j]}
+									let spliceLength = c[i].h[j].zhzhc - c[i].qsc
+									for(let k = 1;k<spliceLength-1;k++){
+										dy.c[i+k].h.splice(j,0,'')
+									}
+									c[i].h[j]= ''
+									dy.c[i+spliceLength].h.splice(j,0,spliceH)
+								}
+							}
+							
+						}
+					}
+					
+				}
+				dy.c.reverse()
+			})
+		} catch (error) {
+			modelSelete = true	
+		}
+	}
+    if(modelSelete){
+		zhData.dy = InitJson
+	}
+	//这个循环没有跃层时没必要
+	if(hasYC&&(dqCity.indexOf('北海')<0||modelSelete)){
+		zhData.dy.forEach(dy=>{
+			let c = dy.c.reverse();
+			c.forEach((c1,i1)=>{
+				for(let i=0;i<=c1.h.length;i++){
+					let h = c1.h[i];
+					if(h&&(c1.qsc!=h.zhzhc)){
+						for(let j = 0;j<=c.length;j++){
+							let c2 = c[j];
+							if(c2&&c2.qsc==h.zhzhc){
+								if(c2.h.length-1>=i&&c2.h[i]){
+									c2.h.splice(i,0,h);
+								}else{
+									if(i>0&&!c2.h[i-1]){
+										c2.h[i-1] = h;
+									}else{
+										c2.h[i] = h;
+									}	
+								}
+								c1.h[i] = '';
+								i--;
+								break;
+							}
+						}
+					}
+				}
+			})
+			dy.c.reverse();
+		})
+		
+	}
+	
 
-        // 收集楼层信息用于补全
-        if (data[i].qsc) {
-            cMask.push(data[i].qsc);
-        } else {
-            cMask.unshift(data[i].qsc);
-        }
-
-        if (data[i].zhzhc) {
-            cMask.push(data[i].zhzhc);
-        } else {
-            cMask.unshift(data[i].zhzhc);
-        }
-
-        // 标记是否存在跃层
-        if (data[i].qsc != data[i].zhzhc) {
-            hasYC = true;
-        }
-
-        data[i].uuid = uuid(); // 确保 uuid 函数存在
-        data[i].canSelect = returnCanSelectFn(data[i], hddy); // 确保此函数存在
-        allCount++;
-
-        if (data[i].syq == 'true') syqCount++;
-        else wqlCount++;
-        if (data[i].dyq == 'false') dyqCount++;
-        if (data[i].yyq == 'false') yyqCount++;
-        if (data[i].xzq == 'false') xzqCount++;
-    }
-
-    dyMask = unique(dyMask);
-    cMask = unique(cMask);
-
-    // --- 第二步：构建三维数组 (单元 -> 层 -> 户) ---
-    for (let k = 0; k < data.length; k++) {
-        let index_dy = dyMask.indexOf(data[k].dy);
-        let index_c = cMask.indexOf(data[k].qsc);
-
-        if (!zhData.dy[index_dy]) {
-            zhData.dy[index_dy] = {
-                c: [],
-                dy: data[k].dy,
-                sfyx: '0'
-            }
-        }
-        if (!zhData.dy[index_dy].c[index_c]) {
-            zhData.dy[index_dy].c[index_c] = {
-                h: [],
-                qsc: data[k].qsc,
-                zhzhc: data[k].qsc,
-                dy: data[k].dy,
-                sfyx: '0'
-            }
-        }
-
-        if (reg.test(+((data[k].fh + '').replace(/[^0-9]/ig, '')))) {
-            zhData.dy[index_dy].c[index_c].h.push({ ...data[k]
-            })
-        } else {
-            zhData.dy[index_dy].c[index_c].h.unshift({ ...data[k]
-            })
-        }
-    }
-
-    // 清除空单元和空层
-    zhData.dy = zhData.dy.filter(item => item);
-    zhData.dy.forEach(dy => {
-        dy.c = dy.c.filter(item => item);
-    });
-
-    // --- 第三步：计算层范围并补全缺失楼层 ---
-    zhData.dy.forEach(valDy => {
-        let minC = null;
-        let maxC = null;
-
-        valDy.c.forEach(c => {
-            if (minC === null || Number(c.qsc) < minC) minC = Number(c.qsc);
-            if (maxC === null || Number(c.zhzhc) > maxC) maxC = Number(c.zhzhc);
-            c.h.forEach(h => {
-                if (Number(h.zhzhc) > maxC) maxC = Number(h.zhzhc);
-            })
-        });
-
-        if (minC !== null && maxC !== null) {
-            for (let i = minC; i <= maxC; i++) {
-                let cNum = +((i + '').replace(/[^0-9|-]/ig, ''));
-                if (cNum != 0) {
-                    let exists = valDy.c.find(item => item.qsc == i);
-                    if (!exists) {
-                        valDy.c.push({
-                            dy: valDy.dy,
-                            h: [],
-                            qsc: i,
-                            sfyx: "0",
-                            zhzhc: i
-                        });
-                    }
-                }
-            }
-        }
-    });
-
-    // --- 第四步：排序 (单元、层、户) ---
-    zhData.dy.sort((a, b) => {
-        let szA = +((a.dy + '').replace(/[^0-9]/ig, ''));
-        let szB = +((b.dy + '').replace(/[^0-9]/ig, ''));
-        return (reg.test(szA) && reg.test(szB)) ? szA - szB : -1;
-    });
-
-    zhData.dy.forEach(val => {
-        val.c.sort((a, b) => {
-            let szA = +((b.qsc + '').replace(/[^0-9|-]/ig, ''));
-            let szB = +((a.qsc + '').replace(/[^0-9|-]/ig, ''));
-            return (reg.test(szA) && reg.test(szB)) ? szA - szB : -1;
-        })
-    });
-
-    zhData.dy.forEach(val => {
-        val.c.forEach(va => {
-            va.h.sort((a, b) => {
-                let szA = +((a.fh + '').replace(/[^0-9]/ig, ''));
-                let szB = +((b.fh + '').replace(/[^0-9]/ig, ''));
-                return (reg.test(szA) && reg.test(szB)) ? szA - szB : -1;
-            })
-        })
-    });
-
-
-    // --- 第五步：跃层处理 (修复逻辑) ---
-    // 核心修复：先进行矩阵对齐，确保每一列代表相同的房号后缀，避免移动数据时覆盖错误
-    if (hasYC) {
-        try {
-            zhData.dy.forEach(dy => {
-                let fhDone = [];
-
-                // ============================================
-                // 5.1 矩阵对齐 (新增逻辑)
-                // ============================================
-                
-                // 1. 收集当前单元所有出现过的“房号后缀” (列标识)
-                let colKeys = new Set();
-                dy.c.forEach(layer => {
-                    layer.h.forEach(room => {
-                        if (room && room.fh) {
-                            // 尝试去除楼层号获取后缀 (例如 101->01, 1001->01)
-                            // 如果无法匹配，默认使用完整房号，保证数据不丢
-                            let strFh = room.fh + '';
-                            let strQsc = room.qsc + '';
-                            let suffix = strFh;
-                            if (strFh.startsWith(strQsc)) {
-                                suffix = strFh.substring(strQsc.length);
-                            }
-                            colKeys.add(suffix);
-                            // 将计算出的后缀暂存，方便后续匹配
-                            room._suffix = suffix; 
-                        }
-                    });
-                });
-
-                // 2. 对列标识进行排序 (保持视觉上的左->右顺序)
-                let sortedCols = Array.from(colKeys).sort((a, b) => {
-                    let szA = +((a + '').replace(/[^0-9]/ig, ''));
-                    let szB = +((b + '').replace(/[^0-9]/ig, ''));
-                    return (reg.test(szA) && reg.test(szB)) ? szA - szB : (a > b ? 1 : -1);
-                });
-
-                // 3. 重构每一层的 rooms 数组，使其严格对齐
-                dy.c.forEach(layer => {
-                    let newH = sortedCols.map(key => {
-                        // 在当前层查找匹配该后缀的房间
-                        let found = layer.h.find(r => r._suffix === key);
-                        return found || ''; // 如果该位置没有房间，填空字符串
-                    });
-                    layer.h = newH;
-                });
-                
-                // ============================================
-                // 5.2 移动跃层数据 (原有逻辑优化)
-                // ============================================
-
-                // 反转数组，从低层到高层处理
-                let c = dy.c.reverse(); 
-
-                for (let i = 0; i < c.length; i++) {
-                    // 使用重构后的固定长度进行遍历
-                    for (let j = 0; j < sortedCols.length; j++) { 
-                        let house = c[i].h[j];
-
-                        // 判断是否是有效的跃层数据
-                        if (house && typeof house === 'object' && house.qsc && house.zhzhc) {
-                            if (house.qsc != house.zhzhc && fhDone.indexOf(house.fh) < 0) {
-                                fhDone.push(house.fh);
-
-                                let spliceH = { ...house };
-                                
-                                // 查找目标层 (终止层) 的索引
-                                let targetLayerIndex = c.findIndex(layer => layer.qsc == house.zhzhc);
-                                
-                                // 只有当目标层存在且比当前层高时才移动
-                                if (targetLayerIndex > -1 && targetLayerIndex > i) {
-                                    
-                                    // 1. 将数据移动到目标层 (因为矩阵已对齐，索引 j 是安全的)
-                                    // 即使目标位置有占位符 ''，也可以覆盖
-                                    // 如果目标位置已有数据（非空），说明数据有冲突，按跃层逻辑覆盖
-                                    c[targetLayerIndex].h[j] = spliceH;
-
-                                    // 2. 清空当前层（起始层）的位置
-                                    c[i].h[j] = '';
-
-                                    // 3. 清空中间层的位置
-                                    for (let k = i + 1; k < targetLayerIndex; k++) {
-                                        if(c[k] && c[k].h.length > j) {
-                                            c[k].h[j] = '';
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                
-                // 恢复顺序 (高 -> 低)
-                dy.c.reverse();
-            });
-        } catch (error) {
-            console.error("跃层处理出错:", error);
-        }
-    }
-
-    // --- 第六步：最终数据统计与清理 ---
-    zhData.dy.forEach(valDy => {
-        valDy.cHMaxNo = 0;
-        valDy.minCNo = '';
-        valDy.maxCNo = '';
-
-        valDy.c.forEach(valC => {
-            // 统计最大列数
-            valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
-
-            valC.h.forEach((valH) => {
-                if (valH && typeof valH === 'object') {
-                    if (!valH.sfyx) valH.sfyx = '0';
-                    
-                    // 清理临时字段
-                    delete valH._suffix;
-
-                    if (valDy.minCNo === '') {
-                        valDy.minCNo = valH.qsc;
-                    } else {
-                        valDy.minCNo = valDy.minCNo > valH.qsc ? valH.qsc : valDy.minCNo;
-                    }
-                    
-                    if (valDy.maxCNo === '') {
-                        valDy.maxCNo = valH.zhzhc;
-                    } else {
-                        valDy.maxCNo = valDy.maxCNo > valH.zhzhc ? valDy.maxCNo : valH.zhzhc;
-                    }
-                }
-            })
-        })
-    });
-
-    if (!zhData.sfyx) {
-        zhData.sfyx = '0';
-    }
-    zhData.allCount = allCount;
-    zhData.syqCount = syqCount;
-    zhData.dyqCount = dyqCount;
-    zhData.yyqCount = yyqCount;
-    zhData.xzqCount = xzqCount;
-    zhData.wqlCount = wqlCount;
-
-    // console.log('处理后数据:', zhData);
-    return zhData;
+	zhData.dy.forEach( valDy => {
+		if ( !valDy.sfyx ) {
+			valDy.sfyx = '0';
+		}
+		valDy.cHMaxNo = 0;
+		valDy.minCNo ='';
+		valDy.maxCNo ='';
+		valDy.c.forEach( valC => {
+			if ( !valC.sfyx ) {
+				valC.sfyx = '0';
+			}
+			valDy.cHMaxNo = valDy.cHMaxNo > valC.h.length ? valDy.cHMaxNo : valC.h.length;
+			valC.h.forEach( ( valH, index ) => {
+				if(valH){
+					if ( !valH.sfyx ) {
+						valH.sfyx = '0';
+					}
+					if(valDy.minCNo+''){
+						valDy.minCNo = valDy.minCNo>valH.qsc?valH.qsc:valDy.minCNo;
+					}else{
+						valDy.minCNo = valH.qsc;
+					}
+					if(valDy.maxCNo+''){
+						valDy.maxCNo = valDy.maxCNo>valH.zhzhc?valDy.maxCNo:valH.zhzhc;
+					}else{
+						valDy.maxCNo = valH.zhzhc;
+					}	
+				}
+				
+			} )
+		} )
+	} )	
+	
+	return zhData;
 }
 
 
