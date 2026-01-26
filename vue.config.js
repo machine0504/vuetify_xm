@@ -40,7 +40,7 @@ module.exports = defineConfig({
 				// target: 'http://180.142.131.11:30003/ii-ui', // 代理的接口域名以及端口号；
 				// target:'https://3415001g53.goho.co/xilewu-ui',
 				//北海服务器地址
-				target: 'http://180.142.131.5:30003/ii-ui', // 代理的接口域名以及端口号；
+				target: 'http://180.142.131.11:30003/ii-ui', // 代理的接口域名以及端口号；
 				ws: true, // 支持ws协议；websocket的缩写；
 				changeOrigin: true, // 是否跨域
 				pathRewrite: { // 路径替换

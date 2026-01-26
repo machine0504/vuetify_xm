@@ -832,89 +832,62 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 	//跃层兼容
 	
 	let InitJson = JSON.parse(JSON.stringify(zhData.dy))
-	if (hasYC) { 
+	if(hasYC&&dqCity.indexOf('北海')>=0){
 		try {
-			zhData.dy.forEach(dy => {
-				// 【修复点2】：将变量定义移到循环内部！
-				// 每次处理一个新单元(dy)时，都要重置最大列宽和已处理房号列表
-				// 否则二单元会因为房号(fh)在一单元出现过而被跳过处理
-				let maxLength = 0;
-				let fh = []; 
-
-				// --- 第一步：计算该单元的最大列宽并填充 ---
-				dy.c.forEach(c => {
-					if (c.h.length > maxLength) {
-						maxLength = c.h.length;
+			let maxLength = 0
+			let fh = []
+			zhData.dy.forEach(dy=>{
+				dy.c.forEach(c=>{
+					if(c.h.length>maxLength){
+						maxLength = c.h.length
 					}
-				});
-
-				// 补齐矩阵：让每一层的房间数组长度一致，防止错位
-				for (let i = 0; i < dy.c.length; i++) {
-					if (dy.c[i].h.length < maxLength) {
-						let Number = maxLength - dy.c[i].h.length;
-						let concatArr = [];
-						for (let j = 0; j < Number; j++) {
-							concatArr.push('');
+				})
+				for(let i = 0 ;i<dy.c.length;i++){
+					if(dy.c[i].h.length<maxLength){
+						let Number = maxLength - dy.c[i].h.length
+						let concatArr = []
+						for(let j = 0;j<Number;j++){
+							concatArr.push('')
 						}
-						dy.c[i].h = dy.c[i].h.concat(concatArr);
+						dy.c[i].h = dy.c[i].h.concat(concatArr)
 					}
 				}
-				
-				// --- 第二步：处理跃层逻辑 ---
-				// 暂时反转数组，让楼层从低到高处理 (假设原始数据 c[0] 是高层)
-				let c = dy.c.reverse(); 
-				
-				for (let i = 0; i < c.length; i++) {
-					// 循环每一层的每一户
-					for (let j = 0; j < c[i].h.length; j++) {
-						let house = c[i].h[j];
-						
-						// 只有当是跃层(起止层不同)且未处理过时才执行
-						if (house && house.qsc && house.zhzhc && house != '') {
-							// 检查该房号是否已处理
-							if (fh.indexOf(house.fh) < 0) {
-								fh.push(house.fh); // 标记该房号已处理
-								
-								// 如果起始层 != 终止层，说明是跃层
-								if (house.qsc != house.zhzhc) {
-									let spliceH = { ...house };
-									let spliceLength = house.zhzhc - house.qsc;
-									
-									// 容错处理：防止越界
-									if (i + spliceLength < c.length) {
-										// 在中间楼层插入占位符，把位置顶开
-										for (let k = 1; k < spliceLength; k++) {
-											if(dy.c[i+k]){
-												dy.c[i + k].h.splice(j, 0, '');
-											}
-										}
-										// 移除当前层的数据（变成空字符串占位）
-										c[i].h[j] = '';
-										
-										// 将数据移动到终止层(最高层)的对应位置
-										if(dy.c[i + spliceLength]){
-											dy.c[i + spliceLength].h.splice(j, 0, spliceH);
-										}
+			})
+			zhData.dy.forEach(dy=>{
+				let c = dy.c.reverse();
+				for(let i = 0 ;i<c.length;i++){
+					//先循环层
+					for(let j = 0 ;j<c[i].h.length;j++){
+						//查询层中房屋 跃层位置
+						if(c[i].h[j].qsc&&c[i].h[j].zhzhc&&c[i].h[j]!=''){
+							if(fh.indexOf(c[i].h[j].fh)<0){
+								fh.push(c[i].h[j].fh)
+								if(c[i].qsc!=c[i].h[j].zhzhc){
+									let spliceH = {...c[i].h[j]}
+									let spliceLength = c[i].h[j].zhzhc - c[i].qsc
+									for(let k = 1;k<spliceLength-1;k++){
+										dy.c[i+k].h.splice(j,0,'')
 									}
+									c[i].h[j]= ''
+									dy.c[i+spliceLength].h.splice(j,0,spliceH)
 								}
 							}
+							
 						}
 					}
+					
 				}
-				// 恢复数组顺序
-				dy.c.reverse();
-			});
+				dy.c.reverse()
+			})
 		} catch (error) {
-			console.error("跃层处理出错:", error);
-			modelSelete = true;
+			modelSelete = true	
 		}
-    }
-
+	}
     if(modelSelete){
 		zhData.dy = InitJson
 	}
 	//这个循环没有跃层时没必要
-	if(hasYC&&modelSelete){
+	if(hasYC&&(dqCity.indexOf('北海')<0||modelSelete)){
 		zhData.dy.forEach(dy=>{
 			let c = dy.c.reverse();
 			c.forEach((c1,i1)=>{
@@ -979,7 +952,7 @@ const housesGroupFn = ( data,hddy,addObj ) => {
 			} )
 		} )
 	} )	
-	console.log('zhData:',zhData)
+	
 	return zhData;
 }
 

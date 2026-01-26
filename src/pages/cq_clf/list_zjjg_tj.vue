@@ -1,4 +1,3 @@
-<!-- [Element-UI] 使用了 el-table、el-table-column 组件 -->
 <template>
 	<div class='yewu-box'>
         <div class="search-area"  ref="searchRef" v-if="versionType.indexOf('重庆') !=-1">
@@ -47,22 +46,22 @@
 		</div>
 		
         <!-- <div class='table-div'  ref='resultRef'>
-            <el-table
+            <bit-table
                 :data="listData"
                 show-summary
                 style="width: 100%">
-                <el-table-column prop="ywbh" align='center' label="协议号" ></el-table-column>
+                <bit-table-column prop="ywbh" align='center' label="协议号" ></el-table-column>
                 <el-table-column  align='center' label="入金" >
                     <el-table-column prop="bcjyje" align='center' label="收款" ></el-table-column>
                     <el-table-column prop="date" align='center' label="利息" ></el-table-column>
-                </el-table-column>
+                </bit-table-column>
                  <el-table-column prop="date" align='center' label="出金" >
                     <el-table-column prop="zcje" align='center' label="出款" ></el-table-column>
                     <el-table-column prop="tkje" align='center' label="退款" ></el-table-column>
                     <el-table-column prop="yklx" align='center' label="利息" ></el-table-column>
                 </el-table-column>
                 <el-table-column prop="fwmj" align='center' label="面积(㎡)" ></el-table-column>
-            </el-table>
+            </bit-table>
         </div>
         
         <div class="text-center pt-2" >

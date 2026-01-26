@@ -374,6 +374,7 @@ export default {
   },
 
   async mounted() {
+    console.log('11111')
     this.$loading.show();
     await this.getfujian();
     this.ywbht = this.$route.query.ywbh;
