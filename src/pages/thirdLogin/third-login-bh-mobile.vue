@@ -9,6 +9,9 @@ export default {
 		}
 	},
 	created() {
+		this.$confirm('222', [{
+			text: '知道了'
+		}])
 		// let queObj;
 		// queObj = JSON.parse(JSON.stringify(this.$route.query));
 		// this.bhlogin(queObj)
@@ -68,52 +71,58 @@ export default {
 		},
 		async bhLoginZgt() {
 			setTimeout(() => {
-				if (croods.load) {
-					croods.load(() => {
+				try {
+					if (croods.load) {
+						croods.load(() => {
+							croods.customPlugin({
+								action: "UserPlugin.login",
+								params: {},
+								success: function (res) {
+									if (res.token && res.token != 'false') {
+										console.log(res.token);
+										this.$http.post('/beihai/zgt/login', {
+											token: res.token
+										}).then(res1 => {
+											this.$bit.storage.setItem('isLogin', true);
+											this.$bit.storage.setItem('isToken', res1.token);
+											this.$store.commit('isLogin', true);
+											//存到vuex
+											this.$api.getGrInfo().then(async (res2) => {
+												//存到vuex
+												res2.userinfo.dqdwlb = res2.dqdwlb[0].dwlb;
+												await this.$store.commit("userInfo/set", res2);
+												await this.$bit.router.replace('/index');
+											})
+										})
+									} else {
+										this.$confirm("用户信息异常", [{ text: '知道了' }]);
+									}
+								},
+								fail: function (msg) {
+									this.$confirm("用户信息异常", [{ text: '知道了' }]);
+								},
+							});
+						});
+					} else {
 						croods.customPlugin({
 							action: "UserPlugin.login",
 							params: {},
 							success: function (res) {
-								if (res.token && res.token != 'false') {
+								if (res.token) {
 									console.log(res.token);
-									this.$http.post('/beihai/zgt/login', {
-										token: res.token
-									}).then(res1 => {
-										this.$bit.storage.setItem('isLogin', true);
-										this.$bit.storage.setItem('isToken', res1.token);
-										this.$store.commit('isLogin', true);
-										//存到vuex
-										this.$api.getGrInfo().then(async (res2) => {
-											//存到vuex
-											res2.userinfo.dqdwlb = res2.dqdwlb[0].dwlb;
-											await this.$store.commit("userInfo/set", res2);
-											await this.$bit.router.replace('/index');
-										})
-									})
 								} else {
-									this.$confirm("用户信息异常", [{ text: '知道了' }]);
+									console.log("用户信息异常");
 								}
 							},
 							fail: function (msg) {
-								this.$confirm("用户信息异常", [{ text: '知道了' }]);
+								console.log("用户信息异常");
 							},
 						});
-					});
-				} else {
-					croods.customPlugin({
-						action: "UserPlugin.login",
-						params: {},
-						success: function (res) {
-							if (res.token) {
-								console.log(res.token);
-							} else {
-								console.log("用户信息异常");
-							}
-						},
-						fail: function (msg) {
-							console.log("用户信息异常");
-						},
-					});
+					}
+				} catch (err) {
+					this.$confirm(err, [{
+						text: '知道了'
+					}])
 				}
 			}, 50);
 		}
